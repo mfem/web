@@ -208,6 +208,16 @@ $$ \int_\Omega \underbrace{D\big(\overbrace{u,\ \nabla u}^{\texttt{Inputs}}\big)
 For the **q-function argument** `V` is the vector dimension of the field, `D` the reference dimension (one less
 on the boundary).
 
+A [functional](#functionals-and-second-derivatives) integrator has only
+`FunctionalValue` outputs, each on its own field, and cannot share an operator with non-functional integrators:
+
+```c++
+Outputs<FunctionalValue<E>> {}                      // OK
+Outputs<FunctionalValue<E>, FunctionalValue<V>> {}  // OK, two functionals
+Outputs<FunctionalValue<E>, Value<U>> {}            // error, mixed outputs
+Outputs<FunctionalValue<E>, FunctionalValue<E>> {}  // error, same field
+```
+
 <div class="panel panel-info">
 <div class="panel-heading">
 <h3 class="panel-title"><i class="fa fa-info-circle"></i>&nbsp; Note</h3>
@@ -663,31 +673,18 @@ uses for <code>MultiVector</code> arguments. The calls on plain
 </div>
 </div>
 
-For a [functional](#functionals-and-second-derivatives), `Mult` evaluates the
-integrand at every quadrature point, into a `QuadratureFunction` on the output
-space. The value of the functional is the sum of those values over all ranks,
-which is left to the user:
+For a [functional](#functionals-and-second-derivatives), `Mult` sums the
+integrand over all quadrature points and ranks and returns the value in an
+output block of size one.
 
 ```c++
-QuadratureFunction e_q(qspace_vec);
-MultiVector X{u, rho, mesh_nodes_tdofs}, E{e_q};
-F.Mult(X, E);
-
-real_t local = e_q.Sum(), energy;
-MPI_Allreduce(&local, &energy, 1, MPITypeMap<real_t>::mpi_type, MPI_SUM,
-              pmesh.GetComm());
+Vector energy(1);
+MultiVector X{u, rho, mesh_nodes_tdofs}, E{energy};
+F.Mult(X, E);   // energy(0) = F(u; rho)
 ```
 
-<div class="panel panel-info">
-<div class="panel-heading">
-<h3 class="panel-title"><i class="fa fa-info-circle"></i>&nbsp; Note</h3>
-</div>
-<div class="panel-body">
-Unlike <code>NonlinearForm::GetEnergy</code>, ∂FEM does not yet provide a
-function returning the value of a functional, so the sum and the parallel
-reduction above have to be written explicitly. Such a function may be added.
-</div>
-</div>
+An operator that computes several functionals, one per `FunctionalValue`
+output field, returns one value per block.
 
 ### Derivatives
 

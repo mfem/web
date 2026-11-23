@@ -656,13 +656,10 @@ F.AddDomainIntegrator<LocalQFBackend>(
 Then the value, the gradient and the Hessian:
 
 ```c++
-// Value: sum the integrand over the points and the ranks
-QuadratureFunction psi(e_space);
-MultiVector XE{u, coords}, PSI{psi};
-F.Mult(XE, PSI);
-real_t local = psi.Sum(), energy;
-MPI_Allreduce(&local, &energy, 1, MPITypeMap<real_t>::mpi_type, MPI_SUM,
-              pmesh.GetComm());
+// Value: the integrand summed over the points and the ranks
+Vector energy(1);
+MultiVector XE{u, coords}, PSI{energy};
+F.Mult(XE, PSI);   // energy(0) = F(u)
 
 // Gradient dF/du, as a T-vector
 Vector g;
