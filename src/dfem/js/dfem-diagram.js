@@ -61,9 +61,9 @@
       </g>
 
       <g class="kbox k-global">
-        <rect x="552" y="127" width="64"  height="24"  rx="4"/><text class="klabel" x="584" y="121">1 per input</text>
-        <rect x="552" y="159" width="64"  height="24"  rx="4"/><text class="klabel" x="584" y="201">1 per output</text>
-        <rect x="750" y="40"  width="202" height="240" rx="6"/><text class="klabel" x="851" y="32">1 kernel</text>
+        <rect x="552" y="127" width="64"  height="24"  rx="4"/><text class="klabel" x="584" y="121">interpolate</text>
+        <rect x="552" y="159" width="64"  height="24"  rx="4"/><text class="klabel" x="584" y="201">integrate</text>
+        <rect x="750" y="40"  width="202" height="240" rx="6"/><text class="klabel" x="851" y="32">q-function</text>
       </g>
 
       <!-- Vector levels. The dof pictures are drawn by the script from the

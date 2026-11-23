@@ -144,12 +144,13 @@ More details on how to build Enzyme on Linux and macOS are provided in [INSTALL]
 
 As usual, select the backend with `Device device(backend);` (supported backends are `"cpu"`, `"cuda"`, `"hip"`), and every ∂FEM kernel runs there, with no change to the operator code itself. The RAJA, OCCA and OpenMP backends are not supported yet.
 
-Some requirements to keep in mind when writing the q-function:
-- the q-function, and every function it calls, must be marked
-  `MFEM_HOST_DEVICE`; a lambda q-function is written `[] MFEM_HOST_DEVICE (...)`;
-- a q-function for `GlobalQFBackend` that writes its own loop over the
-  quadrature points must run it on the device with `mfem::forall`, not a plain
-  `for` loop; with Enzyme, use `mfem::forall<UseEnzyme>`.
+Some requirements to keep in mind when writing the q-function, depending on the chosen backend (see [Local and global backends](#local-and-global-backends)):
+
+- a pointwise q-function (either backend) must be marked `MFEM_HOST_DEVICE`; a lambda q-function is written `[] MFEM_HOST_DEVICE (...)`;
+- a global q-function (`GlobalQFBackend`) writes its own loop over the
+  quadrature points instead; it launches the `mfem::forall` from host (`mfem::forall<UseEnzyme>` if using Enzyme), so the q-function `operator()` can stay host-only.
+
+In both cases, every function called from device code (the pointwise q-function or the `mfem::forall` body) must be marked `MFEM_HOST_DEVICE` as well.
 
 ## Building a DifferentiableOperator
 
@@ -208,12 +209,12 @@ $$ \int_\Omega \underbrace{D\big(\overbrace{u,\ \nabla u}^{\texttt{Inputs}}\big)
 For the **q-function argument** `V` is the vector dimension of the field, `D` the reference dimension (one less
 on the boundary).
 
-A [functional](#functionals-and-second-derivatives) integrator has only
-`FunctionalValue` outputs, each on its own field, and cannot share an operator with non-functional integrators:
+A [functional](#functionals-and-second-derivatives) integrator has a single
+`FunctionalValue` output, and cannot share an operator with non-functional integrators:
 
 ```c++
 Outputs<FunctionalValue<E>> {}                      // OK
-Outputs<FunctionalValue<E>, FunctionalValue<V>> {}  // OK, two functionals
+Outputs<FunctionalValue<E>, FunctionalValue<V>> {}  // error, two functionals
 Outputs<FunctionalValue<E>, Value<U>> {}            // error, mixed outputs
 Outputs<FunctionalValue<E>, FunctionalValue<E>> {}  // error, same field
 ```
@@ -613,7 +614,6 @@ them itself:
 ```c++
 struct NonlinearDiffusionGlobal
 {
-   MFEM_HOST_DEVICE inline
    void operator()(tensor_array<const dscalar_t> &u,
                    tensor_array<const dscalar_t, dim> &dudxi,
                    tensor_array<const real_t, dim, dim> &J,
@@ -682,9 +682,6 @@ Vector energy(1);
 MultiVector X{u, rho, mesh_nodes_tdofs}, E{energy};
 F.Mult(X, E);   // energy(0) = F(u; rho)
 ```
-
-An operator that computes several functionals, one per `FunctionalValue`
-output field, returns one value per block.
 
 ### Derivatives
 
@@ -861,7 +858,6 @@ the shadow buffers are allocated and kept in step for you:
 ```c++
 struct CubicQFWithScratch : QFWithScratchType<dscalar_t>
 {
-   MFEM_HOST_DEVICE inline
    void operator()(tensor_array<const dscalar_t> &x,
                    tensor_array<const dscalar_t> &coef,
                    tensor_array<const real_t, 2, 2> &J,
@@ -877,11 +873,14 @@ struct CubicQFWithScratch : QFWithScratchType<dscalar_t>
       });
       mfem::forall<UseEnzyme>(x.size(), [=] MFEM_HOST_DEVICE (int q)
       {
-         s(q) = s(q) * x(q);
+         const dscalar_t s_q = s(q);
+         const dscalar_t x_q = x(q);
+         s(q) = s_q * x_q;
       });
       mfem::forall<UseEnzyme>(x.size(), [=] MFEM_HOST_DEVICE (int q)
       {
-         y(q) = coef(q) * s(q) * x(q) * det(J(q)) * w(q);
+         const dscalar_t s_q = s(q);
+         y(q) = coef(q) * s_q * x(q) * det(J(q)) * w(q);
       });
    }
 };
