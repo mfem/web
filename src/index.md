@@ -109,7 +109,7 @@ Nov 13, 2025 | [Recap](https://computing.llnl.gov/about/newsroom/mfem-workshop-2
 **Download mfem-4.10.tgz**
 </button>](https://bit.ly/4iEAcbE)
 
-[Older releases](download.md) ┊ [Python wrapper](https://github.com/mfem/PyMFEM) ┊
+[Older releases](download.md) ┊ [Python wrapper](https://github.com/mfem/PyMFEM) ┊ [Julia wrapper](https://github.com/mfem/MFEM.jl) ┊
 [![Launch Colab](https://colab.research.google.com/assets/colab-badge.svg){style="display:inline;margin:0"}](https://colab.research.google.com/github/GLVis/pyglvis/blob/main/examples/ex1.ipynb "Python Jupyter notebook")
 
 ## Documentation
