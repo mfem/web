@@ -171,11 +171,6 @@
      <changefreq>daily</changefreq>
     </url>
     <url>
-     <loc>https://mfem.org/dfem/</loc>
-     <lastmod>2026-11-30</lastmod>
-     <changefreq>daily</changefreq>
-    </url>
-    <url>
      <loc>https://mfem.org/mesh-formats/</loc>
      <lastmod>2026-11-30</lastmod>
      <changefreq>daily</changefreq>
