@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="/img/favicon.ico">
+        <meta name="keywords" content="Finite Element Library,Finite Element Code,Finite Element Method Library,Finite Element Method Code,Finite Element C++,Finite Element Method C++,Finite Element Library C++,Finite Element Code C++,FEM Code,FEM Library,FEM C++">
+        <meta name="google-site-verification" content="45K56TawSdzbgy-uDtfJdYwp7zaVdL3fIAGYt869wwU" />
+<!--	<title></title>  -->
+        <title>MFEM - Finite Element Discretization Library</title>
+
+        <link href="../../css/bootstrap-mfem.min.css" rel="stylesheet">
+        <link href="../../css/font-awesome-4.0.3.css" rel="stylesheet">
+        <link href="../../css/highlight.css" rel="stylesheet">
+        <link href="../../css/base.css" rel="stylesheet">
+
+        <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+        <![endif]-->
+
+        <!-- Matomo -->
+<script>
+    var _paq = window._paq = window._paq || [];
+    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+    _paq.push(["setCookieDomain", "*.mfem.org"]);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+        var u="https://analytics.llnl.gov/";
+        _paq.push(['setTrackerUrl', u+'matomo.php']);
+        _paq.push(['setSiteId', '438']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+</script>
+<!-- End Matomo -->
+    </head>
+
+    <body>
+
+        <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container">
+
+        <!-- Collapsed navigation -->
+        <div class="navbar-header">
+            <!-- Expander button -->
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+
+            <!-- Main title -->
+            <a class="navbar-brand" href="https://mfem.org">MFEM</a>
+        </div>
+
+        <script>var base_url = '../..';</script>
+        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
+
+        <!-- Expanded navigation -->
+        <div class="navbar-collapse collapse">
+            <!-- Main navigation -->
+            <ul class="nav navbar-nav">
+            
+            
+            
+            
+            
+                <li >
+                    <!-- Replace "nav_item.url|url" with "nav_item.url" for older mkdocs (before 1.0) -->
+                    <a href="../../features/">Features</a>
+                </li>
+            
+            
+            
+            
+            
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Examples <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                    
+                        
+                            <li >
+                                 <a href="../../examples/">Example Codes</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../electromagnetics/">Electromagnetics</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../fluids/">Fluid Dynamics</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../meshing-miniapps/">Meshing</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../nurbs/">NURBS Discretization</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../autodiff/">Automatic Differentiation</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../particles/">Particles</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../tools/">Tools</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../toys/">Toys</a>
+                            </li>
+                        
+                    
+                    </ul>
+                </li>
+            
+            
+            
+            
+            
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Documentation <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                    
+                        
+                            <li >
+                                 <a href="../../getting-started/">Getting Started</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../howto-index/">HowTo Articles</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../fem/">Finite Elements</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../performance/">Performance</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../gpu-support/">GPU Support</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../dfem/">Automatic Differentiation (∂FEM)</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../mesh-formats/">Mesh Formats</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../dox/">Doxygen</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../publications/">Publications</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../about/">About</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../search/">🔎 Search...</a>
+                            </li>
+                        
+                    
+                    </ul>
+                </li>
+            
+            
+            
+            
+            
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Community <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                    
+                        
+                            <li >
+                                 <a href="../../news/">News</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../videos/">Videos</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../seminar/">Seminar</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../workshop/">Workshop</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../../tutorial/">Tutorial</a>
+                            </li>
+                        
+                    
+                    </ul>
+                </li>
+            
+            
+            
+            
+            
+                <li >
+                    <!-- Replace "nav_item.url|url" with "nav_item.url" for older mkdocs (before 1.0) -->
+                    <a href="../../gallery/">Gallery</a>
+                </li>
+            
+            
+            
+            
+            
+                <li >
+                    <!-- Replace "nav_item.url|url" with "nav_item.url" for older mkdocs (before 1.0) -->
+                    <a href="../../download/">Download</a>
+                </li>
+            
+            
+            
+            </ul>
+
+            <!-- Search, Navigation and Repo links -->
+            <ul class="nav navbar-nav navbar-right">
+                
+                
+                <li>
+                    <a href="https://github.com/mfem/mfem/">
+                        
+                            <i class="fa fa-github-square"></i>
+                        
+                        GitHub
+                    </a>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+
+        
+        <div class="container">
+            
+            <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
+    <ul class="nav bs-sidenav">
+    
+        <li class="main active"><a href="#howto-get-started-with-fem">HowTo: Get started with ∂FEM</a></li>
+        
+            <li><a href="#setup">Setup</a></li>
+        
+            <li><a href="#create-and-apply-an-operator">Create and apply an operator</a></li>
+        
+            <li><a href="#choose-the-backend">Choose the backend</a></li>
+        
+            <li><a href="#use-the-jacobian">Use the Jacobian</a></li>
+        
+            <li><a href="#solve-a-nonlinear-problem-with-newton">Solve a nonlinear problem with Newton</a></li>
+        
+            <li><a href="#request-only-the-kernels-you-need">Request only the kernels you need</a></li>
+        
+            <li><a href="#add-a-boundary-integrator">Add a boundary integrator</a></li>
+        
+            <li><a href="#compute-outward-normals-and-boundary-fluxes">Compute outward normals and boundary fluxes</a></li>
+        
+            <li><a href="#use-multiple-outputs">Use multiple outputs</a></li>
+        
+            <li><a href="#pass-coefficients-and-parameters">Pass coefficients and parameters</a></li>
+        
+            <li><a href="#compute-an-energy-its-gradient-and-its-hessian">Compute an energy, its gradient and its Hessian</a></li>
+        
+            <li><a href="#register-kernel-specializations">Register kernel specializations</a></li>
+        
+    
+    
+	
+           <hr style="background-color:white; height:20px; margin-left:-1px;  margin-right:-1px; margin-top:15px; margin-bottom:10px " />
+           <li><a href="../../howto/howto-index/"><i class="fa fa-chevron-circle-left"></i> Back to HowTo Articles</a> </li>
+        
+	
+	
+	
+    
+    </ul>
+</div>
+
+<!-- Developer notes:
+  See the MkDocs documentation in https://www.mkdocs.org/dev-guide/themes/#page
+  and the Jinja2 template API in https://tedboy.github.io/jinja2/index.html
+--></div> <!-- toc on top on mobile -->
+            <div class="col-md-9" role="main">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
+</script>
+
+<script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML">
+</script>
+
+<!-- Same heading and panel styles as the ∂FEM page. -->
+
+<p><link rel="stylesheet" href="../../dfem/css/dfem-page.css"></p>
+<h1 id="howto-get-started-with-fem">HowTo: Get started with ∂FEM</h1>
+<p>Short recipes for common tasks with <a href="../../dfem/">∂FEM</a>. The main concepts behind each recipe are explained on the
+∂FEM page; here we just focus on the code. Like that page, it documents the
+<a href="https://github.com/mfem/mfem/tree/dfem-dev"><code>dfem-dev</code></a> branch.</p>
+<p>Most snippets are condensed from the ∂FEM
+<a href="https://github.com/mfem/mfem/tree/dfem-dev/tests/unit/dfem">unit tests</a> and
+<a href="https://github.com/mfem/mfem/tree/dfem-dev/miniapps/dfem">miniapps</a>, where the
+complete code can be found.</p>
+<ul>
+<li><a href="#setup">Setup</a></li>
+<li><a href="#create-and-apply-an-operator">Create and apply an operator</a></li>
+<li><a href="#choose-the-backend">Choose the backend</a></li>
+<li><a href="#use-the-jacobian">Use the Jacobian</a></li>
+<li><a href="#solve-a-nonlinear-problem-with-newton">Solve a nonlinear problem with Newton</a></li>
+<li><a href="#request-only-the-kernels-you-need">Request only the kernels you need</a></li>
+<li><a href="#add-a-boundary-integrator">Add a boundary integrator</a></li>
+<li><a href="#compute-outward-normals-and-boundary-fluxes">Compute outward normals and boundary fluxes</a></li>
+<li><a href="#use-multiple-outputs">Use multiple outputs</a></li>
+<li><a href="#pass-coefficients-and-parameters">Pass coefficients and parameters</a></li>
+<li><a href="#compute-an-energy-its-gradient-and-its-hessian">Compute an energy, its gradient and its Hessian</a></li>
+<li><a href="#register-kernel-specializations">Register kernel specializations</a></li>
+</ul>
+<h2 id="setup">Setup</h2>
+<p>∂FEM is not included by <code>mfem.hpp</code>; include its header explicitly (the miniapps
+use <code>"../../fem/dfem/doperator.hpp"</code>). The q-function arguments that take part
+in differentiation use a scalar type that depends on the AD tool, see
+<a href="../../dfem/#ad-tools-enzyme-and-dual-numbers">AD tools</a>:</p>
+<pre><code class="c++">#include &quot;mfem.hpp&quot;
+#include &quot;fem/dfem/doperator.hpp&quot;   // relative to the MFEM source directory
+
+using namespace mfem;
+using namespace mfem::future;
+
+using dscalar_t = std::conditional_t&lt;mfem::UseEnzyme, real_t,
+                                     dual&lt;real_t, real_t&gt;&gt;;
+</code></pre>
+
+<p>To run on a GPU, select the device as in any MFEM code, for example
+<code>Device device("cuda");</code> at the start of <code>main</code>; the code on this page is
+otherwise unchanged. See <a href="../../dfem/#running-on-a-gpu">Running on a GPU</a>
+for the requirements on the q-function.</p>
+<div class="panel panel-danger">
+<div class="panel-heading">
+<h3 class="panel-title"><i class="fa fa-exclamation-circle"></i>&nbsp; Upcoming rename</h3>
+</div>
+<div class="panel-body">
+The <code>Mult</code> and <code>MultTranspose</code> calls below that take
+<code>MultiVector</code> arguments will be renamed <code>MultMV</code> and
+<code>MultTransposeMV</code>, the names upstream MFEM's <code>Operator</code>
+uses for <code>MultiVector</code> arguments. The calls on plain
+<code>Vector</code>s keep their names.
+</div>
+</div>
+
+<p>The examples below share the <strong>same assumptions</strong>: parallel mesh with nodes, an H1 space,
+an integration rule and an attribute marker.</p>
+<pre><code class="c++">constexpr int DIM = 2;
+constexpr int U = 0, Coords = 1;     // field IDs: any distinct integers
+
+Mesh smesh = Mesh::MakeCartesian2D(8, 8, Element::QUADRILATERAL);
+ParMesh pmesh(MPI_COMM_WORLD, smesh);
+smesh.Clear();
+pmesh.EnsureNodes();
+
+auto *nodes = static_cast&lt;ParGridFunction *&gt;(pmesh.GetNodes());
+ParFiniteElementSpace &amp;nodes_fes = *nodes-&gt;ParFESpace();
+Vector coords;
+nodes-&gt;GetTrueDofs(coords);          // the mesh coordinates, a field like u
+
+const int order = 2;
+H1_FECollection fec(order, DIM);
+ParFiniteElementSpace fes(&amp;pmesh, &amp;fec);
+const int n = fes.GetTrueVSize();
+
+const IntegrationRule &amp;ir =
+   IntRules.Get(pmesh.GetTypicalElementGeometry(), 2 * order + 1);
+Array&lt;int&gt; all_attr(pmesh.attributes.Max());
+all_attr = 1;
+</code></pre>
+
+<h2 id="create-and-apply-an-operator">Create and apply an operator</h2>
+<p>A nonlinear diffusion residual
+$r(u; v) = \int_\Omega (1 + u^2) \nabla u \cdot \nabla v \, dx$. The q-function
+receives the gradients in reference coordinates and does the pullback itself:</p>
+<pre><code class="c++">struct NonlinearDiffusion
+{
+   MFEM_HOST_DEVICE inline
+   void operator()(const dscalar_t &amp;u,                    // Value&lt;U&gt;
+                   const tensor&lt;dscalar_t, DIM&gt; &amp;dudxi,   // Gradient&lt;U&gt;
+                   const tensor&lt;real_t, DIM, DIM&gt; &amp;J,     // Gradient&lt;Coords&gt;
+                   const real_t &amp;w,                       // Weight
+                   tensor&lt;dscalar_t, DIM&gt; &amp;dvdxi) const   // Gradient&lt;U&gt;
+   {
+      const auto invJ = inv(J);
+      dvdxi = (1.0_r + u * u) * (dudxi * invJ) * transpose(invJ) * det(J) * w;
+   }
+};
+
+std::vector&lt;FieldDescriptor&gt; in_fds  = {{U, &amp;fes}, {Coords, &amp;nodes_fes}};
+std::vector&lt;FieldDescriptor&gt; out_fds = {{U, &amp;fes}};
+DifferentiableOperator dop(in_fds, out_fds, pmesh);
+
+NonlinearDiffusion qf;
+dop.AddDomainIntegrator&lt;LocalQFBackend&gt;(
+   qf,
+   Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Gradient&lt;U&gt;&gt; {},
+   ir, all_attr, Derivatives&lt;U&gt; {});
+
+Vector u(n), r(n);
+u.Randomize(1);
+MultiVector X{u, coords}, R{r};      // one block per field, in the order of the descriptors
+dop.Mult(X, R);                      // r = residual at u, on the T-dofs
+</code></pre>
+
+<h2 id="choose-the-backend">Choose the backend</h2>
+<p>The backend decides how the q-function is called. With <code>LocalQFBackend</code>, MFEM
+calls it at one quadrature point at a time, inside one fused kernel per batch
+of elements. With <code>GlobalQFBackend</code>, the inputs at every quadrature point are
+first stored in memory, and the q-function is then run on all of them.</p>
+<p>A q-function for <code>GlobalQFBackend</code> sees all the points at once. Its arguments
+are <code>tensor_array</code>s (from <code>linalg/tensor_arrays.hpp</code>) indexed by the point, and
+it writes the loop itself, with <code>mfem::forall&lt;UseEnzyme&gt;</code> so that Enzyme can
+differentiate through it on device. The same physics as <code>NonlinearDiffusion</code>:</p>
+<pre><code class="c++">struct NonlinearDiffusionGlobal
+{
+   void operator()(tensor_array&lt;const dscalar_t&gt; &amp;u,
+                   tensor_array&lt;const dscalar_t, DIM&gt; &amp;dudxi,
+                   tensor_array&lt;const real_t, DIM, DIM&gt; &amp;J,
+                   tensor_array&lt;const real_t&gt; &amp;w,
+                   tensor_array&lt;dscalar_t, DIM&gt; &amp;dvdxi) const
+   {
+      mfem::forall&lt;UseEnzyme&gt;(u.size(), [=] MFEM_HOST_DEVICE (int q)
+      {
+         const auto invJ = inv(J(q));
+         const dscalar_t uq = u(q);
+         dvdxi(q) = (1.0_r + uq * uq) * (dudxi(q) * invJ)
+                    * transpose(invJ) * det(J(q)) * w(q);
+      });
+   }
+};
+</code></pre>
+
+<p>Alternatively, a pointwise q-function, one with no <code>tensor_array</code> argument and
+no scratch, like <code>NonlinearDiffusion</code> above, can be passed to <code>GlobalQFBackend</code>
+as it is; only the template argument changes:</p>
+<pre><code class="c++">dop.AddDomainIntegrator&lt;GlobalQFBackend&gt;(
+   qf,
+   Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Gradient&lt;U&gt;&gt; {},
+   ir, all_attr, Derivatives&lt;U&gt; {});
+</code></pre>
+
+<p><code>GlobalQFBackend</code> then wraps it in the loop over the quadrature points itself.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>LocalQFBackend</code></th>
+<th><code>GlobalQFBackend</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The q-function sees</td>
+<td>one quadrature point</td>
+<td>one point, or all of them with <code>tensor_array</code> arguments</td>
+</tr>
+<tr>
+<td>Kernels</td>
+<td>one fused kernel</td>
+<td>separate kernels to interpolate, run the q-function and integrate</td>
+</tr>
+<tr>
+<td>Quadrature point data</td>
+<td>kept in registers and shared memory</td>
+<td>stored in memory between the kernels</td>
+</tr>
+<tr>
+<td>Functionals and second derivatives</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>ParameterSpace</code> fields</td>
+<td>no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Use it for</td>
+<td>most physics</td>
+<td>several passes over the points, external libraries working on whole arrays, <code>ParameterSpace</code> fields</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="../../dfem/#local-and-global-backends">backends section</a> of the ∂FEM page
+shows the mechanism behind two execution models side by side.</p>
+<h2 id="use-the-jacobian">Use the Jacobian</h2>
+<p><code>GetDerivative</code> linearizes the operator about a state and returns a
+<code>DerivativeOperator</code>. Each use needs its
+<a href="../../dfem/#matrix-free-partial-and-full-assembly">kernel</a>:</p>
+<pre><code class="c++">Vector du(n), dr(n), w(n), dw(n);
+du.Randomize(2);
+w.Randomize(3);
+MultiVector DR{dr}, W{w}, DW{dw};
+
+auto J = dop.GetDerivative(U, X);           // linearized at X
+J-&gt;Mult(du, DR);                            // matrix-free J du      (Action)
+
+auto J_pa = dop.GetDerivative(U, X, true);  // partially assembled
+J_pa-&gt;Mult(du, DR);                         // same result            (Apply)
+
+J-&gt;MultTranspose(W, DW);                    // dw = J^T w             (ApplyTranspose)
+
+HypreParMatrix *A = nullptr;                // assembled              (AssembleMatrix)
+J-&gt;Assemble(A);
+Vector diag;                                // diagonal               (AssembleDiagonal)
+J-&gt;AssembleDiagonal(diag);
+delete A;
+</code></pre>
+
+<p>The direction of <code>Mult</code> is a plain <code>Vector</code> on the T-dofs of the differentiated
+field; the result is a <code>MultiVector</code>. The derivative captures the state, so ask
+for it again when <code>u</code> changes.</p>
+<h2 id="solve-a-nonlinear-problem-with-newton">Solve a nonlinear problem with Newton</h2>
+<p><code>NewtonSolver</code> needs an <code>Operator</code> for the residual whose <code>GetGradient</code> returns
+the Jacobian. Two small wrappers adapt the ∂FEM operators and apply the
+essential boundary conditions, as in the
+<a href="https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-minimal-surface.cpp">minimal surface miniapp</a>:</p>
+<pre><code class="c++">// The Jacobian with essential dofs eliminated: identity on those rows.
+class Jacobian : public Operator
+{
+public:
+   Jacobian(std::shared_ptr&lt;DerivativeOperator&gt; dR, const Array&lt;int&gt; &amp;ess)
+      : Operator(dR-&gt;Height(), dR-&gt;Width()), dR(dR), ess(ess), z(Width()) { }
+
+   void Mult(const Vector &amp;x, Vector &amp;y) const override
+   {
+      z = x;
+      z.SetSubVector(ess, 0.0);
+      MultiVector Y{y};
+      dR-&gt;Mult(z, Y);
+      const auto d_x = x.Read();
+      const auto d_ess = ess.Read();
+      auto d_y = y.ReadWrite();
+      mfem::forall(ess.Size(), [=] MFEM_HOST_DEVICE (int i)
+      {
+         d_y[d_ess[i]] = d_x[d_ess[i]];
+      });
+   }
+
+private:
+   std::shared_ptr&lt;DerivativeOperator&gt; dR;
+   const Array&lt;int&gt; &amp;ess;
+   mutable Vector z;
+};
+
+// The residual, with zero on the essential dofs.
+class Residual : public Operator
+{
+public:
+   Residual(DifferentiableOperator &amp;dop, const Vector &amp;coords,
+            const Array&lt;int&gt; &amp;ess, int n)
+      : Operator(n), dop(dop), coords(coords), ess(ess) { }
+
+   void Mult(const Vector &amp;u, Vector &amp;r) const override
+   {
+      MultiVector X{u, coords}, R{r};
+      dop.Mult(X, R);
+      r.SetSubVector(ess, 0.0);
+   }
+
+   Operator &amp;GetGradient(const Vector &amp;u) const override
+   {
+      MultiVector X{u, coords};
+      jacobian = std::make_unique&lt;Jacobian&gt;(dop.GetDerivative(U, X), ess);
+      return *jacobian;
+   }
+
+private:
+   DifferentiableOperator &amp;dop;
+   const Vector &amp;coords;
+   const Array&lt;int&gt; &amp;ess;
+   mutable std::unique_ptr&lt;Jacobian&gt; jacobian;
+};
+</code></pre>
+
+<p>With these, the solve is standard MFEM:</p>
+<pre><code class="c++">Array&lt;int&gt; ess_bdr(pmesh.bdr_attributes.Max()), ess_tdofs;
+ess_bdr = 1;
+fes.GetEssentialTrueDofs(ess_bdr, ess_tdofs);
+Residual residual(dop, coords, ess_tdofs, n);
+
+GMRESSolver krylov(MPI_COMM_WORLD);
+krylov.SetRelTol(1e-8);
+NewtonSolver newton(MPI_COMM_WORLD);
+newton.SetOperator(residual);
+newton.SetSolver(krylov);
+newton.SetRelTol(1e-6);
+
+Vector zero;                // u holds the initial guess and the boundary values
+newton.Mult(zero, u);
+</code></pre>
+
+<p>For a preconditioner, assemble the derivative into a <code>HypreParMatrix</code> (see
+above), eliminate the essential dofs from it, and hand it to, e.g.,
+<code>HypreBoomerAMG</code>.</p>
+<h2 id="request-only-the-kernels-you-need">Request only the kernels you need</h2>
+<p>By default every integrator compiles the kernels for every use of its
+derivatives. Name the ones you use to cut compile time and binary size:</p>
+<pre><code class="c++">// Matrix-free Newton-Krylov: only J du
+constexpr auto mf = DerivativeKernels::Action;
+
+// Partial assembly and its transpose, plus a matrix for the preconditioner
+constexpr auto pa_amg = DerivativeKernels::PA | DerivativeKernels::AssembleMatrix;
+
+dop.AddDomainIntegrator&lt;LocalQFBackend, mf&gt;(
+   qf, Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Gradient&lt;U&gt;&gt; {}, ir, all_attr, Derivatives&lt;U&gt; {});
+</code></pre>
+
+<p>Request only the <code>Derivatives&lt;...&gt;</code> you take, too: each one multiplies the
+number of kernels. If a call needs a kernel that was not requested, it aborts
+with a message naming the kernel and the integrator.</p>
+<h2 id="add-a-boundary-integrator">Add a boundary integrator</h2>
+<p>Boundary integrators are handled similarly to the domain counterpart and require no particular modification (apart from normals, see <a href="#compute-outward-normals-and-boundary-fluxes">Compute outward normals and boundary fluxes</a>); define the q-function for the boundary term and add it with <code>AddBoundaryIntegrator</code>.</p>
+<p>Here we show the case of a boundary mass term $\int_{\Gamma} u\, v \, ds$ on the boundary attribute 1.
+On a face, <code>Gradient&lt;Coords&gt;</code> is the $d \times (d-1)$ Jacobian of the face, and
+<code>weight(J)</code> its measure:</p>
+<pre><code class="c++">constexpr int BDIM = DIM - 1;
+const IntegrationRule &amp;bdr_ir =
+   IntRules.Get(pmesh.GetTypicalFaceGeometry(), 2 * order);
+Array&lt;int&gt; bdr_attr(pmesh.bdr_attributes.Max());
+bdr_attr = 0;
+bdr_attr[0] = 1;                     // boundary attribute 1 only
+
+auto bdr_mass = [] MFEM_HOST_DEVICE (const dscalar_t &amp;u,
+                                     const tensor&lt;real_t, DIM, BDIM&gt; &amp;J,
+                                     const real_t &amp;w,
+                                     dscalar_t &amp;v)
+{
+   v = u * weight(J) * w;
+};
+
+dop.AddBoundaryIntegrator&lt;LocalQFBackend&gt;(
+   bdr_mass,
+   Inputs&lt;Value&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Value&lt;U&gt;&gt; {},
+   bdr_ir, bdr_attr, Derivatives&lt;U&gt; {});
+</code></pre>
+
+<p>Domain and boundary integrators of the same operator add up, and their
+derivatives too.</p>
+<h2 id="compute-outward-normals-and-boundary-fluxes">Compute outward normals and boundary fluxes</h2>
+<p>∂FEM intentionally does not precompute normals. Precomputed normals would work for derivatives
+with respect to the fields, but not for derivatives with respect to the mesh coordinates. Instead, the q-function computes the normal from the face Jacobian
+(<code>Gradient&lt;Coords&gt;</code>), so it stays differentiable with respect to the mesh coordinates.</p>
+<p>That normal points outward on some faces and inward on others, depending on how each face is parametrized. The <code>Orientation</code> input gives the sign of each face, and <code>normal(J, s)</code> the unit outward normal (<code>normal(J)</code> alone does not compile). The outward flux of a vector field $F(x)$ against each test function, $\int_{\partial\Omega} (F \cdot n)\, v \, ds$:</p>
+<pre><code class="c++">MFEM_HOST_DEVICE inline tensor&lt;real_t, DIM&gt; Flux(const tensor&lt;real_t, DIM&gt; &amp;x)
+{
+   return {x[0] * x[1] + 1.0_r, 2.0_r * x[1] - x[0] * x[0]};
+}
+
+auto flux = [] MFEM_HOST_DEVICE (const tensor&lt;real_t, DIM&gt; &amp;x,          // Value&lt;Coords&gt;
+                                 const tensor&lt;real_t, DIM, DIM - 1&gt; &amp;J, // Gradient&lt;Coords&gt;
+                                 const real_t &amp;w,                       // Weight
+                                 const real_t &amp;s,                       // Orientation
+                                 real_t &amp;v)                             // Value&lt;U&gt;
+{
+   v = dot(Flux(x), normal(J, s)) * weight(J) * w;
+};
+
+std::vector&lt;FieldDescriptor&gt; flux_in  = {{Coords, &amp;nodes_fes}};
+std::vector&lt;FieldDescriptor&gt; flux_out = {{U, &amp;fes}};
+DifferentiableOperator flux_op(flux_in, flux_out, pmesh);
+
+Array&lt;int&gt; all_bdr_attr(pmesh.bdr_attributes.Max());
+all_bdr_attr = 1;
+flux_op.AddBoundaryIntegrator&lt;LocalQFBackend&gt;(
+   flux,
+   Inputs&lt;Value&lt;Coords&gt;, Gradient&lt;Coords&gt;, Weight, Orientation&gt; {},
+   Outputs&lt;Value&lt;U&gt;&gt; {},
+   bdr_ir, all_bdr_attr);
+
+Vector b(n);
+MultiVector XC{coords}, B{b};
+flux_op.Mult(XC, B);
+</code></pre>
+
+<p><code>ortho(J, s)</code> returns the same normal scaled by the face measure, so
+<code>dot(Flux(x), ortho(J, s)) * w</code> is equivalent.</p>
+<p>The signs are also available as data, to pass modified signs or to use them as
+<code>Identity&lt;&gt;</code> input:</p>
+<pre><code class="c++">auto orientation = DifferentiableOperator::GetBoundaryOrientation(pmesh, bdr_ir);
+// orientation.first : a VectorQuadratureSpace, for an input FieldDescriptor
+// orientation.second: the signs at every point, for the input MultiVector
+</code></pre>
+
+<p>Both must outlive the operator, like any other input field.</p>
+<h2 id="use-multiple-outputs">Use multiple outputs</h2>
+<p>A q-function can have several outputs, on the same field or on different ones.</p>
+<p><strong>Several outputs on one field.</strong> Outputs on the same field are summed, so a
+mass and a diffusion term come out of one pass over the quadrature points, with
+the geometry computed once. The residual of field <code>U</code>, tested against $v$, is</p>
+<div>
+$$
+r_U(u; v) = \int_\Omega \big( \underbrace{u^2\, v}_{\texttt{Value&lt;U&gt;}}
+          + \underbrace{\kappa\, \nabla u \cdot \nabla v}_{\texttt{Gradient&lt;U&gt;}} \big)\, dx,
+\qquad
+\frac{\partial r_U}{\partial u} = M_{2u} + \kappa K,
+$$
+</div>
+
+<p>with $M_{2u}$ the mass matrix weighted by $2u$ and $K$ the stiffness matrix:</p>
+<pre><code class="c++">struct MassDiffusion
+{
+   real_t kappa;
+
+   MFEM_HOST_DEVICE inline
+   void operator()(const dscalar_t &amp;u,
+                   const tensor&lt;dscalar_t, DIM&gt; &amp;dudxi,
+                   const tensor&lt;real_t, DIM, DIM&gt; &amp;J,
+                   const real_t &amp;w,
+                   dscalar_t &amp;mass,                         // Value&lt;U&gt;
+                   tensor&lt;dscalar_t, DIM&gt; &amp;diffusion) const // Gradient&lt;U&gt;
+   {
+      const auto invJ = inv(J);
+      const real_t detJw = det(J) * w;
+      mass = u * u * detJw;
+      diffusion = (dudxi * invJ) * transpose(invJ) * (kappa * detJw);
+   }
+};
+
+MassDiffusion md{2.0};
+dop.AddDomainIntegrator&lt;LocalQFBackend&gt;(
+   md,
+   Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;&gt; {},
+   ir, all_attr, Derivatives&lt;U&gt; {});
+</code></pre>
+
+<p><strong>Several output fields.</strong> Outputs may also go to different fields, which is
+how multi-field problems are written (for example Stokes-type systems, with a
+velocity and a pressure block). The operator then has one output block per
+field, and its derivative one row block per field. Here one q-function
+produces a residual for each of the output fields <code>U</code> and <code>P</code>, tested against
+$v$ and $q$:</p>
+<div>
+$$
+\begin{aligned}
+r_U(u; v) &= \int_\Omega \big( u\, v + \nabla u \cdot \nabla v \big)\, dx, \\
+r_P(u; q) &= \int_\Omega \kappa\, \nabla u \cdot \nabla q \; dx .
+\end{aligned}
+$$
+</div>
+
+<p>Differentiating with respect to <code>U</code> gives one block per output field, in the
+order of <code>out_fds</code>:</p>
+<div>
+$$
+\frac{\partial r}{\partial u} =
+\begin{bmatrix} \partial r_P / \partial u \\ \partial r_U / \partial u \end{bmatrix} =
+\begin{bmatrix} \kappa K \\ M + K \end{bmatrix},
+$$
+</div>
+
+<p>with $M$ the mass and $K$ the stiffness matrix.</p>
+<pre><code class="c++">struct ReactionDiffusionAndFlux
+{
+   real_t kappa;
+
+   MFEM_HOST_DEVICE inline
+   void operator()(const dscalar_t &amp;u,
+                   const tensor&lt;dscalar_t, DIM&gt; &amp;dudxi,
+                   const tensor&lt;real_t, DIM, DIM&gt; &amp;J,
+                   const real_t &amp;w,
+                   dscalar_t &amp;v_u,                        // Value&lt;U&gt;
+                   tensor&lt;dscalar_t, DIM&gt; &amp;dv_u,          // Gradient&lt;U&gt;
+                   tensor&lt;dscalar_t, DIM&gt; &amp;dv_p) const    // Gradient&lt;P&gt;
+   {
+      const auto invJ = inv(J);
+      const real_t detJw = det(J) * w;
+      const auto grad = (dudxi * invJ) * transpose(invJ);
+      v_u  = u * detJw;
+      dv_u = grad * detJw;
+      dv_p = grad * (kappa * detJw);
+   }
+};
+
+constexpr int P = 2;
+std::vector&lt;FieldDescriptor&gt; in_fds  = {{U, &amp;fes}, {Coords, &amp;nodes_fes}};
+std::vector&lt;FieldDescriptor&gt; out_fds = {{P, &amp;fes}, {U, &amp;fes}};
+DifferentiableOperator dop(in_fds, out_fds, pmesh);
+
+ReactionDiffusionAndFlux rd_flux{0.5};
+dop.AddDomainIntegrator&lt;LocalQFBackend&gt;(
+   rd_flux,
+   Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;P&gt;&gt; {},
+   ir, all_attr, Derivatives&lt;U&gt; {});
+
+Vector yp(n), yu(n);
+MultiVector Y{yp, yu};                // blocks in the order of out_fds
+dop.Mult(X, Y);
+
+auto dY = dop.GetDerivative(U, X);
+std::vector&lt;HypreParMatrix *&gt; blocks; // blocks[0] = dY_P/dU, blocks[1] = dY_U/dU
+dY-&gt;Assemble(blocks);
+
+Vector diag_p;
+dY-&gt;AssembleDiagonal(P, diag_p);      // diagonal of the dY_P/dU block
+</code></pre>
+
+<h2 id="pass-coefficients-and-parameters">Pass coefficients and parameters</h2>
+<p><strong>A coefficient field on a finite element space</strong> is just another input. Read it
+with <code>Value&lt;&gt;</code> and list it in <code>Derivatives&lt;...&gt;</code> to get the sensitivity of the
+operator to it:</p>
+<pre><code class="c++">struct WeightedDiffusion
+{
+   MFEM_HOST_DEVICE inline
+   void operator()(const tensor&lt;dscalar_t, DIM&gt; &amp;dudxi,   // Gradient&lt;U&gt;
+                   const dscalar_t &amp;rho,                  // Value&lt;Rho&gt;
+                   const tensor&lt;real_t, DIM, DIM&gt; &amp;J,     // Gradient&lt;Coords&gt;
+                   const real_t &amp;w,                       // Weight
+                   tensor&lt;dscalar_t, DIM&gt; &amp;dvdxi) const   // Gradient&lt;U&gt;
+   {
+      const auto invJ = inv(J);
+      dvdxi = rho * (dudxi * invJ) * transpose(invJ) * det(J) * w;
+   }
+};
+
+constexpr int Rho = 3;
+ParFiniteElementSpace rho_fes(&amp;pmesh, &amp;fec);
+Vector rho(rho_fes.GetTrueVSize());
+rho = 1.0;
+
+std::vector&lt;FieldDescriptor&gt; p_in  = {{U, &amp;fes}, {Rho, &amp;rho_fes}, {Coords, &amp;nodes_fes}};
+std::vector&lt;FieldDescriptor&gt; p_out = {{U, &amp;fes}};
+DifferentiableOperator pop(p_in, p_out, pmesh);
+WeightedDiffusion weighted_diffusion;
+pop.AddDomainIntegrator&lt;LocalQFBackend&gt;(
+   weighted_diffusion,
+   Inputs&lt;Gradient&lt;U&gt;, Value&lt;Rho&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;Gradient&lt;U&gt;&gt; {},
+   ir, all_attr, Derivatives&lt;U, Rho&gt; {});
+
+MultiVector XP{u, rho, coords};
+auto dR_drho = pop.GetDerivative(Rho, XP); // dR/drho, a U x Rho operator
+</code></pre>
+
+<p><strong>Data stored at the quadrature points</strong>, such as a material state or a
+parameter that changes between time steps, lives on a <code>VectorQuadratureSpace</code>
+and is read with <code>Identity&lt;&gt;</code>. Since the q-function is copied when it is
+registered, this is also how to pass a value that changes at runtime:</p>
+<pre><code class="c++">constexpr int Kappa = 4;
+QuadratureSpace qs(pmesh, ir);
+VectorQuadratureSpace kappa_space(qs, 1);   // one value per point
+QuadratureFunction kappa(kappa_space);
+kappa = 1.0;                                // refill whenever it changes
+
+// in_fds:   {Kappa, &amp;kappa_space}
+// Inputs:   ..., Identity&lt;Kappa&gt;
+// argument: const real_t &amp;kappa
+MultiVector XK{u, coords, kappa};
+</code></pre>
+
+<p><strong>Parameters with a layout of their own</strong> are described by deriving from
+<code>ParameterSpace</code> and implementing <code>GetTrueVSize</code>, <code>GetVSize</code>, and the operators
+<code>GetB</code> (to the quadrature points) and <code>GetBt</code> (back). Such fields are read with
+<code>Value&lt;&gt;</code> and need <code>GlobalQFBackend</code>. The
+<a href="https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-runtime-materials.cpp">runtime materials miniapp</a>
+is a complete example.</p>
+<h2 id="compute-an-energy-its-gradient-and-its-hessian">Compute an energy, its gradient and its Hessian</h2>
+<p>The following shows how to work with functionals.</p>
+<p>To do so, we write the integrand of $F(u) = \int_\Omega \psi(u, \nabla u)\, dx$ as a
+q-function with a <code>FunctionalValue</code> output on a quadrature space, and request
+the second derivatives:</p>
+<pre><code class="c++">template &lt;typename dscalar_t&gt;
+struct Energy
+{
+   MFEM_HOST_DEVICE inline
+   void operator()(const dscalar_t &amp;u,
+                   const tensor&lt;dscalar_t, DIM&gt; &amp;dudxi,
+                   const tensor&lt;real_t, DIM, DIM&gt; &amp;J,
+                   const real_t &amp;w,
+                   dscalar_t &amp;psi) const
+   {
+      const auto dudx = dudxi * inv(J);
+      psi = (0.5_r * u * u + 0.25_r * u * u * u * u
+             + 0.5_r * dot(dudx, dudx)) * det(J) * w;
+   }
+};
+
+constexpr int E = 5;
+QuadratureSpace qs(pmesh, ir);
+VectorQuadratureSpace e_space(qs, 1);
+
+std::vector&lt;FieldDescriptor&gt; e_in  = {{U, &amp;fes}, {Coords, &amp;nodes_fes}};
+std::vector&lt;FieldDescriptor&gt; e_out = {{E, &amp;e_space}};
+DifferentiableOperator F(e_in, e_out, pmesh);
+
+Energy&lt;dscalar_t&gt; energy_qf;
+F.AddDomainIntegrator&lt;LocalQFBackend&gt;(
+   energy_qf,
+   Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt; {},
+   Outputs&lt;FunctionalValue&lt;E&gt;&gt; {},
+   ir, all_attr, Derivatives&lt;U&gt; {}, SecondDerivatives&lt;Pairs::All&gt; {});
+</code></pre>
+
+<p>Then the value, the gradient and the Hessian:</p>
+<pre><code class="c++">// Value: the integrand summed over the points and the ranks
+Vector energy(1);
+MultiVector XE{u, coords}, PSI{energy};
+F.Mult(XE, PSI);   // energy(0) = F(u)
+
+// Gradient dF/du, as a T-vector
+Vector g;
+F.GetDerivative(U, XE)-&gt;Assemble(g);
+
+// Hessian action H du
+Vector hdu(n);
+MultiVector HDU{hdu};
+F.GetSecondDerivative(U, XE)-&gt;Mult(du, HDU);
+</code></pre>
+
+<p>The gradient is the residual of the energy, and the Hessian its Jacobian: the
+<a href="#solve-a-nonlinear-problem-with-newton">Newton wrappers</a> work with them by
+replacing <code>dop.Mult</code> with the gradient and <code>GetDerivative</code> with
+<code>GetSecondDerivative</code>, as in the
+<a href="https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-hyperelasticity_energy.cpp">hyperelasticity miniapp</a>.</p>
+<h2 id="register-kernel-specializations">Register kernel specializations</h2>
+<p>To see which kernels a run looked up and did not find, set
+<code>MFEM_REPORT_KERNELS</code> and collect the lines it prints:</p>
+<pre><code class="sh">MFEM_REPORT_KERNELS=YES mpirun -np 1 ./my_app 2&gt;&amp;1 | grep &quot;Fallback kernel&quot;
+</code></pre>
+
+<p>Each line names a kernel table and the parameters it was asked for. What to do
+with it depends on the backend.</p>
+<p><strong><code>LocalQFBackend</code></strong>: the tables are named <code>ActionLO</code>, <code>DerivativeApplyHO</code> and
+so on, with parameters (dimension, tile size). Up to a tile size of 8 the
+fallback already runs a kernel compiled for that exact size, so these lines can
+be ignored. Above 8, register the exact size with <code>AddLocalSpecializations</code>,
+repeating the template arguments of the integrator:</p>
+<pre><code class="c++">AddLocalSpecializations&lt;DIM, 9, NonlinearDiffusion,
+                        Inputs&lt;Value&lt;U&gt;, Gradient&lt;U&gt;, Gradient&lt;Coords&gt;, Weight&gt;,
+                        Outputs&lt;Gradient&lt;U&gt;&gt;,
+                        Entity::Element, Derivatives&lt;U&gt;,
+                        DerivativeKernels::All&gt;();
+</code></pre>
+
+<p><strong><code>GlobalQFBackend</code></strong>: the tables belong to MFEM's <code>QuadratureInterpolator</code>,
+which evaluates the inputs at the quadrature points. Their fallback is a
+slower, generic kernel, so a specialization pays off. Register the reported
+parameters with the table's <code>Specialization&lt;...&gt;::Add()</code>, for example
+<code>QuadratureInterpolator::GradKernels::Specialization&lt;...&gt;::Add()</code>.</p>
+<p>Specializations are registered at runtime, before the first <code>Mult</code>, and only
+change performance.</p></div>
+            <div class="col-md-3 hidden-xs hidden-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
+    <ul class="nav bs-sidenav">
+    
+        <li class="main active"><a href="#howto-get-started-with-fem">HowTo: Get started with ∂FEM</a></li>
+        
+            <li><a href="#setup">Setup</a></li>
+        
+            <li><a href="#create-and-apply-an-operator">Create and apply an operator</a></li>
+        
+            <li><a href="#choose-the-backend">Choose the backend</a></li>
+        
+            <li><a href="#use-the-jacobian">Use the Jacobian</a></li>
+        
+            <li><a href="#solve-a-nonlinear-problem-with-newton">Solve a nonlinear problem with Newton</a></li>
+        
+            <li><a href="#request-only-the-kernels-you-need">Request only the kernels you need</a></li>
+        
+            <li><a href="#add-a-boundary-integrator">Add a boundary integrator</a></li>
+        
+            <li><a href="#compute-outward-normals-and-boundary-fluxes">Compute outward normals and boundary fluxes</a></li>
+        
+            <li><a href="#use-multiple-outputs">Use multiple outputs</a></li>
+        
+            <li><a href="#pass-coefficients-and-parameters">Pass coefficients and parameters</a></li>
+        
+            <li><a href="#compute-an-energy-its-gradient-and-its-hessian">Compute an energy, its gradient and its Hessian</a></li>
+        
+            <li><a href="#register-kernel-specializations">Register kernel specializations</a></li>
+        
+    
+    
+	
+           <hr style="background-color:white; height:20px; margin-left:-1px;  margin-right:-1px; margin-top:15px; margin-bottom:10px " />
+           <li><a href="../../howto/howto-index/"><i class="fa fa-chevron-circle-left"></i> Back to HowTo Articles</a> </li>
+        
+	
+	
+	
+    
+    </ul>
+</div>
+
+<!-- Developer notes:
+  See the MkDocs documentation in https://www.mkdocs.org/dev-guide/themes/#page
+  and the Jinja2 template API in https://tedboy.github.io/jinja2/index.html
+--></div>
+            
+        </div>
+        
+
+        <footer class="footer">
+           <div class="container">
+              <p class="text-muted alignright">LLNL-WEB-676715</p>
+              <p class="text-muted alignleft">
+                  Developed by the <a href="/about/">MFEM team</a> at
+                  <a href="https://computing.llnl.gov/casc/">CASC</a>,
+                  <a href="https://www.llnl.gov/">LLNL</a></p>
+           </div>
+        </footer>
+
+        <script src="../../js/jquery-1.10.2.min.js"></script>
+        <script src="../../js/bootstrap-3.0.3.min.js"></script>
+        <script src="../../js/highlight.pack.js"></script>
+        <script src="../../js/base.js"></script>
+        <script src="../../js/retina.min.js"></script>
+        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
+        <script src="../../search/main.js"></script>
+    </body>
+</html>
