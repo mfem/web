@@ -188,5 +188,14 @@ DOI: [10.11578/dc.20171025.1248](https://doi.org/10.11578/dc.20171025.1248).
 
 ---
 
+Performance regression testing is enabled by:
+<a href="https://codspeed.io/?utm_source=oss-sponsorship&utm_medium=mfem">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/codspeed-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://codspeed.io/codspeed-logo-light.svg">
+    <img alt="CodSpeed logo" src="https://codspeed.io/codspeed-logo-light.svg" width="200">
+  </picture>
+</a>
+
 Website built with [MkDocs](https://www.mkdocs.org/), [Bootstrap](https://getbootstrap.com/)
 and [Bootswatch](https://bootswatch.com/). Hosted on [GitHub](https://github.com/mfem/).
