@@ -4,21 +4,22 @@ This repo contains the MFEM website [MkDocs](https://www.mkdocs.org/) sources.
 
 To make changes to the website, clone this repo and use one of the two supported setups from its root directory.
 
-- **Python 3.11 or later with MkDocs 1.6.1** requires `Markdown>=3.11.4,<4`.
+- **Python 3.11 or later with MkDocs 1.6.1** requires `Markdown>=3.11.4,<4` and `Jinja2>=3.1.6,<4`.
   * Install with `python3.11 -m pip install -r requirements.txt`.
   * Preview locally with `python3.11 -m mkdocs serve`.
-- **Python 3.9 with MkDocs 1.0.4** requires `Markdown==3.0` and `setuptools<82`.
-  * Install with `python3.9 -m pip install -r requirements.txt`.
-  * Preview locally with the included launcher, `python3.9 old-mkdocs.py serve`.
+- **Python 3.9 with MkDocs 1.0.4** uses `Markdown==3.0`, `Jinja2<3.1`, and `setuptools<82`.
+  * For a new installation, run `python3.9 -m pip install -r requirements.txt`.
+  * Preview locally with `python3.9 -m mkdocs serve`.
+  * If an existing Python 3.9 environment must keep Jinja2 3.1, use `python3.9 old-mkdocs.py` in place of `python3.9 -m mkdocs`.
 
-Both setups also require `Jinja2>=3.1.6,<4`, `PyYAML`, and `mkdocs-exclude-search`, all included in `requirements.txt`.
+Both setups also require `PyYAML` and `mkdocs-exclude-search`, included in `requirements.txt`.
 If your Python executable has a different name, use its path in the commands above. In an active virtual environment, use `python`.
 
 - Edit or add `.md` files under `src/`. Update `nav` in `mkdocs.yml` when changing the menu.
 - Open the local preview at `http://127.0.0.1:8000/`. To use a different port, append `--dev-addr 127.0.0.1:4000` to the preview command.
   When editing files under `template/` with MkDocs 1.6.1, append `--watch-theme` to the preview command. MkDocs 1.0.4 watches these files automatically.
 - To check the build, replace `serve` with `build --strict`. To publish, replace it with `gh-deploy`.
-  If MkDocs 1.0.4 reports a previous deployment with 1.6.1, use `python3.9 old-mkdocs.py gh-deploy --ignore-version` to publish with 1.0.4.
+  If MkDocs 1.0.4 reports a previous deployment with 1.6.1, append `--ignore-version` to the `gh-deploy` command.
 
 #### Breadcrumbs:
 
