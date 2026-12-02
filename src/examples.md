@@ -31,7 +31,7 @@ _Contact a member of the MFEM team to report
 [bugs](https://github.com/mfem/mfem/issues/new?labels=bug)
 or post [questions](https://github.com/mfem/mfem/issues/new?labels=question) or [comments](https://github.com/mfem/mfem/issues/new?labels=comment)_.
 
-<div class="row" markdown="1">
+<div class="row">
 <div class="col-sm-6 col-md-2 small" markdown="1">
    <h5><strong>Application (PDE)</strong></h5>
    <select id="group1" onchange="update()">
@@ -1563,8 +1563,7 @@ _The miniapp has only a parallel
 ([lorentz.cpp](https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/lorentz.cpp)) version.
 **We recommend that new users become familiar with the
 [Volta](#volta-miniapp-electrostatics) and/or
-[Tesla](#tesla-miniapp-magnetostatics) miniapps before moving to this miniapp.
-**_
+[Tesla](#tesla-miniapp-magnetostatics) miniapps before moving to this miniapp.**_
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -2002,8 +2001,8 @@ _The miniapp has only a parallel
 ([extrapolate.cpp](https://github.com/mfem/mfem/blob/master/miniapps/shifted/extrapolate.cpp)) version._
 _**We recommend that new users start with the example codes before moving to the miniapps.**_
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <div id="distance" markdown="1">
 ##Distance Solver Miniapp
@@ -2386,7 +2385,6 @@ It utilizes a new user-friendly interface to assemble the block DPG systems aris
 
 - **Ultraweak DPG formulation for diffusion**.
 <img class="floatright"  width="122" src="../img/examples/dpg-diffusion.png">
-<!--  -->
 This example solves the simple Poisson equation $$-Δ u = f$$ and computes rates of convergence under successive uniform h-refinements for a smooth manufactured solution. The parallel version  also includes an AMR implementation for the L-shape benchmark problem. This example has a serial ([diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/diffusion.cpp)) and a parallel
 ([pdiffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pdiffusion.cpp)) version.
 
@@ -2421,8 +2419,8 @@ The example includes formulations with smooth manufactured solutions, AMR formul
 ([maxwell.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/maxwell.cpp)) and a parallel
 ([pmaxwell.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pmaxwell.cpp)) version.
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <div id="tribol" markdown="1">
 ##Tribol miniapp
@@ -2446,8 +2444,8 @@ violation of the contact constraints.
 _This miniapp has only a parallel ([contact-patch-test.cpp](https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp)) implementation. For more details, please see the documentation in [miniapps/tribol/README.md](https://github.com/mfem/mfem/blob/master/miniapps/tribol/README.md).
 **We recommend that new users start with the example codes before moving to the miniapps.**_
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <div id="contact" markdown="1">
 ##Contact miniapp
@@ -2464,8 +2462,8 @@ Several benchmark problems are provided, including the two-block compression, ir
 _This miniapp has only a parallel ([contact.cpp](https://github.com/mfem/mfem/blob/master/miniapps/contact/contact.cpp)) implementation. For more details, please see the documentation in [miniapps/contact/README.md](https://github.com/mfem/mfem/blob/master/miniapps/contact/README.md).
 **We recommend viewing Example 2 and the Tribol miniapp before viewing this miniapp.**_
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <!-- ------------------------------------------------------------------------- -->
 

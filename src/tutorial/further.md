@@ -94,14 +94,14 @@ Beyond the examples, a number of miniapps are available that are more representa
 
 - [Volta](https://docs.mfem.org/html/volta_8cpp_source.html) &mdash; Simple electrostatics simulation code.
 - [Tesla](https://docs.mfem.org/html/tesla_8cpp_source.html) &mdash; Simple magnetostatics simulation code.
-<img class="floatright" src="../../img/examples/maxwell.gif", width="200"/>
+<img class="floatright" src="../../img/examples/maxwell.gif" width="200"/>
 - [Maxwell](https://docs.mfem.org/html/electromagnetics_2maxwell_8cpp_source.html) &mdash; Transient electromagnetics simulation code.
 - [Joule](https://docs.mfem.org/html/joule_8cpp_source.html) &mdash; Transient magnetics and Joule heating miniapp.
 - [Navier](https://docs.mfem.org/html/classmfem_1_1navier_1_1NavierSolver.html#details) &mdash; Solver for the incompressible time-dependent Navier-Stokes equations.
 - [Mesh Explorer](https://docs.mfem.org/html/mesh-explorer_8cpp_source.html) &mdash; Visualize and manipulate meshes.
 - [Mesh Optimizer](https://docs.mfem.org/html/mesh-optimizer_8cpp_source.html) &mdash; Optimize high-order meshes.
 - [Shaper](https://docs.mfem.org/html/shaper_8cpp_source.html) &mdash; Resolve material interfaces by mesh refinement.
-<img class="floatright" src="../../img/examples/navier_shear4.png", width="150"/>
+<img class="floatright" src="../../img/examples/navier_shear4.png" width="150"/>
 - [Interpolation](https://docs.mfem.org/html/findpts_8cpp_source.html) &mdash; Evaluation of high-order finite element functions in physical space.
 - [Overlapping Grids](https://github.com/mfem/mfem/blob/master/miniapps/gslib/schwarz_ex1.cpp) &mdash; Schwarz coupling of single- and multi-physics problems.
 - [Extrapolation](https://docs.mfem.org/html/extrapolate_8cpp_source.html) &mdash; Finite element extrapolation solver.
@@ -115,7 +115,7 @@ Beyond the examples, a number of miniapps are available that are more representa
 - [Multidomain](https://github.com/mfem/mfem/blob/master/miniapps/multidomain/multidomain.cpp) &mdash; Multidomain and SubMesh demonstration Miniapp.
 - [DPG](https://github.com/mfem/mfem/blob/master/miniapps/dpg) &mdash; Discontinuous Petrov-Galerkin (DPG) for various examples.
 
-<img class="floatright" src="../../img/examples/laghos.png", width="150"/>
+<img class="floatright" src="../../img/examples/laghos.png" width="150"/>
 
 In addition, the sources for several external benchmark/proxy-apps built on top of MFEM are available:
 
@@ -127,7 +127,7 @@ A handful of "toy" miniapps of a less serious nature demonstrate the flexibility
 
 - [Automata](https://docs.mfem.org/html/automata_8cpp_source.html) &mdash; Model of a simple cellular automata.
 - [Life](https://docs.mfem.org/html/life_8cpp_source.html) &mdash; Model of Conway's game of life.
-<img class="floatright" src="../../img/examples/mandel.png", width="200"/>
+<img class="floatright" src="../../img/examples/mandel.png" width="200"/>
 - [Lissajous](https://docs.mfem.org/html/lissajous_8cpp_source.html) &mdash; Spinning optical illusion.
 - [Mandel](https://docs.mfem.org/html/mandel_8cpp_source.html) &mdash; Fractal visualization with AMR.
 - [Mondrian](https://docs.mfem.org/html/mondrian_8cpp_source.html) &mdash; Convert any image to an AMR mesh.

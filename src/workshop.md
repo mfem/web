@@ -208,14 +208,14 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop25/cascadia.png"><img alt="tsunami simulation on PNW coast" src="/img/gallery/workshop25/cascadia-small.png" width="1000" height="573" style="width:400px;" loading="lazy"></a>
-<center>
+<center markdown="1">
 <strong>Cascadia team:</strong> <em>Real-time Bayesian inference at extreme scale: A digital twin for tsunami early warning applied to the Cascadia subduction zone. This research won the <a href="https://awards.acm.org/bell/">2025 ACM Gordon Bell Prize</a>.</em>
 </center>
 </div>
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop25/RFA-ElectricField.png"><img alt="lines radiating in all directions out of a column" src="/img/gallery/workshop25/RFA-ElectricField-small.jpg" width="869" height="1000" style="width:220px;" loading="lazy"></a>
-<center>
+<center markdown="1">
 <strong>Leonardo Molinari:</strong> <em>Electric field distribution during a radiofrequency (RF) ablation procedure on an idealized intracardiac geometry.</em>
 </center>
 </div>

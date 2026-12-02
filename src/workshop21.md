@@ -70,7 +70,7 @@ submitted entries can be viewed in the [gallery](gallery.md).
 We invite workshop participants to use the virtual backgrounds designed for this event.
 Click each image to enlarge, then right-click to save locally.
 
-<center>
+<center markdown="1">
 
 <div class="col-md-3"  markdown="1">
 

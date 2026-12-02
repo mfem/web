@@ -74,6 +74,7 @@ nav:
 theme:
   name: mkdocs  # required. Can be anything as long as custom_dir is set correctly below
   custom_dir: template
+  static_templates: [search/mfem-main.js, search/mfem-worker.js]
   features:
     - search.suggest
 

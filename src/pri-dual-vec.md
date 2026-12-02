@@ -7,7 +7,7 @@ differences can be subtle.  MFEM defines `GridFunction`, `LinearForm`, and
 `Vector` classes which help to distinguish the different roles that vectors of
 data can play.
 
-<center>**Graphical summary of Primal, Dual, DoF (dofs),
+<center markdown="span">**Graphical summary of Primal, Dual, DoF (dofs),
 and True DoF (tdofs) vectors**</center>
 ![](img/FEM-LA-Diagrams.png)
 

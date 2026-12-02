@@ -140,14 +140,14 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop24/ex5-aniso-q-200x200-p2-Q3-HDG-a1e3-ks1e-3-c2e4.png"><img src="https://mfem.org/img/gallery/workshop24/ex5-aniso-q-200x200-p2-Q3-HDG-a1e3-ks1e-3-c2e4.png" width="250"></a>
-<center>
+<center markdown="1">
 <strong>Jan Nikl:</strong> <em>Heat flux magnitude in a convection - (anisotropic) diffusion simulation with MFEM text as the initial temperature profile</em>
 </center>
 </div>
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop24/conf-topopt.png"><img src="https://mfem.org/img/gallery/workshop24/conf-topopt.png" width="400"></a>
-<center>
+<center markdown="1">
 <strong>Mathias Schmidt:</strong> <em>Multi-component topology optimization with conformal meshes</em>
 </center>
 </div>

@@ -1,8 +1,8 @@
-<div class="col-md-6" markdown="1">
+<section class="col-md-6" markdown="1">
 
-<div id="myCarousel" class="carousel slide" data-ride="carousel" markdown="1" style="margin-top:-10px;margin-bottom:0px;height:360px;">
-  <!-- Indicators -->
-  <ol class="carousel-indicators">
+<article id="myCarousel" class="carousel slide" data-ride="carousel" markdown="span" style="margin-top:0.5px;margin-bottom:0px;height:360px;">
+ <!-- Indicators -->
+ <ol class="carousel-indicators">
     <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
     <li data-target="#myCarousel" data-slide-to="1"></li>
     <li data-target="#myCarousel" data-slide-to="2"></li>
@@ -12,8 +12,8 @@
     <li data-target="#myCarousel" data-slide-to="6"></li>
   </ol>
 
-  <!-- Wrapper for slides -->
-  <div class="carousel-inner">
+ <!-- Wrapper for slides -->
+ <div class="carousel-inner" markdown="span">
     <div class="item active">
       [<img class="d-block w-100" src="img/logo-300.png" >](gallery.md)
     </div>
@@ -55,16 +55,16 @@
     </div>
   </div>
 
-  <!-- Left and right controls -->
+ <!-- Left and right controls -->
   <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-    <span class="glyphicon glyphicon-chevron-left"></span>
+    <span class="fa fa-chevron-left" aria-hidden="true"></span>
     <span class="sr-only">Previous</span>
   </a>
   <a class="right carousel-control" href="#myCarousel" data-slide="next">
-    <span class="glyphicon glyphicon-chevron-right"></span>
+    <span class="fa fa-chevron-right" aria-hidden="true"></span>
     <span class="sr-only">Next</span>
   </a>
-</div>
+</article>
 
 MFEM is a _free_, _lightweight_, _scalable_ C++ library for finite element methods.
 
@@ -85,7 +85,7 @@ We host an annual [workshop](workshop.md) and [FEM@LLNL seminar series](seminar.
 See also our [Gallery](gallery.md), [Publications](publications.md), [Videos](videos.md) and [News](news.md) pages.
 
 
-</div><div class="col-md-6 news-table" markdown="1">
+</section><div class="col-md-6 news-table" markdown="1">
 
 ## News
 
