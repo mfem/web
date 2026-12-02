@@ -15,7 +15,7 @@
  <!-- Wrapper for slides -->
  <div class="carousel-inner" markdown="span">
     <div class="item active">
-      [<img class="d-block w-100" src="img/logo-300.png" >](gallery.md)
+      [<img class="d-block w-100" src="img/logo-300.png" srcset="img/logo-300@2x.png 2x">](gallery.md)
     </div>
     <div class="item">
       [<img class="d-block w-100" width="500" height="500" src="img/gallery/workshop26/RR2D-small.jpg">](gallery.md#rocha)

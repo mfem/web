@@ -9,7 +9,7 @@ about the workshop on LLNL's Computing website. Watch the
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2022)),
 and view **contest submissions** in the [gallery](gallery.md#2022-visualization-contest).
 
-![MFEM Logo](img/logo-300.png)
+![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 
 ### Overview
 

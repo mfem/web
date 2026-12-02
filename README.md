@@ -17,6 +17,7 @@ If your Python executable has a different name, use its path in the commands abo
 - Edit or add `.md` files under `src/`. Update `nav` in `mkdocs.yml` when changing the menu.
 - Open the local preview at `http://127.0.0.1:8000/`. To use a different port, append `--dev-addr 127.0.0.1:4000` to the preview command.
 - To check the build, replace `serve` with `build --strict`. To publish, replace it with `gh-deploy`.
+  If MkDocs 1.0.4 reports a previous deployment with 1.6.1, use `python3.9 old-mkdocs.py gh-deploy --ignore-version` to publish with 1.0.4.
 
 #### Breadcrumbs:
 

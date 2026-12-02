@@ -7,7 +7,7 @@
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2024)),
 and view **contest submissions** in the [gallery](gallery.md#2024-visualization-contest).
 
-![MFEM Logo](img/logo-300.png)
+![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 
 ### Overview
 

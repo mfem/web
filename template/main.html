@@ -76,9 +76,12 @@
         <script src="{{ 'js/bootstrap-3.0.3.min.js'|url }}"></script>
         <script src="{{ 'js/highlight.pack.js'|url }}"></script>
         <script src="{{ 'js/base.js'|url }}"></script>
-        <script src="{{ 'js/retina.min.js'|url }}"></script>
         {%- for path in extra_javascript if page %}
-        <script src="{{ ('search/mfem-main.js' | url) if path == ('search/main.js' | url) else path }}"></script>
+        {%- if path != ('search/main.js' | url) %}
+        <script src="{{ path }}"></script>
+        {%- elif page.file.src_path == 'search.md' %}
+        <script src="{{ 'search/mfem-main.js' | url }}"></script>
+        {%- endif %}
         {%- endfor %}
     </body>
 </html>
