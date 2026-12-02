@@ -4,7 +4,7 @@ tag-howto:
   MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
 </script>
 <script type="text/javascript"
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML">
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML">
 </script>
 
 <!-- Same heading and panel styles as the ∂FEM page. -->

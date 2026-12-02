@@ -26,7 +26,7 @@ nodes $x_{i \in {0,...,n}}$ in the sense that $l_j(x_i)=\delta_{ij}$, i.e. is a
 Lagrange basis, we call it a *nodal* basis and all its associated DoFs
 correspond to values of the approximated function.
 
-<center>**Cubic basis functions on [0,1]**</center>
+<center markdown="span">**Cubic basis functions on [0,1]**</center>
 ![](img/basis-functions.png)
 
 - `GaussLegendre`: open and nodal basis; the basis of order $n$ interpolates
@@ -144,4 +144,4 @@ and Gauss-Lobatto plus IntegratedGLL bases for both ND and RT spaces. Note that
 if a different choice is made, MFEM issues a warning but will still proceed.
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

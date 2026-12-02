@@ -380,7 +380,7 @@ the CUDA images.
 
 <div class="panel panel-info">
 <div class="panel-heading">
-<h3 class="panel-title"><i class="fa fa-info-circle"></i>&nbsp; Note</h3>
+    <h3 class="panel-title"><i class="fa fa-info-circle"></i>&nbsp; Note</h3>
 </div>
 <div class="panel-body">
 If you <a href="../further/#install-mfem-glvis-on-your-own-machine">install MFEM locally</a>,
@@ -393,7 +393,7 @@ configuration variables, e.g., by specifying <code>MFEM_USE_PETSC=YES</code>.
 
 <div class="panel panel-warning">
 <div class="panel-heading">
-<h3 class="panel-title"><i class="fa fa-question-circle"></i>&nbsp; Questions?</h3>
+    <h3 class="panel-title"><i class="fa fa-question-circle"></i>&nbsp; Questions?</h3>
 </div>
 <div class="panel-body">
 Ask for help in the tutorial <a href="https://radiuss-llnl.slack.com/archives/C03T2DQCSC8">Slack channel</a>.
@@ -402,7 +402,7 @@ Ask for help in the tutorial <a href="https://radiuss-llnl.slack.com/archives/C0
 
 <div class="panel panel-success">
 <div class="panel-heading">
-<h3 class="panel-title"><i class="fa fa-external-link"></i>&nbsp; Next Steps</h3>
+    <h3 class="panel-title"><i class="fa fa-external-link"></i>&nbsp; Next Steps</h3>
 </div>
 <div class="panel-body" style="line-height: 1.8; margin-bottom: -10pt;">
 Depending on your interests pick one of the following lessons:<br>
@@ -417,6 +417,7 @@ Depending on your interests pick one of the following lessons:<br>
 ---
 
 Back to the [MFEM tutorial page](index.md)
+</div>
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

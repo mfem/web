@@ -230,4 +230,4 @@
   1. P. Vassilevski, [Sparse matrix element topology with application to AMG(e) and preconditioning](https://doi.org/10.1002/nla.300), *Numerical Linear Algebra with Applications*, 9, 429-444, **2002**.
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

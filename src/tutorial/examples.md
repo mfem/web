@@ -46,7 +46,7 @@ Remember to compile each numbered example before executing its sample runs: <cod
 </div>
 </div>
 
-<img class="floatright" src="../../img/examples/ex1.png", width="200"/>
+<img class="floatright" src="../../img/examples/ex1.png" width="200"/>
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 1** ([ex1.cpp](https://github.com/mfem/mfem/blob/master/examples/ex1.cpp) and [ex1p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex1p.cpp)) solves a simple Poisson problem using a scalar $H^1$ space. More specifically, it solves the problem $$-\Delta u = 1$$ with homogeneous Dirichlet boundary conditions.
 
@@ -61,7 +61,7 @@ The plot on the right corresponds to the 2nd sample run with <kbd>i</kbd>, <kbd>
 
 ---
 
-<img class="floatright" src="../../img/examples/ex2.png", width="200">
+<img class="floatright" src="../../img/examples/ex2.png" width="200">
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 2** ([ex2.cpp](https://github.com/mfem/mfem/blob/master/examples/ex2.cpp) and [ex2p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex2p.cpp)) solves a linear elasticity problem using a vector $H^1$ space. The problem describes a multi-material cantilever beam. The weak form is $$-{\rm div}({\sigma}({\bf u})) = 0$$ where $${\sigma}({\bf u}) = \lambda\, {\rm div}({\bf u})\,I + \mu\,(\nabla{\bf u} + \nabla{\bf u}^T)$$ is the stress tensor corresponding to displacement field ${\bf u}$, and $\lambda$ and $\mu$ are the material Lame constants. The boundary conditions are ${\bf u}=0$ on the fixed part of the boundary with attribute 1, and ${\sigma}({\bf u})\cdot n = f$ on the remainder with $f$ being a constant pull down vector on boundary elements with attribute 2, and zero otherwise.
 
@@ -76,7 +76,7 @@ The plot on the right corresponds to the 2nd sample run with <kbd>m</kbd> presse
 
 ---
 
-<img class="floatright" src="../../img/examples/ex3.png", width="200"/>
+<img class="floatright" src="../../img/examples/ex3.png" width="200"/>
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 3**  ([ex3.cpp](https://github.com/mfem/mfem/blob/master/examples/ex3.cpp) and [ex3p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex3p.cpp)) solves a 3D electromagnetic diffusion problem (definite Maxwell) using an $H(curl)$ finite element space. It solves the equation $$\nabla\times\nabla\times\, E + E = f$$ with boundary condition $ E \times n $ = "given tangential field". Here, the r.h.s. $f$ and the boundary condition data are computed using a given exact solution $E$.
 
@@ -91,7 +91,7 @@ The plot on the right corresponds to the 3rd sample run with <kbd>m</kbd> and <k
 
 ---
 
-<img class="floatright" src="../../img/examples/ex4.png", width="200"/>
+<img class="floatright" src="../../img/examples/ex4.png" width="200"/>
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 4** ([ex4.cpp](https://github.com/mfem/mfem/blob/master/examples/ex4.cpp) and [ex4p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex4p.cpp)) solves a 2D/3D $H(div)$ diffusion problem using an $H(div)$ finite element space. The $H(div)$ diffusion problem corresponds to the second-order definite equation $$-{\rm grad}(\alpha\,{\rm div}(F)) + \beta F = f$$ with boundary condition $F \cdot n$ = "given normal field". Here, the r.h.s. $f$ and the boundary condition data are computed using a given exact solution $F$.
 
@@ -107,7 +107,7 @@ The plot on the right is similar to the 1st sample run with <kbd>R</kbd>, <kbd>j
 ---
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Discontinuous Galerkin
-<img class="floatright" src="../../img/examples/ex9.png", width="200">
+<img class="floatright" src="../../img/examples/ex9.png" width="200">
 </a>
 MFEM supports high-order Discontinuous Galerkin (DG) discretizations through various face integrators. Additionally, it includes numerous explicit and implicit ODE time integrators which are used for the solution of time-dependent PDEs.
 
@@ -142,7 +142,7 @@ or click the <span class="mdi mdi-pause-circle-outline mdi-24px"></span> icon in
 ---
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Nonlinear elasticity
-<img class="floatright" src="../../img/examples/ex10.png", width="250">
+<img class="floatright" src="../../img/examples/ex10.png" width="250">
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 10** ([ex10.cpp](https://github.com/mfem/mfem/blob/master/examples/ex10.cpp) and [ex10p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex10p.cpp)) solves a time dependent nonlinear elasticity problem of the form $$ \frac{dv}{dt} = H(x) + S v\,,\qquad \frac{dx}{dt} = v\,, $$ where $H$ is a hyperelastic model and $S$ is a viscosity operator of Laplacian type. The geometry of the domain is assumed to be as follows:
 
@@ -182,7 +182,7 @@ The plot on the right corresponds to the 1st sample run.
 ---
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Adaptive mesh refinement
-<img class="floatright" src="../../img/examples/ex15.png", width="200"/>
+<img class="floatright" src="../../img/examples/ex15.png" width="200"/>
 
 MFEM provides support for local conforming and non-conforming adaptive mesh refinement (AMR) with arbitrary-order hanging nodes, anisotropic refinement, derefinement, and parallel load balancing. The AMR support covers the full de Rham complex, i.e., the energy spaces $H^1$, $H(curl)$, $H(div)$ and $L^2$. You can choose from several error estimators, such as the Zienkiewicz-Zhu (ZZ) or the Kelly estimator, to drive the AMRs. We recommend looking at examples 6, 15, 21, and 30 for some simulations with AMR.
 
@@ -214,7 +214,7 @@ Currently, there are two examples demonstrating the use of complex-valued system
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 22** ([ex22.cpp](https://github.com/mfem/mfem/blob/master/examples/ex22.cpp) and [ex22p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex22p.cpp)) implements three variants of a damped harmonic oscillator:
 
-<img class="floatright" src="../../img/examples/ex22.gif", width="200"/>
+<img class="floatright" src="../../img/examples/ex22.gif" width="200"/>
 
 * A scalar $H^1$ field:
   $$-\nabla\cdot\left(a \nabla u\right) - \omega^2 b\,u + i\,\omega\,c\,u = 0$$
@@ -289,7 +289,7 @@ The plot on the right corresponds to the 3rd and 4th sample runs with <kbd>R</kb
 
 ---
 
-<img class="floatright" src="../../img/examples/ex25.gif", width="200"/>
+<img class="floatright" src="../../img/examples/ex25.gif" width="200"/>
 
 <i class="fa fa-arrow-circle-right"></i>&nbsp; **Example 25** ([ex25.cpp](https://github.com/mfem/mfem/blob/master/examples/ex25.cpp) and [ex25p.cpp](https://github.com/mfem/mfem/blob/master/examples/ex25p.cpp)) illustrates the use of a [Perfectly Matched Layer](https://en.wikipedia.org/wiki/Perfectly_matched_layer) (PML) for the simulation of time-harmonic electromagnetic waves propagating in unbounded domains. The implementation involves the introduction of an artificial absorbing layer that minimizes undesired reflections. Inside this layer a complex coordinate stretching map forces the wave modes to decay exponentially.
 
@@ -371,5 +371,5 @@ Depending on your interests pick one of the following lessons:<br>
 Back to the [MFEM tutorial page](index.md)
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>
 <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">

@@ -4,9 +4,6 @@ docs_dir: 'src'
 
 markdown_extensions:
 - extra  # allow markdown in <div markdown="1">
-- fenced_code  # GitHub style code blocks, e.g. ```python, see https://highlightjs.readthedocs.org/en/latest/css-classes-reference.html for a list of languages
-- footnotes
-- attr_list  # Allow us to add link attributes
 
 repo_url: https://github.com/mfem/mfem
 remote_name: origin
@@ -75,8 +72,7 @@ nav:
 theme:
   name: mkdocs  # required. Can be anything as long as custom_dir is set correctly below
   custom_dir: template
-  features:
-    - search.suggest
+  static_templates: [search/mfem-main.js, search/mfem-worker.js]
 
 extra:
   include_next_prev: false  # turn off next/previous buttons
