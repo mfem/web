@@ -19,14 +19,16 @@ Fill in [this form](https://docs.google.com/forms/d/e/1FAIpQLScrJ9QT7v7abx2ELcET
 </div><div class="col-md-12" markdown="1">
 
 #### Eric Cyr (Sandia National Laboratories)
-##### *TBA*
+##### *Applying scientific computing perspectives to neural network training*
 ##### [**9:00am PST, December 8, 2026**](https://everytimezone.com/s/98a70213)
 
 [<button type="button" class="btn btn-success">
 **Webex**
 </button>]()
 
-**Abstract:** TBA
+**Abstract:** Machine learning techniques and their AI decedents are increasingly important part of modern science and engineering. They have proven to be powerful in areas such as surrogate model development, hypothesis generation, and data analysis. Often, these approaches rely on a parameterized function approximation known as the neural network. These approximators are renowned for their flexibility and relative ease of use (if not accuracy). With that ease of use comes a large computational expense. For instance, recent work has demonstrated that pre-training a LLM on the Frontier supercomputer would require two years with ideal parallelization. This talk seeks to examine the neural network with a scientific computing lens to enhance our ability to understand details of the approximation and improve training. Underpinning these ideas is an aspirational hypothesis that insights will lead to multilevel (or hierarchical) methodologies to accelerate training using dramatically fewer resources.
+
+This talk proceeds in two parts. In the first part, we discuss an adaptive basis perspective that has proved fruitful in Scientific Machine Learning (SciML). The central idea is that the output of the penultimate layer can be seen as providing a basis for the approximation space. With this perspective we develop efficient “operator-split” training algorithms, and new initialization strategies motivated by stability concerns. The second part extends the adaptive basis perspective by considering all layers of the neural network to be basis functions in a learned approximation space. We discuss the challenges associated with the typical neural network architectures that use globally supported basis functions. We then describe Kolmogorov-Arnold networks (KANs) as an alternate architecture built on locally supported splines basis functions. A one-to-one relationship between KANs and a multi-channel ReLU network is shown and used to argue a relaxation property reminiscent of properties of matrix-split iterative linear solvers. Finally, using a natural refinement algorithm combined with the relaxation property, we develop a multilevel training algorithm for KANs demonstrating it on problems in SciML.
 
 ---
 
