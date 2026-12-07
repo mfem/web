@@ -27,6 +27,18 @@ In addition to classical Galerkin methods, MFEM enables the quick prototyping of
  - Discontinuous Petrov-Galerkin ([DPG](examples.md?dpg)) approaches,
  - [Hybridization](examples.md?hybr) and [static condensation](examples.md?staticcond) for high-order problems.
 
+## Differentiable Operators
+
+On the `dfem-dev` branch, [∂FEM](dfem/index.md) builds finite element operators from
+user-provided quadrature-point functions and differentiates them automatically.
+It supports
+
+ - automatic differentiation with [Enzyme](https://enzyme.mit.edu) or dual numbers,
+ - matrix-free, partially assembled, and fully assembled Jacobians, as well as transpose actions,
+ - gradients and Hessians of scalar functionals,
+ - derivatives with respect to fields, parameters, and mesh node coordinates,
+ - execution on CPUs and GPUs.
+
 <img src="../img/examples/ex6.png" align="right" width="230">
 
 ## Wide Range of Mesh Types
