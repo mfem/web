@@ -2,6 +2,10 @@
 
 <img width=130px, style="margin:-10px"> | |
 ------------ | -----------------------------------------------------------------
+**Dec 1, 2026** | *New [∂FEM documentation](dfem/index.md) for differentiable finite elements in the `dfem-dev` branch.*
+**Nov 24, 2026** | *[MFEM.jl](https://github.com/mfem/MFEM.jl) is a new wrapper for MFEM, including the ability to write coefficients and integrators in Julia.*
+**Nov 2, 2026** | *Recordings from the 2026 MFEM Community Workshop are now [available](https://www.youtube.com/playlist?list=PLU5kMEXndglQ).*
+**Sep 22, 2026** | *2026 [MFEM community workshop](workshop.md).*
 **Sep 1, 2026** | *Version 4.10 [released](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG).*
 **Mar 2026** | *MFEM highlighted in LLNL's [annual LDRD report](https://ldrd-annual.llnl.gov/sites/ldrd_annual/files/2026-03/fy2025-ldrd-overview.pdf#page=15).*
 **Dec 11, 2025** | *Version 4.9 [released](https://github.com/mfem/mfem/blob/v4.9/CHANGELOG).*

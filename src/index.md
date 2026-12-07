@@ -80,7 +80,7 @@ and [spaces](features.md#higher-order-finite-element-spaces).
 
 MFEM is used in many projects, including [BLAST](https://www.llnl.gov/casc/blast), [Cardioid](https://github.com/llnl/cardioid), [Palace](https://github.com/awslabs/palace), [VisIt](https://visit.llnl.gov), [RF-SciDAC](https://www.rfscidac4.org/), [FASTMath](https://scidac5-fastmath.lbl.gov/), [xSDK](https://xsdk.info/), and [CEED](https://ceed.exascaleproject.org) in the [Exascale Computing Project](https://exascaleproject.org).
 
-We host an annual [workshop](workshop.md) and [FEM@LLNL seminar series](seminar.md) series.
+We host an annual [workshop](workshop.md) and [FEM@LLNL seminar](seminar.md) series.
 
 See also our [Gallery](gallery.md), [Publications](publications.md), [Videos](videos.md) and [News](news.md) pages.
 
@@ -91,12 +91,12 @@ See also our [Gallery](gallery.md), [Publications](publications.md), [Videos](vi
 
 Date         | Message
 ------------ | -----------------------------------------------------------------
-Sep 22, 2026 | MFEM [Community Workshop](workshop.md).
+Dec 1, 2026  | Initial [∂FEM documentation](dfem/index.md).
+Nov 24, 2026 | New [Julia wrapper](https://github.com/mfem/MFEM.jl) for MFEM.
+Nov 2, 2026  | 2026 [workshop](workshop.md) recordings [available](https://www.youtube.com/playlist?list=PLU5kMEXndglQ).
 Sep 1, 2026  | Version 4.10 [released](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG).
 Mar 2026     | MFEM in LLNL's [FY25 LDRD Report](https://ldrd-annual.llnl.gov/sites/ldrd_annual/files/2026-03/fy2025-ldrd-overview.pdf#page=15).
-Dec 5, 2025  |  [Particles in MFEM](https://mfem.org/particles/).
 Nov 22, 2025 | [2025 ACM Gordon Bell Prize](https://www.llnl.gov/article/53636/llnl-ut-ucsd-win-gordon-bell-prize-exascale-tsunami-forecasting) &nbsp;[<i class="fa fa-trophy"></i>](https://awards.acm.org/bell)
-Nov 13, 2025 | [Recap](https://computing.llnl.gov/about/newsroom/mfem-workshop-2025) of 2025 [community workshop](workshop25.md).
 
 ## Latest Release
 
@@ -109,8 +109,7 @@ Nov 13, 2025 | [Recap](https://computing.llnl.gov/about/newsroom/mfem-workshop-2
 **Download mfem-4.10.tgz**
 </button>](https://bit.ly/4iEAcbE)
 
-[Older releases](download.md) ┊ [Python wrapper](https://github.com/mfem/PyMFEM) ┊ [Julia wrapper](https://github.com/mfem/MFEM.jl) ┊
-[![Launch Colab](https://colab.research.google.com/assets/colab-badge.svg){style="display:inline;margin:0"}](https://colab.research.google.com/github/GLVis/pyglvis/blob/main/examples/ex1.ipynb "Python Jupyter notebook")
+[Older releases](download.md) ┊ [Python wrapper](https://github.com/mfem/PyMFEM) ┊ [Jupyter](https://colab.research.google.com/github/GLVis/pyglvis/blob/main/examples/ex1.ipynb) ┊ [Julia wrapper](https://github.com/mfem/MFEM.jl)
 
 ## Documentation
 
