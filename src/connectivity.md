@@ -190,4 +190,4 @@ The Face-to-Vertex connectivity is:
 | \{v3, v2, v1, v0} | \{v0, v1, v4} | \{v1, v2, v4} | \{v2, v3, v4} | \{v3, v0, v4} |
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

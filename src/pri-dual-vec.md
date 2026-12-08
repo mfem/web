@@ -7,7 +7,7 @@ differences can be subtle.  MFEM defines `GridFunction`, `LinearForm`, and
 `Vector` classes which help to distinguish the different roles that vectors of
 data can play.
 
-<center>**Graphical summary of Primal, Dual, DoF (dofs),
+<center markdown="span">**Graphical summary of Primal, Dual, DoF (dofs),
 and True DoF (tdofs) vectors**</center>
 ![](img/FEM-LA-Diagrams.png)
 
@@ -202,4 +202,4 @@ your application and determine which method is more appropriate for your
 algorithm on your hardware.
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

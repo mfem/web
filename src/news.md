@@ -45,7 +45,7 @@
 **Nov 12, 2021** | *[Article](https://computing.llnl.gov/about/newsroom/mfem-team-hosts-first-community-workshop) summarizing the October 20th, 2021, community [workshop](workshop21.md).*
 **Jul 29, 2021** | *Version 4.3 [released](https://github.com/mfem/mfem/blob/v4.3/CHANGELOG).*
 **Jul 10, 2021** | *The inaugural [MFEM Community Workshop](workshop21.md) will take place on October 20th, 2021.*
-**Apr 22, 2021** | *MFEM featured on *S&TR* magazine [cover](https://str.llnl.gov/2021-02).*
+**Apr 22, 2021** | *MFEM featured on* S&TR *magazine [cover](https://str.llnl.gov/2021-02).*
 **Mar 1, 2021**  | *Logo featured throughout LLNL 2020 [annual report](https://annual.llnl.gov/sites/annual/files/2021-11/fy2020annual.pdf).*
 **Feb 16, 2021** | *New documentation page on [GPU performance](gpu-support.md).*
 **Dec 19, 2020** | *[PyMFEM](https://github.com/mfem/PyMFEM) available with [`pip install mfem`](https://pypi.org/project/mfem).*

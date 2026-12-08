@@ -4,7 +4,7 @@ We recommend that new users start with these articles:
 
 ### Building and Running Examples
 
-- [Building MFEM](building.md)
+- [Building MFEM](building.md) ([CMake instructions](building.md#building-mfem-with-cmake))
 - [Serial Tutorial](serial-tutorial.md)
 - [Parallel Tutorial](parallel-tutorial.md)
 - [Browse Example Codes](examples.md)

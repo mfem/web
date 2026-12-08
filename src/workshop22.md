@@ -9,7 +9,7 @@ about the workshop on LLNL's Computing website. Watch the
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2022)),
 and view **contest submissions** in the [gallery](gallery.md#2022-visualization-contest).
 
-![MFEM Logo](img/logo-300.png)
+![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 
 ### Overview
 
@@ -81,14 +81,14 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop21/rabbit-biventricular-e_field-ogiermann.png"><img src="https://mfem.org/img/gallery/workshop21/rabbit-biventricular-e_field-ogiermann-small.png" width="250"></a>
-<center>
+<center markdown="1">
 **Dennis Ogiermann**: *Electric field in rabbit heart*
 </center>
 </div>
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop21/turbine.mp4"><img src="https://mfem.org/img/gallery/workshop21/turbine-small.png" width="320"></a>
-<center>
+<center markdown="1">
 **Tamas Horvath**: *Incompressible flow around rotating turbine*
 </center>
 </div>
@@ -111,7 +111,7 @@ We invite workshop participants to use the virtual backgrounds designed for this
 Click each image to enlarge, then right-click to save locally.
 </div>
 
-<center>
+<center markdown="1">
 
 <div class="col-md-4"  markdown="1">
 [![](img/workshop-vb/mfem-blueprint-text.png)](img/workshop-vb/mfem-blueprint-text.png)

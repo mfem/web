@@ -9,7 +9,7 @@ about the workshop on LLNL's Computing website. Watch the
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2021)),
 and view **contest submissions** in the [gallery](gallery.md#2021-visualization-contest).
 
-![MFEM Logo](img/logo-300.png)
+![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 
 ### Overview
 
@@ -70,7 +70,7 @@ submitted entries can be viewed in the [gallery](gallery.md).
 We invite workshop participants to use the virtual backgrounds designed for this event.
 Click each image to enlarge, then right-click to save locally.
 
-<center>
+<center markdown="1">
 
 <div class="col-md-3"  markdown="1">
 
