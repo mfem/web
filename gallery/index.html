@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -351,6 +352,7 @@
     </div>
 </div>
 
+        
         
         <div class="container">
             
@@ -719,6 +721,7 @@ The new <a href="https://github.com/mfem/mfem/pull/4986">particle framework</a> 
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -734,8 +737,5 @@ The new <a href="https://github.com/mfem/mfem/pull/4986">particle framework</a> 
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

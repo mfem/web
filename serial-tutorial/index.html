@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -393,7 +395,7 @@
 </script>
 
 <script type="text/javascript"
-  src="//cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML">
 </script>
 
 <h1 id="serial-tutorial">Serial Tutorial</h1>
@@ -589,6 +591,7 @@ Average reduction factor = 0.917548
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -604,8 +607,5 @@ Average reduction factor = 0.917548
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

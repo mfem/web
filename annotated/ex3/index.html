@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '../..';</script>
-        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -548,7 +550,7 @@ In turn, these basis functions are typically nonzero in all components, and thei
    cout &lt;&lt; &quot;Size of linear system: &quot; &lt;&lt; A-&gt;Height() &lt;&lt; endl;
 </code></pre>
 
-<p>Here, static condensation is enabled if it was requested from the command line using the command <code>-sc</code>. Then <code>a-&gt;Assemble();</code> computes the element matrices and assembles the global stiffness matrix. The function <code>FormLinearSystm</code> transforms the assembled bilinear form <code>a</code> and linear form <code>b</code> into the final algebraic system <code>A X = B</code>; cf. lines 212-216 of <a href="https://mfem.org/tutorial/fem/#annotated-example-1">Annotated Example 1</a>). Note that the function
+<p>Here, static condensation is enabled if it was requested from the command line using the command <code>-sc</code>. Then <code>a-&gt;Assemble();</code> computes the element matrices and assembles the global stiffness matrix. The function <code>FormLinearSystem</code> transforms the assembled bilinear form <code>a</code> and linear form <code>b</code> into the final algebraic system <code>A X = B</code>; cf. lines 212-216 of <a href="https://mfem.org/tutorial/fem/#annotated-example-1">Annotated Example 1</a>). Note that the function
 <code>FormLinearSystem</code> also eliminates the essential boundary dofs declared in <code>ess_tdof_list</code>. Lastly, we print the size of the linear system for the convenience of the user.</p>
 <hr />
 <h4 id="solving-the-linear-system">Solving the linear system</h4>
@@ -626,7 +628,7 @@ In turn, these basis functions are typically nonzero in all components, and thei
 <p>Back to the <a href="../../getting-started"><i class="fa fa-play-circle"></i>&nbsp;Getting Started</a> page.</p>
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
 
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>
 
 <p><link href="https://cdn.jsdelivr.net/npm/@mdi/font@4.x/css/materialdesignicons.min.css" rel="stylesheet"></p></div>
             <div class="col-md-3 hidden-xs hidden-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -648,6 +650,7 @@ In turn, these basis functions are typically nonzero in all components, and thei
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -663,8 +666,5 @@ In turn, these basis functions are typically nonzero in all components, and thei
         <script src="../../js/bootstrap-3.0.3.min.js"></script>
         <script src="../../js/highlight.pack.js"></script>
         <script src="../../js/base.js"></script>
-        <script src="../../js/retina.min.js"></script>
-        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
-        <script src="../../search/main.js"></script>
     </body>
 </html>

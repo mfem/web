@@ -13,10 +13,10 @@
 <!--	<title></title>  -->
         <title>MFEM - Finite Element Discretization Library</title>
 
-        <link href="./css/bootstrap-mfem.min.css" rel="stylesheet">
-        <link href="./css/font-awesome-4.0.3.css" rel="stylesheet">
-        <link href="./css/highlight.css" rel="stylesheet">
-        <link href="./css/base.css" rel="stylesheet">
+        <link href="css/bootstrap-mfem.min.css" rel="stylesheet">
+        <link href="css/font-awesome-4.0.3.css" rel="stylesheet">
+        <link href="css/highlight.css" rel="stylesheet">
+        <link href="css/base.css" rel="stylesheet">
 
         <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
         <!--[if lt IE 9]>
@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '.';</script>
-        <script data-main="./mkdocs/js/search.js" src="./mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,14 +353,15 @@
 </div>
 
         
+        
         <div class="container">
             
             
 
-<div class="col-md-6">
-<div class="carousel slide" data-ride="carousel" id="myCarousel" style="margin-top:-10px;margin-bottom:0px;height:360px;">
-<p><!-- Indicators -->
-  <ol class="carousel-indicators">
+<section class="col-md-6">
+<article class="carousel slide" data-ride="carousel" id="myCarousel" style="margin-top:0.5px;margin-bottom:0px;height:360px;">
+ <!-- Indicators -->
+ <ol class="carousel-indicators">
     <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
     <li data-target="#myCarousel" data-slide-to="1"></li>
     <li data-target="#myCarousel" data-slide-to="2"></li>
@@ -367,11 +369,11 @@
     <li data-target="#myCarousel" data-slide-to="4"></li>
     <li data-target="#myCarousel" data-slide-to="5"></li>
     <li data-target="#myCarousel" data-slide-to="6"></li>
-  </ol></p>
-<p><!-- Wrapper for slides -->
-  <div class="carousel-inner">
+  </ol>
+ <!-- Wrapper for slides -->
+ <div class="carousel-inner" markdown="span">
     <div class="item active">
-      <a href="gallery/"><img class="d-block w-100" src="img/logo-300.png" ></a>
+      <a href="gallery/"><img class="d-block w-100" src="img/logo-300.png" srcset="img/logo-300@2x.png 2x"></a>
     </div>
     <div class="item">
       <a href="gallery/#rocha"><img class="d-block w-100" width="500" height="500" src="img/gallery/workshop26/RR2D-small.jpg"></a>
@@ -409,17 +411,16 @@
         Non-conforming adaptive mesh refinement with parallel load-balancing
       </div>
     </div>
-  </div></p>
-<p><!-- Left and right controls -->
+  </div>
+ <!-- Left and right controls -->
   <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-    <span class="glyphicon glyphicon-chevron-left"></span>
+    <span class="fa fa-chevron-left" aria-hidden="true"></span>
     <span class="sr-only">Previous</span>
   </a>
   <a class="right carousel-control" href="#myCarousel" data-slide="next">
-    <span class="glyphicon glyphicon-chevron-right"></span>
+    <span class="fa fa-chevron-right" aria-hidden="true"></span>
     <span class="sr-only">Next</span>
-  </a></p>
-</div>
+  </a></article>
 <p>MFEM is a <em>free</em>, <em>lightweight</em>, <em>scalable</em> C++ library for finite element methods.</p>
 <h2 id="features">Features</h2>
 <ul>
@@ -433,7 +434,7 @@ and <a href="features/#higher-order-finite-element-spaces">spaces</a>.</li>
 <p>MFEM is used in many projects, including <a href="https://www.llnl.gov/casc/blast">BLAST</a>, <a href="https://github.com/llnl/cardioid">Cardioid</a>, <a href="https://github.com/awslabs/palace">Palace</a>, <a href="https://visit.llnl.gov">VisIt</a>, <a href="https://www.rfscidac4.org/">RF-SciDAC</a>, <a href="https://scidac5-fastmath.lbl.gov/">FASTMath</a>, <a href="https://xsdk.info/">xSDK</a>, and <a href="https://ceed.exascaleproject.org">CEED</a> in the <a href="https://exascaleproject.org">Exascale Computing Project</a>.</p>
 <p>We host an annual <a href="workshop/">workshop</a> and <a href="seminar/">FEM@LLNL seminar</a> series.</p>
 <p>See also our <a href="gallery/">Gallery</a>, <a href="publications/">Publications</a>, <a href="videos/">Videos</a> and <a href="news/">News</a> pages.</p>
-</div>
+</section>
 <div class="col-md-6 news-table">
 <h2 id="news">News</h2>
 <table>
@@ -498,6 +499,7 @@ See&nbsp;the <a href="about/">About</a> page for citation information.</p>
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -509,12 +511,9 @@ See&nbsp;the <a href="about/">About</a> page for citation information.</p>
            </div>
         </footer>
 
-        <script src="./js/jquery-1.10.2.min.js"></script>
-        <script src="./js/bootstrap-3.0.3.min.js"></script>
-        <script src="./js/highlight.pack.js"></script>
-        <script src="./js/base.js"></script>
-        <script src="./js/retina.min.js"></script>
-        <script data-main="./mkdocs/js/search.js" src="./mkdocs/js/require.js"></script>
-        <script src="search/main.js"></script>
+        <script src="js/jquery-1.10.2.min.js"></script>
+        <script src="js/bootstrap-3.0.3.min.js"></script>
+        <script src="js/highlight.pack.js"></script>
+        <script src="js/base.js"></script>
     </body>
 </html>

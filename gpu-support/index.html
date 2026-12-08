@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -587,10 +589,10 @@ similarly to ensure synchronized data on the device one should use <code>Read()<
 <h3 id="do-not-use-getdata">Do not use GetData</h3>
 <p>Do not use <code>GetData()</code> to access a pointer for device work since this will always return the host pointer without synchronizing the data with the device.</p>
 <h3 id="tracking-data-movements-and-allocations">Tracking data movements and allocations</h3>
-<p>Compiling MFEM with <code>MFEM_TRACK_CUDA_MEM</code> can help by printing when data is transferred, allocated, etc.
+<p>Compiling MFEM with <code>MFEM_TRACK_CUDA_MEM</code> or <code>MFEM_TRACK_HIP_MEM</code> can help by printing when data is transferred, allocated, etc.
 Large amount of data movement between host and device should be avoided at all costs.
 Pinpoint where this is occurring and see if you can refactor your code so the data stays mainly on the device.
-Avoid allocating GPU memory too frequently, CUDA <code>malloc</code> calls are slow and can hinder performance.
+Avoid allocating GPU memory too frequently, CUDA and HIP <code>malloc</code> calls are slow and can hinder performance.
 If you really need to allocate frequently GPU memory, consider using a memory pool (e.g. <a href="https://github.com/LLNL/Umpire">Umpire</a>), that way the mallocs are much cheaper on the GPU.</p>
 <h3 id="the-usedevice-function">The UseDevice function</h3>
 <p>It is a good practice to call <code>UseDevice(true)</code> on any <code>Vector</code> intended to go on device right after constructing it.</p>
@@ -599,7 +601,7 @@ If you really need to allocate frequently GPU memory, consider using a memory po
 
 <p>Be aware that <code>UseDevice()</code> is not the same as <code>UseDevice(true)</code>, the first one just returns a boolean that tells you whether the object is intended for computation on the device or not.</p>
 <h3 id="using-constexpr-inside-mfemforall">Using constexpr inside mfem::forall</h3>
-<pre><code class="c++">constexpr P = ...; // Results in an error on MSVC
+<pre><code class="c++">constexpr int P = ...; // Results in an error on MSVC
 mfem::forall(N, [=] MFEM_HOST_DEVICE (int n)
 {
    double my_data[P];
@@ -612,7 +614,7 @@ According to the C++ standard, <code>constexpr</code> variables do not need to b
 However, on MSVC (e.g. in the MFEM AppVeyor CI checks), this can result in errors like:</p>
 <p><code>error C2131: expression did not evaluate to a constant</code></p>
 <p>A simple fix for this error is to declare the <code>constexpr</code> variable as <code>static constexpr</code>.</p>
-<pre><code class="c++">static constexpr P = ...; // Omitting the static results in an error on MSVC
+<pre><code class="c++">static constexpr int P = ...; // Omitting the static results in an error on MSVC
 mfem::forall(N, [=] MFEM_HOST_DEVICE (int n)
 {
    double my_data[P];
@@ -673,7 +675,7 @@ Therefore such synchronizations need to be done "manually" using the methods <co
 This is done by calling <code>w.SyncMemory(v)</code> which simply copies the validity flags from <code>v</code> to <code>w</code>, there are no host-device memory transfers involved.</p>
 <p>On the other hand, if in the example you moved <code>w</code> to host and modified it there, and then you want to access the data through the base <code>Vector v</code> (you can think of the more general case here, when <code>w</code> is smaller than <code>v</code>) then you need to call <code>w.SyncAliasMemory(v)</code>.
 In this particular case, the call will move the subvector described by <code>w</code> from host to device and update the validity flags of <code>w</code> to be the same as the ones of <code>v</code>.
-This way the whole <code>Vector v</code> gets the real data in one location -- before the call part of it was on device and the part described by w was on host.</p>
+This way the whole <code>Vector v</code> gets the real data in one location -- before the call, part of it was on device and the part described by <code>w</code> was on host.</p>
 <p>Both <code>w.SyncMemory(v)</code> and <code>w.SyncAliasMemory(v)</code> ensure that <code>w</code> gets the validity flags of <code>v</code>, the difference is where the real data is before the call -- in the first case the real data is in <code>v</code> and in the second, it is in <code>w</code>.</p></div>
             <div class="col-md-3 hidden-xs hidden-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
     <ul class="nav bs-sidenav">
@@ -713,6 +715,7 @@ This way the whole <code>Vector v</code> gets the real data in one location -- b
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -728,8 +731,5 @@ This way the whole <code>Vector v</code> gets the real data in one location -- b
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -351,6 +352,7 @@
     </div>
 </div>
 
+        
         
         <div class="container">
             
@@ -781,13 +783,13 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 <a href="../gallery/">gallery</a>. Here are the winners from the 2025 workshop:</p>
 <div class="col-md-6">
 <p><a href="https://mfem.org/img/gallery/workshop25/cascadia.png"><img alt="tsunami simulation on PNW coast" src="/img/gallery/workshop25/cascadia-small.png" width="1000" height="573" style="width:400px;" loading="lazy"></a>
-<center>
+<center markdown="1">
 <strong>Cascadia team:</strong> <em>Real-time Bayesian inference at extreme scale: A digital twin for tsunami early warning applied to the Cascadia subduction zone. This research won the <a href="https://awards.acm.org/bell/">2025 ACM Gordon Bell Prize</a>.</em>
 </center></p>
 </div>
 <div class="col-md-6">
 <p><a href="https://mfem.org/img/gallery/workshop25/RFA-ElectricField.png"><img alt="lines radiating in all directions out of a column" src="/img/gallery/workshop25/RFA-ElectricField-small.jpg" width="869" height="1000" style="width:220px;" loading="lazy"></a>
-<center>
+<center markdown="1">
 <strong>Leonardo Molinari:</strong> <em>Electric field distribution during a radiofrequency (RF) ablation procedure on an idealized intracardiac geometry.</em>
 </center></p>
 </div>
@@ -920,6 +922,7 @@ engineering practice. GT's <a href="https://ospo.cc.gatech.edu/">Open Source Pro
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -935,8 +938,5 @@ engineering practice. GT's <a href="https://ospo.cc.gatech.edu/">Open Source Pro
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

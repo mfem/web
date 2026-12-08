@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-12" role="main">
@@ -361,7 +363,7 @@
 </script>
 
 <script type="text/javascript"
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML">
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML">
 </script>
 
 <h1 id="example-codes-and-miniapps">Example Codes and Miniapps</h1>
@@ -386,7 +388,7 @@ would like to share. <br>
 <a href="https://github.com/mfem/mfem/issues/new?labels=bug">bugs</a>
 or post <a href="https://github.com/mfem/mfem/issues/new?labels=question">questions</a> or <a href="https://github.com/mfem/mfem/issues/new?labels=comment">comments</a></em>.</p>
 <div class="row">
-<p><div class="col-sm-6 col-md-2 small" markdown="1">
+<div class="col-sm-6 col-md-2 small" markdown="1">
    <h5><strong>Application (PDE)</strong></h5>
    <select id="group1" onchange="update()">
       <option id="all1">All</option>
@@ -463,8 +465,9 @@ or post <a href="https://github.com/mfem/mfem/issues/new?labels=question">questi
       <option id="hiop">HiOp solvers</option>
       <option id="none">None</option>
    </select>
-</div></p>
 </div>
+</div>
+
 <p><br>
 <hr></p>
 <!-- ------------------------------------------------------------------------- -->
@@ -1733,8 +1736,7 @@ values are located on different processors.</p>
 (<a href="https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/lorentz.cpp">lorentz.cpp</a>) version.
 <strong>We recommend that new users become familiar with the
 <a href="#volta-miniapp-electrostatics">Volta</a> and/or
-<a href="#tesla-miniapp-magnetostatics">Tesla</a> miniapps before moving to this miniapp.
-</strong></em>
+<a href="#tesla-miniapp-magnetostatics">Tesla</a> miniapps before moving to this miniapp.</strong></em>
 <div style="clear:both;"/></div>
 <br></p>
 </div>
@@ -2106,8 +2108,8 @@ further information.</p>
 <p><em>The miniapp has only a parallel
 (<a href="https://github.com/mfem/mfem/blob/master/miniapps/shifted/extrapolate.cpp">extrapolate.cpp</a>) version.</em>
 <em><strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em></p>
-<div style="clear:both;"/></div>
-<br>
+<div style="clear:both;"><br></div>
+
 
 </div>
 <div id="distance">
@@ -2457,7 +2459,6 @@ It utilizes a new user-friendly interface to assemble the block DPG systems aris
 <li>
 <p><strong>Ultraweak DPG formulation for diffusion</strong>.
 <img class="floatright"  width="122" src="../img/examples/dpg-diffusion.png">
-<!--  -->
 This example solves the simple Poisson equation $$-Δ u = f$$ and computes rates of convergence under successive uniform h-refinements for a smooth manufactured solution. The parallel version  also includes an AMR implementation for the L-shape benchmark problem. This example has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/diffusion.cpp">diffusion.cpp</a>) and a parallel
 (<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/pdiffusion.cpp">pdiffusion.cpp</a>) version.</p>
 </li>
@@ -2496,8 +2497,8 @@ The example includes formulations with smooth manufactured solutions, AMR formul
 (<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/pmaxwell.cpp">pmaxwell.cpp</a>) version.</p>
 </li>
 </ul>
-<div style="clear:both;"/></div>
-<br>
+<div style="clear:both;"><br></div>
+
 
 </div>
 <div id="tribol">
@@ -2519,8 +2520,8 @@ Lagrange multipliers are used to solve for the pressure required to prevent
 violation of the contact constraints.</p>
 <p><em>This miniapp has only a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp">contact-patch-test.cpp</a>) implementation. For more details, please see the documentation in <a href="https://github.com/mfem/mfem/blob/master/miniapps/tribol/README.md">miniapps/tribol/README.md</a>.
 <strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em></p>
-<div style="clear:both;"/></div>
-<br>
+<div style="clear:both;"><br></div>
+
 
 </div>
 <div id="contact">
@@ -2533,8 +2534,8 @@ violation of the contact constraints.</p>
 <p>Several benchmark problems are provided, including the two-block compression, ironing and beam-sphere tests. These examples illustrate how MFEM and Tribol can be combined to build large-scale scalable simulations of contact mechanics problems.</p>
 <p><em>This miniapp has only a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/contact/contact.cpp">contact.cpp</a>) implementation. For more details, please see the documentation in <a href="https://github.com/mfem/mfem/blob/master/miniapps/contact/README.md">miniapps/contact/README.md</a>.
 <strong>We recommend viewing Example 2 and the Tribol miniapp before viewing this miniapp.</strong></em></p>
-<div style="clear:both;"/></div>
-<br>
+<div style="clear:both;"><br></div>
+
 
 </div>
 <!-- ------------------------------------------------------------------------- -->
@@ -2719,6 +2720,7 @@ initCombos();
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -2734,8 +2736,5 @@ initCombos();
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

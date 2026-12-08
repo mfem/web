@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -403,7 +405,7 @@
 <a href="https://www.youtube.com/playlist?list=PLy9rIbGDXrG2Ov2flNqK3CNhBpgTA4xwc"><strong>video playlist</strong></a> of
 workshop presentations (linked individually below and available on the <a href="../videos/#mfem-workshop-2025">videos page</a>),
 and view <strong>contest submissions</strong> in the <a href="../gallery/#2025-visualization-contest">gallery</a>.</p>
-<p><img alt="MFEM Logo" src="../img/logo-300.png" /></p>
+<p><img alt="MFEM Logo" src="../img/logo-300.png" srcset="../img/logo-300@2x.png 2x" /></p>
 <h3 id="overview">Overview</h3>
 <p>The MFEM team and Portland State University's Fariborz Maseeh Department of Mathematics are happy to
 invite you to the 2025 MFEM Community Workshop, which will take place on September 10-11, 2025 in a
@@ -626,13 +628,13 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 <a href="../gallery/">gallery</a>. Here are the winners from the 2024 workshop:</p>
 <div class="col-md-6">
 <p><a href="https://mfem.org/img/gallery/workshop24/ex5-aniso-q-200x200-p2-Q3-HDG-a1e3-ks1e-3-c2e4.png"><img src="https://mfem.org/img/gallery/workshop24/ex5-aniso-q-200x200-p2-Q3-HDG-a1e3-ks1e-3-c2e4.png" width="250"></a>
-<center>
+<center markdown="1">
 <strong>Jan Nikl:</strong> <em>Heat flux magnitude in a convection - (anisotropic) diffusion simulation with MFEM text as the initial temperature profile</em>
 </center></p>
 </div>
 <div class="col-md-6">
 <p><a href="https://mfem.org/img/gallery/workshop24/conf-topopt.png"><img src="https://mfem.org/img/gallery/workshop24/conf-topopt.png" width="400"></a>
-<center>
+<center markdown="1">
 <strong>Mathias Schmidt:</strong> <em>Multi-component topology optimization with conformal meshes</em>
 </center></p>
 </div>
@@ -757,6 +759,7 @@ faculty of over 30 members and a vibrant community of undergraduate and graduate
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -772,8 +775,5 @@ faculty of over 30 members and a vibrant community of undergraduate and graduate
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

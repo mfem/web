@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -362,6 +364,8 @@
             <li><a href="#higher-order-finite-element-spaces">Higher-order Finite Element Spaces</a></li>
         
             <li><a href="#flexible-discretization">Flexible Discretization</a></li>
+        
+            <li><a href="#differentiable-operators">Differentiable Operators</a></li>
         
             <li><a href="#wide-range-of-mesh-types">Wide Range of Mesh Types</a></li>
         
@@ -409,6 +413,17 @@
 <li><a href="../examples/?nurbs">isogeometric</a> analysis methods,</li>
 <li>Discontinuous Petrov-Galerkin (<a href="../examples/?dpg">DPG</a>) approaches,</li>
 <li><a href="../examples/?hybr">Hybridization</a> and <a href="../examples/?staticcond">static condensation</a> for high-order problems.</li>
+</ul>
+<h2 id="differentiable-operators">Differentiable Operators</h2>
+<p>On the <code>dfem-dev</code> branch, <a href="../dfem/">∂FEM</a> builds finite element operators from
+user-provided quadrature-point functions and differentiates them automatically.
+It supports</p>
+<ul>
+<li>automatic differentiation with <a href="https://enzyme.mit.edu">Enzyme</a> or dual numbers,</li>
+<li>matrix-free, partially assembled, and fully assembled Jacobians, as well as transpose actions,</li>
+<li>gradients and Hessians of scalar functionals,</li>
+<li>derivatives with respect to fields, parameters, and mesh node coordinates,</li>
+<li>execution on CPUs and GPUs.</li>
 </ul>
 <p><img src="../img/examples/ex6.png" align="right" width="230"></p>
 <h2 id="wide-range-of-mesh-types">Wide Range of Mesh Types</h2>
@@ -571,6 +586,8 @@
         
             <li><a href="#flexible-discretization">Flexible Discretization</a></li>
         
+            <li><a href="#differentiable-operators">Differentiable Operators</a></li>
+        
             <li><a href="#wide-range-of-mesh-types">Wide Range of Mesh Types</a></li>
         
             <li><a href="#parallel-scalable-and-gpu-ready">Parallel, Scalable and GPU-ready</a></li>
@@ -597,6 +614,7 @@
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -612,8 +630,5 @@
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

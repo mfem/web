@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '../..';</script>
-        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -419,7 +421,7 @@ Remember to compile each numbered example before executing its sample runs: <cod
 </div>
 </div>
 
-<p><img class="floatright" src="../../img/examples/ex1.png", width="200"/></p>
+<p><img class="floatright" src="../../img/examples/ex1.png" width="200"/></p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 1</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex1.cpp">ex1.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex1p.cpp">ex1p.cpp</a>) solves a simple Poisson problem using a scalar $H^1$ space. More specifically, it solves the problem $$-\Delta u = 1$$ with homogeneous Dirichlet boundary conditions.</p>
 <p>Try the following sample runs:</p>
 <pre><code>./ex1 -m ../data/square-disc.mesh
@@ -429,7 +431,7 @@ mpirun -np 4 ex1p -m ../data/mobius-strip.mesh
 </code></pre>
 <p>The plot on the right corresponds to the 2nd sample run with <kbd>i</kbd>, <kbd>Z</kbd> and <kbd>m</kbd> pressed in the GLVis window, followed by rotation with the mouse <kbd>Left</kbd> button.</p>
 <hr />
-<p><img class="floatright" src="../../img/examples/ex2.png", width="200"></p>
+<p><img class="floatright" src="../../img/examples/ex2.png" width="200"></p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 2</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex2.cpp">ex2.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex2p.cpp">ex2p.cpp</a>) solves a linear elasticity problem using a vector $H^1$ space. The problem describes a multi-material cantilever beam. The weak form is $$-{\rm div}({\sigma}({\bf u})) = 0$$ where $${\sigma}({\bf u}) = \lambda\, {\rm div}({\bf u})\,I + \mu\,(\nabla{\bf u} + \nabla{\bf u}^T)$$ is the stress tensor corresponding to displacement field ${\bf u}$, and $\lambda$ and $\mu$ are the material Lame constants. The boundary conditions are ${\bf u}=0$ on the fixed part of the boundary with attribute 1, and ${\sigma}({\bf u})\cdot n = f$ on the remainder with $f$ being a constant pull down vector on boundary elements with attribute 2, and zero otherwise.</p>
 <p>Try the following sample runs:</p>
 <pre><code>./ex2 -m ../data/beam-tri.mesh
@@ -439,7 +441,7 @@ mpirun -np 4 ex2p -m ../data/beam-quad.mesh -o 3 -elast
 </code></pre>
 <p>The plot on the right corresponds to the 2nd sample run with <kbd>m</kbd> pressed in the GLVis window.</p>
 <hr />
-<p><img class="floatright" src="../../img/examples/ex3.png", width="200"/></p>
+<p><img class="floatright" src="../../img/examples/ex3.png" width="200"/></p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 3</strong>  (<a href="https://github.com/mfem/mfem/blob/master/examples/ex3.cpp">ex3.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex3p.cpp">ex3p.cpp</a>) solves a 3D electromagnetic diffusion problem (definite Maxwell) using an $H(curl)$ finite element space. It solves the equation $$\nabla\times\nabla\times\, E + E = f$$ with boundary condition $ E \times n $ = "given tangential field". Here, the r.h.s. $f$ and the boundary condition data are computed using a given exact solution $E$.</p>
 <p>Try the following sample runs:</p>
 <pre><code>./ex3 -m ../data/star.mesh
@@ -449,7 +451,7 @@ mpirun -np 4 ex3p -m ../data/escher.mesh -o 2
 </code></pre>
 <p>The plot on the right corresponds to the 3rd sample run with <kbd>m</kbd> and <kbd>A</kbd> pressed in the GLVis window.</p>
 <hr />
-<p><img class="floatright" src="../../img/examples/ex4.png", width="200"/></p>
+<p><img class="floatright" src="../../img/examples/ex4.png" width="200"/></p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 4</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex4.cpp">ex4.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex4p.cpp">ex4p.cpp</a>) solves a 2D/3D $H(div)$ diffusion problem using an $H(div)$ finite element space. The $H(div)$ diffusion problem corresponds to the second-order definite equation $$-{\rm grad}(\alpha\,{\rm div}(F)) + \beta F = f$$ with boundary condition $F \cdot n$ = "given normal field". Here, the r.h.s. $f$ and the boundary condition data are computed using a given exact solution $F$.</p>
 <p>Try the following sample runs:</p>
 <pre><code>./ex4 -m ../data/square-disc.mesh
@@ -460,7 +462,7 @@ mpirun -np 4 ex4p -m ../data/amr-quad.mesh
 <p>The plot on the right is similar to the 1st sample run with <kbd>R</kbd>, <kbd>j</kbd> and <kbd>l</kbd> pressed in the GLVis window.</p>
 <hr />
 <h3 id="discontinuous-galerkin"><i class="fa fa-check-square-o"></i>&nbsp; Discontinuous Galerkin</h3>
-<p><img class="floatright" src="../../img/examples/ex9.png", width="200">
+<p><img class="floatright" src="../../img/examples/ex9.png" width="200">
 </a>
 MFEM supports high-order Discontinuous Galerkin (DG) discretizations through various face integrators. Additionally, it includes numerous explicit and implicit ODE time integrators which are used for the solution of time-dependent PDEs.</p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 9</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex9.cpp">ex9.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex9p.cpp">ex9p.cpp</a>) solves the time-dependent advection equation $$\frac{\partial u}{\partial t} + v \cdot \nabla u = 0,$$ where $v$ is a given fluid velocity, and $u_0(x)=u(0,x)$ is a given initial condition.</p>
@@ -489,7 +491,7 @@ or click the <span class="mdi mdi-pause-circle-outline mdi-24px"></span> icon in
 
 <hr />
 <h3 id="nonlinear-elasticity"><i class="fa fa-check-square-o"></i>&nbsp; Nonlinear elasticity</h3>
-<p><img class="floatright" src="../../img/examples/ex10.png", width="250"></p>
+<p><img class="floatright" src="../../img/examples/ex10.png" width="250"></p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 10</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex10.cpp">ex10.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex10p.cpp">ex10p.cpp</a>) solves a time dependent nonlinear elasticity problem of the form $$ \frac{dv}{dt} = H(x) + S v\,,\qquad \frac{dx}{dt} = v\,, $$ where $H$ is a hyperelastic model and $S$ is a viscosity operator of Laplacian type. The geometry of the domain is assumed to be as follows:</p>
 <p><img src="../../img/examples/ex10-domain.png"></p>
 <p>The example demonstrates the use of nonlinear operators, as well as their
@@ -520,7 +522,7 @@ mpirun -np 4 ex10p -m ../data/beam-tet.mesh -s 2 -rs 1 -dt 3
 <p>The plot on the right corresponds to the 1st sample run.</p>
 <hr />
 <h3 id="adaptive-mesh-refinement"><i class="fa fa-check-square-o"></i>&nbsp; Adaptive mesh refinement</h3>
-<p><img class="floatright" src="../../img/examples/ex15.png", width="200"/></p>
+<p><img class="floatright" src="../../img/examples/ex15.png" width="200"/></p>
 <p>MFEM provides support for local conforming and non-conforming adaptive mesh refinement (AMR) with arbitrary-order hanging nodes, anisotropic refinement, derefinement, and parallel load balancing. The AMR support covers the full de Rham complex, i.e., the energy spaces $H^1$, $H(curl)$, $H(div)$ and $L^2$. You can choose from several error estimators, such as the Zienkiewicz-Zhu (ZZ) or the Kelly estimator, to drive the AMRs. We recommend looking at examples 6, 15, 21, and 30 for some simulations with AMR.</p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 15</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex15.cpp">ex15.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex15p.cpp">ex15p.cpp</a>) demonstrates MFEM's capability to refine, derefine, and load balance non-conforming meshes in 2D and 3D as well as on linear, curved, and surface meshes. In this example the mesh is adapted to a time-dependent solution. At each time step the problem is solved on a sequence of adaptive meshes that are refined based on a simple ZZ estimator. At the end of the refinement process, the error estimates are used to identify elements that are over-refined, and a single derefinement step is performed. Finally, in the parallel case, a load-balancing step is executed.</p>
 <p>Try the following sample runs:</p>
@@ -542,7 +544,7 @@ the real problems (such us <code>Assemble</code>, <code>FormLinearSystem</code>,
 to recover the solution.</p>
 <p>Currently, there are two examples demonstrating the use of complex-valued systems.</p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 22</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex22.cpp">ex22.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex22p.cpp">ex22p.cpp</a>) implements three variants of a damped harmonic oscillator:</p>
-<p><img class="floatright" src="../../img/examples/ex22.gif", width="200"/></p>
+<p><img class="floatright" src="../../img/examples/ex22.gif" width="200"/></p>
 <ul>
 <li>
 <p>A scalar $H^1$ field:
@@ -615,7 +617,7 @@ mpirun -np 16 ex22p -m ../data/inline-pyramid.mesh -o 1 -rs 2 -rp 2 -no-vis
 </code></pre>
 <p>The plot on the right corresponds to the 3rd and 4th sample runs with <kbd>R</kbd>, <kbd>j</kbd> and <kbd>l</kbd> pressed in the GLVis window.</p>
 <hr />
-<p><img class="floatright" src="../../img/examples/ex25.gif", width="200"/></p>
+<p><img class="floatright" src="../../img/examples/ex25.gif" width="200"/></p>
 <p><i class="fa fa-arrow-circle-right"></i>&nbsp; <strong>Example 25</strong> (<a href="https://github.com/mfem/mfem/blob/master/examples/ex25.cpp">ex25.cpp</a> and <a href="https://github.com/mfem/mfem/blob/master/examples/ex25p.cpp">ex25p.cpp</a>) illustrates the use of a <a href="https://en.wikipedia.org/wiki/Perfectly_matched_layer">Perfectly Matched Layer</a> (PML) for the simulation of time-harmonic electromagnetic waves propagating in unbounded domains. The implementation involves the introduction of an artificial absorbing layer that minimizes undesired reflections. Inside this layer a complex coordinate stretching map forces the wave modes to decay exponentially.</p>
 <p>The example solves the indefinite Maxwell equations
 $$ \nabla \times (a \nabla \times E) - \omega^2 b E = f $$ where $a = \mu^{-1} |J|^{-1} J^T J$,
@@ -688,7 +690,7 @@ Depending on your interests pick one of the following lessons:<br>
 <p>Back to the <a href="../">MFEM tutorial page</a></p>
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
 
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>
 
 <p><link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet"></p></div>
             <div class="col-md-3 hidden-xs hidden-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -718,6 +720,7 @@ Depending on your interests pick one of the following lessons:<br>
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -733,8 +736,5 @@ Depending on your interests pick one of the following lessons:<br>
         <script src="../../js/bootstrap-3.0.3.min.js"></script>
         <script src="../../js/highlight.pack.js"></script>
         <script src="../../js/base.js"></script>
-        <script src="../../js/retina.min.js"></script>
-        <script data-main="../../mkdocs/js/search.js" src="../../mkdocs/js/require.js"></script>
-        <script src="../../search/main.js"></script>
     </body>
 </html>

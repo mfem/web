@@ -26,12 +26,14 @@
 
         <!-- Matomo -->
 <script>
-    var _paq = window._paq = window._paq || [];
-    /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-    _paq.push(["setCookieDomain", "*.mfem.org"]);
-    _paq.push(['trackPageView']);
-    _paq.push(['enableLinkTracking']);
     (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
         var u="https://analytics.llnl.gov/";
         _paq.push(['setTrackerUrl', u+'matomo.php']);
         _paq.push(['setSiteId', '438']);
@@ -62,7 +64,6 @@
         </div>
 
         <script>var base_url = '..';</script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
 
         <!-- Expanded navigation -->
         <div class="navbar-collapse collapse">
@@ -352,6 +353,7 @@
 </div>
 
         
+        
         <div class="container">
             
             <div class="col-md-3 visible-xs visible-sm"><div class="bs-sidebar hidden-print affix well" role="complementary">
@@ -399,7 +401,7 @@
 <a href="https://www.youtube.com/playlist?list=PLy9rIbGDXrG0yTf7zZZ0o0_VAOG2Z4rSj"><strong>video playlist</strong></a> of
 workshop presentations (linked individually below and available on the <a href="../videos/#mfem-workshop-2024">videos page</a>),
 and view <strong>contest submissions</strong> in the <a href="../gallery/#2024-visualization-contest">gallery</a>.</p>
-<p><img alt="MFEM Logo" src="../img/logo-300.png" /></p>
+<p><img alt="MFEM Logo" src="../img/logo-300.png" srcset="../img/logo-300@2x.png 2x" /></p>
 <h3 id="overview">Overview</h3>
 <p>The MFEM team is happy to invite you to the 2024 MFEM Community Workshop, which
 will take place on October 22-24, 2024 in a hybrid format: in-person at
@@ -631,13 +633,13 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 <a href="../gallery/">gallery</a>. Here are the winners from the 2023 workshop:</p>
 <div class="col-md-6">
 <p><a href="https://mfem.org/img/gallery/workshop23/excavator.png"><img src="https://mfem.org/img/gallery/workshop23/excavator.png" height="200"></a>
-<center>
+<center markdown="1">
 <strong>Mehran Ebrahimi</strong>: <em>Displacement distribution of a loaded excavator arm under static equilibrium</em>
 </center></p>
 </div>
 <div class="col-md-6">
 <p><a href="https://mfem.org/img/gallery/workshop23/lf_vortex_rings.mp4"><img src="https://mfem.org/img/gallery/workshop23/lf_vortex_rings.png" width="215"></a>
-<center>
+<center markdown="1">
 <strong>John Camier</strong>: <em>Leapfrogging vortex rings using an incompressible Schrödinger fluid solver</em>
 </center></p>
 </div>
@@ -654,7 +656,7 @@ VisIt, etc.).</p>
 <p>We invite workshop participants to use the virtual backgrounds designed for this event.
 Click each image to enlarge, then right-click to save locally.</p>
 </div>
-<p><center></p>
+<p><center markdown="1"></p>
 <div class="col-md-4">
 <p><a href="../img/workshop-vb/mfem-blueprint-text.png"><img alt="" src="../img/workshop-vb/mfem-blueprint-text.png" /></a>
 <a href="../img/workshop-vb/mfem-dark-blue-text.png"><img alt="" src="../img/workshop-vb/mfem-dark-blue-text.png" /></a></p>
@@ -730,6 +732,7 @@ Click each image to enlarge, then right-click to save locally.</p>
             
         </div>
         
+        
 
         <footer class="footer">
            <div class="container">
@@ -745,8 +748,5 @@ Click each image to enlarge, then right-click to save locally.</p>
         <script src="../js/bootstrap-3.0.3.min.js"></script>
         <script src="../js/highlight.pack.js"></script>
         <script src="../js/base.js"></script>
-        <script src="../js/retina.min.js"></script>
-        <script data-main="../mkdocs/js/search.js" src="../mkdocs/js/require.js"></script>
-        <script src="../search/main.js"></script>
     </body>
 </html>

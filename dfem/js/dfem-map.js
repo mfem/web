@@ -305,7 +305,7 @@
 
       /* 3. The maths: \class{dm-KEY}{} became a class on the output element;
             normalise it to the same data-dm attribute the code side uses. */
-      CONCEPTS.forEach(function (c) {
+      function bindMath(c) {
          var found = root.querySelectorAll(".dm-" + c.key), bound = 0;
          for (var i = 0; i < found.length; i++) {
             if (inAssistiveMathML(found[i])) { continue; }
@@ -313,7 +313,7 @@
             bound++;
          }
          if (!bound) { warn("nothing in the maths carries class dm-" + c.key); }
-      });
+      }
 
       /* 4. Wrap the chips and the caption in one box, so they can be pinned
             as a unit while the code is scrolled. Two separate sticky
@@ -371,11 +371,13 @@
       var buckets = {}, litKey = null;
 
       function indexRegions() {
+         CONCEPTS.forEach(bindMath);
          buckets = {};
          var all = root.querySelectorAll("[data-dm]"), i, k;
          for (i = 0; i < all.length; i++) {
             k = all[i].getAttribute("data-dm");
             (buckets[k] || (buckets[k] = [])).push(all[i]);
+            if (k === litKey) { all[i].classList.add("is-lit"); }
          }
       }
 
@@ -464,6 +466,10 @@
       for (var i = 0; i < hits.length; i++) { hits[i].setAttribute("tabindex", "0"); }
 
       indexRegions();          /* after every region exists: code, maths, chips */
+      if (window.MathJax && MathJax.Hub) {
+         /* Changing renderer replaces the tagged equation elements. */
+         MathJax.Hub.Register.MessageHook("End Rerender", indexRegions);
+      }
       root.setAttribute("data-ready", "1");
       show(null, false);
    }
