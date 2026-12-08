@@ -105,10 +105,10 @@ require a gradient operator should be used with H1.
 These integrators are designed to be used with a `BilinearForm` object
 to assemble square linear operators.
 
-| Class Name          | Spaces | Coef.| Operator                    | Continuous Op.          | Dimension  |
-|---------------------|--------|:----:|-----------------------------|-------------------------|:----------:|
-| MassIntegrator      | H1, L2 | S    | $(\lambda u, v)$            | $\lambda u$             | 1D, 2D, 3D |
-| DiffusionIntegrator | H1     | S, M | $(\lambda\grad u, \grad v)$ | $-\div(\lambda\grad u)$ | 1D, 2D, 3D |
+| Class Name          | Spaces | Coef.   | Operator                    | Continuous Op.          | Dimension  |
+|---------------------|--------|:-------:|-----------------------------|-------------------------|:----------:|
+| MassIntegrator      | H1, L2 | S       | $(\lambda u, v)$            | $\lambda u$             | 1D, 2D, 3D |
+| DiffusionIntegrator | H1     | S, D, M | $(\lambda\grad u, \grad v)$ | $-\div(\lambda\grad u)$ | 1D, 2D, 3D |
 
 ### Mixed Operators
 
