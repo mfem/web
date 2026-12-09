@@ -363,8 +363,6 @@
         
             <li><a href="#sign-up"> Sign-Up</a></li>
         
-            <li><a href="#next-talk"> Next Talk</a></li>
-        
             <li><a href="#previous-talks"> Previous Talks</a></li>
         
             <li><a href="#future-talks"> Future Talks</a></li>
@@ -386,7 +384,20 @@
 <h3 id="sign-up"><i class="fa fa-envelope-o" aria-hidden="true"></i> Sign-Up</h3>
 <p>Fill in <a href="https://docs.google.com/forms/d/e/1FAIpQLScrJ9QT7v7abx2ELcETKJnhWaU7_Wa2V3d7WIPdf3_JYK4JmA/viewform?usp=sf_link">this form</a> to sign-up for future FEM@LLNL seminar announcements.</p>
 <hr />
-<h3 id="next-talk"><i class="fa fa-star"></i> Next Talk</h3>
+</div>
+<div class="col-md-3">
+<p><img alt="" src="../img/seminar/menon.jpg" /></p>
+</div>
+<div class="col-md-12">
+<h4 id="harshitha-menon-lawrence-livermore-national-laboratory">Harshitha Menon (Lawrence Livermore National Laboratory)</h4>
+<h5 id="tbd"><em>TBD</em></h5>
+<h5 id="900am-pst-january-5-2027"><a href="https://everytimezone.com/s/23a31b6f"><strong>9:00am PST, January 5, 2027</strong></a></h5>
+<p><a href=""><button type="button" class="btn btn-success">
+<strong>Webex</strong>
+</button></a></p>
+<p><strong>Abstract:</strong> TBA</p>
+<hr />
+<h3 id="previous-talks"><i class="fa fa-check" aria-hidden="true"></i> Previous Talks</h3>
 </div>
 <div class="col-md-3">
 <p><img alt="" src="../img/seminar/cyr.jpg" /></p>
@@ -394,14 +405,15 @@
 <div class="col-md-12">
 <h4 id="eric-cyr-sandia-national-laboratories">Eric Cyr (Sandia National Laboratories)</h4>
 <h5 id="applying-scientific-computing-perspectives-to-neural-network-training"><em>Applying scientific computing perspectives to neural network training</em></h5>
-<h5 id="900am-pst-december-8-2026"><a href="https://everytimezone.com/s/98a70213"><strong>9:00am PST, December 8, 2026</strong></a></h5>
-<p><a href=""><button type="button" class="btn btn-success">
-<strong>Webex</strong>
+<h5 id="december-8-2026">December 8, 2026</h5>
+<p><a href="../pdf/seminar/cyr.pdf"><button type="button" class="btn btn-primary">
+<strong>Slides</strong>
+</button></a>
+&nbsp;&nbsp;
+<a href=""><button type="button" class="btn btn-success">
+<strong>Talk Recording</strong>
 </button></a></p>
-<p><strong>Abstract:</strong> Machine learning techniques and their AI decedents are increasingly important part of modern science and engineering. They have proven to be powerful in areas such as surrogate model development, hypothesis generation, and data analysis. Often, these approaches rely on a parameterized function approximation known as the neural network. These approximators are renowned for their flexibility and relative ease of use (if not accuracy). With that ease of use comes a large computational expense. For instance, recent work has demonstrated that pre-training a LLM on the Frontier supercomputer would require two years with ideal parallelization. This talk seeks to examine the neural network with a scientific computing lens to enhance our ability to understand details of the approximation and improve training. Underpinning these ideas is an aspirational hypothesis that insights will lead to multilevel (or hierarchical) methodologies to accelerate training using dramatically fewer resources.</p>
-<p>This talk proceeds in two parts. In the first part, we discuss an adaptive basis perspective that has proved fruitful in Scientific Machine Learning (SciML). The central idea is that the output of the penultimate layer can be seen as providing a basis for the approximation space. With this perspective we develop efficient “operator-split” training algorithms, and new initialization strategies motivated by stability concerns. The second part extends the adaptive basis perspective by considering all layers of the neural network to be basis functions in a learned approximation space. We discuss the challenges associated with the typical neural network architectures that use globally supported basis functions. We then describe Kolmogorov-Arnold networks (KANs) as an alternate architecture built on locally supported splines basis functions. A one-to-one relationship between KANs and a multi-channel ReLU network is shown and used to argue a relaxation property reminiscent of properties of matrix-split iterative linear solvers. Finally, using a natural refinement algorithm combined with the relaxation property, we develop a multilevel training algorithm for KANs demonstrating it on problems in SciML.</p>
-<hr />
-<h3 id="previous-talks"><i class="fa fa-check" aria-hidden="true"></i> Previous Talks</h3>
+<p><strong>Abstract:</strong> Machine learning techniques and their AI decedents are increasingly important part of modern science and engineering. They have proven to be powerful in areas such as surrogate model development, hypothesis generation, and data analysis. Often, these approaches rely on a parameterized function approximation known as the neural network. These approximators are renowned for their flexibility and relative ease of use (if not accuracy). With that ease of use comes a large computational expense. For instance, recent work has demonstrated that pre-training a LLM on the Frontier supercomputer would require two years with ideal parallelization. This talk seeks to examine the neural network with a scientific computing lens to enhance our ability to understand details of the approximation and improve training. Underpinning these ideas is an aspirational hypothesis that insights will lead to multilevel (or hierarchical) methodologies to accelerate training using dramatically fewer resources. This talk proceeds in two parts. In the first part, we discuss an adaptive basis perspective that has proved fruitful in Scientific Machine Learning (SciML). The central idea is that the output of the penultimate layer can be seen as providing a basis for the approximation space. With this perspective we develop efficient “operator-split” training algorithms, and new initialization strategies motivated by stability concerns. The second part extends the adaptive basis perspective by considering all layers of the neural network to be basis functions in a learned approximation space. We discuss the challenges associated with the typical neural network architectures that use globally supported basis functions. We then describe Kolmogorov-Arnold networks (KANs) as an alternate architecture built on locally supported splines basis functions. A one-to-one relationship between KANs and a multi-channel ReLU network is shown and used to argue a relaxation property reminiscent of properties of matrix-split iterative linear solvers. Finally, using a natural refinement algorithm combined with the relaxation property, we develop a multilevel training algorithm for KANs demonstrating it on problems in SciML.</p>
 </div>
 <div class="col-md-3">
 <p><img alt="" src="../img/seminar/pazner.jpg" /></p>
@@ -1664,9 +1676,6 @@ The work presented here has been facilitated by funding through DOE's National V
 <hr />
 <h3 id="future-talks"><i class="fa fa-calendar" aria-hidden="true"></i> Future Talks</h3>
 <p>&nbsp;</p>
-<h4 id="harshitha-menon-lawrence-livermore-national-laboratory">Harshitha Menon (Lawrence Livermore National Laboratory)</h4>
-<h5 id="january-5-2027"><strong>January 5, 2027</strong></h5>
-<hr />
 <h4 id="steven-walton-los-alamos-national-laboratory">Steven Walton (Los Alamos National Laboratory)</h4>
 <h5 id="february-2-2027"><strong>February 2, 2027</strong></h5>
 <hr />
@@ -1682,8 +1691,6 @@ The work presented here has been facilitated by funding through DOE's National V
         <li class="main active"><a href="#femllnl-seminar-series">FEM@LLNL Seminar Series</a></li>
         
             <li><a href="#sign-up"> Sign-Up</a></li>
-        
-            <li><a href="#next-talk"> Next Talk</a></li>
         
             <li><a href="#previous-talks"> Previous Talks</a></li>
         
