@@ -940,11 +940,9 @@ in [miniapps/dfem](https://github.com/mfem/mfem/tree/dfem-dev/miniapps/dfem) on
 | --- | --- |
 | [dfem-minimal-surface][ms] | Minimal surface in 2D, $\min \int_\Omega \sqrt&#123;1 + \lvert\nabla u\rvert^2&#125;\, d\Omega$: AD against hand-coded derivatives and finite differences, side by side |
 | [dfem-hyperelasticity_energy][he] | Hyperelasticity from a strain-energy density, $E(u) = \int_\Omega \psi(\nabla u)\, d\Omega$: second derivatives of an energy functional on a quasistatic 3D beam |
-| [dfem-runtime-materials][rm] | Mixed-material mass operator with sparse material data on a custom `ParameterSpace`, the number of materials chosen at runtime |
 
 [ms]: https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-minimal-surface.cpp
 [he]: https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-hyperelasticity_energy.cpp
-[rm]: https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-runtime-materials.cpp
 
 More examples are on the
 [dfem-examples](https://github.com/mfem/mfem/tree/dfem-examples/miniapps/dfem)
@@ -956,11 +954,13 @@ branch:
 | [dfem-nonlinear-poisson][np] | Nonlinear diffusion $-\nabla \cdot (\kappa(u, \nabla u) \nabla u) = f$ |
 | [dfem-reaction-diffusion][rd] | Reaction-diffusion, $-\nabla \cdot (\kappa \nabla u) + \alpha u + \beta u^3 = f$: multiple outputs for a single field, fused into one kernel |
 | [dfem-hyperbolic-heat][hh] | Hyperbolic heat transfer, $\tau\, \partial_t^2 T + \rho c\, \partial_t T = \nabla \cdot (k(T) \nabla T) + Q$: nonlinear differentiation inside a time-dependent solve |
+| [dfem-runtime-materials][rm] | Mixed-material mass operator with sparse material data on a custom `ParameterSpace`, the number of materials chosen at runtime |
 | [dfem-navier-stokes][ns] | Incompressible (non-newtonian) Navier–Stokes: mixed Taylor–Hood spaces, a block residual and one derivative block per input field; lid-driven cavity, Kovasznay flow and a convergence test |
 
 [np]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-nonlinear-poisson.cpp
 [rd]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-reaction-diffusion.cpp
 [hh]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-hyperbolic-heat.cpp
+[rm]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-runtime-materials.cpp
 [hy]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-hyperelasticity.cpp
 [ns]: https://github.com/mfem/mfem/tree/dfem-examples/miniapps/dfem/dfem-navier-stokes
 
