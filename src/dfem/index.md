@@ -79,7 +79,7 @@ Derivatives at the quadrature points are computed with one of two automatic diff
   differentiates at the LLVM IR level, after optimization, in forward and
   reverse mode, including on GPU kernels. Working at the IR level lets it
   differentiate across languages (C, C++, Julia, Rust, Fortran), so a q-function
-  may call external code written in another language, as long at it lowers to IR.
+  may call external code written in another language, as long as it lowers to IR.
 - **Dual numbers**, `dual<real_t, real_t>`: header-only forward mode
   by operator overloading, used when MFEM is built without Enzyme. It has no
   external dependencies and debugs easily, which is convenient while developing
@@ -142,12 +142,14 @@ More details on how to build Enzyme on Linux and macOS are provided in [INSTALL]
 
 ∂FEM follows MFEM's execution model, so minimal change is required for the code to run on device.
 
-As usual, select the backend with `Device device(backend);` (supported backends are `"cpu"`, `"cuda"`, `"hip"`), and every ∂FEM kernel runs there, with no change to the operator code itself. The RAJA, OCCA and OpenMP backends are not supported yet.
+As usual, select the device backend with `Device device(backend);` (supported device backends are `"cpu"`, `"cuda"`, `"hip"`), and every ∂FEM kernel runs there, with no change to the operator code itself. The RAJA, OCCA and OpenMP backends are not supported yet.
 
-Some requirements to keep in mind when writing the q-function, depending on the chosen backend (see [Local and global backends](#local-and-global-backends)):
+The device backend is not to be confused with the integrator backend, i.e. the
+execution model of an individual integrator.
+Some requirements to keep in mind when writing the q-function, depending on the chosen integrator backend (see [Local and global backends](#local-and-global-backends)):
 
-- a pointwise q-function (either backend) must be marked `MFEM_HOST_DEVICE`; a lambda q-function is written `[] MFEM_HOST_DEVICE (...)`;
-- a global q-function (`GlobalQFBackend`) writes its own loop over the
+- a pointwise q-function (either `LocalQFBackend` or `GlobalQFBackend`) must be marked `MFEM_HOST_DEVICE`; a lambda q-function is written `[] MFEM_HOST_DEVICE (...)`;
+- a batched global q-function (only `GlobalQFBackend`) writes its own loop over the
   quadrature points instead; it launches the `mfem::forall` from host (`mfem::forall<UseEnzyme>` if using Enzyme), so the q-function `operator()` can stay host-only.
 
 In both cases, every function called from device code (the pointwise q-function or the `mfem::forall` body) must be marked `MFEM_HOST_DEVICE` as well.
@@ -206,8 +208,10 @@ $$ \int_\Omega \underbrace{D\big(\overbrace{u,\ \nabla u}^{\texttt{Inputs}}\big)
 | `Orientation` | the orientation sign of a boundary face, $\pm 1$ (no field ID) | `real_t` | In (boundary) |
 | `FunctionalValue<ID>` | the integrand of a scalar functional | `scalar_t` | Out |
 
-For the **q-function argument** `V` is the vector dimension of the field, `D` the reference dimension (one less
-on the boundary).
+For the **q-function argument**, `scalar_t` is a placeholder for a scalar type:
+`dscalar_t`, as defined above, for differentiated quantities and `real_t`
+otherwise. `V` is the vector dimension of the field, and `D` the reference
+dimension (one less on the boundary).
 
 A [functional](#functionals-and-second-derivatives) integrator has a single
 `FunctionalValue` output, and cannot share an operator with non-functional integrators:
@@ -259,7 +263,7 @@ Some requirements for the q-function:
 | --- | --- |
 | **Form** | be a functor with a `const` call operator, or a lambda |
 | **Signature** | take the inputs, then the outputs (non-const references), each in declaration order, and return `void` |
-| **Types** | follow the [field operator table](#field-operators), with `dscalar_t` where differentiated |
+| **Types** | follow the [field operator table](#field-operators): use `dscalar_t` for differentiated quantities and `real_t` otherwise |
 | **GPU** | be marked `MFEM_HOST_DEVICE` |
 | **Geometry** | apply `Weight` and `Gradient<Coords>` itself, as above |
 | **State** | not rely on members changed after registration: it is copied; pass such data as a field |
@@ -296,7 +300,7 @@ void AddDomainIntegrator(   // or AddBoundaryIntegrator
 so what has to be provided is:
 
 1. The functor for the q-function,
-2. Two tuples of `FieldOperator`s, associated to the operator's `FieldDescriptor`s,
+2. Two tuples of `FieldOperator`s, associated to the `DifferentiableOperator`'s `FieldDescriptor`s, mapping q-function arguments to field operators,
 3. An `IntegrationRule`, on the element geometry for a domain integrator and
    on the face geometry for a boundary one,
 4. An attribute marker array: domain attributes for `AddDomainIntegrator`,
@@ -493,9 +497,9 @@ The Jacobian has one block per (output, input) pair:
 | **Output U** | $\partial R_U / \partial U$ | $\partial R_U / \partial P$ |
 | **Output P** | $\partial R_P / \partial U$ | $\partial R_P / \partial P$ |
 
-`GetDerivative(U, X)` returns the first column and `GetDerivative(P, X)` the
-second, each with one row block per output field (see
-[assembly](#assembled-matrices-and-diagonals)).
+For a given input field state `X`, `GetDerivative(U, X)` returns the first
+column and `GetDerivative(P, X)` the second, each with one row block per output
+field (see [assembly](#assembled-matrices-and-diagonals)).
 
 ### Functionals and second derivatives
 
@@ -565,7 +569,7 @@ based on the selector provided to `SecondDerivatives<>`:
 
 Second derivatives are only available for functional integrators, and the
 gradient identifier of every requested pair must also appear among the first
-derivatives; both are checked at compile time. The direction identifier only has
+derivatives; both are checked at compile time. The derivative direction identifier only has
 to be an input field, which is what allows $\partial/\partial\rho\,(\nabla_u F)$
 even when $\rho$ is not differentiated to first order.
 
@@ -697,7 +701,11 @@ dop_du->Mult(du, DR);                    // dr = J du
 dop_du->MultTranspose(DR, DU);           // du = J^T dr
 ```
 
-The direction of `Mult` is a plain `Vector` on the space of the differentiated field, and the result has one block per output field. Passing a `MultiVector` as the direction instead selects the overload used for the gradient of a functional (below), which takes a full input state.
+The direction passed to `Mult` is a plain `Vector` in the space of the input
+field with respect to which the derivative is taken. The result has one block
+per output field. Passing a `MultiVector` as the direction instead selects the
+overload used for the gradient of a functional (below), which takes a full
+input state.
 
 This is the linearization of a nonlinear operator *about a state*, so this
 call is **stateful**: `X` is captured and reused for every subsequent apply. Ask
@@ -735,6 +743,11 @@ F.GetSecondDerivative(U, Rho, X)->Mult(drho, DR);
 `HasSecondDerivative(gradient_id, direction_id)` says whether a block was
 registered.
 
+Both `GetDerivative()` and `GetSecondDerivative()` will skip any integrators
+that do not register the requested derivative. Accordingly, `HasSecondDerivative()`
+will return `true` if at least one attached integrator registered the requested block;
+it does not guarantee that all did.
+
 ### Matrix-free, partial and full assembly
 
 The derivative can be applied at the analogue of MFEM's
@@ -742,7 +755,7 @@ The derivative can be applied at the analogue of MFEM's
 those requested when the integrator was added (all of them by default, see
 [kernel selection](#reducing-compile-time-kernel-selection)):
 
-| Use | MFEM analogue | Call | Kernel |
+| Use | MFEM analogue | Operator call | Integrator kernel |
 | --- | --- | --- | --- |
 | Matrix-free action | `AssemblyLevel::NONE` | `GetDerivative(id, X)`, then `Mult` | `Action` |
 | Partially assembled action | `AssemblyLevel::PARTIAL` | `GetDerivative(id, X, true)`, then `Mult` | `Apply` |
@@ -754,7 +767,9 @@ The **matrix-free** action recomputes the derivative of the q-function at every 
 
 The **partially assembled** action stores it at the quadrature points on the first application and reuses it afterwards, trading memory for speed when the same linearization is applied many times.
 
-The transpose action always uses that stored data. Asking for a kernel that was not requested aborts with an error naming the missing kernel.
+The transpose action always uses that stored data.
+
+Asking for a kernel that was not requested by at least one of the integrators that registered the requested derivative aborts with an error naming the missing kernel.
 
 
 ### Assembled matrices and diagonals
@@ -772,12 +787,14 @@ dop_du->AssembleDiagonal(diag); // T-vector
 Assembly runs on the device; the element matrices and the local `SparseMatrix` are built by device kernels, and the `HypreParMatrix` is formed by hypre when built with GPU support.
 
 The trial and test spaces may differ, for example an H1 field and an L2 output.
-When the operator has several output fields, its derivative is a block column
+As discussed earlier in [Multiple fields](#multiple-fields), when the operator
+has several output fields, its derivative is a block column
 with one row block per output field. `Assemble` then takes a
 `std::vector<HypreParMatrix *>` (or `std::vector<SparseMatrix *>`) and returns
 one matrix per output field, in the order of the output `FieldDescriptor`s, and
 `AssembleDiagonal(out_id, diag)` names the row block whose diagonal is wanted;
-without it, the block of the differentiated field is used. Only blocks between
+without `out_id`, it uses the diagonal block whose row (i.e. output) field ID
+matches the input field ID passed to `GetDerivative`. Only blocks between
 finite element spaces are assembled, and only square blocks have a diagonal.
 
 ## Advanced topics
@@ -923,11 +940,9 @@ in [miniapps/dfem](https://github.com/mfem/mfem/tree/dfem-dev/miniapps/dfem) on
 | --- | --- |
 | [dfem-minimal-surface][ms] | Minimal surface in 2D, $\min \int_\Omega \sqrt&#123;1 + \lvert\nabla u\rvert^2&#125;\, d\Omega$: AD against hand-coded derivatives and finite differences, side by side |
 | [dfem-hyperelasticity_energy][he] | Hyperelasticity from a strain-energy density, $E(u) = \int_\Omega \psi(\nabla u)\, d\Omega$: second derivatives of an energy functional on a quasistatic 3D beam |
-| [dfem-runtime-materials][rm] | Mixed-material mass operator with sparse material data on a custom `ParameterSpace`, the number of materials chosen at runtime |
 
 [ms]: https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-minimal-surface.cpp
 [he]: https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-hyperelasticity_energy.cpp
-[rm]: https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-runtime-materials.cpp
 
 More examples are on the
 [dfem-examples](https://github.com/mfem/mfem/tree/dfem-examples/miniapps/dfem)
@@ -939,11 +954,13 @@ branch:
 | [dfem-nonlinear-poisson][np] | Nonlinear diffusion $-\nabla \cdot (\kappa(u, \nabla u) \nabla u) = f$ |
 | [dfem-reaction-diffusion][rd] | Reaction-diffusion, $-\nabla \cdot (\kappa \nabla u) + \alpha u + \beta u^3 = f$: multiple outputs for a single field, fused into one kernel |
 | [dfem-hyperbolic-heat][hh] | Hyperbolic heat transfer, $\tau\, \partial_t^2 T + \rho c\, \partial_t T = \nabla \cdot (k(T) \nabla T) + Q$: nonlinear differentiation inside a time-dependent solve |
+| [dfem-runtime-materials][rm] | Mixed-material mass operator with sparse material data on a custom `ParameterSpace`, the number of materials chosen at runtime |
 | [dfem-navier-stokes][ns] | Incompressible (non-newtonian) Navier–Stokes: mixed Taylor–Hood spaces, a block residual and one derivative block per input field; lid-driven cavity, Kovasznay flow and a convergence test |
 
 [np]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-nonlinear-poisson.cpp
 [rd]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-reaction-diffusion.cpp
 [hh]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-hyperbolic-heat.cpp
+[rm]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-runtime-materials.cpp
 [hy]: https://github.com/mfem/mfem/blob/dfem-examples/miniapps/dfem/dfem-hyperelasticity.cpp
 [ns]: https://github.com/mfem/mfem/tree/dfem-examples/miniapps/dfem/dfem-navier-stokes
 
