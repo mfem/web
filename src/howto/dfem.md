@@ -609,7 +609,7 @@ MultiVector XK{u, coords, kappa};
 `ParameterSpace` and implementing `GetTrueVSize`, `GetVSize`, and the operators
 `GetB` (to the quadrature points) and `GetBt` (back). Such fields are read with
 `Value<>` and need `GlobalQFBackend`. The
-[runtime materials miniapp](https://github.com/mfem/mfem/blob/dfem-dev/miniapps/dfem/dfem-runtime-materials.cpp)
+[runtime materials miniapp](https://github.com/mfem/mfem/blob/dfem-runtime-materials/miniapps/dfem/dfem-runtime-materials.cpp)
 is a complete example.
 
 ## Compute an energy, its gradient and its Hessian
