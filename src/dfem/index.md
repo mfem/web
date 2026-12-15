@@ -46,7 +46,7 @@ When applied as a black box around a whole program, automatic differentiation (A
 
 MFEM writes a finite element operator in the [finite element operator decomposition](../performance.md#finite-element-operator-decomposition):
 
-$$ A_p(u) \;=\; P^{\sf T} G^{\sf T} B^{\sf T} \; D\big(B \, G \, P \, u\big), $$
+$$ A(u) \;=\; P^{\sf T} G^{\sf T} B^{\sf T} \; D\big(B \, G \, P \, u\big), $$
 
 where $P$ and $G$ take the solution from global true degrees of freedom down to
 element degrees of freedom, $B$ evaluates it at the quadrature points, and $D$
@@ -60,7 +60,7 @@ the coordinates, or any design parameter. Therefore we can exclude them from
 differentiation, and write the Jacobian of the whole operator using the same
 decomposition:
 
-$$ J_p(u) \;=\; P^{\sf T} G^{\sf T} B^{\sf T} \; J_D(u_q) \; B \, G \, P, $$
+$$ J(u) \;=\; P^{\sf T} G^{\sf T} B^{\sf T} \; J_D(u_q) \; B \, G \, P, $$
 
 where $D$ is the only part a user specifies, and the only part to be
 differentiated.
@@ -352,7 +352,7 @@ $$ \class{dm-domain}{\sum_q} \class{dm-kappa}{\kappa(u_q)} \,
 
 <p class="dm-h">The operator decomposition</p>
 <div class="dm-math">
-$$ A_p(u) \;=\; \class{dm-test}{P^{\sf T} G^{\sf T} B^{\sf T}} \;
+$$ A(u) \;=\; \class{dm-test}{P^{\sf T} G^{\sf T} B^{\sf T}} \;
    \class{dm-qf}{D}\big( \class{dm-evalB}{B \, G \, P} \, u \big) $$
 </div>
 <p class="dm-sub">$P$, $G$ and $B$ are topological, so only $\class{dm-qf}{D}$ is
