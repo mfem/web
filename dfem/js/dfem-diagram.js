@@ -30,7 +30,7 @@
     owns.</div>
 
   <div class="dfd-head">
-    <div class="dfd-formula">$\nabla A(u;p) = P^T G^T B^T \, \color{#a94442}{\nabla D(u;p)} \, B G P$</div>
+    <div class="dfd-formula">$\nabla A(u) = P^T G^T B^T \, \color{#a94442}{\nabla D(u)} \, B G P$</div>
     <div class="dfd-toggle" role="group" aria-label="q-function backend">
       <button type="button" class="dfd-btn" data-mode="local">LocalQFBackend</button>
       <button type="button" class="dfd-btn dfd-on" data-mode="global">GlobalQFBackend</button>
