@@ -19,15 +19,14 @@ Fill in [this form](https://docs.google.com/forms/d/e/1FAIpQLScrJ9QT7v7abx2ELcET
 </div><div class="col-md-12" markdown="1">
 
 #### Harshitha Menon (Lawrence Livermore National Laboratory)
-##### *TBD*
+##### *AI-Assisted Scientific Software Development*
 ##### [**9:00am PST, January 5, 2027**](https://everytimezone.com/s/23a31b6f)
-
 
 [<button type="button" class="btn btn-success">
 **Webex**
 </button>]()
 
-**Abstract:** TBA
+**Abstract:** Developing and maintaining scientific software is becoming increasingly challenging as HPC systems grow more heterogeneous. Recent advances in large language models (LLMs) and coding agents are transforming how software is developed. For scientific computing, these advances present opportunities to improve developer productivity and rethink how we develop, transform, and optimize scientific software. In this talk, I will describe our research on improving LLMs for HPC software development, including long-context reasoning, richer code representations, tool-using agents, and evolutionary search for code optimization and transformation. I will discuss how these approaches can help with software-development tasks and reduce the expert effort needed to adapt scientific codes to evolving HPC systems.
 
 ---
 
