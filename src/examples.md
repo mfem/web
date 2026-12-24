@@ -279,7 +279,7 @@ corresponding right hand side $(f, g)$. We discretize with Raviart-Thomas
 finite elements (velocity $\bf u$) and piecewise discontinuous
 polynomials (pressure $p$).
 
-The example demonstrates the use of the DarcyForm class, as well as
+The example demonstrates the use of the MixedSystemForm class, as well as
 hybridization of mixed systems and the collective saving of several grid
 functions in [VisIt](https://visit.llnl.gov) and [ParaView](https://www.paraview.org)
 formats.
@@ -1441,7 +1441,7 @@ finite elements (velocity $\bf u$) and piecewise discontinuous
 polynomials (pressure $p$). Alternatively, the piecewise discontinuous
 polynomials are used for both quantities.
 
-The example demonstrates the use of the DarcyForm class, as well as
+The example demonstrates the use of the MixedSystemForm class, as well as
 algebraic reduction and hybridization of mixed systems and the collective saving
 of several grid functions in [VisIt](https://visit.llnl.gov) and
 [ParaView](https://www.paraview.org) formats.
@@ -1449,7 +1449,10 @@ of several grid functions in [VisIt](https://visit.llnl.gov) and
 _The example has a serial ([ex5.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex5.cpp))
 and a parallel ([ex5p.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex5p.cpp)) version.
 Partial assembly is supported in mixed formulation.
-We recommend viewing examples 1-4 before viewing this example._
+We recommend viewing the [standard version](#ex5) of this example to understand
+the extension for the Local / Hybridizable Discontinuous Galerkin methods. The
+benefits of lower iterations count, number of DOFs, and essential pressure trace
+boundary condition can be assessed._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -1474,7 +1477,10 @@ visualization are also illustrated.
 
 _The example has a serial ([ex6.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex6.cpp))
 and a parallel ([ex6p.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex6p.cpp)) version.
-We recommend viewing examples 1 and 5 before viewing this example._
+We recommend viewing the [standard version](#ex6) of this example to understand
+the construction with the Hybridizable Discontinuous Galerkin method. The
+benefits of the native error estimate, lower number of DOFs, and faster
+execution can be assessed._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -1493,7 +1499,10 @@ spaces and L/HDG-specific face integrators.
 
 _The example has a serial ([ex14.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex14.cpp))
 and a parallel ([ex14p.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex14p.cpp)) version.
-We recommend viewing examples 1 and 5 before viewing this example._
+We recommend viewing the [standard version](#ex14) of this example to understand
+the extension for the Local / Hybridizable Discontinuous Galerkin methods. The
+benefits of using a fully iterative solution with lower iterations count and
+number of DOFs can be assessed._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -1528,7 +1537,10 @@ the trace variable, is also illustrated.
 
 _The example has a serial ([ex17.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex17.cpp))
 and a parallel ([ex17p.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex17p.cpp)) version.
-We recommend viewing examples 2 and 14 before viewing this example._
+We recommend viewing the [standard version](#ex17) of this example to understand
+the extension for the Local / Hybridizable Discontinuous Galerkin methods. The
+benefits of lower iterations count, number of DOFs, and essential displacement
+trace boundary condition can be assessed._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -1553,7 +1565,10 @@ visualization are also illustrated.
 
 _The example has a serial ([ex21.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex21.cpp))
 and a parallel ([ex21p.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex21p.cpp)) version.
-We recommend viewing Examples 2 and 6 before viewing this example._
+We recommend viewing the [standard version](#ex21) of this example to understand
+the construction with the Hybridizable Discontinuous Galerkin method. The
+benefits of the native error estimate, lower number of DOFs, and faster
+execution can be assessed._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -1579,7 +1594,9 @@ time integrators.
 
 _The example has a serial ([ex41.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex41.cpp))
 and a parallel ([ex41p.cpp](https://github.com/mfem/mfem/blob/master/examples/hdg/ex41p.cpp)) version.
-We recommend reviewing examples 9, 14, 16, and 18 before this example._
+We recommend viewing the [standard version](#ex41) of this example to understand
+the construction with the Local / Hybridizable Discontinuous Galerkin methods.
+The benefits of lower iterations count and number of DOFs can be assessed._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -1588,15 +1605,15 @@ We recommend reviewing examples 9, 14, 16, and 18 before this example._
 ##HDG Anisotropic Diffusion Miniapp
 <img class="floatright" width="240pt" src="../img/examples/hdg_anisodiff.png">
 
-This miniapp solves asymptotic heat diffusion problem with anisotropic
+This miniapp solves an asymptotic heat diffusion problem with anisotropic
 conductivity in the mixed formulation corresponding to the system
 $$\begin{array}{rcl}
 \kappa^{-1}\cdot {\bf q} + \nabla T &=& {\bf g} \\\\
 \nabla\cdot {\bf q} + a T &=& -f
 \end{array}$$
 with essential (RT) / natural (DG) Neumann boundary condition
-${\bf q}\cdot{\bf n} = 0$, where ${\bf n}$ is the outer normal, or Dirichlet
-b.c. for $T$. The tensor $\kappa$ represents the heat conductivity, where its
+${\bf q}\cdot{\bf n} = 0$, where ${\bf n}$ is the outward pointing normal, or
+Dirichlet b.c. $T = $ "given temperature". The tensor $\kappa$ represents the heat conductivity, where its
 symmetric and antisymmetric parts can be adjusted. The scalar $a$ is the heat
 capacity, which can be zero, changing the problem to steady-state, indefinite,
 saddle-point. Multiple steady and asymptotic problems are offered.
@@ -1608,8 +1625,8 @@ stabilization, yielding the Local Discontinuous Galerkin method. Optionally,
 the mixed system is algebraically reduced or hybridized with DG interface
 elements or H1 trace elements.
 
-The miniapp demonstrates the use of the DarcyForm class and the wrapping system
-operator DarcyOperator in an AMR loop with the HDG error estimator.
+The miniapp demonstrates the use of the MixedSystemForm class and the wrapping
+system operator MixedSystemOperator in an AMR loop with the HDG error estimator.
 
 _The miniapp has a serial ([anisodiff.cpp](https://github.com/mfem/mfem/blob/master/miniapps/hdg/anisodiff.cpp))
 and a parallel ([panisodiff.cpp](https://github.com/mfem/mfem/blob/master/miniapps/hdg/panisodiff.cpp)) version.
@@ -1629,12 +1646,12 @@ $$\begin{array}{rcl}
 \kappa^{-1} {\bf q} + \nabla T &=& {\bf g} \\\\
 \nabla\cdot {\bf q} + \nabla\cdot(T {\bf c}) + \frac{dT}{dt} &=& -f
 \end{array}$$
-with natural Dirichlet boundary condition for $T$ and/or Neumann boundary
-condition for the total flux $({\bf q} + T{\bf c})\cdot {\bf n}$, where
-${\bf n}$ is the outer normal. The scalar $\kappa$ is the heat conductivity and
-${\bf c}$ the given velocity field. Multiple problems are offered based on the
-paper: _N.C. Nguyen et al., Journal of Computational Physics 228 (2009) 3232–
-3254_.
+with natural Dirichlet boundary condition $T = $ "given temperature" and/or
+Neumann boundary condition $({\bf q} + T{\bf c})\cdot {\bf n} = $ "given total
+flux", where ${\bf n}$ is the outward pointing normal. The scalar $\kappa$ is
+,the heat conductivity and ${\bf c}$ the given velocity field. Multiple problems
+are offered based on the paper: _N.C. Nguyen et al., Journal of Computational
+Physics 228 (2009) 3232–3254_.
 
 We discretize with (broken) Raviart-Thomas finite elements (heat flux ${\bf q}$)
 and piecewise discontinuous polynomials (temperature $T$). Alternatively, the
@@ -1644,9 +1661,9 @@ the mixed system is algebraically reduced or hybridized with DG interface
 elements or H1 trace elements. The schemes can be also upwinded along the
 velocity field in both, diffusion and convection parts, or centered (default).
 
-The miniapp demonstrates the use of the DarcyForm class and time evolution of
-the system operator provided by DarcyOperator with different boundary conditions
-and discretizations.
+The miniapp demonstrates the use of the MixedSystemForm class and time evolution
+of the system operator provided by MixedSystemOperator with different boundary
+conditions and discretizations.
 
 _The miniapp has a serial ([convdiff.cpp](https://github.com/mfem/mfem/blob/master/miniapps/hdg/convdiff.cpp))
 and a parallel ([pconvdiff.cpp](https://github.com/mfem/mfem/blob/master/miniapps/hdg/pconvdiff.cpp)) version.
@@ -1663,14 +1680,16 @@ moving to the miniapps.**_
 This miniapp solves a convection-diffusion problem in the mixed
 formulation corresponding to the system
 $$\begin{array}{rcl}
-\kappa^{-1}\cdot {\bf q} + \nabla T &=& {\bf g} \\\\
+\kappa^{-1}\cdot {\bf q} + \nabla T &=& 0 \\\\
 \nabla\cdot {\bf q} + \nabla\cdot(T {\bf c}) + aT &=& -f
 \end{array}$$
 with natural Dirichlet boundary condition $T = 0$. The tensor $\kappa$
 represents the heat conductivity, where its symmetric and antisymmetric parts
 can be adjusted. The scalar $a$ is then the heat capacity, which can be zero,
-changing the problem to steady-state, indefinite, saddle-point. The initial
-condition is MFEM text forming a raster mask. The conductivity has profile of
+changing the problem to steady-state, indefinite, saddle-point. The right hand
+side is $f = -a T_0$ for the definite problem and $f = -T_0$ for the indefinite
+one, where $T_0$ is the initial temperature. The initial condition is MFEM text
+forming a raster mask. The conductivity has profile of
 random Gaussian blobs while velocity has a similar profile of magnitude with
 circular orientation.
 
@@ -1682,8 +1701,9 @@ the mixed system is algebraically reduced or hybridized with DG interface
 elements or H1 trace elements. The schemes can be also upwinded along the
 velocity field in both, diffusion and convection parts, or centered (default).
 
-The miniapp demonstrates the use of the DarcyForm class and steady solution with
-system operator provided by DarcyOperator and different discretizations.
+The miniapp demonstrates the use of the MixedSystemForm class and steady solution
+with system operator provided by MixedSystemOperator and different
+discretizations.
 
 _The miniapp has only a serial ([mfem-logo.cpp](https://github.com/mfem/mfem/blob/master/miniapps/hdg/mfem-logo.cpp))
 version.
