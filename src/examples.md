@@ -2868,7 +2868,7 @@ function update()
    + showElement("maxwell", (maxwell || conduction || wave) && (hdiv || hcurl) && (galerkin || staticcond || mixed) && (pcg || symplectic))
    + showElement("joule", (maxwell || conduction) && (l2 || h1 || hdiv || hcurl) && (galerkin || amr || staticcond) && (pcg || amg || ams || ads || sdirk))
    + showElement("lorentz", (maxwell || particle) && all2 && all3 && all4)
-   + showElement("pic", particle && (h1 || hcurl) && (galerkin || symplectic) && (pcg || amg))
+   + showElement("pic", particle && (h1 || hcurl) && (galerkin) && (pcg || amg || symplectic))
 
    // meshing miniapps
    + showElement("mobius-strip", meshing && all2 && all3 && all4)
