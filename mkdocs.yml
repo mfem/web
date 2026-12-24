@@ -4,9 +4,6 @@ docs_dir: 'src'
 
 markdown_extensions:
 - extra  # allow markdown in <div markdown="1">
-- fenced_code  # GitHub style code blocks, e.g. ```python, see https://highlightjs.readthedocs.org/en/latest/css-classes-reference.html for a list of languages
-- footnotes
-- attr_list  # Allow us to add link attributes
 
 repo_url: https://github.com/mfem/mfem
 remote_name: origin
@@ -36,6 +33,7 @@ nav:
   - '_Maxwell Notes': maxwell-notes.md
   - 'HowTo Articles': howto/howto-index.md
   - 'Finite Elements': fem.md
+  - '_Reference Elements and Connectivities': connectivity.md
   - '_Primal and Dual Vectors': pri-dual-vec.md
   - '_Finite Element Basis Functions': basis-functions.md
   - '_Bilinear Form Integrators': bilininteg.md
@@ -49,6 +47,7 @@ nav:
   - 'Performance': performance.md
   - '_High Performance Templated Code': tperformance.md
   - 'GPU Support': gpu-support.md
+  - 'Automatic Differentiation (∂FEM)' : dfem/index.md
   - 'Mesh Formats': mesh-formats.md
   - '_Mesh Format v1.0': mesh-format-v1.0.md
   - '_Mesh Format v1.x': mesh-format-v1.x.md
@@ -73,8 +72,7 @@ nav:
 theme:
   name: mkdocs  # required. Can be anything as long as custom_dir is set correctly below
   custom_dir: template
-  features:
-    - search.suggest
+  static_templates: [search/mfem-main.js, search/mfem-worker.js]
 
 extra:
   include_next_prev: false  # turn off next/previous buttons
@@ -99,5 +97,3 @@ plugins:
 #           url: ../mfem_master
 #           config: doc/config.in
 #           workdir: .
-
-google_analytics: ['UA-101697-3', 'mfem.org']

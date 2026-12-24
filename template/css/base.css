@@ -103,11 +103,19 @@ img.teamphoto {
     height: auto;
     filter: drop-shadow(4px 4px 4px #999);
 }
+.youtube:focus:not(:focus-visible) {
+    outline: none;
+}
 
 p.centered {
     margin-left: auto;
     margin-right: auto;
     text-align: center;
+}
+
+/* Keep Markdown table headings left aligned when column styles are inline. */
+.table > thead > tr > th[style*="text-align:"] {
+  text-align: left !important;
 }
 
 /* hide header in News, adjust spacing */
@@ -288,6 +296,14 @@ input {
 }
 .carousel-control {
   opacity: 0.3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .carousel-control .fa {
+    font-size: 30px;
+  }
 }
 .carousel .carousel-indicators {
   bottom: 15px;
@@ -326,3 +342,6 @@ input {
   display: inline;
   margin: -0.125em 0 0 0.25em;
 }
+
+/* Some Markdown versions insert empty paragraphs between the example cards. */
+#ex0 ~ p:empty { display: none; }

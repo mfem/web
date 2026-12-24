@@ -2,7 +2,7 @@
   MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
 </script>
 <script type="text/javascript"
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML">
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML">
 </script>
 
 # Example Codes and Miniapps
@@ -31,7 +31,7 @@ _Contact a member of the MFEM team to report
 [bugs](https://github.com/mfem/mfem/issues/new?labels=bug)
 or post [questions](https://github.com/mfem/mfem/issues/new?labels=question) or [comments](https://github.com/mfem/mfem/issues/new?labels=comment)_.
 
-<div class="row" markdown="1">
+<div class="row">
 <div class="col-sm-6 col-md-2 small" markdown="1">
    <h5><strong>Application (PDE)</strong></h5>
    <select id="group1" onchange="update()">
@@ -1842,8 +1842,47 @@ _The miniapp has only a parallel
 ([lorentz.cpp](https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/lorentz.cpp)) version.
 **We recommend that new users become familiar with the
 [Volta](#volta-miniapp-electrostatics) and/or
-[Tesla](#tesla-miniapp-magnetostatics) miniapps before moving to this miniapp.
-**_
+[Tesla](#tesla-miniapp-magnetostatics) miniapps before moving to this miniapp.**_
+<div style="clear:both;"/></div>
+<br></div>
+
+
+<div id="pic" markdown="1">
+##Particle-In-Cell (PIC) Miniapp
+<img class="floatright" width="300" src="../img/examples/electrostatic-pic.png">
+
+The [electrostatic PIC miniapp](https://github.com/mfem/mfem/blob/master/miniapps/plasma/pic/electrostatic-pic.cpp)
+couples explicit particle pushing to a finite element Poisson solve for the
+self-consistent electric field on a periodic two- or three-dimensional domain.
+It is intended for plasma physics applications such as linear Landau damping
+and demonstrates how to combine MFEM's particle support with parallel finite
+element field solvers.
+
+At each time step, particle charge is deposited on the grid using Dirac delta
+shape functions. The miniapp then solves
+
+$$-\epsilon_0 \Delta \phi(q) =
+e \sum_{j=1}^{N_p} \psi_j \delta(q-Q_j) - e n_0,$$
+
+where $\epsilon_0=1$, $Q_j$ and $\psi_j$ are the position and weight of
+particle $j$, and the constant background ion density $n_0$ enforces global
+charge neutrality. The periodic Poisson system is solved with `OrthoSolver` to
+enforce a zero-mean potential. The electric field
+$\mathbf{E}=-\nabla\phi$ is then interpolated to the particle positions before
+their momenta and positions are advanced with a leap-frog scheme.
+
+Compatible finite element spaces following the discrete de Rham complex,
+together with leap-frog time integration, preserve the symplectic structure of
+the discretization. The miniapp also supports charge-conserving deposition,
+parallel particle redistribution across MPI ranks, optional GLVis
+visualization of $\phi$ and $\mathbf{E}$, and CSV output of kinetic, field, and
+total energy. The figure shows the field-energy history for a linear Landau
+damping test (this 2D2V benchmark follows the setup of
+[Ricketson and Hu (2025)](https://www.osti.gov/servlets/purl/2587773), with a
+weak cosine density perturbation, $L_x = L_y = 22$, $\alpha=0.05$ and $k=2\pi/22$, on a
+periodic square domain).
+
+_This miniapp has only a parallel ([electrostatic-pic.cpp](https://github.com/mfem/mfem/blob/master/miniapps/plasma/pic/electrostatic-pic.cpp)) implementation._
 <div style="clear:both;"/></div>
 <br></div>
 
@@ -2180,10 +2219,14 @@ low-order refined mesh using either $L^2$ projection or pointwise evaluation.
 These transfer operators can be designed to discretely conserve mass and to
 recover the original high-order solution when transferring a low-order grid
 function that was obtained by restricting a high-order grid function to the
-low-order refined space.
+low-order refined space. The $L^2$ projection can also be weighted by a
+coefficient, in which case the transfer conserves the weighted mass — for
+example, transferring velocity while conserving density-weighted momentum.
 
-_The miniapp has only a serial
-([lor-transfer.cpp](https://github.com/mfem/mfem/blob/master/miniapps/tools/lor-transfer.cpp)) version._
+_The miniapp has a serial
+([lor-transfer.cpp](https://github.com/mfem/mfem/blob/master/miniapps/tools/lor-transfer.cpp))
+and a parallel
+([plor-transfer.cpp](https://github.com/mfem/mfem/blob/master/miniapps/tools/plor-transfer.cpp)) version._
 _**We recommend that new users start with the example codes before moving to the miniapps.**_
 <div style="clear:both;"/></div>
 <br></div>
@@ -2237,8 +2280,8 @@ _The miniapp has only a parallel
 ([extrapolate.cpp](https://github.com/mfem/mfem/blob/master/miniapps/shifted/extrapolate.cpp)) version._
 _**We recommend that new users start with the example codes before moving to the miniapps.**_
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <div id="distance" markdown="1">
 ##Distance Solver Miniapp
@@ -2400,7 +2443,7 @@ The miniapp supports:
 - A variety of test cases and benchmarks
 
 _This miniapp has only a parallel
-([navier_solver.cpp](https://github.com/mfem/mfem/blob/master/miniapps/navier/navier_solver.cpp)) version.
+([navier_solver.cpp](https://github.com/mfem/mfem/blob/master/miniapps/fluids/navier/navier_solver.cpp)) version.
 **We recommend that new users start with the example codes before
 moving to the miniapps.**_
 <div style="clear:both;"/></div>
@@ -2621,7 +2664,6 @@ It utilizes a new user-friendly interface to assemble the block DPG systems aris
 
 - **Ultraweak DPG formulation for diffusion**.
 <img class="floatright"  width="122" src="../img/examples/dpg-diffusion.png">
-<!--  -->
 This example solves the simple Poisson equation $$-Δ u = f$$ and computes rates of convergence under successive uniform h-refinements for a smooth manufactured solution. The parallel version  also includes an AMR implementation for the L-shape benchmark problem. This example has a serial ([diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/diffusion.cpp)) and a parallel
 ([pdiffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pdiffusion.cpp)) version.
 
@@ -2656,8 +2698,8 @@ The example includes formulations with smooth manufactured solutions, AMR formul
 ([maxwell.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/maxwell.cpp)) and a parallel
 ([pmaxwell.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pmaxwell.cpp)) version.
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <div id="tribol" markdown="1">
 ##Tribol miniapp
@@ -2681,8 +2723,8 @@ violation of the contact constraints.
 _This miniapp has only a parallel ([contact-patch-test.cpp](https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp)) implementation. For more details, please see the documentation in [miniapps/tribol/README.md](https://github.com/mfem/mfem/blob/master/miniapps/tribol/README.md).
 **We recommend that new users start with the example codes before moving to the miniapps.**_
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <div id="contact" markdown="1">
 ##Contact miniapp
@@ -2699,8 +2741,8 @@ Several benchmark problems are provided, including the two-block compression, ir
 _This miniapp has only a parallel ([contact.cpp](https://github.com/mfem/mfem/blob/master/miniapps/contact/contact.cpp)) implementation. For more details, please see the documentation in [miniapps/contact/README.md](https://github.com/mfem/mfem/blob/master/miniapps/contact/README.md).
 **We recommend viewing Example 2 and the Tribol miniapp before viewing this miniapp.**_
 
-<div style="clear:both;"/></div>
-<br></div>
+<div style="clear:both;"><br></div>
+</div>
 
 <!-- ------------------------------------------------------------------------- -->
 
@@ -2826,6 +2868,7 @@ function update()
    + showElement("maxwell", (maxwell || conduction || wave) && (hdiv || hcurl) && (galerkin || staticcond || mixed) && (pcg || symplectic))
    + showElement("joule", (maxwell || conduction) && (l2 || h1 || hdiv || hcurl) && (galerkin || amr || staticcond) && (pcg || amg || ams || ads || sdirk))
    + showElement("lorentz", (maxwell || particle) && all2 && all3 && all4)
+   + showElement("pic", particle && (h1 || hcurl) && (galerkin || symplectic) && (pcg || amg))
 
    // meshing miniapps
    + showElement("mobius-strip", meshing && all2 && all3 && all4)

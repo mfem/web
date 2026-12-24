@@ -2,6 +2,12 @@
 
 <img width=130px, style="margin:-10px"> | |
 ------------ | -----------------------------------------------------------------
+**Dec 1, 2026** | *New [∂FEM documentation](dfem/index.md) for differentiable finite elements in the `dfem-dev` branch.*
+**Nov 24, 2026** | *[MFEM.jl](https://github.com/mfem/MFEM.jl) is a new wrapper for MFEM, including the ability to write coefficients and integrators in Julia.*
+**Nov 2, 2026** | *Recordings from the 2026 MFEM Community Workshop are now [available](https://www.youtube.com/playlist?list=PLU5kMEXndglQ).*
+**Sep 22, 2026** | *2026 [MFEM community workshop](workshop.md).*
+**Sep 1, 2026** | *Version 4.10 [released](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG).*
+**Mar 2026** | *MFEM highlighted in LLNL's [annual LDRD report](https://ldrd-annual.llnl.gov/sites/ldrd_annual/files/2026-03/fy2025-ldrd-overview.pdf#page=15).*
 **Dec 11, 2025** | *Version 4.9 [released](https://github.com/mfem/mfem/blob/v4.9/CHANGELOG).*
 **Dec 5, 2025** | *[Particles in MFEM](https://mfem.org/particles/).*
 **Nov 22, 2025** | *[2025 ACM Gordon Bell Prize](https://www.llnl.gov/article/53636/llnl-ut-ucsd-win-gordon-bell-prize-exascale-tsunami-forecasting) awarded to [research](https://arxiv.org/pdf/2504.16344) using MFEM to achieve the largest known finite element simulation.*
@@ -39,7 +45,7 @@
 **Nov 12, 2021** | *[Article](https://computing.llnl.gov/about/newsroom/mfem-team-hosts-first-community-workshop) summarizing the October 20th, 2021, community [workshop](workshop21.md).*
 **Jul 29, 2021** | *Version 4.3 [released](https://github.com/mfem/mfem/blob/v4.3/CHANGELOG).*
 **Jul 10, 2021** | *The inaugural [MFEM Community Workshop](workshop21.md) will take place on October 20th, 2021.*
-**Apr 22, 2021** | *MFEM featured on *S&TR* magazine [cover](https://str.llnl.gov/2021-02).*
+**Apr 22, 2021** | *MFEM featured on* S&TR *magazine [cover](https://str.llnl.gov/2021-02).*
 **Mar 1, 2021**  | *Logo featured throughout LLNL 2020 [annual report](https://annual.llnl.gov/sites/annual/files/2021-11/fy2020annual.pdf).*
 **Feb 16, 2021** | *New documentation page on [GPU performance](gpu-support.md).*
 **Dec 19, 2020** | *[PyMFEM](https://github.com/mfem/PyMFEM) available with [`pip install mfem`](https://pypi.org/project/mfem).*
