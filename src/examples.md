@@ -2877,7 +2877,7 @@ function update()
 
    // hdg miniapps
    + showElement("hdg_anisodiff", diffusion && (l2 || hdiv || h12) && (amr || mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || amg))
-   + showElement("hdg_convdiff", (advection || diffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || rk || amg))
+   + showElement("hdg_convdiff", (advection || diffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || sdirk || amg))
    + showElement("hdg_mfem-logo", (advection || diffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack))
 
    // electromagnetic miniapps
