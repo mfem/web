@@ -2858,7 +2858,7 @@ function update()
    + showElement("ex38", all1 && all2 && all3 && none)
    + showElement("ex39", diffusion && h1 && galerkin && all4)
    + showElement("ex40", darcy && (l2 || hdiv) && (galerkin || mixed) && (gmres || newton))
-   + showElement("ex41", (advection || diffusion) && (l2 || h1) && (galerkin || dg) && (pcg || rk))
+   + showElement("ex41", (advection || diffusion || convectiondiffusion) && (l2 || h1) && (galerkin || dg) && (pcg || rk))
 
    // nurbs examples
    + showElement("nurbs_ex1", diffusion && h1 && nurbs && all4)
@@ -2873,12 +2873,12 @@ function update()
    + showElement("hdg_ex14", diffusion && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg || pa) && (gs || jacobi || minres || gmres || umfpack || amg))
    + showElement("hdg_ex17", elasticity && (l2 || h12) && (dg || ldg || hdg) && (gs || minres || gmres || umfpack || amg))
    + showElement("hdg_ex21", elasticity && (l2 || h12) && (amr || hdg) && (gs || gmres || umfpack || amg))
-   + showElement("hdg_ex41", (advection || diffusion) && (l2 || hdiv || h12) && (hybr || ldg || hdg) && (gmres || rk || amg))
+   + showElement("hdg_ex41", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (hybr || ldg || hdg) && (gmres || rk || amg))
 
    // hdg miniapps
    + showElement("hdg_anisodiff", diffusion && (l2 || hdiv || h12) && (amr || mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || amg))
-   + showElement("hdg_convdiff", (advection || diffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || sdirk || amg))
-   + showElement("hdg_mfem-logo", (advection || diffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack))
+   + showElement("hdg_convdiff", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || sdirk || amg))
+   + showElement("hdg_mfem-logo", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack))
 
    // electromagnetic miniapps
    + showElement("volta", maxwell && (l2 || hdiv) && (galerkin || amr) && (pcg || amg))
