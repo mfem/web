@@ -1613,10 +1613,10 @@ $$\begin{array}{rcl}
 \end{array}$$
 with essential (RT) / natural (DG) Neumann boundary condition
 ${\bf q}\cdot{\bf n} = 0$, where ${\bf n}$ is the outward pointing normal, or
-Dirichlet b.c. $T = $ "given temperature". The tensor $\kappa$ represents the heat conductivity, where its
-symmetric and antisymmetric parts can be adjusted. The scalar $a$ is the heat
-capacity, which can be zero, changing the problem to steady-state, indefinite,
-saddle-point. Multiple steady and asymptotic problems are offered.
+Dirichlet b.c. for $T$. The tensor $\kappa$ represents the heat conductivity,
+where its symmetric and antisymmetric parts can be adjusted. The scalar $a$ is
+the heat capacity, which can be zero, changing the problem to steady-state,
+indefinite, saddle-point. Multiple steady and asymptotic problems are offered.
                
 We discretize with (broken) Raviart-Thomas finite elements (heat flux ${\bf q}$)
 and piecewise discontinuous polynomials (temperature $T$). Alternatively, the
@@ -1646,11 +1646,11 @@ $$\begin{array}{rcl}
 \kappa^{-1} {\bf q} + \nabla T &=& {\bf g} \\\\
 \nabla\cdot {\bf q} + \nabla\cdot(T {\bf c}) + \frac{dT}{dt} &=& -f
 \end{array}$$
-with natural Dirichlet boundary condition $T = $ "given temperature" and/or
-Neumann boundary condition $({\bf q} + T{\bf c})\cdot {\bf n} = $ "given total
-flux", where ${\bf n}$ is the outward pointing normal. The scalar $\kappa$ is
-,the heat conductivity and ${\bf c}$ the given velocity field. Multiple problems
-are offered based on the paper: _N.C. Nguyen et al., Journal of Computational
+with natural Dirichlet boundary condition for $T$ and/or Neumann boundary
+condition for the total flux $({\bf q} + T{\bf c})\cdot {\bf n}$, where
+${\bf n}$ is the outward pointing normal. The scalar $\kappa$ is the heat
+conductivity and ${\bf c}$ the given velocity field. Multiple problems are
+offered based on the paper: _N.C. Nguyen et al., Journal of Computational
 Physics 228 (2009) 3232–3254_.
 
 We discretize with (broken) Raviart-Thomas finite elements (heat flux ${\bf q}$)
@@ -1686,10 +1686,8 @@ $$\begin{array}{rcl}
 with natural Dirichlet boundary condition $T = 0$. The tensor $\kappa$
 represents the heat conductivity, where its symmetric and antisymmetric parts
 can be adjusted. The scalar $a$ is then the heat capacity, which can be zero,
-changing the problem to steady-state, indefinite, saddle-point. The right hand
-side is $f = -a T_0$ for the definite problem and $f = -T_0$ for the indefinite
-one, where $T_0$ is the initial temperature. The initial condition is MFEM text
-forming a raster mask. The conductivity has profile of
+changing the problem to steady-state, indefinite, saddle-point. The initial
+condition is MFEM text forming a raster mask. The conductivity has profile of
 random Gaussian blobs while velocity has a similar profile of magnitude with
 circular orientation.
 
@@ -1701,8 +1699,8 @@ the mixed system is algebraically reduced or hybridized with DG interface
 elements or H1 trace elements. The schemes can be also upwinded along the
 velocity field in both, diffusion and convection parts, or centered (default).
 
-The miniapp demonstrates the use of the MixedSystemForm class and steady solution
-with system operator provided by MixedSystemOperator and different
+The miniapp demonstrates the use of the MixedSystemForm class and steady
+solution with system operator provided by MixedSystemOperator and different
 discretizations.
 
 _The miniapp has only a serial ([mfem-logo.cpp](https://github.com/mfem/mfem/blob/master/miniapps/hdg/mfem-logo.cpp))
