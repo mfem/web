@@ -297,6 +297,14 @@ input {
   width: 100%;
 }
 
+/* Wrap long names on small screens. Keep normal text wrapping beside
+   floated images, where the browser can move a word below the image. */
+@media (max-width: 767px) {
+    .col-md-9[role="main"]:not(:has(img.floatright, img[align="right"])) {
+        overflow-wrap: break-word;
+    }
+}
+
 /* Tweak default carousel appearance */
 .carousel-control.left {
   background-image: none;
