@@ -75,6 +75,16 @@ img.floatright {
     margin-bottom: 25px;
 }
 
+/* Let display math move below a float when it needs more room.
+   Keep scrolling local to formulas wider than the text column. */
+.mjx-chtml.MJXc-display {
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0.5em auto;
+    padding: 0.5em 0;
+}
+
 img.teamphoto {
     box-shadow: 4px 4px 4px #999;
 }
