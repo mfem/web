@@ -168,7 +168,7 @@ Beyond the examples, a number of miniapps are available that are more representa
  - [Tribol](https://docs.mfem.org/html/contact-patch-test_8cpp_source.html): mortar contact patch test for elasticity using the [Tribol](https://github.com/LLNL/Tribol) library,
  - [Contact](https://docs.mfem.org/html/contact_8cpp_source.html): Frictionless contact examples using [IP optimization](https://docs.mfem.org/html/ip_8hpp_source.html) and the [AMGF solver](https://docs.mfem.org/html/filteredsolver_8hpp_source.html),
  - [Multidomain](https://docs.mfem.org/html/multidomain_8cpp_source.html): Multidomain and SubMesh demonstration Miniapp,
- - [DPG](https://github.com/mfem/mfem/tree/master/miniapps/dpg):  Discontinuous Petrov-Galerkin (DPG) for various examples.
+ - [DPG](https://github.com/mfem/mfem/tree/master/miniapps/dpg): Discontinuous Petrov-Galerkin (DPG) for various examples,
  - [L/HDG](https://github.com/mfem/mfem/tree/master/miniapps/hdg): Local and Hybridizable Discontinuous Galerkin (L/HDG) for various examples.
 
 In addition, the sources for several external benchmark/proxy-apps build on top of MFEM are available:
