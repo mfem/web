@@ -330,6 +330,7 @@ document.getElementsByTagName("body")[0].style = "overflow-y: scroll"
 initCombos();
 
 redirectHash();
+window.addEventListener("hashchange", redirectHash);
 
 // make sure "no match" div is not visible after page is loaded
 window.onload = update;
