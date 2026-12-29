@@ -252,7 +252,7 @@ function evaluate()
 
    // Misc miniapps
    showMiniapp("spde", (diffusion || nonlocal || stochastic) && h1 && galerkin && amg);
-   showMiniapp("dpgminiapp", (diffusion || convectiondiffusion || maxwell || acoustics || wave) && all2 && (dpg || amr) && (amg || ams || ads || pcg));
+   showMiniapp("dpgminiapp", (diffusion || convectiondiffusion || maxwell || acoustics || wave) && (l2 || h1 || hdiv || hcurl || h12 || hminus12) && (dpg || amr) && (amg || ams || ads || pcg));
    showMiniapp("tribol", elasticity && h1 && galerkin && (superlu || minres || jacobi));
    showMiniapp("contact", elasticity && h1 && galerkin && (pcg || amg));
 }
