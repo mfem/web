@@ -7,79 +7,79 @@ var FILTERS_HTML = '\
 <div class="col-sm-6 col-md-2 small">\
    <h5><strong>Application (PDE)</strong></h5>\
    <select id="group1">\
-      <option id="all1">All</option>\
-      <option id="diffusion">Diffusion</option>\
-      <option id="convectiondiffusion">Convection-diffusion</option>\
-      <option id="elasticity">Elasticity</option>\
-      <option id="maxwell">Electromagnetics</option>\
-      <option id="acoustics">Acoustics</option>\
-      <option id="graddiv">grad-div</option>\
-      <option id="darcy">Darcy</option>\
-      <option id="advection">Advection</option>\
-      <option id="conduction">Conduction</option>\
-      <option id="wave">Wave</option>\
-      <option id="compressibleflow">Compressible flow</option>\
-      <option id="incompressibleflow">Incompressible flow</option>\
-      <option id="meshing">Meshing</option>\
-      <option id="nonlocal">Nonlocal</option>\
-      <option id="stochastic">Stochastic</option>\
-      <option id="freeboundary">Free boundary</option>\
-      <option id="particle">Particle Methods</option>\
+      <option value="all1">All</option>\
+      <option value="diffusion">Diffusion</option>\
+      <option value="convectiondiffusion">Convection-diffusion</option>\
+      <option value="elasticity">Elasticity</option>\
+      <option value="maxwell">Electromagnetics</option>\
+      <option value="acoustics">Acoustics</option>\
+      <option value="graddiv">grad-div</option>\
+      <option value="darcy">Darcy</option>\
+      <option value="advection">Advection</option>\
+      <option value="conduction">Conduction</option>\
+      <option value="wave">Wave</option>\
+      <option value="compressibleflow">Compressible flow</option>\
+      <option value="incompressibleflow">Incompressible flow</option>\
+      <option value="meshing">Meshing</option>\
+      <option value="nonlocal">Nonlocal</option>\
+      <option value="stochastic">Stochastic</option>\
+      <option value="freeboundary">Free boundary</option>\
+      <option value="particle">Particle Methods</option>\
    </select>\
 </div>\
 <div class="col-sm-6 col-md-3 small">\
    <h5><strong>Finite Elements</strong></h5>\
    <select id="group2">\
-      <option id="all2">All</option>\
-      <option id="h1">H1 nodal elements</option>\
-      <option id="l2">L2 discontinuous elements</option>\
-      <option id="hcurl">H(curl) Nedelec elements</option>\
-      <option id="hdiv">H(div) Raviart-Thomas elements</option>\
-      <option id="h12">H^{1/2} interfacial elements</option>\
-      <option id="hminus12">H^{-1/2} interfacial elements</option>\
+      <option value="all2">All</option>\
+      <option value="h1">H1 nodal elements</option>\
+      <option value="l2">L2 discontinuous elements</option>\
+      <option value="hcurl">H(curl) Nedelec elements</option>\
+      <option value="hdiv">H(div) Raviart-Thomas elements</option>\
+      <option value="h12">H^{1/2} interfacial elements</option>\
+      <option value="hminus12">H^{-1/2} interfacial elements</option>\
    </select>\
 </div>\
 <div class="clearfix hidden-md hidden-lg"></div>\
 <div class="col-sm-6 col-md-3 small">\
    <h5><strong>Discretization</strong></h5>\
    <select id="group3">\
-      <option id="all3">All</option>\
-      <option id="galerkin">Galerkin FEM</option>\
-      <option id="mixed">Mixed FEM</option>\
-      <option id="dg">Discontinuous Galerkin (DG)</option>\
-      <option id="dpg">Discont. Petrov-Galerkin (DPG)</option>\
-      <option id="hybr">Hybridization</option>\
-      <option id="staticcond">Static condensation</option>\
-      <option id="nurbs">Isogeometric analysis (NURBS)</option>\
-      <option id="amr">Adaptive mesh refinement (AMR)</option>\
-      <option id="pa">Partial assembly</option>\
+      <option value="all3">All</option>\
+      <option value="galerkin">Galerkin FEM</option>\
+      <option value="mixed">Mixed FEM</option>\
+      <option value="dg">Discontinuous Galerkin (DG)</option>\
+      <option value="dpg">Discont. Petrov-Galerkin (DPG)</option>\
+      <option value="hybr">Hybridization</option>\
+      <option value="staticcond">Static condensation</option>\
+      <option value="nurbs">Isogeometric analysis (NURBS)</option>\
+      <option value="amr">Adaptive mesh refinement (AMR)</option>\
+      <option value="pa">Partial assembly</option>\
    </select>\
 </div>\
 <div class="col-sm-6 col-md-4 small">\
    <h5><strong>Solver</strong></h5>\
    <select id="group4">\
-      <option id="all4">All</option>\
-      <option id="jacobi">Jacobi</option>\
-      <option id="gs">Gauss-Seidel</option>\
-      <option id="pcg">PCG</option>\
-      <option id="minres">MINRES</option>\
-      <option id="gmres">GMRES</option>\
-      <option id="amg">Algebraic Multigrid (BoomerAMG)</option>\
-      <option id="ams">Auxiliary-space Maxwell Solver (AMS)</option>\
-      <option id="ads">Auxiliary-space Divergence Solver (ADS)</option>\
-      <option id="superlu">SuperLU/STRUMPACK (parallel direct)</option>\
-      <option id="umfpack">UMFPACK (serial direct)</option>\
-      <option id="newton">Newton method (nonlinear solver)</option>\
-      <option id="rk">Explicit Runge-Kutta (ODE integration)</option>\
-      <option id="sdirk">Implicit Runge-Kutta (ODE integration)</option>\
-      <option id="newmark">Newmark (ODE Integration)</option>\
-      <option id="symplectic">Symplectic Algorithm (ODE Integration)</option>\
-      <option id="lobpcg">LOBPCG, AME (eigensolvers)</option>\
-      <option id="sundials">SUNDIALS solvers</option>\
-      <option id="petsc">PETSc solvers</option>\
-      <option id="slepc">SLEPc eigensolvers</option>\
-      <option id="hiop">HiOp solvers</option>\
-      <option id="none">None</option>\
+      <option value="all4">All</option>\
+      <option value="jacobi">Jacobi</option>\
+      <option value="gs">Gauss-Seidel</option>\
+      <option value="pcg">PCG</option>\
+      <option value="minres">MINRES</option>\
+      <option value="gmres">GMRES</option>\
+      <option value="amg">Algebraic Multigrid (BoomerAMG)</option>\
+      <option value="ams">Auxiliary-space Maxwell Solver (AMS)</option>\
+      <option value="ads">Auxiliary-space Divergence Solver (ADS)</option>\
+      <option value="superlu">SuperLU/STRUMPACK (parallel direct)</option>\
+      <option value="umfpack">UMFPACK (serial direct)</option>\
+      <option value="newton">Newton method (nonlinear solver)</option>\
+      <option value="rk">Explicit Runge-Kutta (ODE integration)</option>\
+      <option value="sdirk">Implicit Runge-Kutta (ODE integration)</option>\
+      <option value="newmark">Newmark (ODE Integration)</option>\
+      <option value="symplectic">Symplectic Algorithm (ODE Integration)</option>\
+      <option value="lobpcg">LOBPCG, AME (eigensolvers)</option>\
+      <option value="sundials">SUNDIALS solvers</option>\
+      <option value="petsc">PETSc solvers</option>\
+      <option value="slepc">SLEPc eigensolvers</option>\
+      <option value="hiop">HiOp solvers</option>\
+      <option value="none">None</option>\
    </select>\
 </div>\
 </div>';
@@ -136,11 +136,11 @@ function getBooleans(comboId)
       if (!i) { first_selected = selected; }
 
       // create a boolean variable named after the option
-      this[opt.id] = selected;
+      this[opt.value] = selected;
    }
 }
 
-// Selected option ids, excluding the "All" options, e.g. "elasticity&nurbs"
+// Selected option values, excluding the "All" options, e.g. "elasticity&nurbs"
 function getQuery()
 {
    var ids = [];
@@ -148,7 +148,7 @@ function getQuery()
    {
       var combo = document.getElementById(g);
       if (combo.selectedIndex > 0) {
-         ids.push(combo.options[combo.selectedIndex].id);
+         ids.push(combo.options[combo.selectedIndex].value);
       }
    });
    return ids.join("&");
@@ -290,10 +290,14 @@ function initCombos()
    var query = location.search.substr(1);
    query.split("&").forEach(function(id)
    {
-      if (id) {
-         opt = document.getElementById(id);
-         if (opt) { opt.selected = true; }
-      }
+      if (!id) { return; }
+      GROUPS.forEach(function(g)
+      {
+         var options = document.getElementById(g).options;
+         for (var i = 0; i < options.length; i++) {
+            if (options[i].value === id) { options[i].selected = true; }
+         }
+      });
    });
 }
 

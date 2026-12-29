@@ -59,9 +59,9 @@ The Examples page (`src/examples.md`) and the Miniapps page (`src/miniapps.md`) 
 
 #### To add a new Application / Finite Elements / Discretization / Solver category:
 
-- Add an `<option>` with a unique ID to the appropriate `<select>` in `FILTERS_HTML` at the top of `src/js/example-filters.js`, e.g.
-  `<option id="wave">Wave</option>\`
-- Use the option ID in the filter expressions for the applicable entries in `evaluate()`, e.g.
+- Add an `<option>` with a unique value to the appropriate `<select>` in `FILTERS_HTML` at the top of `src/js/example-filters.js`, e.g.
+  `<option value="wave">Wave</option>\`
+- Use the option value in the filter expressions for the applicable entries in `evaluate()`, e.g.
   `showExample("ex25", (maxwell || wave) && hcurl && galerkin && (gmres || ams));`
 
 #### Checklist for adding miniapps:
