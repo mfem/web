@@ -53,18 +53,20 @@ If your existing Python 3.9 environment has Jinja2 3.1.x, use `python3.9 old-mkd
 - Add a one-line summary of the example in `src/features.md`.
 - Add an image under `src/img/examples/`, e.g. `src/img/examples/ex1.png`.
 - Add a brief description in `src/examples.md` based on the top of the C++ file. Follow the surrounding entries for the image and source links, and give the entry a unique ID, e.g. `<div id="ex1" markdown="1">`.
-- Add a `+ showElement(...)` term with the same ID and the appropriate categories to the `numShown` expression in `update()` near the end of `src/examples.md`.
+- Add a `showExample(...)` call with the same ID and the appropriate categories to `evaluate()` in `src/js/example-filters.js`.
+
+The Examples page (`src/examples.md`) and the Miniapps page (`src/miniapps.md`) share the filters and filter expressions in `src/js/example-filters.js`. When a filter is selected, each page links to the matching entries on the other page and shows their count.
 
 #### To add a new Application / Finite Elements / Discretization / Solver category:
 
-- Add an `<option>` with a unique ID to the appropriate `<select>` near the top of `src/examples.md`, e.g.
-  `<option id="wave">Wave</option>`
-- Use the option ID in the filter expressions for the applicable entries in `update()`, e.g.
-  `+ showElement("ex25", (maxwell || wave) && hcurl && galerkin && (gmres || ams))`
+- Add an `<option>` with a unique ID to the appropriate `<select>` in `FILTERS_HTML` at the top of `src/js/example-filters.js`, e.g.
+  `<option id="wave">Wave</option>\`
+- Use the option ID in the filter expressions for the applicable entries in `evaluate()`, e.g.
+  `showExample("ex25", (maxwell || wave) && hcurl && galerkin && (gmres || ams));`
 
 #### Checklist for adding miniapps:
 
 - Consider adding a one-line summary of the miniapp in `src/features.md`.
 - Add an image under `src/img/examples/`, e.g. `src/img/examples/shaper.png`.
-- Add a description and a matching `+ showElement(...)` term in `src/examples.md`, as for an example. The Shaper miniapp uses the ID `shaper`.
+- Add a description in `src/miniapps.md` and a matching `showMiniapp(...)` call in `evaluate()` in `src/js/example-filters.js`, as for an example. The Shaper miniapp uses the ID `shaper`.
 - If the miniapp is part of a group, add it to the group's page as well, e.g. `src/meshing-miniapps.md` for meshing miniapps.
