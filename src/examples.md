@@ -2384,12 +2384,12 @@ This [miniapp](https://github.com/mfem/mfem/blob/master/miniapps/dpg) demonstrat
 It utilizes a new user-friendly interface to assemble the block DPG systems arising from the discretization of any DPG formulation (such as Ultraweak or Primal). In addition, the miniapp supports complex-valued systems, static condensation for block systems, and AMR using the built-in DPG residual-based error indicator. This capability is showcased in the following DPG examples in [miniapps/dpg](https://github.com/mfem/mfem/blob/master/miniapps/dpg).
 
 - **Ultraweak DPG formulation for diffusion**.
-<img class="floatright" style="clear:right;" width="122" src="../img/examples/dpg-diffusion.png">
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-diffusion.png">
 This example solves the simple Poisson equation $$-Δ u = f$$ and computes rates of convergence under successive uniform h-refinements for a smooth manufactured solution. The parallel version  also includes an AMR implementation for the L-shape benchmark problem. This example has a serial ([diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/diffusion.cpp)) and a parallel
 ([pdiffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pdiffusion.cpp)) version.
 
 - **Ultraweak DPG formulation for convection-diffusion**.
-<img class="floatright" style="clear:right;" width="122" src="../img/examples/dpg-convection-diffusion.png">
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-convection-diffusion.png">
 This example solves the
  convection-diffusion problem:
 \begin{align}
@@ -2398,7 +2398,7 @@ This example solves the
 using AMR. The example demonstrates the use of _mesh-dependent test norms_ which are suitable for problems with solutions that exhibit large gradients present in _internal_ or _boundary layers_. The example has a serial ([convection-diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/convection-diffusion.cpp)) and a parallel ([pconvection-diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pconvection-diffusion.cpp)) version.
 
 - **Ultraweak DPG formulation for time-harmonic linear acoustics**.
-<img class="floatright" style="clear:right;" width="122" src="../img/examples/dpg-acoustics.gif">
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-acoustics.gif">
 This example solves the indefinite Helmholtz equation
 \begin{align}
    -\Delta u - \omega^2 u &= f\\\\
@@ -2409,7 +2409,7 @@ The example has a serial
 ([pacoustics.cpp](https://github.com/mfem/mfem/blob/master/miniapps/dpg/pacoustics.cpp)) version.
 
 - **Ultraweak DPG formulation for time-harmonic Maxwell**.
-<img class="floatright" style="clear:right;" width="122" src="../img/examples/dpg-maxwell.png">
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-maxwell.png">
   This example solves
 the indefinite Maxwell problem
 \begin{align}

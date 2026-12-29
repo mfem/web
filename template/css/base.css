@@ -372,10 +372,14 @@ input {
     scroll-margin-top: 75px;
 }
 
-/* Give the text a full line on small screens. The DPG thumbnails are
-   narrow enough to stay alongside their descriptions. */
+/* Stack successive thumbnails along the right edge. */
+img.floatright.small-thumbnail {
+    clear: right;
+}
+
+/* Let larger illustrations use the full line on small screens. */
 @media (max-width: 767px) {
-    .col-md-12[role="main"] > div:not(#dpgminiapp) .floatright {
+    .col-md-12[role="main"] > div .floatright:not(.small-thumbnail) {
         float: none;
         margin: 1em auto;
     }
