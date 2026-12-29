@@ -67,9 +67,12 @@ img.tight {
     margin-bottom: -30px;
 }
 
+.floatright {
+    float: right;
+}
+
 img.floatright {
     display: block;
-    float: right;
     margin-top: 0;
     margin-left: 25px;
     margin-bottom: 25px;
@@ -363,3 +366,17 @@ input {
 
 /* Some Markdown versions insert empty paragraphs between the example cards. */
 #ex0 ~ p:empty { display: none; }
+
+/* Leave room for the fixed navbar when linking to an example or miniapp. */
+.col-md-12[role="main"] :target {
+    scroll-margin-top: 75px;
+}
+
+/* Give the text a full line on small screens. The DPG thumbnails are
+   narrow enough to stay alongside their descriptions. */
+@media (max-width: 767px) {
+    .col-md-12[role="main"] > div:not(#dpgminiapp) .floatright {
+        float: none;
+        margin: 1em auto;
+    }
+}
