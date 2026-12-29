@@ -298,13 +298,16 @@ function initCombos()
 }
 
 // redirect links to items described on the other page, e.g. old links
-// examples/#volta now go to miniapps/#volta
+// examples/#volta now go to miniapps/#volta. Anchors of the headings are
+// not known in advance, so all unknown anchors on the examples page (where
+// the miniapps were originally) are redirected to the miniapps page, while
+// the miniapps page only redirects known example ids (avoiding loops).
 function redirectHash()
 {
    var id = decodeURIComponent(location.hash.substr(1));
    if (!id || document.getElementById(id)) { return; }
    evaluate();
-   if (otherIds[id] || (PAGE === "examples" && /miniapp/i.test(id))) {
+   if (PAGE === "examples" || otherIds[id]) {
       location.replace("../" + OTHER.page + "/" + location.search + location.hash);
    }
 }
