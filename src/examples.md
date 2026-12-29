@@ -2870,10 +2870,10 @@ function update()
 
    // hdg examples
    + showElement("hdg_ex5",  darcy && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg || pa) && (gs || jacobi || minres || gmres || umfpack || amg))
-   + showElement("hdg_ex6",  diffusion && (l2 || hdiv || h12) && (nurbs || amr || hdg) && (gs || gmres || umfpack || amg))
+   + showElement("hdg_ex6",  diffusion && (l2 || hdiv || h12) && (nurbs || hybr || amr || hdg) && (gs || gmres || umfpack || amg))
    + showElement("hdg_ex14", diffusion && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg || pa) && (gs || jacobi || minres || gmres || umfpack || amg))
-   + showElement("hdg_ex17", elasticity && (l2 || h12) && (dg || ldg || hdg) && (gs || minres || gmres || umfpack || amg))
-   + showElement("hdg_ex21", elasticity && (l2 || h12) && (amr || hdg) && (gs || gmres || umfpack || amg))
+   + showElement("hdg_ex17", elasticity && (l2 || h12) && (dg || hybr || ldg || hdg) && (gs || minres || gmres || umfpack || amg))
+   + showElement("hdg_ex21", elasticity && (l2 || h12) && (hybr || amr || hdg) && (gs || gmres || umfpack || amg))
    + showElement("hdg_ex41", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (hybr || ldg || hdg) && (gmres || imexrk || amg))
 
    // hdg miniapps
