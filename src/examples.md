@@ -2943,8 +2943,45 @@ function initCombos()
    });
 }
 
-// make sure "no match" div is not visible after page is loaded
-window.onload = update;
+// reset all combos to their first option ("All") and refresh the list
+function resetFilters()
+{
+   for (var g = 1; g <= 4; g++)
+   {
+      document.getElementById("group" + g).selectedIndex = 0;
+   }
+   update();
+}
+
+// true if the element of the given id exists but is hidden by the filters
+function isFilteredOut(id)
+{
+   var el = document.getElementById(id);
+   return el !== null && el.offsetParent === null;
+}
+
+// in-page links (e.g., to modified versions of examples) reset the filters
+// when their target is hidden, so the browser can scroll to it
+document.addEventListener("click", function(e)
+{
+   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+   if (!a) { return; }
+   var id = decodeURIComponent(a.getAttribute("href").substr(1));
+   if (isFilteredOut(id)) { resetFilters(); }
+});
+
+// make sure "no match" div is not visible after page is loaded; also reset
+// the filters if the URL points (via #) to a filtered-out example
+window.onload = function()
+{
+   update();
+   var id = decodeURIComponent(location.hash.substr(1));
+   if (id && isFilteredOut(id))
+   {
+      resetFilters();
+      document.getElementById(id).scrollIntoView();
+   }
+};
 
 // force vertical scrollbar
 document.getElementsByTagName("body")[0].style = "overflow-y: scroll"
