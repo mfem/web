@@ -2,6 +2,7 @@
 
 [New features](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG)
 ┊ [Example codes](examples.md)
+┊ [Miniapps](miniapps.md)
 ┊ [Code documentation](dox.md)
 ┊ [Sources](https://github.com/mfem/mfem)
 

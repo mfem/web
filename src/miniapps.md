@@ -1097,7 +1097,7 @@ No miniapps match your criteria.
 <hr>
 </div>
 
-<div id="otherpage" style="display:none; font-size:1.5em; text-align:center; margin:1em 0 2em;"></div>
+<div id="otherpage" style="display:none; font-size:1.25em; text-align:center; text-wrap:balance; margin:1em 0 2em;"></div>
 
 <div style="clear:both;"/></div>
 <script type="text/javascript">var PAGE = "miniapps";</script>

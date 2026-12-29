@@ -33,7 +33,7 @@ pages before this lesson.
 ---
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Explore additional examples and miniapps
-MFEM includes a number of well-documented [example codes and miniapps](https://mfem.org/examples)
+MFEM includes a number of well-documented [example codes](../examples.md) and [miniapps](../miniapps.md)
 that can be used as tutorials, as well as simple starting points for user applications.
 
 These examples and miniapps are available in the `mfem/examples` and `mfem/miniapps`
@@ -90,7 +90,7 @@ Most of these examples have a serial and a parallel version, illustrating the ea
 
 Many examples also have modifications that take advantage of optional third-party libraries such as [PETSc](https://docs.mfem.org/html/petsc_8hpp.html), [SLEPc](https://docs.mfem.org/html/slepc_8hpp.html), [SUNDIALS](https://docs.mfem.org/html/sundials_8hpp.html), [PUMI](https://docs.mfem.org/html/pumi_8hpp.html), [Ginkgo](https://docs.mfem.org/html/ginkgo_8hpp.html), and [HiOp](https://docs.mfem.org/html/hiop_8hpp.html).
 
-Beyond the examples, a number of miniapps are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
+Beyond the examples, a number of [miniapps](../miniapps.md) are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
 
 - [Volta](https://docs.mfem.org/html/volta_8cpp_source.html) &mdash; Simple electrostatics simulation code.
 - [Tesla](https://docs.mfem.org/html/tesla_8cpp_source.html) &mdash; Simple magnetostatics simulation code.
@@ -189,10 +189,7 @@ tutorial such as:
 
 For more information about MFEM, visit the website, [mfem.org](https://mfem.org), including the
 
-- [Features](https://mfem.org/features),
-- [Examples](https://mfem.org/examples/),
-- [Publications](https://mfem.org/publications/), and
-- [Finite Elements](https://mfem.org/fem/), pages.
+- [Miniapps](../miniapps.md),
 
 Review the [Videos](https://mfem.org/videos) for recordings from MFEM [seminars](https://mfem.org/seminar/), [workshops](https://mfem.org/workshop/), and conference presentations:
 

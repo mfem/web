@@ -275,7 +275,7 @@ function update()
       link = '<a href="../' + OTHER.page + '/?' + query + '">' +
              '<strong>' + numOther + ' matching ' +
              (numOther == 1 ? OTHER.one : OTHER.many) + '</strong>' +
-             ' on the ' + OTHER.title + ' page &rarr;</a>';
+             ' on the ' + OTHER.title + ' page&nbsp;&rarr;</a>';
    }
    var other = document.getElementById("otherpage");
    other.innerHTML = link;

@@ -29,6 +29,7 @@ We recommend that new users start with these articles:
 - [Example 3 / Definite Maxwell Problem](annotated/ex3.md)
 - [Example 6 / Poisson Problem with AMR](annotated/ex6.md)
 - [Example 36 / The Obstacle Problem](annotated/ex36.md)
+- [(All examples)](examples.md)
 
 ### Example Mini Applications
 
@@ -36,6 +37,7 @@ We recommend that new users start with these articles:
 - [Fluid Dynamics Miniapp](fluids.md)
 - [Meshing Miniapps](meshing-miniapps.md)
 - [AD Miniapps](autodiff.md)
+- [(All Miniapps)](miniapps.md)
 
 ### Mini Application Theory Notes
 
