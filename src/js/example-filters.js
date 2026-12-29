@@ -90,9 +90,9 @@ var OTHER = (PAGE === "examples") ?
    { page: "miniapps", one: "miniapp", many: "miniapps", title: "Miniapps" } :
    { page: "examples", one: "example", many: "examples", title: "Examples" };
 
-var numShown = 0;      // matching items on this page
-var numOther = 0;      // matching items on the other page
-var otherIds = {};     // ids of the items on the other page
+var numShown = 0;                   // matching items on this page
+var numOther = 0;                   // matching items on the other page
+var otherIds = Object.create(null); // ids of the items on the other page
 
 function showElement(id, show)
 {
