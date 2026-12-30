@@ -15,6 +15,7 @@ nav:
 - Features: features.md
 - Examples:
   - 'Example Codes': examples.md
+  - 'Miniapps': miniapps.md
   - 'Electromagnetics': electromagnetics.md
   - 'Fluid Dynamics': fluids.md
   - 'Meshing': meshing-miniapps.md

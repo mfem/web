@@ -40,7 +40,7 @@ Depending on the interest and user feedback, the meeting will include the follow
 - Contributed talks from application developers utilizing MFEM
 - Roadmap discussion for future development
 
-See also the agenda for the previous [2022](../workshop22) and [2021](../workshop21) MFEM workshops.
+See also the agenda for the previous [2022](workshop22.md) and [2021](workshop21.md) MFEM workshops.
 
 Workshop participants are encouraged to join the
 [MFEM Community Slack workspace](https://join.slack.com/t/mfemworkshop/shared_invite/zt-1hxasxnlt-erkRWQTMLmBoHUdXlB0Wfg)

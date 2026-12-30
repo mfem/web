@@ -4,10 +4,10 @@ tag-gettingstarted:
 
 The `miniapps/meshing` directory contains a collection of meshing-related miniapps based on MFEM.
 
-Compared to the [example codes](examples.md), the miniapps are more complex,
-demonstrating more advanced usage of the library. They are intended to be more
-representative of MFEM-based application codes. We recommend that new users
-start with the example codes before moving to the miniapps.
+Compared to the [example codes](examples.md), the [miniapps](miniapps.md) are
+more complex, demonstrating more advanced usage of the library. They are
+intended to be more representative of MFEM-based application codes. We recommend
+that new users start with the example codes before moving to the miniapps.
 
 The current meshing miniapps are described below.
 

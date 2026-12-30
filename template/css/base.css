@@ -367,6 +367,11 @@ input {
 /* Some Markdown versions insert empty paragraphs between the example cards. */
 #ex0 ~ p:empty { display: none; }
 
+#filter-summary:not(:empty) {
+    margin-top: 1em;
+    text-wrap: balance;
+}
+
 /* Leave room for the fixed navbar when linking to an example or miniapp. */
 .col-md-12[role="main"] :target {
     scroll-margin-top: 75px;
