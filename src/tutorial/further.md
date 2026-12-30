@@ -147,7 +147,7 @@ using the `shaper` miniapp (modified for the cable shape) to define the mesh and
 `ex1` or `ex1p` to solve it (modified to include separate coefficients for air
 and cable).
 
-Please consult the MFEM [code documentation](https://mfem.org/dox/) and
+Please consult the MFEM [code documentation](../dox.md) and
 don't hesitate to ask if you have any implementation questions.
 
 <div class="panel panel-success">
@@ -163,21 +163,21 @@ Post your visualization images in the <a href="https://radiuss-llnl.slack.com/ar
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Install MFEM + GLVis on your own machine
 
-Download MFEM from [mfem.org/download](https://mfem.org/download) or clone it
+Download MFEM from [mfem.org/download](../download.md) or clone it
 from [GitHub](https://github.com/mfem/mfem/) and follow the building
-instructions here: [mfem.org/building](https://mfem.org/building).
+instructions here: [mfem.org/building](../building.md).
 
 You should be able to download and install the serial version in 10 minutes.
-The parallel version of MFEM requires installing _hypre_ and METIS (see the [building instructions](https://mfem.org/building/#parallel-mpi-version-of-mfem)).
+The parallel version of MFEM requires installing _hypre_ and METIS (see the [building instructions](../building.md#parallel-mpi-version-of-mfem)).
 
 Alternatively, if you already have Spack, you can build with `spack install mfem glvis`.
 
 With your own installation, you can explore additional topics not covered in this
 tutorial such as:
 
-- [Partial Assembly](../../howto/assembly_levels/) and the [Finite Element Operator Decomposition](../../performance#finite-element-operator-decomposition).
+- [Partial Assembly](../howto/assembly_levels.md) and the [Finite Element Operator Decomposition](../performance.md#finite-element-operator-decomposition).
 
-- [GPU Support](../../gpu-support/) on NVIDIA and AMD hardware.
+- [GPU Support](../gpu-support.md) on NVIDIA and AMD hardware.
 
 - Integrations with [PETSc](https://docs.mfem.org/html/petsc_8hpp.html), [SUNDIALS](https://docs.mfem.org/html/sundials_8hpp.html), [SuperLU](https://docs.mfem.org/html/superlu_8hpp.html), [libCEED](https://github.com/CEED/libCEED), [PUMI](https://docs.mfem.org/html/pumi_8hpp.html), [Ginkgo](https://docs.mfem.org/html/ginkgo_8hpp.html), [HiOp](https://docs.mfem.org/html/hiop_8hpp.html), and more.
 
@@ -189,9 +189,13 @@ tutorial such as:
 
 For more information about MFEM, visit the website, [mfem.org](https://mfem.org), including the
 
+- [Features](../features.md),
+- [Examples](../examples.md),
 - [Miniapps](../miniapps.md),
+- [Publications](../publications.md), and
+- [Finite Elements](../fem.md), pages.
 
-Review the [Videos](https://mfem.org/videos) for recordings from MFEM [seminars](https://mfem.org/seminar/), [workshops](https://mfem.org/workshop/), and conference presentations:
+Review the [Videos](../videos.md) for recordings from MFEM [seminars](../seminar.md), [workshops](../workshop.md), and conference presentations:
 
 <div class="col-md-6"  markdown="1">
 ![YouTube](Zh6pFjkmr0g)

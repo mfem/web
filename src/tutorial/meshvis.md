@@ -159,7 +159,7 @@ Once compiled, it can be executed in the same directory by typing in the termina
 ./mesh-explorer
 ```
 
-Before executing it, users should ensure that the GLVis window is [open](../start#set-up-glvis)  and connected to the AWS machine. Once started, many options will appear in the terminal window. An example screenshot of provided below
+Before executing it, users should ensure that the GLVis window is [open](start.md#set-up-glvis)  and connected to the AWS machine. Once started, many options will appear in the terminal window. An example screenshot of provided below
 
 <img src="../img/mesh2.png" width="600">
 
