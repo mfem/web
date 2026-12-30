@@ -269,14 +269,24 @@ function update()
                            (query ? "?" + query : "") + location.hash);
    }
 
-   // link to the matching items on the other page
+   // Show the counts below the filters and keep the link at the end of the list.
+   var summary = "";
    var link = "";
+   if (query) {
+      var item = PAGE === "examples" ? "example" : "miniapp";
+      summary = "<strong>" + numShown + " " + item +
+                (numShown === 1 ? " match" : " matches") + " below</strong>";
+   }
    if (query && numOther > 0) {
-      link = '<a href="../' + OTHER.page + '/?' + query + '">' +
-             '<strong>' + numOther + ' matching ' +
+      var start = '<a href="../' + OTHER.page + '/?' + query + '">';
+      summary += ' <span aria-hidden="true">&nbsp;&middot;&nbsp;</span> ' +
+                 start + '<strong>' + numOther + ' more ' + OTHER.one +
+                 (numOther === 1 ? ' match' : ' matches') + '&nbsp;&rarr;</strong></a>';
+      link = start + '<strong>' + numOther + ' matching ' +
              (numOther == 1 ? OTHER.one : OTHER.many) + '</strong>' +
              ' on the ' + OTHER.title + ' page&nbsp;&rarr;</a>';
    }
+   document.getElementById("filter-summary").innerHTML = summary;
    var other = document.getElementById("otherpage");
    other.innerHTML = link;
    other.style.display = link ? "block" : "none";
@@ -317,7 +327,8 @@ function redirectHash()
 }
 
 // insert the filter combo boxes
-document.getElementById("filters").innerHTML = FILTERS_HTML;
+document.getElementById("filters").innerHTML = FILTERS_HTML +
+   '<div id="filter-summary" role="status"></div>';
 GROUPS.forEach(function(g)
 {
    document.getElementById(g).onchange = update;

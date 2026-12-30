@@ -12,19 +12,20 @@ detailed documentation of the MFEM sources, including the miniapps, see the
 [online Doxygen documentation](https://docs.mfem.org),
 or the `doc` directory in the distribution.
 
-Compared to the [example codes](examples.md), the miniapps are more complex, and are intended to be
-more representative of the advanced usage of the library in physics/application
-codes. We recommend that new users start with the example codes before moving to
-the miniapps.
+Compared to the [example codes](examples.md), the miniapps are more complex, and
+are intended to be more representative of the advanced usage of the library in
+physics/application codes. We recommend that new users start with the example
+codes before moving to the miniapps.
 
 Select from the categories below to display miniapps that contain the
-respective feature. Matching example codes are linked at the end of the page.
+respective feature. Matching example codes are linked below the filters and at
+the end of the page.
 The numerical results can be visualized using the
 GLVis visualization tool (based on MFEM). See the
 [GLVis website](https://glvis.org) for more details.
 
-Users are encouraged to submit any example codes and miniapps that they have created and
-would like to share. <br>
+Users are encouraged to submit any example codes and miniapps that they have
+created and would like to share. <br>
 _Contact a member of the MFEM team to report
 [bugs](https://github.com/mfem/mfem/issues/new?labels=bug)
 or post [questions](https://github.com/mfem/mfem/issues/new?labels=question) or [comments](https://github.com/mfem/mfem/issues/new?labels=comment)_.

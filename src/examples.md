@@ -13,21 +13,22 @@ detailed documentation of the MFEM sources, including the examples, see the
 or the `doc` directory in the distribution.
 
 The goal of the example codes is to provide a step-by-step introduction to MFEM
-in simple model settings. The [miniapps](miniapps.md) are more complex, and are intended to be
-more representative of the advanced usage of the library in physics/application
-codes. We recommend that new users start with the example codes before moving to
-the miniapps.
+in simple model settings. The [miniapps](miniapps.md) are more complex, and are
+intended to be more representative of the advanced usage of the library in
+physics/application codes. We recommend that new users start with the example
+codes before moving to the miniapps.
 
 Select from the categories below to display examples that contain the
-respective feature. Matching miniapps are linked at the end of the page.
+respective feature. Matching example codes are linked below the filters and at
+the end of the page.
 _All examples support (arbitrarily) high-order meshes and
 finite element spaces_.
 The numerical results from the example codes can be visualized using the
 GLVis visualization tool (based on MFEM). See the
 [GLVis website](https://glvis.org) for more details.
 
-Users are encouraged to submit any example codes and miniapps that they have created and
-would like to share. <br>
+Users are encouraged to submit any example codes and miniapps that they have
+created and would like to share. <br>
 _Contact a member of the MFEM team to report
 [bugs](https://github.com/mfem/mfem/issues/new?labels=bug)
 or post [questions](https://github.com/mfem/mfem/issues/new?labels=question) or [comments](https://github.com/mfem/mfem/issues/new?labels=comment)_.
