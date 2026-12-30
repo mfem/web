@@ -48,6 +48,8 @@ var FILTERS_HTML = '\
       <option value="mixed">Mixed FEM</option>\
       <option value="dg">Discontinuous Galerkin (DG)</option>\
       <option value="dpg">Discont. Petrov-Galerkin (DPG)</option>\
+      <option value="ldg">Local Discont. Galerkin (LDG)</option>\
+      <option value="hdg">Hybridizable Discont. Galerkin (HDG)</option>\
       <option value="hybr">Hybridization</option>\
       <option value="staticcond">Static condensation</option>\
       <option value="nurbs">Isogeometric analysis (NURBS)</option>\
@@ -72,6 +74,7 @@ var FILTERS_HTML = '\
       <option value="newton">Newton method (nonlinear solver)</option>\
       <option value="rk">Explicit Runge-Kutta (ODE integration)</option>\
       <option value="sdirk">Implicit Runge-Kutta (ODE integration)</option>\
+      <option value="imexrk">Implicit-explicit Runge-Kutta (ODE integration)</option>\
       <option value="newmark">Newmark (ODE Integration)</option>\
       <option value="symplectic">Symplectic Algorithm (ODE Integration)</option>\
       <option value="lobpcg">LOBPCG, AME (eigensolvers)</option>\
@@ -167,7 +170,7 @@ function evaluate()
    showExample("ex2",  elasticity && h1 && (galerkin || nurbs || staticcond) && (gs || pcg || umfpack || amg || petsc));
    showExample("ex3",  (maxwell) && hcurl && (galerkin || staticcond || pa) && (gs || pcg || umfpack || ams || petsc));
    showExample("ex4",  graddiv && (hdiv || hminus12) && (galerkin || hybr || staticcond || pa) && (gs || pcg || umfpack || amg || ads || ams || petsc));
-   showExample("ex5",  darcy && (l2 || hdiv) && (mixed || pa) && (gs || jacobi || minres || umfpack || amg  || petsc));
+   showExample("ex5",  darcy && (l2 || hdiv) && (mixed || hybr || pa) && (gs || jacobi || minres || gmres || umfpack || amg  || petsc));
    showExample("ex6",  (diffusion) && h1 && (galerkin || nurbs || amr || pa) && (gs || pcg || umfpack || amg || petsc));
    showExample("ex7",  (diffusion || meshing) && h1 && (galerkin || amr) && (gs || pcg || umfpack || amg));
    showExample("ex8",  diffusion && (l2 || h1 || hminus12) && dpg && (gs || pcg || umfpack || amg || ads || ams));
@@ -176,7 +179,7 @@ function evaluate()
    showExample("ex11", diffusion && h1 && (galerkin || nurbs) && (lobpcg || amg || superlu || slepc));
    showExample("ex12", elasticity && h1 && (galerkin || nurbs) && (lobpcg || amg));
    showExample("ex13", maxwell && hcurl && galerkin && (lobpcg || ams));
-   showExample("ex14", diffusion && l2 && dg && (gs || pcg || gmres || umfpack || amg));
+   showExample("ex14", diffusion && l2 && (dg || pa) && (gs || pcg || gmres || umfpack || amg));
    showExample("ex15", diffusion && h1 && (galerkin || nurbs || amr) && (gs || pcg || umfpack || amg));
    showExample("ex16", conduction && h1 && galerkin && (pcg || jacobi || rk || sdirk || sundials));
    showExample("ex17", elasticity && l2 && dg && (gs || pcg || gmres || umfpack || amg));
@@ -203,7 +206,7 @@ function evaluate()
    showExample("ex38", all1 && all2 && all3 && none);
    showExample("ex39", diffusion && h1 && galerkin && all4);
    showExample("ex40", darcy && (l2 || hdiv) && (galerkin || mixed) && (gmres || newton));
-   showExample("ex41", (advection || diffusion) && (l2 || h1) && (galerkin || dg) && (pcg || rk));
+   showExample("ex41", (advection || diffusion || convectiondiffusion) && (l2 || h1) && (galerkin || dg) && (pcg || imexrk));
 
    // nurbs examples
    showExample("nurbs_ex1", diffusion && h1 && nurbs && all4);
@@ -211,6 +214,14 @@ function evaluate()
    showExample("nurbs_ex5", darcy && hdiv && nurbs && all4);
    showExample("nurbs_ex11", diffusion && all2 && nurbs && all4);
    showExample("nurbs_ex24", all1 && (hcurl || hdiv) && nurbs && all4);
+
+   // hdg examples
+   showExample("hdg_ex5",  darcy && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg || pa) && (gs || jacobi || minres || gmres || umfpack || amg));
+   showExample("hdg_ex6",  diffusion && (l2 || hdiv || h12) && (nurbs || hybr || amr || hdg) && (gs || gmres || umfpack || amg));
+   showExample("hdg_ex14", diffusion && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg || pa) && (gs || jacobi || minres || gmres || umfpack || amg));
+   showExample("hdg_ex17", elasticity && (l2 || h12) && (dg || hybr || ldg || hdg) && (gs || minres || gmres || umfpack || amg));
+   showExample("hdg_ex21", elasticity && (l2 || h12) && (hybr || amr || hdg) && (gs || gmres || umfpack || amg));
+   showExample("hdg_ex41", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (hybr || ldg || hdg) && (gmres || imexrk || amg));
 
    // electromagnetic miniapps
    showMiniapp("volta", maxwell && (l2 || hdiv) && (galerkin || amr) && (pcg || amg));
@@ -255,6 +266,11 @@ function evaluate()
    showMiniapp("dpgminiapp", (diffusion || convectiondiffusion || maxwell || acoustics || wave) && (l2 || h1 || hdiv || hcurl || h12 || hminus12) && (dpg || amr) && (amg || ams || ads || pcg));
    showMiniapp("tribol", elasticity && h1 && galerkin && (superlu || minres || jacobi));
    showMiniapp("contact", elasticity && h1 && galerkin && (pcg || amg));
+
+   // hdg miniapps
+   showMiniapp("hdg_anisodiff", diffusion && (l2 || hdiv || h12) && (amr || mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || amg));
+   showMiniapp("hdg_convdiff", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || sdirk || amg));
+   showMiniapp("hdg_mfem-logo", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack));
 }
 
 function update()
@@ -295,12 +311,19 @@ function update()
    showElement("nomatch", numShown === 0);
 }
 
-function initCombos()
+// reset all combos to their first option ("All") and refresh the list
+function resetFilters(refresh = true)
 {
    GROUPS.forEach(function(g)
    {
       document.getElementById(g).selectedIndex = 0;
    });
+   if (refresh) { update(); }
+}
+
+function initCombos()
+{
+   resetFilters(false);
    var query = location.search.substr(1);
    query.split("&").forEach(function(id)
    {
@@ -314,6 +337,23 @@ function initCombos()
       });
    });
 }
+
+// true if the element of the given id exists but is hidden by the filters
+function isFilteredOut(id)
+{
+   var el = document.getElementById(id);
+   return el !== null && el.offsetParent === null;
+}
+
+// in-page links (e.g., to modified versions of examples) reset the filters
+// when their target is hidden, so the browser can scroll to it
+document.addEventListener("click", function(e)
+{
+   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+   if (!a) { return; }
+   var id = decodeURIComponent(a.getAttribute("href").substr(1));
+   if (isFilteredOut(id)) { resetFilters(); }
+});
 
 // redirect links to items described on the other page, e.g. old links
 // examples/#volta now go to miniapps/#volta. Anchors of the headings are
@@ -357,6 +397,16 @@ window.addEventListener("popstate", function()
    update();
 });
 
-// make sure "no match" div is not visible after page is loaded
-window.onload = update;
+// make sure "no match" div is not visible after page is loaded; also reset
+// the filters if the URL points (via #) to a filtered-out example
+window.onload = function()
+{
+   update();
+   var id = decodeURIComponent(location.hash.substr(1));
+   if (id && isFilteredOut(id))
+   {
+      resetFilters();
+      document.getElementById(id).scrollIntoView();
+   }
+};
 update();

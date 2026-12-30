@@ -113,7 +113,8 @@ Beyond the examples, a number of [miniapps](../miniapps.md) are available that a
 - [SPDE](https://github.com/mfem/mfem/blob/master/miniapps/spde/generate_random_field.cpp) &mdash; Generate a Gaussian random field via the SPDE method; i.e., by solving a fractional PDE with random load.
 - [Contact](https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp) &mdash; Mortar contact patch test for elasticity using the [Tribol](https://github.com/LLNL/Tribol) library.
 - [Multidomain](https://github.com/mfem/mfem/blob/master/miniapps/multidomain/multidomain.cpp) &mdash; Multidomain and SubMesh demonstration Miniapp.
-- [DPG](https://github.com/mfem/mfem/blob/master/miniapps/dpg) &mdash; Discontinuous Petrov-Galerkin (DPG) for various examples.
+- [DPG](https://github.com/mfem/mfem/tree/master/miniapps/dpg) &mdash; Discontinuous Petrov-Galerkin (DPG) for various examples.
+- [L/HDG](https://github.com/mfem/mfem/tree/master/miniapps/hdg) &mdash; Local and Hybridizable Discontinuous Galerkin (L/HDG) for various examples.
 
 <img class="floatright" src="../../img/examples/laghos.png" width="150"/>
 
