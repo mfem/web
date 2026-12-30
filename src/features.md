@@ -12,7 +12,7 @@ MFEM supports a wide variety of [finite element][FiniteElement] [spaces][FiniteE
 
  - [H<sup>1</sup>](examples.md?h1)-conforming, [H(div)](examples.md?hdiv)-conforming, [H(curl)](examples.md?hcurl)-conforming spaces,
  - discontinuous [L<sub>2</sub>](examples.md?l2) spaces,
- - numerical trace ([interfacial](miniapps.md?h12)) spaces,
+ - numerical trace ([interfacial](examples.md?h12)) spaces,
  - [NURBS](examples.md?nurbs) spaces for isogeometric analysis.
 
 Many [bilinear][NonlinearFormIntegrator] and [linear][LinearFormIntegrator] forms defined on these spaces, as well as linear operators such as gradient, curl and embedding between these spaces, are available in the code.
