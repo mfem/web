@@ -3,7 +3,7 @@
 <h4>September 22–25, 2026</h4>
 <h4>Georgia Tech + Virtual</h4>
 
-![MFEM-GT-banner](/img/mfem-gt-workshop-banner-small.jpg){: loading="eager" width="1600" height="901"}
+![MFEM-GT-banner](img/mfem-gt-workshop-banner-small.jpg){: loading="eager" width="1600" height="901"}
 
 **Speakers' slides** and **posters** are linked in the agenda below. Watch the
 [**video playlist**](https://www.youtube.com/playlist?list=PLU5kMEXndglQ) of
@@ -81,7 +81,7 @@ Highlights of the program include:
 * Visualization contest
 * Office hours
 
-See also the agendas for the previous [2025](../workshop25), [2024](../workshop24), [2023](../workshop23), [2022](../workshop22), and [2021](../workshop21) MFEM workshops.
+See also the agendas for the previous [2025](workshop25.md), [2024](workshop24.md), [2023](workshop23.md), [2022](workshop22.md), and [2021](workshop21.md) MFEM workshops.
 
 Workshop participants are encouraged to join the
 [MFEM Community Slack workspace](https://join.slack.com/t/mfemworkshop/shared_invite/zt-1hxasxnlt-erkRWQTMLmBoHUdXlB0Wfg)
@@ -331,10 +331,10 @@ engineering practice. GT's [Open Source Program Office (OSPO)](https://ospo.cc.g
 
 ## Previous Workshops
 
-* [MFEM Community Workshop 2025](../workshop25)
-* [MFEM Community Workshop 2024](../workshop24)
-* [MFEM Community Workshop 2023](../workshop23)
-* [MFEM Community Workshop 2022](../workshop22)
-* [MFEM Community Workshop 2021](../workshop21)
+* [MFEM Community Workshop 2025](workshop25.md)
+* [MFEM Community Workshop 2024](workshop24.md)
+* [MFEM Community Workshop 2023](workshop23.md)
+* [MFEM Community Workshop 2022](workshop22.md)
+* [MFEM Community Workshop 2021](workshop21.md)
 
 </div>

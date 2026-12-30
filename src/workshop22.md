@@ -38,7 +38,7 @@ Depending on the interest and user feedback, the meeting will include the follow
 - Technical discussions in breakout rooms for Electromagnetics, Fluids, and
   Structural Mechanics applications
 
-See also the agenda for the previous [2021](../workshop21) MFEM workshop.
+See also the agenda for the previous [2021](workshop21.md) MFEM workshop.
 
 ### Meeting format
 
@@ -65,7 +65,7 @@ The meeting activities will take place 7:40am-4:00pm Pacific Daylight Time (GMT-
 | 12:40-1:00 | **Break** | All |
 | 1:00-2:00 | **Talks, Session IV**<br>(20 mins each)<br><br>Chair: Tzanio Kolev | **Devlin Hayduke** (ReLogic)<br> *Project Minerva: Accelerated Deployment of MFEM Based Solvers in Large Scale Industrial Problems* ([PDF](pdf/workshop22/13_Hayduke_ReLogic.pdf), [video](https://youtu.be/JT3RwzEeq8k))<br> **Tim Brewer** (Synthetik)<br> *blastFEM: A GPU-accelerated, Very High-performance and Energy-efficient Solver for Highly Compressible Flows* ([PDF](pdf/workshop22/14_Brewer_blastFEM.pdf), [video](https://youtu.be/tzQUlm0hlvE))<br> **Adolfo Rodriguez** (OpenSim)<br> *Using MFEM for Wellbore Stability Analysis* ([PDF](pdf/workshop22/15_Rodriguez_Wellbore.pdf), [video](https://youtu.be/gBEApU1V_80)) |
 | 2:00-2:20 | **Break** | All |
-| 2:20-2:40 | **MFEM AWS tutorial** ([Instructions](../tutorial/), [video](https://youtu.be/tsr6vza_7DM)) | **Julian Andrej** (LLNL) |
+| 2:20-2:40 | **MFEM AWS tutorial** ([Instructions](tutorial/index.md), [video](https://youtu.be/tsr6vza_7DM)) | **Julian Andrej** (LLNL) |
 | 2:40-3:00 | **Wrap-up & Contest Winners** ([PDF](pdf/workshop22/16_Fisher_MFEM_Workshop_Wrap.pdf), [video](https://youtu.be/7uExaQm8Dmk)) | **Aaron Fisher** (LLNL) |
 | 3:00-4:00 | **Q&A Session** | **MFEM team** available on Zoom + Slack |
 

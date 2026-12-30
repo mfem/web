@@ -68,7 +68,7 @@ The meeting will include the following elements:
 - Student lightning talks and visualization contest
 - Office hours and discussions with the MFEM team
 
-See also the agenda for the previous [2024](../workshop24), [2023](../workshop23), [2022](../workshop22), and [2021](../workshop21) MFEM workshops.
+See also the agenda for the previous [2024](workshop24.md), [2023](workshop23.md), [2022](workshop22.md), and [2021](workshop21.md) MFEM workshops.
 
 Workshop participants are encouraged to join the
 [MFEM Community Slack workspace](https://join.slack.com/t/mfemworkshop/shared_invite/zt-1hxasxnlt-erkRWQTMLmBoHUdXlB0Wfg)
@@ -251,9 +251,9 @@ We gratefully acknowledge the contributions of our **gold tier** workshop sponso
 
 ### Previous Workshops
 
-- [MFEM Community Workshop 2024](../workshop24)
-- [MFEM Community Workshop 2023](../workshop23)
-- [MFEM Community Workshop 2022](../workshop22)
-- [MFEM Community Workshop 2021](../workshop21)
+- [MFEM Community Workshop 2024](workshop24.md)
+- [MFEM Community Workshop 2023](workshop23.md)
+- [MFEM Community Workshop 2022](workshop22.md)
+- [MFEM Community Workshop 2021](workshop21.md)
 
 </div>

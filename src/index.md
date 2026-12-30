@@ -102,6 +102,7 @@ Nov 22, 2025 | [2025 ACM Gordon Bell Prize](https://www.llnl.gov/article/53636/l
 
 [New features](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG)
 ┊ [Examples](examples.md)
+┊ [Miniapps](miniapps.md)
 ┊ [Code documentation](dox.md)
 ┊ [Sources](https://github.com/mfem/mfem)
 
