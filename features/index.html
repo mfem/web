@@ -407,7 +407,7 @@
 <ul>
 <li><a href="../examples/?h1">H<sup>1</sup></a>-conforming, <a href="../examples/?hdiv">H(div)</a>-conforming, <a href="../examples/?hcurl">H(curl)</a>-conforming spaces,</li>
 <li>discontinuous <a href="../examples/?l2">L<sub>2</sub></a> spaces,</li>
-<li>numerical trace (<a href="../miniapps/?h12">interfacial</a>) spaces,</li>
+<li>numerical trace (<a href="../examples/?h12">interfacial</a>) spaces,</li>
 <li><a href="../examples/?nurbs">NURBS</a> spaces for isogeometric analysis.</li>
 </ul>
 <p>Many <a href="https://docs.mfem.org/html/classmfem_1_1NonlinearFormIntegrator.html">bilinear</a> and <a href="https://docs.mfem.org/html/classmfem_1_1LinearFormIntegrator.html">linear</a> forms defined on these spaces, as well as linear operators such as gradient, curl and embedding between these spaces, are available in the code.</p>
@@ -418,6 +418,7 @@
 <li>Discontinuous Galerkin (<a href="../examples/?dg">DG</a>) methods,</li>
 <li><a href="../examples/?nurbs">isogeometric</a> analysis methods,</li>
 <li>Discontinuous Petrov-Galerkin (<a href="../examples/?dpg">DPG</a>) approaches,</li>
+<li>Local and Hybridizable Discontinuous Galerkin (<a href="../examples/?ldg">LDG</a> and <a href="../examples/?hdg">HDG</a>) approaches, </li>
 <li><a href="../examples/?hybr">Hybridization</a> and <a href="../examples/?staticcond">static condensation</a> for high-order problems.</li>
 </ul>
 <h2 id="differentiable-operators">Differentiable Operators</h2>
@@ -548,7 +549,8 @@ It supports</p>
 <li><a href="https://docs.mfem.org/html/contact-patch-test_8cpp_source.html">Tribol</a>: mortar contact patch test for elasticity using the <a href="https://github.com/LLNL/Tribol">Tribol</a> library,</li>
 <li><a href="https://docs.mfem.org/html/contact_8cpp_source.html">Contact</a>: Frictionless contact examples using <a href="https://docs.mfem.org/html/ip_8hpp_source.html">IP optimization</a> and the <a href="https://docs.mfem.org/html/filteredsolver_8hpp_source.html">AMGF solver</a>,</li>
 <li><a href="https://docs.mfem.org/html/multidomain_8cpp_source.html">Multidomain</a>: Multidomain and SubMesh demonstration Miniapp,</li>
-<li><a href="https://github.com/mfem/mfem/tree/master/miniapps/dpg">DPG</a>:  Discontinuous Petrov-Galerkin (DPG) for various examples.</li>
+<li><a href="https://github.com/mfem/mfem/tree/master/miniapps/dpg">DPG</a>: Discontinuous Petrov-Galerkin (DPG) for various examples,</li>
+<li><a href="https://github.com/mfem/mfem/tree/master/miniapps/hdg">L/HDG</a>: Local and Hybridizable Discontinuous Galerkin (L/HDG) for various examples.</li>
 </ul>
 <p>In addition, the sources for several external benchmark/proxy-apps build on top of MFEM are available:</p>
 <ul>

@@ -540,13 +540,14 @@ Here we use a given exact solution $({\bf u},p)$ and compute the
 corresponding right hand side $(f, g)$. We discretize with Raviart-Thomas
 finite elements (velocity $\bf u$) and piecewise discontinuous
 polynomials (pressure $p$).</p>
-<p>The example demonstrates the use of the BlockMatrix and BlockOperator
-classes, as well as the collective saving of several grid functions in
-<a href="https://visit.llnl.gov">VisIt</a> and <a href="https://www.paraview.org">ParaView</a>
+<p>The example demonstrates the use of the MixedSystemForm class, as well as
+hybridization of mixed systems and the collective saving of several grid
+functions in <a href="https://visit.llnl.gov">VisIt</a> and <a href="https://www.paraview.org">ParaView</a>
 formats.</p>
 <p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/ex5.cpp">ex5.cpp</a>)
 and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/ex5p.cpp">ex5p.cpp</a>) version.
-It also has a PETSc modification in <a href="https://github.com/mfem/mfem/blob/master/examples/petsc">examples/petsc</a>.
+It also has a PETSc modification in <a href="https://github.com/mfem/mfem/blob/master/examples/petsc">examples/petsc</a>
+and an <a href="#hdg_ex5">L/HDG modification</a>.
 Partial assembly is supported.
 We recommend viewing examples 1-4 before viewing this example.</em>
 <div style="clear:both;"/></div>
@@ -569,8 +570,9 @@ from coarse to fine meshes, as well as persistent <a href="https://glvis.org">GL
 visualization are also illustrated.</p>
 <p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/ex6.cpp">ex6.cpp</a>)
 and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/ex6p.cpp">ex6p.cpp</a>) version.
-It also has a PETSc modification in <a href="https://github.com/mfem/mfem/blob/master/examples/petsc">examples/petsc</a>
-and a PUMI modification in <a href="https://github.com/mfem/mfem/blob/master/examples/pumi">examples/pumi</a>.
+It also has a PETSc modification in <a href="https://github.com/mfem/mfem/blob/master/examples/petsc">examples/petsc</a>,
+a PUMI modification in <a href="https://github.com/mfem/mfem/blob/master/examples/pumi">examples/pumi</a>
+and an <a href="#hdg_ex6">HDG version</a>.
 Partial assembly and <a href="../gpu-support/">GPU devices</a> are supported.
 We recommend viewing Example 1 before viewing this example.</em>
 <div style="clear:both;"/></div>
@@ -736,6 +738,7 @@ including zero on regular grids, are supported. The example highlights the use
 of discontinuous spaces and DG-specific face integrators.</p>
 <p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/ex14.cpp">ex14.cpp</a>)
 and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/ex14p.cpp">ex14p.cpp</a>) version.
+It also has an <a href="#hdg_ex14">L/HDG modification</a>.
 We recommend viewing examples 1 and 9 before viewing this example.</em>
 <div style="clear:both;"/></div>
 <br></p>
@@ -811,6 +814,7 @@ non-homogeneous Dirichlet b.c. imposed weakly, is also
 illustrated.</p>
 <p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/ex17.cpp">ex17.cpp</a>)
 and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/ex17p.cpp">ex17p.cpp</a>) version.
+It also has an <a href="#hdg_ex17">L/HDG modification</a>.
 We recommend viewing examples 2 and 14 before viewing this example.</em>
 <div style="clear:both;"/></div>
 <br></p>
@@ -964,6 +968,7 @@ coarse to fine meshes, as well as persistent GLVis
 visualization are also illustrated.</p>
 <p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/ex21.cpp">ex21.cpp</a>)
 and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/ex21p.cpp">ex21p.cpp</a>) version.
+It also has an <a href="#hdg_ex21">HDG version</a>.
 We recommend viewing Examples 2 and 6 before viewing this example.</em>
 <div style="clear:both;"/></div>
 <br></p>
@@ -1445,6 +1450,7 @@ The example illustrates how to combine operator splitting, DG/CG spatial discret
 integrators within MFEM.</p>
 <p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/ex41.cpp">ex41.cpp</a>)
 and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/ex41p.cpp">ex41p.cpp</a>) version.
+It also has a <a href="#hdg_ex41">L/HDG modification</a>.
 We recommend reviewing examples 9, 14, 16, and 18 before this example.</em>
 <div style="clear:both;"/></div>
 <br></p>
@@ -1497,7 +1503,7 @@ Here we use a given exact solution $({\bf u},p)$ and compute the
 corresponding right hand side $(f, g)$. We discretize  the velocity ($\bf u$) with NURBS-based $H(div)$ elements and
  the pressure ($p$) with a compatible NURBS-based $H_1$ elements.
 The problem solved in this example is the same as <a href="#ex5">Example 5</a>.</p>
-<p><em>The example only has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex5.cpp">nurbs_ex5.cpp</a>).</em>
+<p><em>The example only has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex5.cpp">nurbs_ex5.cpp</a>) version.</em>
 <div style="clear:both;"/></div>
 <br></p>
 </div>
@@ -1533,7 +1539,162 @@ spaces, with three variants:</p>
 </ul>
 <p>Using different approaches for demonstration purposes, we project or interpolate a gradient, curl, or
 divergence in the appropriate spaces, comparing the errors in each case.</p>
-<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex24.cpp">nurbs_ex24.cpp</a>).</em>
+<p><em>The example only has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex24.cpp">nurbs_ex24.cpp</a>) version.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_ex5">
+<h2 id="hdg-example-5-darcy-problem">HDG Example 5: Darcy Problem</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/ex5.saved" target="_blank">
+<img class="floatright" src="../img/examples/ex5.png">
+</a></p>
+<p>This example code solves a simple 2D/3D mixed Darcy problem
+corresponding to the saddle point system
+$$ \begin{array}{rcl}
+   k\,{\bf u} + {\rm grad}\,p &amp;=&amp; f \\
+   -{\rm div}\,{\bf u} &amp;=&amp; g
+\end{array} $$
+with natural boundary condition $-p = $ "given pressure".
+Here we use a given exact solution $({\bf u},p)$ and compute the
+corresponding right hand side $(f, g)$. We discretize with Raviart-Thomas
+finite elements (velocity $\bf u$) and piecewise discontinuous
+polynomials (pressure $p$). Alternatively, the piecewise discontinuous
+polynomials are used for both quantities.</p>
+<p>The example demonstrates the use of the MixedSystemForm class, as well as
+algebraic reduction and hybridization of mixed systems and the collective saving
+of several grid functions in <a href="https://visit.llnl.gov">VisIt</a> and
+<a href="https://www.paraview.org">ParaView</a> formats.</p>
+<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex5.cpp">ex5.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex5p.cpp">ex5p.cpp</a>) version.
+Partial assembly is supported in mixed formulation.
+We recommend viewing the <a href="#ex5">standard version</a> of this example to understand
+the extension for the Local / Hybridizable Discontinuous Galerkin methods. The
+benefits of lower iterations count, number of DOFs, and essential pressure trace
+boundary condition can be assessed.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_ex6">
+<h2 id="hdg-example-6-poisson-problem-with-amr">HDG Example 6: Poisson Problem with AMR</h2>
+<p><img class="floatright" src="../img/examples/ex6.png"></p>
+<p>This is a version of Example 1 with a simple adaptive mesh
+refinement loop. The problem being solved is again the Poisson
+equation $$-\Delta u = 1$$ with homogeneous Dirichlet boundary
+conditions. The problem is solved on a sequence of meshes which
+are locally refined in a conforming (triangles, tetrahedrons)
+or non-conforming (quadrilaterals, hexahedra) manner according
+to HDG error estimator.</p>
+<p>The example demonstrates MFEM's capability to work with both
+conforming and nonconforming refinements, in 2D and 3D, on
+linear and curved meshes. Interpolation of functions
+from coarse to fine meshes, as well as persistent <a href="https://glvis.org">GLVis</a>
+visualization are also illustrated.</p>
+<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex6.cpp">ex6.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex6p.cpp">ex6p.cpp</a>) version.
+We recommend viewing the <a href="#ex6">standard version</a> of this example to understand
+the construction with the Hybridizable Discontinuous Galerkin method. The
+benefits of the native error estimate, lower number of DOFs, and faster
+execution can be assessed.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_ex14">
+<h2 id="hdg-example-14-lhdg-diffusion">HDG Example 14: L/HDG Diffusion</h2>
+<p><img class="floatright" src="../img/examples/ex14.png"></p>
+<p>This example code demonstrates the use of MFEM to define a
+mixed / local / hybridizable discontinuous Galerkin (DG) finite
+element discretization of the Poisson equation $$-\Delta u = 1$$ with
+homogeneous Dirichlet boundary conditions. Finite element
+spaces of any order, including zero on regular grids, are
+supported. The example highlights the use of discontinuous
+spaces and L/HDG-specific face integrators.</p>
+<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex14.cpp">ex14.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex14p.cpp">ex14p.cpp</a>) version.
+We recommend viewing the <a href="#ex14">standard version</a> of this example to understand
+the extension for the Local / Hybridizable Discontinuous Galerkin methods. The
+benefits of using a fully iterative solution with lower iterations count and
+number of DOFs can be assessed.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_ex17">
+<h2 id="hdg-example-17-lhdg-linear-elasticity">HDG Example 17: L/HDG Linear Elasticity</h2>
+<p><img class="floatright" src="../img/examples/ex17.png"></p>
+<p>This example code solves a simple linear elasticity problem
+describing a multi-material cantilever beam using mixed / local
+/ hybridizable discontinuous Galerkin (DG) formulation.</p>
+<p>Specifically, we approximate the weak form of
+$$-{\rm div}({\sigma}({\bf u})) = 0$$
+where
+$${\sigma}({\bf u}) = \lambda\, {\rm div}({\bf u})\,I + \mu\,(\nabla{\bf u} + \nabla{\bf u}^T)$$
+is the stress tensor corresponding to displacement field ${\bf u}$, and $\lambda$ and $\mu$
+are the material Lame constants. The boundary conditions are
+Dirichlet, $\bf{u}=\bf{u_D}$, on the fixed part of the boundary, namely
+boundary attributes 1 and 2; on the rest of the boundary we use
+${\sigma}({\bf u})\cdot n = {\bf 0}$. The geometry of the domain is assumed to be
+as follows:</p>
+<p><img alt="" src="../img/examples/ex17-domain.png" /></p>
+<p>The example demonstrates the use of high-order DG vector finite
+element spaces with the linear DG elasticity bilinear form,
+meshes with curved elements, and the definition of piece-wise
+constant and function vector-coefficient objects. The use of
+non-homogeneous Dirichlet b.c. imposed weakly or strongly on
+the trace variable, is also illustrated.</p>
+<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex17.cpp">ex17.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex17p.cpp">ex17p.cpp</a>) version.
+We recommend viewing the <a href="#ex17">standard version</a> of this example to understand
+the extension for the Local / Hybridizable Discontinuous Galerkin methods. The
+benefits of lower iterations count, number of DOFs, and essential displacement
+trace boundary condition can be assessed.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_ex21">
+<h2 id="hdg-example-21-adaptive-mesh-refinement-for-linear-elasticity">HDG Example 21: Adaptive mesh refinement for linear elasticity</h2>
+<p><img class="floatright" src="../img/examples/ex21.png"></p>
+<p>This is a version of Example 2 with a simple adaptive mesh
+refinement loop. The problem being solved is again linear
+elasticity describing a multi-material cantilever beam.
+The problem is solved on a sequence of meshes which
+are locally refined in a conforming (triangles, tetrahedrons)
+or non-conforming (quadrilaterals, hexahedra) manner according
+to HDG error estimator.</p>
+<p>The example demonstrates MFEM's capability to work with both
+conforming and nonconforming refinements, in 2D and 3D, on
+linear and curved meshes. Interpolation of functions from
+coarse to fine meshes, as well as persistent GLVis
+visualization are also illustrated.</p>
+<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex21.cpp">ex21.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex21p.cpp">ex21p.cpp</a>) version.
+We recommend viewing the <a href="#ex21">standard version</a> of this example to understand
+the construction with the Hybridizable Discontinuous Galerkin method. The
+benefits of the native error estimate, lower number of DOFs, and faster
+execution can be assessed.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_ex41">
+<h2 id="hdg-example-41-lhdg-advection-diffusion">HDG Example 41: L/HDG Advection-Diffusion</h2>
+<p><img class="floatright" width="240pt" src="../img/examples/ex41.png"></p>
+<p>This example solves a time-dependent advection–diffusion equation
+$$\frac{\partial u}{\partial t} + v \cdot \nabla u -\nabla\cdot\kappa\nabla u = 0,$$
+where $v$ is a given fluid velocity, and $u_0(x)=u(0,x)$ is a given initial
+condition, using high-order finite elements in space and implicit–explicit
+(IMEX) Runge–Kutta methods in time. The spatial discretization is based on local
+or hybridizable discontinuous Galerkin (DG) finite elements on periodic meshes
+in 2D or 3D, with several choices of velocity fields and initial data. The
+advective part of the operator is treated explicitly, while the diffusive part
+is handled implicitly using algebraic reduction or total flux hybridization. The
+IMEX splitting is realized through MFEM’s additive TimeDependentOperator
+interface, and the implicit solve is preconditioned using BlockILU or
+HypreBoomerAMG in parallel. The example illustrates Local / Hybridizable
+Discontinuous Galerkin (L/HDG) discretizations in MFEM, and the use of IMEX ODE
+time integrators.</p>
+<p><em>The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex41.cpp">ex41.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/examples/hdg/ex41p.cpp">ex41p.cpp</a>) version.
+We recommend viewing the <a href="#ex41">standard version</a> of this example to understand
+the construction with the Local / Hybridizable Discontinuous Galerkin methods.
+The benefits of lower iterations count and number of DOFs can be assessed.</em>
 <div style="clear:both;"/></div>
 <br></p>
 </div>

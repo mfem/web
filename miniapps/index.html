@@ -1328,6 +1328,101 @@ violation of the contact constraints.</p>
 
 
 </div>
+<div id="hdg_anisodiff">
+<h2 id="hdg-anisotropic-diffusion-miniapp">HDG Anisotropic Diffusion Miniapp</h2>
+<p><img class="floatright" width="240pt" src="../img/examples/hdg_anisodiff.png"></p>
+<p>This miniapp solves an asymptotic heat diffusion problem with anisotropic
+conductivity in the mixed formulation corresponding to the system
+$$\begin{array}{rcl}
+\kappa^{-1}\cdot {\bf q} + \nabla T &amp;=&amp; {\bf g} \\
+\nabla\cdot {\bf q} + a T &amp;=&amp; -f
+\end{array}$$
+with essential (RT) / natural (DG) Neumann boundary condition
+${\bf q}\cdot{\bf n} = 0$, where ${\bf n}$ is the outward pointing normal, or
+Dirichlet b.c. for $T$. The tensor $\kappa$ represents the heat conductivity,
+where its symmetric and antisymmetric parts can be adjusted. The scalar $a$ is
+the heat capacity, which can be zero, changing the problem to steady-state,
+indefinite, saddle-point. Multiple steady and asymptotic problems are offered.</p>
+<p>We discretize with (broken) Raviart-Thomas finite elements (heat flux ${\bf q}$)
+and piecewise discontinuous polynomials (temperature $T$). Alternatively, the
+piecewise discontinuous polynomials are used for both quantities with
+stabilization, yielding the Local Discontinuous Galerkin method. Optionally,
+the mixed system is algebraically reduced or hybridized with DG interface
+elements or H1 trace elements.</p>
+<p>The miniapp demonstrates the use of the MixedSystemForm class and the wrapping
+system operator MixedSystemOperator in an AMR loop with the HDG error estimator.</p>
+<p><em>The miniapp has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/hdg/anisodiff.cpp">anisodiff.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/hdg/panisodiff.cpp">panisodiff.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_convdiff">
+<h2 id="hdg-convection-diffusion-miniapp">HDG Convection-Diffusion Miniapp</h2>
+<p><img class="floatright" width="360pt" src="../img/examples/hdg_convdiff.png"></p>
+<p>This miniapp solves a convection-diffusion problem in the mixed formulation
+corresponding to the system
+$$\begin{array}{rcl}
+\kappa^{-1} {\bf q} + \nabla T &amp;=&amp; {\bf g} \\
+\nabla\cdot {\bf q} + \nabla\cdot(T {\bf c}) + \frac{dT}{dt} &amp;=&amp; -f
+\end{array}$$
+with natural Dirichlet boundary condition for $T$ and/or Neumann boundary
+condition for the total flux $({\bf q} + T{\bf c})\cdot {\bf n}$, where
+${\bf n}$ is the outward pointing normal. The scalar $\kappa$ is the heat
+conductivity and ${\bf c}$ the given velocity field. Multiple problems are
+offered based on the paper: <em>N.C. Nguyen et al., Journal of Computational
+Physics 228 (2009) 3232–3254</em>.</p>
+<p>We discretize with (broken) Raviart-Thomas finite elements (heat flux ${\bf q}$)
+and piecewise discontinuous polynomials (temperature $T$). Alternatively, the
+piecewise discontinuous polynomials are used for both quantities with
+stabilization, yielding the Local Discontinuous Galerkin method. Optionally,
+the mixed system is algebraically reduced or hybridized with DG interface
+elements or H1 trace elements. The schemes can be also upwinded along the
+velocity field in both, diffusion and convection parts, or centered (default).</p>
+<p>The miniapp demonstrates the use of the MixedSystemForm class and time evolution
+of the system operator provided by MixedSystemOperator with different boundary
+conditions and discretizations.</p>
+<p><em>The miniapp has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/hdg/convdiff.cpp">convdiff.cpp</a>)
+and a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/hdg/pconvdiff.cpp">pconvdiff.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="hdg_mfem-logo">
+<h2 id="hdg-mfem-logo-miniapp">HDG MFEM Logo Miniapp</h2>
+<p><img class="floatright" width="240pt" src="../img/examples/hdg_mfem-logo.png"></p>
+<p>This miniapp solves a convection-diffusion problem in the mixed
+formulation corresponding to the system
+$$\begin{array}{rcl}
+\kappa^{-1}\cdot {\bf q} + \nabla T &amp;=&amp; 0 \\
+\nabla\cdot {\bf q} + \nabla\cdot(T {\bf c}) + aT &amp;=&amp; -f
+\end{array}$$
+with natural Dirichlet boundary condition $T = 0$. The tensor $\kappa$
+represents the heat conductivity, where its symmetric and antisymmetric parts
+can be adjusted. The scalar $a$ is then the heat capacity, which can be zero,
+changing the problem to steady-state, indefinite, saddle-point. The initial
+condition is MFEM text forming a raster mask. The conductivity has profile of
+random Gaussian blobs while velocity has a similar profile of magnitude with
+circular orientation.</p>
+<p>We discretize with (broken) Raviart-Thomas finite elements (heat flux ${\bf q}$)
+and piecewise discontinuous polynomials (temperature $T$). Alternatively, the
+piecewise discontinuous polynomials are used for both quantities with
+stabilization, yielding the Local Discontinuous Galerkin method. Optionally,
+the mixed system is algebraically reduced or hybridized with DG interface
+elements or H1 trace elements. The schemes can be also upwinded along the
+velocity field in both, diffusion and convection parts, or centered (default).</p>
+<p>The miniapp demonstrates the use of the MixedSystemForm class and steady
+solution with system operator provided by MixedSystemOperator and different
+discretizations.</p>
+<p><em>The miniapp has only a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/hdg/mfem-logo.cpp">mfem-logo.cpp</a>)
+version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
 <!-- ------------------------------------------------------------------------- -->
 
 <div id="nomatch">
