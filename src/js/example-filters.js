@@ -223,11 +223,6 @@ function evaluate()
    showExample("hdg_ex21", elasticity && (l2 || h12) && (hybr || amr || hdg) && (gs || gmres || umfpack || amg));
    showExample("hdg_ex41", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (hybr || ldg || hdg) && (gmres || imexrk || amg));
 
-   // hdg miniapps
-   showMiniapp("hdg_anisodiff", diffusion && (l2 || hdiv || h12) && (amr || mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || amg));
-   showMiniapp("hdg_convdiff", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || sdirk || amg));
-   showMiniapp("hdg_mfem-logo", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack));
-
    // electromagnetic miniapps
    showMiniapp("volta", maxwell && (l2 || hdiv) && (galerkin || amr) && (pcg || amg));
    showMiniapp("tesla", maxwell && (hdiv || hcurl) && (galerkin || amr) && (pcg || amg || ams));
@@ -271,6 +266,11 @@ function evaluate()
    showMiniapp("dpgminiapp", (diffusion || convectiondiffusion || maxwell || acoustics || wave) && (l2 || h1 || hdiv || hcurl || h12 || hminus12) && (dpg || amr) && (amg || ams || ads || pcg));
    showMiniapp("tribol", elasticity && h1 && galerkin && (superlu || minres || jacobi));
    showMiniapp("contact", elasticity && h1 && galerkin && (pcg || amg));
+
+   // hdg miniapps
+   showMiniapp("hdg_anisodiff", diffusion && (l2 || hdiv || h12) && (amr || mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || amg));
+   showMiniapp("hdg_convdiff", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack || sdirk || amg));
+   showMiniapp("hdg_mfem-logo", (advection || diffusion || convectiondiffusion) && (l2 || hdiv || h12) && (mixed || hybr || ldg || hdg) && (gs || gmres || umfpack));
 }
 
 function update()
