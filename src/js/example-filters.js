@@ -5,8 +5,8 @@
 var FILTERS_HTML = '\
 <div class="row">\
 <div class="col-sm-6 col-md-2 small">\
-   <h5><strong>Application (PDE)</strong></h5>\
-   <select id="group1">\
+   <h5 id="group1-title"><strong>Application (PDE)</strong></h5>\
+   <select id="group1" aria-labelledby="group1-title">\
       <option value="all1">All</option>\
       <option value="diffusion">Diffusion</option>\
       <option value="convectiondiffusion">Convection-diffusion</option>\
@@ -28,8 +28,8 @@ var FILTERS_HTML = '\
    </select>\
 </div>\
 <div class="col-sm-6 col-md-3 small">\
-   <h5><strong>Finite Elements</strong></h5>\
-   <select id="group2">\
+   <h5 id="group2-title"><strong>Finite Elements</strong></h5>\
+   <select id="group2" aria-labelledby="group2-title">\
       <option value="all2">All</option>\
       <option value="h1">H1 nodal elements</option>\
       <option value="l2">L2 discontinuous elements</option>\
@@ -41,8 +41,8 @@ var FILTERS_HTML = '\
 </div>\
 <div class="clearfix hidden-md hidden-lg"></div>\
 <div class="col-sm-6 col-md-3 small">\
-   <h5><strong>Discretization</strong></h5>\
-   <select id="group3">\
+   <h5 id="group3-title"><strong>Discretization</strong></h5>\
+   <select id="group3" aria-labelledby="group3-title">\
       <option value="all3">All</option>\
       <option value="galerkin">Galerkin FEM</option>\
       <option value="mixed">Mixed FEM</option>\
@@ -56,8 +56,8 @@ var FILTERS_HTML = '\
    </select>\
 </div>\
 <div class="col-sm-6 col-md-4 small">\
-   <h5><strong>Solver</strong></h5>\
-   <select id="group4">\
+   <h5 id="group4-title"><strong>Solver</strong></h5>\
+   <select id="group4" aria-labelledby="group4-title">\
       <option value="all4">All</option>\
       <option value="jacobi">Jacobi</option>\
       <option value="gs">Gauss-Seidel</option>\
