@@ -297,6 +297,10 @@ function update()
 
 function initCombos()
 {
+   GROUPS.forEach(function(g)
+   {
+      document.getElementById(g).selectedIndex = 0;
+   });
    var query = location.search.substr(1);
    query.split("&").forEach(function(id)
    {
@@ -342,6 +346,12 @@ initCombos();
 
 redirectHash();
 window.addEventListener("hashchange", redirectHash);
+// Restore the URL selection when navigating between entries on the same page.
+window.addEventListener("popstate", function()
+{
+   initCombos();
+   update();
+});
 
 // make sure "no match" div is not visible after page is loaded
 window.onload = update;
