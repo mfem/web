@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        
+        <link rel="shortcut icon" href="/img/favicon.ico">
+        <meta name="keywords" content="Finite Element Library,Finite Element Code,Finite Element Method Library,Finite Element Method Code,Finite Element C++,Finite Element Method C++,Finite Element Library C++,Finite Element Code C++,FEM Code,FEM Library,FEM C++">
+        <meta name="google-site-verification" content="45K56TawSdzbgy-uDtfJdYwp7zaVdL3fIAGYt869wwU" />
+<!--	<title></title>  -->
+        <title>MFEM - Finite Element Discretization Library</title>
+
+        <link href="../css/bootstrap-mfem.min.css" rel="stylesheet">
+        <link href="../css/font-awesome-4.0.3.css" rel="stylesheet">
+        <link href="../css/highlight.css" rel="stylesheet">
+        <link href="../css/base.css" rel="stylesheet">
+
+        <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!--[if lt IE 9]>
+            <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+            <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+        <![endif]-->
+
+        <!-- Matomo -->
+<script>
+    (function() {
+        if (!/(^|\.)mfem\.org$/.test(window.location.hostname)) { return; }
+
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(["setCookieDomain", "*.mfem.org"]);
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        var u="https://analytics.llnl.gov/";
+        _paq.push(['setTrackerUrl', u+'matomo.php']);
+        _paq.push(['setSiteId', '438']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+    })();
+</script>
+<!-- End Matomo -->
+    </head>
+
+    <body>
+
+        <div class="navbar navbar-default navbar-fixed-top" role="navigation">
+    <div class="container">
+
+        <!-- Collapsed navigation -->
+        <div class="navbar-header">
+            <!-- Expander button -->
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+            </button>
+
+            <!-- Main title -->
+            <a class="navbar-brand" href="https://mfem.org">MFEM</a>
+        </div>
+
+        <script>var base_url = '..';</script>
+
+        <!-- Expanded navigation -->
+        <div class="navbar-collapse collapse">
+            <!-- Main navigation -->
+            <ul class="nav navbar-nav">
+            
+            
+            
+            
+            
+                <li >
+                    <!-- Replace "nav_item.url|url" with "nav_item.url" for older mkdocs (before 1.0) -->
+                    <a href="../features/">Features</a>
+                </li>
+            
+            
+            
+            
+            
+                <li class="dropdown active">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Examples <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                    
+                        
+                            <li >
+                                 <a href="../examples/">Example Codes</a>
+                            </li>
+                        
+                    
+                        
+                            <li class="active">
+                                 <a href="./">Miniapps</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../electromagnetics/">Electromagnetics</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../fluids/">Fluid Dynamics</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../meshing-miniapps/">Meshing</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../nurbs/">NURBS Discretization</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../autodiff/">Automatic Differentiation</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../particles/">Particles</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../tools/">Tools</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../toys/">Toys</a>
+                            </li>
+                        
+                    
+                    </ul>
+                </li>
+            
+            
+            
+            
+            
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Documentation <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                    
+                        
+                            <li >
+                                 <a href="../getting-started/">Getting Started</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../howto/howto-index/">HowTo Articles</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../fem/">Finite Elements</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../performance/">Performance</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../gpu-support/">GPU Support</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../dfem/">Automatic Differentiation (∂FEM)</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../mesh-formats/">Mesh Formats</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../dox/">Doxygen</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../publications/">Publications</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../about/">About</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../search/">🔎 Search...</a>
+                            </li>
+                        
+                    
+                    </ul>
+                </li>
+            
+            
+            
+            
+            
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">Community <b class="caret"></b></a>
+                    <ul class="dropdown-menu">
+                    
+                        
+                            <li >
+                                 <a href="../news/">News</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../videos/">Videos</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../seminar/">Seminar</a>
+                            </li>
+                        
+                    
+                        
+                            <li >
+                                 <a href="../workshop/">Workshop</a>
+                            </li>
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                    
+                        
+                            <li >
+                                 <a href="../tutorial/">Tutorial</a>
+                            </li>
+                        
+                    
+                    </ul>
+                </li>
+            
+            
+            
+            
+            
+                <li >
+                    <!-- Replace "nav_item.url|url" with "nav_item.url" for older mkdocs (before 1.0) -->
+                    <a href="../gallery/">Gallery</a>
+                </li>
+            
+            
+            
+            
+            
+                <li >
+                    <!-- Replace "nav_item.url|url" with "nav_item.url" for older mkdocs (before 1.0) -->
+                    <a href="../download/">Download</a>
+                </li>
+            
+            
+            
+            </ul>
+
+            <!-- Search, Navigation and Repo links -->
+            <ul class="nav navbar-nav navbar-right">
+                
+                
+                <li>
+                    <a href="https://github.com/mfem/mfem/">
+                        
+                            <i class="fa fa-github-square"></i>
+                        
+                        GitHub
+                    </a>
+                </li>
+                
+            </ul>
+        </div>
+    </div>
+</div>
+
+        
+        
+        <div class="container">
+            
+            <div class="col-md-12" role="main">
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
+</script>
+
+<script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML">
+</script>
+
+<h1 id="miniapps">Miniapps</h1>
+<p>This page provides a brief overview of MFEM's miniapps. For
+detailed documentation of the MFEM sources, including the miniapps, see the
+<a href="https://docs.mfem.org">online Doxygen documentation</a>,
+or the <code>doc</code> directory in the distribution.</p>
+<p>Compared to the <a href="../examples/">example codes</a>, the miniapps are more complex, and
+are intended to be more representative of the advanced usage of the library in
+physics/application codes. We recommend that new users start with the example
+codes before moving to the miniapps.</p>
+<p>Select from the categories below to display miniapps that contain the
+respective feature. Matching example codes are linked below the filters and at
+the end of the page.
+The numerical results can be visualized using the
+GLVis visualization tool (based on MFEM). See the
+<a href="https://glvis.org">GLVis website</a> for more details.</p>
+<p>Users are encouraged to submit any example codes and miniapps that they have
+created and would like to share. <br>
+<em>Contact a member of the MFEM team to report
+<a href="https://github.com/mfem/mfem/issues/new?labels=bug">bugs</a>
+or post <a href="https://github.com/mfem/mfem/issues/new?labels=question">questions</a> or <a href="https://github.com/mfem/mfem/issues/new?labels=comment">comments</a></em>.</p>
+<div id="filters"></div>
+
+<p><br>
+<hr></p>
+<!-- ------------------------------------------------------------------------- -->
+
+<div id="volta">
+<h2 id="volta-miniapp-electrostatics">Volta Miniapp: Electrostatics</h2>
+<p><img class="floatright" src="../img/examples/volta.png"></p>
+<p>This miniapp demonstrates the use of MFEM to solve realistic problems
+in the field of linear electrostatics.  Its features include:</p>
+<ul>
+<li>dielectric materials</li>
+<li>charge densities</li>
+<li>surface charge densities</li>
+<li>prescribed voltages</li>
+<li>applied polarizations</li>
+<li>high order meshes</li>
+<li>high order basis functions</li>
+<li>adaptive mesh refinement</li>
+<li>advanced visualization</li>
+</ul>
+<p>For more details, please see the <a href="../electromagnetics/">documentation</a> in the
+<code>miniapps/electromagnetics</code> directory.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/volta.cpp">volta.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="tesla">
+<h2 id="tesla-miniapp-magnetostatics">Tesla Miniapp: Magnetostatics</h2>
+<p><img class="floatright" src="../img/examples/tesla.png"></p>
+<p>This miniapp showcases many of MFEM's features while solving a variety
+of realistic magnetostatics problems.  Its features include:</p>
+<ul>
+<li>diamagnetic and/or paramagnetic materials</li>
+<li>ferromagnetic materials</li>
+<li>volumetric current densities</li>
+<li>surface current densities</li>
+<li>external fields</li>
+<li>high order meshes</li>
+<li>high order basis functions</li>
+<li>adaptive mesh refinement</li>
+<li>advanced visualization</li>
+</ul>
+<p>For more details, please see the <a href="../electromagnetics/">documentation</a> in the
+<code>miniapps/electromagnetics</code> directory.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/tesla.cpp">tesla.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="maxwell">
+<h2 id="maxwell-miniapp-transient-full-wave-electromagnetics">Maxwell Miniapp: Transient Full-Wave Electromagnetics</h2>
+<p><img class="floatright" src="../img/examples/maxwell.png"></p>
+<p>This miniapp solves the equations of transient full-wave electromagnetics.</p>
+<p>Its features include:</p>
+<ul>
+<li>mixed formulation of the coupled first-order Maxwell equations</li>
+<li>$H(\mathrm{curl})$ discretization of the electric field</li>
+<li>$H(\mathrm{div})$ discretization of the magnetic flux</li>
+<li>energy conserving, variable order, implicit time integration</li>
+<li>dielectric materials</li>
+<li>diamagnetic and/or paramagnetic materials</li>
+<li>conductive materials</li>
+<li>volumetric current densities</li>
+<li>Sommerfeld absorbing boundary conditions</li>
+<li>high order meshes</li>
+<li>high order basis functions</li>
+<li>advanced visualization</li>
+</ul>
+<p>For more details, please see the <a href="../electromagnetics/">documentation</a> in the
+<code>miniapps/electromagnetics</code> directory.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/maxwell.cpp">maxwell.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="joule">
+<h2 id="joule-miniapp-transient-magnetics-and-joule-heating">Joule Miniapp: Transient Magnetics and Joule Heating</h2>
+<p><img class="floatright" src="../img/examples/joule.png" ></p>
+<p>This miniapp solves the equations of transient low-frequency (a.k.a. eddy current)
+electromagnetics, and simultaneously computes transient heat transfer with the heat source given
+by the electromagnetic Joule heating.</p>
+<p>Its features include:</p>
+<ul>
+<li>$H^1$ discretization of the electrostatic potential</li>
+<li>$H(\mathrm{curl})$ discretization of the electric field</li>
+<li>$H(\mathrm{div})$ discretization of the magnetic field</li>
+<li>$H(\mathrm{div})$ discretization of the heat flux</li>
+<li>$L^2$ discretization of the temperature</li>
+<li>implicit transient time integration</li>
+<li>high order meshes</li>
+<li>high order basis functions</li>
+<li>adaptive mesh refinement</li>
+<li>advanced visualization</li>
+</ul>
+<p>For more details, please see the <a href="../electromagnetics/">documentation</a> in the
+<code>miniapps/electromagnetics</code> directory.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/joule.cpp">joule.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="lorentz">
+<h2 id="lorentz-miniapp-particle-trajectory-calculation">Lorentz Miniapp: Particle Trajectory Calculation</h2>
+<p><img class="floatright" width="280pt" src="../img/examples/lorentz-full.png"></p>
+<p>This miniapp reads VisIt data collection objects produced by applications such
+as Volta and Tesla (described above) and computes particle trajectories subject
+to the electric and magnetic fields described therein.</p>
+<p>This code uses the Boris algorithm to approximate the Lorentz force,</p>
+<p>$$\frac{d\vec{p}}{dt} = q \left(\vec{E} + \vec{v}\times\vec{B}\right),$$</p>
+<p>exerted on a test particle with a given mass, charge, initial position and
+momentum.</p>
+<p>The Lorentz miniapp must be run on the same number of processors as the
+applications which produced the VisIt data collection objects. However, the
+electric and magnetic fields do not need to be defined on the same mesh. The
+Lorentz miniapp relies on the <code>FindPoints</code> functionality available through
+MFEM's parallel mesh classes to query the field values even when those field
+values are located on different processors.</p>
+<p>For more details, please see the <a href="../electromagnetics/">documentation</a> in the
+<code>miniapps/electromagnetics</code> directory.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/electromagnetics/lorentz.cpp">lorentz.cpp</a>) version.
+<strong>We recommend that new users become familiar with the
+<a href="#volta-miniapp-electrostatics">Volta</a> and/or
+<a href="#tesla-miniapp-magnetostatics">Tesla</a> miniapps before moving to this miniapp.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="pic">
+<h2 id="particle-in-cell-pic-miniapp">Particle-In-Cell (PIC) Miniapp</h2>
+<p><img class="floatright" width="300" src="../img/examples/electrostatic-pic.png"></p>
+<p>The <a href="https://github.com/mfem/mfem/blob/master/miniapps/plasma/pic/electrostatic-pic.cpp">electrostatic PIC miniapp</a>
+couples explicit particle pushing to a finite element Poisson solve for the
+self-consistent electric field on a periodic two- or three-dimensional domain.
+It is intended for plasma physics applications such as linear Landau damping
+and demonstrates how to combine MFEM's particle support with parallel finite
+element field solvers.</p>
+<p>At each time step, particle charge is deposited on the grid using Dirac delta
+shape functions. The miniapp then solves</p>
+<p>$$-\epsilon_0 \Delta \phi(q) =
+e \sum_{j=1}^{N_p} \psi_j \delta(q-Q_j) - e n_0,$$</p>
+<p>where $\epsilon_0=1$, $Q_j$ and $\psi_j$ are the position and weight of
+particle $j$, and the constant background ion density $n_0$ enforces global
+charge neutrality. The periodic Poisson system is solved with <code>OrthoSolver</code> to
+enforce a zero-mean potential. The electric field
+$\mathbf{E}=-\nabla\phi$ is then interpolated to the particle positions before
+their momenta and positions are advanced with a leap-frog scheme.</p>
+<p>Compatible finite element spaces following the discrete de Rham complex,
+together with leap-frog time integration, preserve the symplectic structure of
+the discretization. The miniapp also supports charge-conserving deposition,
+parallel particle redistribution across MPI ranks, optional GLVis
+visualization of $\phi$ and $\mathbf{E}$, and CSV output of kinetic, field, and
+total energy. The figure shows the field-energy history for a linear Landau
+damping test (this 2D2V benchmark follows the setup of
+<a href="https://www.osti.gov/servlets/purl/2587773">Ricketson and Hu (2025)</a>, with a
+weak cosine density perturbation, $L_x = L_y = 22$, $\alpha=0.05$ and $k=2\pi/22$, on a
+periodic square domain).</p>
+<p><em>This miniapp has only a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/plasma/pic/electrostatic-pic.cpp">electrostatic-pic.cpp</a>) implementation.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="mobius-strip">
+<h2 id="mobius-strip-miniapp">Mobius Strip Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/mobius-strip.saved" target="_blank">
+<img class="floatright" src="../img/examples/mobius-strip.png">
+</a></p>
+<p>This miniapp generates various Mobius strip-like surface meshes. It is a good
+way to generate complex surface meshes.</p>
+<p>Manipulating the mesh topology and performing mesh transformation are demonstrated.</p>
+<p>The <code>mobius-strip</code> mesh in the <code>data</code> directory was generated with this miniapp.</p>
+<p>For more details, please see the <a href="../meshing-miniapps/">documentation</a> in the
+<code>miniapps/meshing</code> directory.</p>
+<p><em>The miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/mobius-strip.cpp">mobius-strip.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="klein-bottle">
+<h2 id="klein-bottle-miniapp">Klein Bottle Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/klein-bottle.saved" target="_blank">
+<img class="floatright" src="../img/examples/klein-bottle.png">
+</a></p>
+<p>This miniapp generates three types of Klein bottle surfaces. It is similar to
+the mobius-strip miniapp.</p>
+<p>Manipulating the mesh topology and performing mesh transformation are demonstrated.</p>
+<p>The <code>klein-bottle</code> and <code>klein-donut</code> meshes in the <code>data</code> directory were generated with this miniapp.</p>
+<p>For more details, please see the <a href="../meshing-miniapps/">documentation</a> in the
+<code>miniapps/meshing</code> directory.</p>
+<p><em>The miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/klein-bottle.cpp">klein-bottle.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="toroid">
+<h2 id="toroid-miniapp">Toroid Miniapp</h2>
+<p><img class="floatright" src="../img/examples/toroid-wedge.png"></p>
+<p>This miniapp generates two types of toroidal volume meshes; one with
+triangular cross sections and one with square cross sections.  It
+works by defining a stack of individual elements and bending them so
+that the bottom and top of the stack can be joined to form a torus. It
+supports various options including:</p>
+<ul>
+<li>The element type: 0 - Wedge, 1 - Hexahedron</li>
+<li>The geometric order of the elements</li>
+<li>The major and minor radii</li>
+<li>The number of elements in the azimuthal direction</li>
+<li>The number of nodes to offset by before rejoining the stack</li>
+<li>The initial angle of the cross sectional shape</li>
+<li>The number of uniform refinement steps to apply</li>
+</ul>
+<p>Along with producing some visually interesting meshes, this miniapp
+demonstrates how simple 3D meshes can be constructed and transformed
+in MFEM.  It also produces a family of meshes with simple but
+non-trivial topology for testing various features in MFEM.</p>
+<p><em>This miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/toroid.cpp">toroid.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="twist">
+<h2 id="twist-miniapp">Twist Miniapp</h2>
+<p><img class="floatright" src="../img/examples/twist-wedge.png"></p>
+<p>This miniapp generates simple periodic meshes to demonstrate MFEM's handling
+of periodic domains. MFEM's strategy is to use a discontinuous vector field
+to define the mesh coordinates on a topologically periodic mesh. It works by
+defining a stack of individual elements and stitching together the top and
+bottom of the mesh. The stack can also be twisted so that the vertices of the
+bottom and top can be joined with any integer offset (for tetrahedral and
+wedge meshes only even offsets are supported).</p>
+<p>The Twist miniapp supports various options including:</p>
+<ul>
+<li>The element type: 4 - Tetrahedron, 6 - Wedge, 8 - Hexahedron</li>
+<li>The geometric order of the elements</li>
+<li>The dimensions of the initial brick-shaped stack of elements</li>
+<li>The number of elements in the z direction</li>
+<li>The number of nodes to offset by before rejoining the stack</li>
+<li>The number of uniform refinement steps to apply</li>
+</ul>
+<p>Along with producing some visually interesting meshes, this miniapp
+demonstrates how simple 3D meshes can be constructed and transformed
+in MFEM.  It also produces a family of meshes with simple but
+non-trivial topology for testing various features in MFEM.</p>
+<p><em>This miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/twist.cpp">twist.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="extruder">
+<h2 id="extruder-miniapp">Extruder Miniapp</h2>
+<p><img class="floatright" src="../img/examples/extruded-star.png"></p>
+<p>This miniapp creates higher dimensional meshes from lower dimensional meshes
+by extrusion.  Simple coordinate transformations can also be applied if desired.</p>
+<ul>
+<li>The initial mesh can be 1D or 2D</li>
+<li>1D meshes can be extruded in both the y and z directions</li>
+<li>2D meshes can be triangular, quadrilateral, or contain both element types</li>
+<li>Meshes with high order geometry are supported</li>
+<li>User can specify the number of elements and the distance to extrude</li>
+<li>Geometric order of the transformed mesh can be user selected or automatic</li>
+</ul>
+<p>This miniapp provides another demonstration of how simple meshes can be
+constructed and transformed in MFEM.</p>
+<p><em>This miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/extruder.cpp">extruder.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="trimmer">
+<h2 id="trimmer-miniapp">Trimmer Miniapp</h2>
+<p><img class="floatright" src="../img/examples/trimmer-small.png"></p>
+<p>This miniapp creates a new mesh file from an existing mesh by trimming away
+elements with selected attributes. Newly exposed boundary elements will be
+assigned new or user specified boundary attributes.</p>
+<ul>
+<li>The initial mesh can be 2D or 3D</li>
+<li>Meshes with high order geometry are supported</li>
+<li>Periodic meshes are supported</li>
+<li>NURBS meshes are <em>not</em> supported</li>
+</ul>
+<p>This miniapp provides another demonstration of how simple meshes can be
+constructed in MFEM.</p>
+<p><em>This miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/trimmer.cpp">trimmer.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="polar-nc">
+<h2 id="polar-nc-miniapp">Polar-NC Miniapp</h2>
+<p><img class="floatright" src="../img/examples/polar-nc.png"></p>
+<p>This miniapp generates a circular sector mesh that consist of quadrilaterals
+and triangles of similar sizes. The 3D version of the mesh is made of prisms
+and tetrahedra.</p>
+<p>The mesh is non-conforming by design, and can optionally be made curvilinear.
+The elements are ordered along a space-filling curve by default, which makes
+the mesh ready for parallel non-conforming AMR in MFEM.</p>
+<p>The implementation also demonstrates how to initialize a non-conforming mesh
+on the fly by marking hanging nodes with <code>Mesh::AddVertexParents</code>.</p>
+<p>For more details, please see the <a href="../meshing-miniapps/">documentation</a> in the
+<code>miniapps/meshing</code> directory.</p>
+<p><em>The miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/polar-nc.cpp">polar-nc.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="shaper">
+<h2 id="shaper-miniapp">Shaper Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/shaper.saved" target="_blank">
+<img class="floatright" src="../img/examples/shaper.png">
+</a></p>
+<p>This miniapp performs multiple levels of adaptive mesh refinement to resolve the
+interfaces between different "materials" in the mesh, as specified by a given
+material function.</p>
+<p>It can be used as a simple initial mesh generator, for example in the case when
+the interface is too complex to describe without local refinement. Both
+conforming and non-conforming refinements are supported.</p>
+<p>For more details, please see the <a href="../meshing-miniapps/">documentation</a> in the
+<code>miniapps/meshing</code> directory.</p>
+<p><em>The miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/shaper.cpp">shaper.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="mesh-explorer">
+<h2 id="mesh-explorer-miniapp">Mesh Explorer Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/mesh-explorer.saved" target="_blank">
+<img class="floatright" src="../img/examples/mesh-explorer.png">
+</a></p>
+<p>This miniapp is a handy tool to examine, visualize and manipulate a given
+mesh. Some of its features are:</p>
+<ul>
+<li>visualizing of mesh materials and individual mesh elements</li>
+<li>mesh scaling, randomization, and general transformation</li>
+<li>manipulation of the mesh curvature</li>
+<li>the ability to simulate parallel partitioning</li>
+<li>quantitative and visual reports of mesh quality</li>
+</ul>
+<p>For more details, please see the <a href="../meshing-miniapps/">documentation</a> in the
+<code>miniapps/meshing</code> directory.</p>
+<p><em>The miniapp has only a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/mesh-explorer.cpp">mesh-explorer.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="mesh-optimizer">
+<h2 id="mesh-optimizer-miniapp">Mesh Optimizer Miniapp</h2>
+<p><img class="floatright" src="../img/examples/mesh-optimizer.png"></p>
+<p>This miniapp performs mesh optimization using the Target-Matrix Optimization
+Paradigm (TMOP) by  <a href="https://link.springer.com/article/10.1007/s00366-011-0230-1">P. Knupp</a>,
+and a global variational minimization approach
+(<a href="https://epubs.siam.org/doi/abs/10.1137/18M1167206">Dobrev et al.</a>).
+It minimizes the quantity</p>
+<p>$$\sum_T \int_T \mu(J(x)),$$</p>
+<p>where $T$ are the target (ideal) elements, $J$ is the Jacobian of the
+transformation from the target to the physical element, and $\mu$ is the mesh
+quality metric.</p>
+<p>This metric can measure shape, size or alignment of the region around each
+quadrature point. The combination of targets and quality metrics is used to
+optimize the physical node positions, i.e., they must be as close as possible to
+the shape / size / alignment of their targets.</p>
+<p>This code also demonstrates a possible use of nonlinear operators, as well as
+their coupling to Newton methods for solving minimization problems. Note that
+the utilized Newton methods are oriented towards avoiding invalid meshes with
+negative Jacobian determinants. Each Newton step requires the inversion of a
+Jacobian matrix, which is done through an inner linear solver.</p>
+<p><em>The miniapp has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/mesh-optimizer.cpp">mesh-optimizer.cpp</a>) and a
+parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/pmesh-optimizer.cpp">pmesh-optimizer.cpp</a>)
+version.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="mesh-fitting">
+<h2 id="mesh-fitting-miniapp">Mesh Fitting Miniapp</h2>
+<p><a href="https://mfem.org/img/gallery/workshop23/MBBBeam2D.mp4" target="_blank">
+<img class="floatright" width="350" src="../img/gallery/workshop23/MBBBeam2D.png">
+</a></p>
+<p>This miniapp builds upon the mesh optimizer miniapp to enable mesh
+alignment with the zero isosurface of a discrete level-set. The approach
+is based on <a href="https://www.internationalmeshingroundtable.com/assets/papers/2021/11-Knupp.pdf">Dobrev et al.</a>
+and <a href="https://www.sciencedirect.com/science/article/abs/pii/S0010448523000313">Mittal et al.</a>,
+where we minimize the quantity</p>
+<p>$$\sum_T \int_T \mu(J(x)) + \sum_{s \in S} w \,\, \sigma^2(x_s).$$</p>
+<p>Here, the first term controls mesh quality and the second term enforces
+weak alignment of a selected subset of mesh-nodes ($s \in S$) with the zero
+isosurface of the discrete level-set function ($\sigma$).</p>
+<p>Click on the image on the right to see a demonstration of this method for
+generating body-fitted meshes for topology optimization in LiDO to maximize beam
+stiffness under a downward force on the right wall.</p>
+<p><em>The miniapp has a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/pmesh-fitting.cpp">pmesh-fitting.cpp</a>)
+version.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="minimal-surface">
+<h2 id="minimal-surface-miniapp">Minimal Surface Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/minimal-surface.saved" target="_blank">
+<img class="floatright" width="350" src="../img/examples/min-surf-costa-amr-small.png">
+</a></p>
+<p>This miniapp solves Plateau's problem: the Dirichlet problem for the minimal surface equation.</p>
+<p>Options to solve the minimal surface equations of both parametric surfaces as well as
+surfaces restricted to be graphs of the form $z=f(x,y)$ are supported, including a
+number of examples such as the Catenoid, Helicoid, Costa and Scherk surfaces.</p>
+<p>For more details, please see the <a href="../meshing-miniapps/">documentation</a> in the <code>miniapps/meshing</code> directory.</p>
+<p><em>The miniapp has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/minimal-surface.cpp">minimal-surface.cpp</a>) and a
+parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/meshing/pminimal-surface.cpp">pminimal-surface.cpp</a>)
+version.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="lor-transfer">
+<h2 id="low-order-refined-transfer-miniapp">Low-Order Refined Transfer Miniapp</h2>
+<p><img class="floatright"  width="450" src="../img/examples/lor-transfer.png"></p>
+<p>The <code>lor-transfer</code> miniapp, found under <code>miniapps/tools</code> demonstrates the
+capability to generate a <em>low-order refined</em> mesh from a high-order mesh, and to
+transfer solutions between these meshes.</p>
+<p>Grid functions can be transferred between the coarse, high-order mesh and the
+low-order refined mesh using either $L^2$ projection or pointwise evaluation.
+These transfer operators can be designed to discretely conserve mass and to
+recover the original high-order solution when transferring a low-order grid
+function that was obtained by restricting a high-order grid function to the
+low-order refined space. The $L^2$ projection can also be weighted by a
+coefficient, in which case the transfer conserves the weighted mass — for
+example, transferring velocity while conserving density-weighted momentum.</p>
+<p><em>The miniapp has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/tools/lor-transfer.cpp">lor-transfer.cpp</a>)
+and a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/tools/plor-transfer.cpp">plor-transfer.cpp</a>) version.</em>
+<em><strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="gslib-interpolation">
+<h2 id="interpolation-miniapps">Interpolation Miniapps</h2>
+<p><img class="floatright"  width="450" src="../img/examples/gslib.png"></p>
+<p>The interpolation miniapp, found under <code>miniapps/gslib</code>, demonstrate the
+capability to interpolate high-order finite element functions at given set of
+points in physical space.
+These miniapps utilize the <a href="https://github.com/gslib/gslib"><code>gslib</code></a> library's
+high-order  interpolation utility for quad and hex meshes:</p>
+<ul>
+<li><em>Find Points</em> miniapp has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/gslib/findpts.cpp">findpts.cpp</a>)
+and a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/gslib/pfindpts.cpp">pfindpts.cpp</a>)
+version that demonstrate the basic procedures for point search and evaluation
+of grid functions.</li>
+<li><em>Field Interp</em> miniapp
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/gslib/field-interp.cpp">field-interp.cpp</a>)
+demonstrates how grid functions can be transferred between meshes.</li>
+<li><em>Field Diff</em> miniapp
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/gslib/field-diff.cpp">field-diff.cpp</a>)
+demonstrates how grid functions on two different meshes can be compared with
+each other.</li>
+</ul>
+<p><em><strong>These miniapps require installation of the <a href="https://github.com/gslib/gslib"><code>gslib</code></a> library. We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="extrapolate">
+<h2 id="extrapolation-miniapp">Extrapolation Miniapp</h2>
+<p><img class="floatright"  width="450" src="../img/examples/extrapolate.png"></p>
+<p>The <code>extrapolate</code> miniapp, found in the <code>miniapps/shifted</code> directory,
+extrapolates a finite element function from a set of elements (known values) to
+the rest of the domain. The set of elements that contains the known values is
+specified by the positive values of a level set Coefficient. The known values
+are not modified. The miniapp supports two PDE-based approaches
+(<a href="https://www.sciencedirect.com/science/article/pii/S0021999103004170?via%3Dihub">Aslam</a>, <a href="https://epubs.siam.org/doi/10.1137/19M1307883">Bochkov &amp; Gibou</a>),
+both of which rely on solving a sequence of advection problems in the
+direction of the unknown parts of the domain. The extrapolation can be constant
+(1st order), linear (2nd order), or quadratic (3rd order). These formal orders
+hold for a limited band around the zero level set, see the above references for
+further information.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/shifted/extrapolate.cpp">extrapolate.cpp</a>) version.</em>
+<em><strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em></p>
+<div style="clear:both;"><br></div>
+
+
+</div>
+<div id="distance">
+<h2 id="distance-solver-miniapp">Distance Solver Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/distance.saved" target="_blank">
+<img class="floatright" width="250" src="../img/examples/distance.png">
+</a></p>
+<p>The <code>distance</code> miniapp, found in the <code>miniapps/shifted</code> directory demonstrates the
+capability to compute the "distance" to a given point source or to the zero
+level set of a given function.
+Here "distance" refers to the length of the shortest path through the mesh.
+The input can be a <code>DeltaCoefficient</code> (representing a point source),
+or any <code>Coefficient</code> (for the case of a level set).
+The output is a <code>ParGridFunction</code> that can be scalar (representing the scalar
+distance), or a vector (its magnitude is the distance, and its direction is
+the starting direction of the shortest path).</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/shifted/distance.cpp">distance.cpp</a>) version.</em>
+<em><strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="shifted">
+<h2 id="shifted-diffusion-miniapp">Shifted Diffusion Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/shifted.saved" target="_blank">
+<img class="floatright"  width="500" src="../img/examples/shifted.png">
+</a></p>
+<p>The <code>diffusion</code> miniapp, found in the <code>miniapps/shifted</code> directory, demonstrates
+the capability to formulate a boundary value problem using a surrogate
+computational domain. The method uses a distance function to the true boundary
+to enforce Dirichlet boundary conditions on the (non-aligned) mesh faces,
+therefore "shifting" the location where boundary conditions are imposed. The
+implementation in the miniapp is a high-order extension of the
+second-generation
+<a href="https://www.sciencedirect.com/science/article/pii/S0045782520305260">shifted boundary method</a>.</p>
+<p><em>The miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/shifted/distance.cpp">diffusion.cpp</a>) version.</em>
+<em><strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="laghos">
+<h2 id="laghos-miniapp">Laghos Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/laghos.saved" target="_blank">
+<img class="floatright" src="../img/examples/laghos.png">
+</a></p>
+<p><strong>Laghos</strong> (LAGrangian High-Order Solver) is a miniapp that solves the
+time-dependent Euler equations of compressible gas dynamics in a moving
+Lagrangian frame using unstructured high-order finite element spatial
+discretization and explicit high-order time-stepping.</p>
+<p>The computational motives captured in Laghos include:</p>
+<ul>
+<li>Support for unstructured meshes, in 2D and 3D, with quadrilateral and
+  hexahedral elements (triangular and tetrahedral elements can also be used, but
+  with the less efficient full assembly option). Serial and parallel mesh
+  refinement options can be set via a command-line flag.</li>
+<li>Explicit time-stepping loop with a variety of time integrator options. Laghos
+  supports Runge-Kutta ODE solvers of orders 1, 2, 3, 4 and 6.</li>
+<li>Continuous and discontinuous high-order finite element discretization spaces
+  of runtime-specified order.</li>
+<li>Moving (high-order) meshes.</li>
+<li>Separation between the assembly and the quadrature point-based computations.</li>
+<li>Point-wise definition of mesh size, time-step estimate and artificial
+  viscosity coefficient.</li>
+<li>Constant-in-time velocity mass operator that is inverted iteratively on
+  each time step. This is an example of an operator that is prepared once (fully
+  or partially assembled), but is applied many times. The application cost is
+  dominant for this operator.</li>
+<li>Time-dependent force matrix that is prepared every time step (fully or
+  partially assembled) and is applied just twice per "assembly". Both the
+  preparation and the application costs are important for this operator.</li>
+<li>Domain-decomposed MPI parallelism.</li>
+<li>Optional in-situ visualization with <a href="https://glvis.org">GLVis</a> and data output
+  for visualization / data analysis with <a href="https://visit.llnl.gov">VisIt</a>.</li>
+</ul>
+<p>The Laghos miniapp is part of the <a href="https://ceed.exascaleproject.org/software">CEED software suite</a>,
+a collection of software benchmarks, miniapps, libraries and APIs for
+efficient exascale discretizations based on high-order finite element
+and spectral element methods. See https://github.com/ceed for more
+information and source code availability.</p>
+<p><em>This is an external miniapp, available at <a href="https://github.com/CEED/Laghos">https://github.com/CEED/Laghos</a>.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="remhos">
+<h2 id="remhos-miniapp">Remhos Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/remhos.saved" target="_blank">
+<img class="floatright" width="450" src="../img/examples/remhos.png">
+</a></p>
+<p><strong>Remhos</strong> (REMap High-Order Solver) is a miniapp that solves the pure advection
+equations that are used to perform monotonic and conservative discontinuous
+field interpolation (remap) as part of the Eulerian phase in Arbitrary
+Lagrangian Eulerian (ALE) simulations.</p>
+<p>The computational motives captured in Remhos include:</p>
+<ul>
+<li>Support for unstructured meshes, in 2D and 3D, with quadrilateral and
+  hexahedral elements. Serial and parallel mesh refinement options can be
+  set via a command-line flag.</li>
+<li>Explicit time-stepping loop with a variety of time integrator options. Remhos
+  supports Runge-Kutta ODE solvers of orders 1, 2, 3, 4 and 6.</li>
+<li>Discontinuous high-order finite element discretization spaces
+  of runtime-specified order.</li>
+<li>Moving (high-order) meshes.</li>
+<li>Mass operator that is local per each zone. It is inverted by iterative or exact
+  methods at each time step. This operator is constant in time (transport mode)
+  or changing in time (remap mode). Options for full or partial assembly.</li>
+<li>Advection operator that couples neighboring zones. It is applied once at each
+  time step. This operator is constant in time (transport mode) or
+  changing in time (remap mode). Options for full or partial assembly.</li>
+<li>Domain-decomposed MPI parallelism.</li>
+<li>Optional in-situ visualization with <a href="https://glvis.org">GLVis</a> and data output
+  for visualization and data analysis with <a href="https://visit.llnl.gov">VisIt</a>.</li>
+</ul>
+<p>The Remhos miniapp is part of the <a href="https://ceed.exascaleproject.org/software">CEED software suite</a>,
+a collection of software benchmarks, miniapps, libraries and APIs for
+efficient exascale discretizations based on high-order finite element
+and spectral element methods. See https://github.com/ceed for more
+information and source code availability.</p>
+<p><em>This is an external miniapp, available at <a href="https://github.com/CEED/Remhos">https://github.com/CEED/Remhos</a>.</em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="navier">
+<h2 id="navier-miniapp">Navier Miniapp</h2>
+<p><a href="https://glvis.org/live/?stream=../data/streams/navier.saved" target="_blank">
+<img class="floatright" width="300" style="border:1px solid black" src="../img/examples/navier_shear4.png">
+</a></p>
+<p>Navier is a miniapp that solves the time-dependent Navier-Stokes equations of
+incompressible fluid dynamics
+\begin{align}
+\frac{\partial u}{\partial t} + (u \cdot \nabla) u - \frac{1}{Re} \nabla^2 u - \nabla p &amp;= f \\
+\nabla \cdot u &amp;= 0
+\end{align}
+using a spatially high-order finite element discretization.</p>
+<p>The time-dependent problem is solved using a (up to) third order
+implicit-explicit method which leverages an extrapolation scheme for the
+convective parts and a backward-difference formulation for the viscous parts of
+the equation.</p>
+<p>The miniapp supports:</p>
+<ul>
+<li>Arbitrary order H1 elements</li>
+<li>High order mesh elements</li>
+<li>IMEX (EXTk-BDFk) time-stepping up to third order</li>
+<li>Convenient interface for new users</li>
+<li>A variety of test cases and benchmarks</li>
+</ul>
+<p><em>This miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/fluids/navier/navier_solver.cpp">navier_solver.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="block-solvers">
+<h2 id="block-solvers-miniapp">Block Solvers Miniapp</h2>
+<p><img class="floatright" width="400" src="../img/examples/block-solvers.png"></p>
+<p>The Block Solvers miniapp, found under <code>miniapps/solvers</code>, compares various linear solvers for the saddle
+point system obtained from mixed finite element discretization of the Darcy's flow problem
+\begin{array}{rcl}
+      k{\bf u}        &amp; + \nabla p &amp; = f \\
+-\nabla \cdot {\bf u} &amp;            &amp; = g
+\end{array}</p>
+<p>The solvers being compared include:</p>
+<ul>
+<li>The divergence-free solver (couple and decoupled modes), which is based on a multilevel decomposition of
+the Raviart-Thomas finite element space and its divergence-free subspace.</li>
+<li>MINRES preconditioned by the block diagonal preconditioner in
+<a href="https://github.com/mfem/mfem/blob/master/examples/ex5p.cpp">ex5p.cpp</a>.</li>
+</ul>
+<p>For more details, please see the
+<a href="https://github.com/mfem/mfem/blob/master/miniapps/solvers/README">documentation</a> in the <code>miniapps/solvers</code>
+directory.</p>
+<p>The miniapp supports:</p>
+<ul>
+<li>Arbitrary order mixed finite element pair (Raviart-Thomas elements + piecewise discontinuous polynomials)</li>
+<li>Various combination of essential and natural boundary conditions</li>
+<li>Homogeneous or heterogeneous scalar coefficient k</li>
+</ul>
+<p><em>This miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/solvers/block-solvers.cpp">block-solvers.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="overlapping">
+<h2 id="overlapping-grids-miniapps">Overlapping Grids Miniapps</h2>
+<p><img class="floatright"  width="450" src="../img/examples/overlapping.png"></p>
+<p>Overlapping grids-based frameworks can often make problems tractable that are
+otherwise inaccessible with a single conforming grid. The following
+<code>gslib</code>-based miniapps in MFEM demonstrate how to set up and use overlapping grids:</p>
+<ul>
+<li>
+<p>The <em>Schwarz Example 1</em> miniapp in <code>miniapps/gslib</code> has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/gslib/schwarz_ex1.cpp">schwarz_ex1.cpp</a>)
+a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/gslib/schwarz_ex1p.cpp">schwarz_ex1p.cpp</a>)
+version that solves the
+Poisson problem on overlapping grids. The serial version is restricted to use
+two overlapping grids, while the parallel version supports arbitrary number of
+overlapping grids.</p>
+</li>
+<li>
+<p>The <em>Navier Conjugate Heat Transfer</em> miniapp in <code>miniapps/navier</code>
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/navier/navier_cht.cpp">navier_cht.cpp</a>)
+demonstrates how a conjugate heat transfer problem can be solved with the fluid
+dynamics (incompressible Navier-Stokes equations) and heat transfer
+(advection-diffusion equation) PDEs modeled on different meshes.</p>
+</li>
+</ul>
+<p><em>These miniapps require installation of the <a href="https://github.com/gslib/gslib"><code>gslib</code></a> library.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="parelag">
+<h2 id="parelag-amge-for-hcurl-and-hdiv-miniapp">ParELAG AMGe for H(curl) and H(div) Miniapp</h2>
+<p><img class="floatright" width="250" style="border:1px solid black" src="../img/examples/amge-2d-aes.png"></p>
+<p>This is a miniapp that exhibits the <strong>ParELAG</strong> library and part of its
+capabilities. The miniapp employs MFEM and ParELAG to solve $H(\mathrm{curl})$-
+and $H(\mathrm{div})$-elliptic forms by an element based algebraic multigrid
+(AMGe).</p>
+<p><a href="https://github.com/LLNL/parelag">ParELAG</a> is a library mostly developed at the
+Center for Applied Scientific Computing of Lawrence Livermore National
+Laboratory, California, USA.</p>
+<p>The miniapp uses:</p>
+<ul>
+<li>
+<p>A multilevel hierarchy of de Rham complexes of finite element spaces, built by
+ParELAG;</p>
+</li>
+<li>
+<p>Hiptmair-type (hybrid) smoothers, implemented in ParELAG;</p>
+</li>
+<li>
+<p>AMS (Auxiliary-space Maxwell Solver) or ADS (Auxiliary-space Divergence
+Solver), from HYPRE, for preconditioning or solving on the coarsest levels.</p>
+</li>
+</ul>
+<p>Alternatively, it is possible to precondition or solve the $H(\mathrm{div})$
+form on the coarsest level via a <a href="https://docs.mfem.org/html/classmfem_1_1Hybridization.html">hybridization</a>
+approach. However, this is not yet implemented in ParELAG for the coarse levels.
+Only the hybridization solver that is directly applicable to an
+$H(\mathrm{div})$-$L^2$ mixed (saddle-point) system is currently available in
+ParELAG.</p>
+<p>We recommend viewing <a href="https://github.com/mfem/mfem/blob/master/examples/ex3p.cpp">ex3p.cpp</a>
+and <a href="https://github.com/mfem/mfem/blob/master/examples/ex4p.cpp">ex4p.cpp</a>
+before viewing this miniapp.</p>
+<p>For more details, please see the
+<a href="https://github.com/mfem/mfem/blob/master/miniapps/parelag/README">documentation</a> in the <code>miniapps/parelag</code>
+directory.</p>
+<p><em>This miniapp has only a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/parelag/MultilevelHcurlHdivSolver.cpp">MultilevelHcurlHdivSolver.cpp</a>) version.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="spde">
+<h2 id="generating-gaussian-random-fields-via-the-spde-method">Generating Gaussian Random Fields via the SPDE Method</h2>
+<p><img class="floatright" width="300" src="../img/examples/spde.png"></p>
+<p>This miniapp generates Gaussian random fields on meshed domains $\Omega \subset \mathbb{R}^n$ via the SPDE
+method. The method exploits a stochastic, fractional PDE whose full-space solutions yield Gaussian
+random fields with a Matérn covariance. The method was introduced and popularized
+by <a href="https://doi.org/10.1111/j.1467-9868.2011.00777.x">Lindgren et. al</a> in 2010.
+In this miniapp, we use a slightly modified representation following
+<a href="https://doi.org/10.1137/19M1259286">Khristenko et. al</a>.
+More specifically, we solve the equation
+\begin{equation}
+  \left(
+  -\frac{1}{2\nu} \nabla \cdot
+  \left( \Theta \nabla \right)
+  + \mathbf{1}
+  \right)^{\frac{2\nu+n}{4}}
+  u(x,w) = \eta W(x,w)
+  \ \ \ \text{in} \ \ \Omega,
+\end{equation}
+with various boundary conditions.
+Solving this equation on $\Omega = \mathbb{R}^n$ delivers a homogeneous Gaussian random field with zero mean and Matérn covariance,
+\begin{align}\label{eq:MaternCovariance}
+  C(x,y) &amp;= \sigma^2M_\nu \left(\sqrt{2\nu}\, \| x-y \|_{\Theta} \right)
+  ,
+\end{align}
+where
+$M_\nu(z) =
+  \frac{2^{1-\nu}}{\Gamma(\nu)}
+  z ^{\nu}
+  K_\nu \left( z \right)$
+  and $\| x-y \|_{\Theta}^2 = (x-y)^\top\Theta (x-y)$.
+The Matérn model provides the regularity parameter $\nu &gt; 0$ and the
+anisotropic diffusion tensor
+$\Theta \in \mathbb{R}^{n\times n}$, which determines the spatial structure (correlation
+lengths).
+However, applying boundary conditions to the SPDE above provides the ability to model a significantly larger class of inhomogeneous random fields on complex domains.
+For further details, see the miniapp
+<a href="https://github.com/mfem/mfem/blob/master/miniapps/spde/README.md">README</a>.</p>
+<p>We recommend viewing <a href="https://github.com/mfem/mfem/blob/master/examples/ex33p.cpp">ex33p.cpp</a>
+before viewing this miniapp.</p>
+<p><em>This miniapp (<a href="https://github.com/mfem/mfem/blob/master/miniapps/spde/generate_random_field.cpp">generate_random_field.cpp</a>) has only a parallel implementation. It further requires MFEM to be
+built with LAPACK, otherwise you may only use predefined values for $\nu$.
+<strong>We recommend that new users start with the example codes before
+moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="multidomain">
+<h2 id="multidomain-and-submesh-demonstration-miniapp">Multidomain and SubMesh demonstration Miniapp</h2>
+<p><img class="floatright" width="300" style="border:0px solid black" src="../img/examples/multidomain.png"></p>
+<p>This
+<a href="https://github.com/mfem/mfem/blob/master/miniapps/multidomain/multidomain.cpp">miniapp</a>
+aims to demonstrate how to solve two PDEs, that represent different physics, on
+the same domain. MFEM's SubMesh interface is used to compute on and transfer
+between the spaces of predefined parts of the domain. For the sake of
+simplicity, the spaces on each domain are using the same order H1 finite
+elements. This does not mean that the approach is limited to this configuration.</p>
+<p>A 3D domain comprised of an outer box with a cylinder shaped inside is used.</p>
+<p>A heat equation is described on the outer box domain</p>
+<p>\begin{align}
+   \frac{\partial T}{\partial t} &amp;= \kappa \Delta T &amp;&amp;\mbox{in outer box}\\
+   T &amp;= T_{wall} &amp;&amp;\mbox{on outside wall}\\
+   \nabla T \cdot \hat{n} &amp;= 0 &amp;&amp;\mbox{on inside (cylinder) wall}
+\end{align}</p>
+<p>with temperature $T$ and coefficient $\kappa$ (non-physical in this example).
+A convection-diffusion equation is described inside the cylinder domain</p>
+<p>\begin{align}
+   \frac{\partial T}{\partial t} &amp;= \kappa \Delta T - \alpha \nabla \cdot (\vec{b} T) &amp; &amp;\mbox{in inner cylinder}\\
+   T &amp;= T_{wall} &amp; &amp;\mbox{on cylinder wall}\\
+   \nabla T \cdot \hat{n} &amp;= 0 &amp; &amp;\mbox{else}
+\end{align}</p>
+<p>with temperature $T$, coefficients $\kappa$, $\alpha$ and prescribed velocity profile $\vec{b}$, and
+$T_{wall}$ obtained from the heat equation.</p>
+<p>To couple the solutions of both equations, a segregated solve with one way
+coupling approach is used. The heat equation of the outer box is solved from the
+timestep $T_{box}(t)$ to $T_{box}(t+dt)$. Then for the convection-diffusion
+equation $T_{wall}$ is set to $T_{box}(t+dt)$ and the equation is solved for
+$T(t+dt)$ which results in a first-order one way coupling.</p>
+<p><em>This miniapp has only a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/multidomain/multidomain.cpp">multidomain.cpp</a>) implementation.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em>
+<div style="clear:both;"/></div>
+<br></p>
+</div>
+<div id="dpgminiapp">
+<h2 id="dpg-miniapp">DPG miniapp</h2>
+<p>This <a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg">miniapp</a> demonstrates how to discretize and solve various PDEs using the Discontinuous Petrov-Galerkin (DPG) method.
+It utilizes a new user-friendly interface to assemble the block DPG systems arising from the discretization of any DPG formulation (such as Ultraweak or Primal). In addition, the miniapp supports complex-valued systems, static condensation for block systems, and AMR using the built-in DPG residual-based error indicator. This capability is showcased in the following DPG examples in <a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg">miniapps/dpg</a>.</p>
+<ul>
+<li>
+<p><strong>Ultraweak DPG formulation for diffusion</strong>.
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-diffusion.png">
+This example solves the simple Poisson equation $$-Δ u = f$$ and computes rates of convergence under successive uniform h-refinements for a smooth manufactured solution. The parallel version  also includes an AMR implementation for the L-shape benchmark problem. This example has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/diffusion.cpp">diffusion.cpp</a>) and a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/pdiffusion.cpp">pdiffusion.cpp</a>) version.</p>
+</li>
+<li>
+<p><strong>Ultraweak DPG formulation for convection-diffusion</strong>.
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-convection-diffusion.png">
+This example solves the
+ convection-diffusion problem:
+\begin{align}
+   -\epsilon \Delta u + \nabla \cdot (\beta u) &amp;= f\\
+\end{align}
+using AMR. The example demonstrates the use of <em>mesh-dependent test norms</em> which are suitable for problems with solutions that exhibit large gradients present in <em>internal</em> or <em>boundary layers</em>. The example has a serial (<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/convection-diffusion.cpp">convection-diffusion.cpp</a>) and a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/pconvection-diffusion.cpp">pconvection-diffusion.cpp</a>) version.</p>
+</li>
+<li>
+<p><strong>Ultraweak DPG formulation for time-harmonic linear acoustics</strong>.
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-acoustics.gif">
+This example solves the indefinite Helmholtz equation
+\begin{align}
+   -\Delta u - \omega^2 u &amp;= f\\
+\end{align}
+The example includes formulations with manufactured plane-wave solutions as well as high-frequency scattering problems and the use of Perfectly Match Layers (PML). It also demonstrates how to set up complex-valued systems and preconditioners for their solutions.
+The example has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/acoustics.cpp">acoustics.cpp</a>) and parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/pacoustics.cpp">pacoustics.cpp</a>) version.</p>
+</li>
+<li>
+<p><strong>Ultraweak DPG formulation for time-harmonic Maxwell</strong>.
+<img class="floatright small-thumbnail" width="122" src="../img/examples/dpg-maxwell.png">
+  This example solves
+the indefinite Maxwell problem
+\begin{align}
+   \nabla × (\mu^{-1} \nabla \times E) - \omega^2 \epsilon E&amp;= J\\
+\end{align}
+The example includes formulations with smooth manufactured solutions, AMR formulations for high-frequency scattering problems as well as a problem with a singular solution. The example has a serial
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/maxwell.cpp">maxwell.cpp</a>) and a parallel
+(<a href="https://github.com/mfem/mfem/blob/master/miniapps/dpg/pmaxwell.cpp">pmaxwell.cpp</a>) version.</p>
+</li>
+</ul>
+<div style="clear:both;"><br></div>
+
+
+</div>
+<div id="tribol">
+<h2 id="tribol-miniapp">Tribol miniapp</h2>
+<p><img class="floatright"  width="250" src="../img/examples/tribol.png"></p>
+<p>This <a href="https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp">miniapp</a> demonstrates how to use <a href="https://github.com/LLNL/Tribol">Tribol's</a> mortar method to solve a contact patch test. A contact patch test places two aligned, linear elastic
+cubes in contact, then verifies that the exact elasticity solution for this problem
+is recovered. The exact solution requires transmission of a uniform pressure
+field across a (not necessarily conforming) interface (i.e. the contact
+surface). Mortar methods (including the one implemented in Tribol) are generally
+able to pass the contact patch test. The test assumes small deformations and no
+accelerations, so the relationship between forces/contact pressures and
+deformations/contact gaps is linear and, therefore, the problem can be solved
+exactly with a single linear solve. The mortar implementation is based on <a href="https://doi.org/10.1016/j.cma.2003.10.010">Puso
+and Laursen (2004)</a>. A description of
+the Tribol implementation is available in <a href="https://serac.readthedocs.io/en/latest/sphinx/theory_reference/solid.html#contact-mechanics">Serac
+documentation</a>.
+Lagrange multipliers are used to solve for the pressure required to prevent
+violation of the contact constraints.</p>
+<p><em>This miniapp has only a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp">contact-patch-test.cpp</a>) implementation. For more details, please see the documentation in <a href="https://github.com/mfem/mfem/blob/master/miniapps/tribol/README.md">miniapps/tribol/README.md</a>.
+<strong>We recommend that new users start with the example codes before moving to the miniapps.</strong></em></p>
+<div style="clear:both;"><br></div>
+
+
+</div>
+<div id="contact">
+<h2 id="contact-miniapp">Contact miniapp</h2>
+<p><a href="../img/gallery/workshop25/contact.mp4" target="_blank">
+<img class="floatright" width="250" src="../img/gallery/workshop25/contact.png">
+</a></p>
+<p>This <a href="https://github.com/mfem/mfem/blob/master/miniapps/contact/contact.cpp">miniapp</a> demonstrates how to use MFEM in combination with <a href="https://github.com/LLNL/Tribol">Tribol</a>
+ to simulate frictionless contact between deformable solids. The contact gap function and its Jacobian are evaluated using Tribol’s mortar segment-to-segment method (see <a href="https://doi.org/10.1016/j.cma.2003.10.010">Puso and Laursen, 2004</a>).  An <strong>Interior-Point (IP)</strong> optimization solver is used to solve an inequality-constrained minimization problem enforcing a non-penetration condition. Linear systems arising in the IP iterations are solved using <strong>Conjugate Gradient (CG)</strong> preconditioned with the <a href="https://arxiv.org/abs/2505.18576">AMG with Filtering (AMGF)</a> solver.</p>
+<p>Several benchmark problems are provided, including the two-block compression, ironing and beam-sphere tests. These examples illustrate how MFEM and Tribol can be combined to build large-scale scalable simulations of contact mechanics problems.</p>
+<p><em>This miniapp has only a parallel (<a href="https://github.com/mfem/mfem/blob/master/miniapps/contact/contact.cpp">contact.cpp</a>) implementation. For more details, please see the documentation in <a href="https://github.com/mfem/mfem/blob/master/miniapps/contact/README.md">miniapps/contact/README.md</a>.
+<strong>We recommend viewing Example 2 and the Tribol miniapp before viewing this miniapp.</strong></em></p>
+<div style="clear:both;"><br></div>
+
+
+</div>
+<!-- ------------------------------------------------------------------------- -->
+
+<div id="nomatch">
+<br/><br/><br/>
+<center>
+No miniapps match your criteria.
+</center>
+<br/><br/><br/>
+<hr>
+</div>
+
+<div id="otherpage" style="display:none; font-size:1.25em; text-align:center; text-wrap:balance; margin:1em 0 2em;"></div>
+
+<div style="clear:both;"/></div>
+
+<script type="text/javascript">var PAGE = "miniapps";</script>
+
+<script type="text/javascript" src="../js/example-filters.js"></script></div>
+
+            
+        </div>
+        
+        
+
+        <footer class="footer">
+           <div class="container">
+              <p class="text-muted alignright">LLNL-WEB-676715</p>
+              <p class="text-muted alignleft">
+                  Developed by the <a href="/about/">MFEM team</a> at
+                  <a href="https://computing.llnl.gov/casc/">CASC</a>,
+                  <a href="https://www.llnl.gov/">LLNL</a></p>
+           </div>
+        </footer>
+
+        <script src="../js/jquery-1.10.2.min.js"></script>
+        <script src="../js/bootstrap-3.0.3.min.js"></script>
+        <script src="../js/highlight.pack.js"></script>
+        <script src="../js/base.js"></script>
+    </body>
+</html>
