@@ -38,7 +38,7 @@ boundary elements", which may result in boundary conditions being enforced for s
 
 Example 0 on Periodic Annulus   |  Example 0 on Periodic Torus
 :------------------------------:|:------------------------------:
-![](/img/periodic-annulus.png)  |  ![](/img/periodic-torus.png)
+![](../img/periodic-annulus.png)  |  ![](../img/periodic-torus.png)
 
 ## Creating a periodic mesh by identifying vertices
 

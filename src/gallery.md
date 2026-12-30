@@ -348,7 +348,7 @@ The new [particle framework](https://github.com/mfem/mfem/pull/4986) is used to 
 
 [![](img/gallery/workshop24/ex5-aniso-q-200x200-p2-Q3-HDG-a1e3-ks1e-3-c2e4.png){: loading="lazy" width="1006" height="1007"}](img/gallery/workshop24/ex5-aniso-q-200x200-p2-Q3-HDG-a1e3-ks1e-3-c2e4.png)
 
-*<i class="fa fa-trophy"></i> Heat flux magnitude in a [convection - (anisotropic) diffusion simulation](/examples/#hdg_mfem-logo) with MFEM text as the initial temperature profile. A single implicit step of the [HDG scheme](https://github.com/mfem/mfem/pull/4350) was used. Image courtesy of Jan Nikl, **winner** of the 2024 MFEM Visualization Contest.*
+*<i class="fa fa-trophy"></i> Heat flux magnitude in a [convection - (anisotropic) diffusion simulation](/miniapps/#hdg_mfem-logo) with MFEM text as the initial temperature profile. A single implicit step of the [HDG scheme](https://github.com/mfem/mfem/pull/4350) was used. Image courtesy of Jan Nikl, **winner** of the 2024 MFEM Visualization Contest.*
 
 ---
 

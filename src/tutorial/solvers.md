@@ -35,7 +35,7 @@ scalability.
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Scalable algebraic multigrid preconditioners from _hypre_
 
-MFEM comes with a large number of [example codes](/examples/) that demonstrate
+MFEM comes with a large number of [example codes](../examples.md) that demonstrate
 different physical applications, finite element discretizations, and linear
 solvers:
 
@@ -275,7 +275,7 @@ quickly becomes computationally expensive, so be careful when increasing the ord
 </div>
 </div>
 
-- This example runs **matrix-free** using MFEM's [partial assembly algorithms](/performance). Matrix-free methods are **much** more efficient for high-order problems and
+- This example runs **matrix-free** using MFEM's [partial assembly algorithms](../performance.md). Matrix-free methods are **much** more efficient for high-order problems and
   also work better on GPU architectures.
 
 - Try comparing the performance of `ex1p` and `ex26p` for higher-order

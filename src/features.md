@@ -12,7 +12,7 @@ MFEM supports a wide variety of [finite element][FiniteElement] [spaces][FiniteE
 
  - [H<sup>1</sup>](examples.md?h1)-conforming, [H(div)](examples.md?hdiv)-conforming, [H(curl)](examples.md?hcurl)-conforming spaces,
  - discontinuous [L<sub>2</sub>](examples.md?l2) spaces,
- - numerical trace ([interfacial](examples.md?h12)) spaces,
+ - numerical trace ([interfacial](miniapps.md?h12)) spaces,
  - [NURBS](examples.md?nurbs) spaces for isogeometric analysis.
 
 Many [bilinear][NonlinearFormIntegrator] and [linear][LinearFormIntegrator] forms defined on these spaces, as well as linear operators such as gradient, curl and embedding between these spaces, are available in the code.
@@ -139,7 +139,7 @@ Most of the examples have a serial and a parallel version, illustrating the ease
 
 Many of the examples also have modifications that take advantage of optional third-party libraries such as [PETSc](https://docs.mfem.org/html/petsc_8hpp.html), [SLEPc](https://docs.mfem.org/html/slepc_8hpp.html), [SUNDIALS](https://docs.mfem.org/html/sundials_8hpp.html), [PUMI](https://docs.mfem.org/html/pumi_8hpp.html), [Ginkgo](https://docs.mfem.org/html/ginkgo_8hpp.html) and [HiOp](https://docs.mfem.org/html/hiop_8hpp.html).
 
-Beyond the examples, a number of miniapps are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
+Beyond the examples, a number of [miniapps](miniapps.md) are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
 
  - [Volta](https://docs.mfem.org/html/volta_8cpp_source.html): simple electrostatics simulation code,
  - [Tesla](https://docs.mfem.org/html/tesla_8cpp_source.html): simple magnetostatics simulation code,

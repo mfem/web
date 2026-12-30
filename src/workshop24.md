@@ -55,7 +55,7 @@ This will be the first hybrid edition of the MFEM community workshop that will i
 - Student lightning talks and visualization contest
 - Office hours on the last day
 
-See also the agenda for the previous [2023](../workshop23), [2022](../workshop22) and [2021](../workshop21) MFEM workshops.
+See also the agenda for the previous [2023](workshop23.md), [2022](workshop22.md) and [2021](workshop21.md) MFEM workshops.
 
 Workshop participants are encouraged to join the
 [MFEM Community Slack workspace](https://join.slack.com/t/mfemworkshop/shared_invite/zt-1hxasxnlt-erkRWQTMLmBoHUdXlB0Wfg)
