@@ -67,12 +67,25 @@ img.tight {
     margin-bottom: -30px;
 }
 
+.floatright {
+    float: right;
+}
+
 img.floatright {
     display: block;
-    float: right;
     margin-top: 0;
     margin-left: 25px;
     margin-bottom: 25px;
+}
+
+/* Let display math move below a float when it needs more room.
+   Keep scrolling local to formulas wider than the text column. */
+.mjx-chtml.MJXc-display {
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 0.5em auto;
+    padding: 0.5em 0;
 }
 
 img.teamphoto {
@@ -287,6 +300,14 @@ input {
   width: 100%;
 }
 
+/* Wrap long names on small screens. Keep normal text wrapping beside
+   floated images, where the browser can move a word below the image. */
+@media (max-width: 767px) {
+    .col-md-9[role="main"]:not(:has(img.floatright, img[align="right"])) {
+        overflow-wrap: break-word;
+    }
+}
+
 /* Tweak default carousel appearance */
 .carousel-control.left {
   background-image: none;
@@ -349,4 +370,22 @@ input {
 #filter-summary:not(:empty) {
     margin-top: 1em;
     text-wrap: balance;
+}
+
+/* Leave room for the fixed navbar when linking to an example or miniapp. */
+.col-md-12[role="main"] :target {
+    scroll-margin-top: 75px;
+}
+
+/* Stack successive thumbnails along the right edge. */
+img.floatright.small-thumbnail {
+    clear: right;
+}
+
+/* Let larger illustrations use the full line on small screens. */
+@media (max-width: 767px) {
+    .col-md-12[role="main"] > div .floatright:not(.small-thumbnail) {
+        float: none;
+        margin: 1em auto;
+    }
 }

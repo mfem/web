@@ -1124,7 +1124,7 @@ We recommend viewing Example 1 before viewing this example._
 
 <div id="ex37" markdown="1">
 ##Example 37: Topology Optimization
-<div class="parent" style="float:right">
+<div class="parent floatright">
   <center> Density field $\rho$ <center>
   <img class="img" width="280pt" src="../img/examples/ex37a.gif">
   <center> Problem set-up and domain $\Omega$ <center>
