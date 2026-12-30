@@ -322,7 +322,11 @@ function initCombos()
 // the miniapps page only redirects known example ids (avoiding loops).
 function redirectHash()
 {
-   var id = decodeURIComponent(location.hash.substr(1));
+   var id;
+   try { id = decodeURIComponent(location.hash.substr(1)); }
+   catch (e) { return; }
+   // The former page title and the top of the page belong here.
+   if (id === "example-codes-and-miniapps" || id.toLowerCase() === "top") { return; }
    if (!id || document.getElementById(id)) { return; }
    evaluate();
    if (PAGE === "examples" || otherIds[id]) {
