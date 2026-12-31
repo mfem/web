@@ -1,0 +1,210 @@
+// The search runs in a worker or, when workers are unavailable, directly in the page.
+import {foldName, matchText, metadataBoost, parseQuery, prepareIndex} from "./seminar-query.js";
+
+const nearbySeconds = 10;
+const topHits = 3;
+const titleBonus = 100;
+const speakerBonus = 150;
+
+// Auto-captions often repeat the end of the preceding caption.
+function joinCaptions(left, right) {
+  const words = right.split(" ");
+  for (let count = words.length; count > 0; count--) {
+    const overlap = words.slice(0, count).join(" ");
+    if (left === overlap || left.endsWith(" " + overlap)) {
+      return [left, ...words.slice(count)].join(" ");
+    }
+  }
+  return left + " " + right;
+}
+
+// Extend only a cue that contains the beginning of a phrase. Never borrow a
+// match wholly inside a later cue or join speech across a long pause.
+function continuePhrase(entries, index, phrases) {
+  const first = entries[index];
+  for (const {phrase, prefix} of phrases) {
+    const start = first.lower.lastIndexOf(prefix);
+    if (start < 0 || !phrase.startsWith(first.lower.slice(start) + " ")) continue;
+    let text = first.text;
+    for (let i = index + 1; i < entries.length; i++) {
+      if (entries[i].at - entries[i - 1].at > nearbySeconds) break;
+      text = joinCaptions(text, entries[i].text);
+      const lower = text.toLowerCase();
+      if (lower.startsWith(phrase, start)) return {text, lower};
+      if (!phrase.startsWith(lower.slice(start) + " ")) break;
+    }
+  }
+  return first;
+}
+
+function clusterCues(hits) {
+  // Link to the first mention in each run, ranked by count, relevance, then time.
+  const clusters = [];
+  let lastTime = -Infinity;
+  for (const hit of hits) {
+    if (hit.at - lastTime > nearbySeconds) {
+      clusters.push({...hit, count: 1, bestScore: hit.score});
+    } else {
+      const cluster = clusters[clusters.length - 1];
+      cluster.count++;
+      cluster.bestScore = Math.max(cluster.bestScore, hit.score);
+    }
+    lastTime = hit.at;
+  }
+  return clusters.sort((a, b) => b.count - a.count || b.bestScore - a.bestScore || a.at - b.at);
+}
+
+function findHits(query, entries, video) {
+  const hits = [];
+  for (const [index, entry] of entries.entries()) {
+    const candidate = video && query.phrases.length ? continuePhrase(entries, index, query.phrases) : entry;
+    const match = matchText(query, candidate);
+    if (match) hits.push({match, score: match.score, at: entry.at, section: entry.section});
+  }
+  return hits;
+}
+
+function metadata(talk, query, nameQuery) {
+  const speaker = foldName(talk.speaker || "");
+  const title = talk.title || "";
+  const abstract = talk.abstract || "";
+  const name = matchText(nameQuery, speaker);
+  const subject = matchText(query, title);
+  const description = matchText(query, abstract);
+  const combined = matchText(nameQuery, [speaker, title, talk.date, abstract].join(" "));
+  if (!combined) return null;
+  const score = (name ? speakerBonus : 0) + (subject ? titleBonus : 0) + combined.score;
+  return {score, snippet: description?.snippet || ""};
+}
+
+function groupResults(talk, query, nameQuery) {
+  const info = metadata(talk, query, nameQuery);
+  const {abstract, ...display} = talk;
+  return {talk: display, info, slides: [], video: [], scores: [], boost: metadataBoost(query, talk)};
+}
+
+// Only the first hit is sent initially. The rest are requested on expansion.
+function displayHit({match, at, section, count}) {
+  return {at, section, count, snippet: match.snippet};
+}
+
+function preview(hits) {
+  if (!hits.length) return null;
+  return {count: hits.length, first: displayHit(hits[0]), score: hits[0].score};
+}
+
+function summary(group) {
+  const {talk, info, slides, video, boost, scores} = group;
+  const best = scores.sort((a, b) => b - a).slice(0, topHits);
+  const score = best.reduce((sum, value) => sum + value, boost + (info?.score || 0));
+  return {talk, score, abstract: info?.snippet, slides: preview(slides), video: preview(video)};
+}
+
+function addHits(group, query, record) {
+  const hits = findHits(query, record.entries, Boolean(record.video));
+  if (!hits.length && record.transcript) {
+    const match = matchText(query, record.transcript);
+    if (match) {
+      group.talk.untimed = true;
+      hits.push({match, score: match.score, at: 0, section: "Transcript"});
+    }
+  }
+  if (!hits.length) return;
+  for (const hit of hits) group.scores.push(hit.score);
+  if (record.video) {
+    group.video = clusterCues(hits);
+  } else {
+    group.slides = hits.sort((a, b) => b.score - a.score || a.at - b.at);
+  }
+}
+
+export function createSearch(send, requestFile = fetch) {
+  const cache = new Map();
+  let active;
+
+  function load(name, version) {
+    const file = name + ".json" + (version ? "?v=" + version : "");
+    if (!cache.get(file)) {
+      const url = new URL("../data/" + file, import.meta.url);
+      // The small catalog supplies content versions for the larger files.
+      // Bypass even a cached error response on retry.
+      const policy = cache.has(file) ? "reload" : version ? "force-cache" : "no-cache";
+      const request = requestFile(url, {cache: policy})
+        .then(response => {
+          if (!response.ok) throw new Error(response.statusText);
+          return response.json();
+        })
+        .then(data => version ? prepareIndex(data) : data)
+        .catch(error => {
+          cache.set(file, null);
+          throw error;
+        });
+      cache.set(file, request);
+    }
+    return cache.get(file);
+  }
+
+  async function searchCollection(search, collection) {
+    const {id, query, nameQuery, videosOnly} = search;
+    let catalog;
+    try {
+      catalog = await load(collection);
+    } catch {
+      send({id, collection, results: [], errors: ["catalog"], pending: 0});
+      return;
+    }
+    if (active !== search) return;
+    const groups = [];
+    const byPdf = new Map();
+    const byVideo = new Map();
+    for (const [index, source] of catalog.talks.entries()) {
+      if (videosOnly && !source.video && !source.recording) continue;
+      const key = collection + "-" + index;
+      const talk = {...source, key, collection, label: catalog.label};
+      const group = groupResults(talk, query, nameQuery);
+      groups.push(group);
+      search.groups.set(key, group);
+      if (talk.pdf) byPdf.set(talk.pdf, group);
+      if (talk.video) byVideo.set(talk.video, group);
+    }
+
+    const sources = [];
+    if (catalog.slides && !videosOnly) sources.push("slides");
+    if (catalog.transcripts) sources.push("transcripts");
+    const errors = [];
+    let pending = sources.length;
+    function report() {
+      const matches = groups.filter(g => g.info || g.slides.length || g.video.length);
+      send({id, collection, results: matches.map(summary), errors: [...errors], pending});
+    }
+    report();
+    for (const kind of sources) {
+      load(collection + "-" + kind, catalog[kind]).then(records => {
+        if (active !== search) return;
+        for (const record of records) {
+          const group = record.pdf ? byPdf.get(record.pdf) : byVideo.get(record.video);
+          if (group) addHits(group, query, record);
+        }
+      }).catch(() => errors.push(kind)).finally(() => {
+        pending--;
+        if (active === search) report();
+      });
+    }
+  }
+
+  return message => {
+    const {id, key, kind, term, collections, videosOnly} = message;
+    if (key) {
+      if (active?.id !== id) return;
+      const hits = active.groups.get(key)[kind];
+      send({id, key, kind, hits: hits.slice(1).map(displayHit)});
+      return;
+    }
+    active = null;
+    if (!term) return;
+    const query = parseQuery(term);
+    const nameQuery = parseQuery(foldName(term)) || query;
+    active = {id, query, nameQuery, videosOnly, groups: new Map()};
+    for (const collection of collections) searchCollection(active, collection);
+  };
+}

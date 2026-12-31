@@ -10,25 +10,8 @@ Fill in [this form](https://docs.google.com/forms/d/e/1FAIpQLScrJ9QT7v7abx2ELcET
 
 ### <i class="fa fa-search" aria-hidden="true"></i> Search
 
-<noscript>Enable JavaScript to search slides and recordings, or browse the talks below.</noscript>
-<div id="seminar-search-widget" hidden>
-<form id="seminar-search" class="form-inline" role="search" aria-label="Seminar slides and recordings">
-  <label for="seminar-query">Search slides and recordings</label>
-  <input id="seminar-query" class="form-control" type="search" placeholder="Word or phrase" aria-describedby="seminar-search-help">
-  <button class="btn btn-default" type="submit">Search</button>
-  <span id="seminar-sort-controls" hidden>
-    <label for="seminar-sort">Sort by</label>
-    <select id="seminar-sort" class="form-control">
-      <option value="relevance">Relevance</option>
-      <option value="recent">Most recent</option>
-      <option value="oldest">Oldest</option>
-    </select>
-  </span>
-</form>
-<p id="seminar-search-help" class="help-block">Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.</p>
-<p id="seminar-status" role="status"></p>
-<div id="seminar-results"></div>
-</div>
+<noscript>Enable JavaScript to search, or browse the talks below.</noscript>
+<div id="seminar-search-widget" data-source="seminar" hidden></div>
 <script type="module" src="../js/seminar-search.js"></script>
 
 ---

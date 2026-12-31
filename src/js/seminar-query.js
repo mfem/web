@@ -3,35 +3,27 @@ function normalize(text) {
   return text.normalize("NFKC").replace(/\s+/g, " ").trim();
 }
 
-// These are approximate section labels. Carry the last heading forward until the next one.
-const sections = [
-  ["Abstract", /\babstract\b/i], ["Introduction", /\bintroduction\b/i],
-  ["Methods", /\b(methods?|methodology|approach)\b/i], ["Results", /\bresults?\b/i],
-  ["Conclusion", /\bconclusions?\b/i], ["References", /\breferences?\b/i]
-];
+// Normalize names separately so "Schoberl" and "Schöberl" find the same speaker.
+export function foldName(text) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").replace(/Ł/g, "L").replace(/ł/g, "l");
+}
 
 function prepareText(raw) {
   const text = normalize(raw);
   return {text, lower: text.toLowerCase()};
 }
 
-function prepareEntries(entries, headingLength) {
-  let section = "General";
-  const prepared = [];
-  for (const [at, raw] of entries) {
-    const head = raw.slice(0, headingLength);
-    const heading = sections.find(([, pattern]) => pattern.test(head));
-    if (heading) section = heading[0];
-    prepared.push({at, section, ...prepareText(raw)});
-  }
-  return prepared;
-}
-
-// Prepare each download once. The position is a zero-based PDF page or a video time in seconds.
+// Section changes refer to entry indices. A hit links to a PDF page or video second.
 export function prepareIndex(records) {
-  return records.map(({pdf, pages, video, title, cues}) => {
-    if (pages) return {pdf, entries: prepareEntries(pages.entries(), 300)};
-    return {video, title, entries: prepareEntries(cues, 200)};
+  return records.map(({pdf, pages, video, title, cues, transcript, sections = []}) => {
+    let section = "General";
+    const changes = new Map(sections);
+    const entries = [];
+    for (const [at, raw] of pages ? pages.entries() : cues) {
+      section = changes.get(entries.length) || section;
+      entries.push({at, section, ...prepareText(raw)});
+    }
+    return pdf ? {pdf, entries} : {video, title, entries, transcript: transcript && prepareText(transcript)};
   });
 }
 
@@ -127,7 +119,12 @@ export function parseQuery(input) {
   const test = disjunction(false);
   if (cursor < tokens.length) throw new Error("Unexpected closing parenthesis.");
   if (!positive.length) throw new Error("Include a positive term when using NOT.");
-  return {atoms, positive, test};
+  // Only test adjacent captions for actual phrases or an implicit multiword query.
+  const phrases = atoms.filter(a => a.phrase && a.value.includes(" ")).map(a => a.value);
+  const plain = normalize(input).toLowerCase();
+  if (atoms.length > 1 && atoms.map(a => a.value).join(" ") === plain) phrases.push(plain);
+  return {atoms, positive, test,
+          phrases: phrases.map(phrase => ({phrase, prefix: phrase.split(" ", 1)[0]}))};
 }
 
 function occurrences(atom, text, lower) {
@@ -170,7 +167,9 @@ export function matchText(query, entry) {
   const first = query.positive.filter(i => hits[i].length).map(i => hits[i][0][0]);
   const proximity = 6 / (1 + (Math.max(...first) - Math.min(...first)) / 80);
   const phraseHits = query.positive.reduce((n, i) => n + (query.atoms[i].phrase ? hits[i].length : 0), 0);
-  return {score: ranges.length * 10 + phraseHits * 60 + proximity, snippet: bestSnippet(text, ranges)};
+  // The result list initially needs just the best snippet from each source.
+  const score = ranges.length * 10 + phraseHits * 60 + proximity;
+  return {score, get snippet() { return bestSnippet(text, ranges); }};
 }
 
 export function metadataBoost(query, talk) {
@@ -183,10 +182,11 @@ export function metadataBoost(query, talk) {
   return score;
 }
 
-export function highlight(query, snippet) {
+export function highlight(query, snippet, names = false) {
   const fragment = document.createDocumentFragment();
-  const lower = snippet.toLowerCase();
-  const ranges = query.positive.flatMap(i => occurrences(query.atoms[i], snippet, lower));
+  const searchText = names ? foldName(snippet) : snippet;
+  const lower = searchText.toLowerCase();
+  const ranges = query.positive.flatMap(i => occurrences(query.atoms[i], searchText, lower));
   ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   let offset = 0;
   for (const [start, end] of ranges) {

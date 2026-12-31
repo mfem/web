@@ -1,5 +1,28 @@
-// The seminar page supplies talk metadata. The two JSON files contain searchable text.
-import {parseQuery, prepareIndex, matchText, highlight, metadataBoost} from "./seminar-query.js";
+import {foldName, parseQuery} from "./seminar-query.js";
+import {compareResults, hitList, resultCard} from "./presentation-results.js";
+
+const widget = document.getElementById("seminar-search-widget");
+widget.innerHTML = `
+<form id="seminar-search" class="form-inline" role="search" aria-label="Search presentations">
+  <label for="seminar-query">Search talks, slides and recordings</label>
+  <input id="seminar-query" class="form-control" type="search" name="q"
+         placeholder="Speaker, topic or phrase" aria-describedby="seminar-search-help">
+  <button class="btn btn-default" type="submit">Search</button>
+  <span id="seminar-sort-controls" hidden>
+    <label for="seminar-sort">Sort by</label>
+    <select id="seminar-sort" class="form-control">
+      <option value="relevance">Relevance</option>
+      <option value="recent">Most recent</option>
+      <option value="oldest">Oldest</option>
+    </select>
+  </span>
+</form>
+<p id="seminar-search-help" class="help-block">
+  Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.
+</p>
+<p id="seminar-status" role="status"></p>
+<div id="seminar-results"></div>
+<button id="seminar-more" type="button" class="btn btn-default" hidden>Show more talks</button>`;
 
 const form = document.getElementById("seminar-search");
 const input = document.getElementById("seminar-query");
@@ -7,239 +30,180 @@ const sort = document.getElementById("seminar-sort");
 const sortControls = document.getElementById("seminar-sort-controls");
 const status = document.getElementById("seminar-status");
 const results = document.getElementById("seminar-results");
+const more = document.getElementById("seminar-more");
+const pageSize = 12;
 
-// A speaker heading starts a talk. Its title, date and links follow in seminar.md.
-function talkDirectory() {
-  const byPdf = new Map();
-  const byVideo = new Map();
-  const main = document.querySelector('[role="main"]');
-  let talk;
-  for (const node of main.querySelectorAll("h3, h4, h5, p a[href]")) {
-    if (node.matches("h3")) {
-      talk = null;
-    } else if (node.matches("h4")) {
-      const speaker = node.textContent.trim();
-      talk = {speaker, title: speaker, anchor: node.id};
-    } else if (talk && node.matches("h5")) {
-      if (node.querySelector("em")) {
-        talk.title = node.textContent.trim();
-      } else {
-        // The next talk heading can include a local time before the date.
-        const date = node.textContent.match(/\b[A-Za-z]+ \d{1,2}, \d{4}\b/);
-        if (date) {
-          talk.date = date[0];
-          talk.dateMs = Date.parse(talk.date);
-        }
-      }
-    } else if (talk && node.matches("a")) {
-      const pdf = node.pathname.match(/\/pdf\/seminar\/([^/]+\.pdf)$/i);
-      const video = node.hostname === "youtu.be" ? node.pathname.slice(1) :
-        /^(www\.)?youtube\.com$/.test(node.hostname) && new URL(node.href).searchParams.get("v");
-      if (pdf) byPdf.set(decodeURIComponent(pdf[1]), talk);
-      if (video) byVideo.set(video, talk);
-    }
-  }
-  return {byPdf, byVideo};
-}
-const directory = talkDirectory();
-
-const requests = new Map();
-function loadIndex(name) {
-  if (!requests.has(name)) {
-    const request = fetch("../data/seminar-" + name + ".json").then(response => {
-      if (!response.ok) throw new Error(response.statusText);
-      return response.json();
-    }).then(prepareIndex).catch(error => {
-      requests.delete(name); // Keep successful downloads, retry failed ones on the next search.
-      throw error;
-    });
-    requests.set(name, request);
-  }
-  return requests.get(name);
-}
-
-function findHits(query, entries) {
-  const hits = [];
-  for (const entry of entries) {
-    const match = matchText(query, entry);
-    if (match) hits.push({...match, at: entry.at, section: entry.section});
-  }
-  return hits;
-}
-
-function clusterCues(hits) {
-  // Cues arrive in time order. Link to the first mention in each run of nearby hits.
-  const clusters = [];
-  let lastTime = -Infinity;
-  for (const hit of hits) {
-    if (hit.at - lastTime > 10) {
-      clusters.push({...hit, count: 1, bestScore: hit.score});
-    } else {
-      const cluster = clusters[clusters.length - 1];
-      cluster.count++;
-      cluster.bestScore = Math.max(cluster.bestScore, hit.score);
-    }
-    lastTime = hit.at;
-  }
-  return clusters.sort((a, b) => b.count - a.count || b.bestScore - a.bestScore || a.at - b.at);
-}
-
-function searchTalks(query, slides, recordings) {
-  const groups = new Map();
-  function groupFor(talk) {
-    if (!groups.has(talk)) groups.set(talk, {talk, slides: [], video: []});
-    return groups.get(talk);
-  }
-  for (const {pdf, entries} of slides) {
-    const hits = findHits(query, entries);
-    if (!hits.length) continue;
-    const group = groupFor(directory.byPdf.get(pdf) || {title: pdf});
-    group.pdf = pdf;
-    group.slides = hits.sort((a, b) => b.score - a.score || a.at - b.at);
-  }
-  for (const {video, title, entries} of recordings) {
-    const hits = findHits(query, entries);
-    if (!hits.length) continue;
-    const group = groupFor(directory.byVideo.get(video) || {title});
-    group.videoId = video;
-    group.video = hits;
-  }
-  for (const group of groups.values()) {
-    const scores = group.slides.concat(group.video).map(hit => hit.score).sort((a, b) => b - a);
-    group.score = scores.slice(0, 3).reduce((a, b) => a + b, metadataBoost(query, group.talk));
-    group.video = clusterCues(group.video);
-  }
-  return Array.from(groups.values());
-}
-
-function element(tag, text) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  return node;
-}
-
-function timestamp(seconds) {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = String(Math.floor(seconds / 60) % 60);
-  return (hours ? hours + ":" + minutes.padStart(2, "0") : minutes) +
-    ":" + String(seconds % 60).padStart(2, "0");
-}
-
-function hitList(query, group, kind, hits) {
-  const list = element("ul");
-  for (const hit of hits) {
-    const link = element("a");
-    if (kind === "slides") {
-      const page = hit.at + 1;
-      link.textContent = "Slide " + page;
-      link.href = "../pdf/seminar/" + encodeURIComponent(group.pdf) + "#page=" + page;
-    } else {
-      const seconds = Math.floor(hit.at);
-      link.textContent = timestamp(seconds);
-      link.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(group.videoId) + "&t=" + seconds + "s";
-    }
-    link.setAttribute("aria-label", link.textContent + " of " + group.talk.title);
-    link.target = "_blank";
-    link.rel = "noopener";
-    const item = element("li");
-    item.append(link);
-    if (hit.count > 1) item.append(" (+" + (hit.count - 1) + ")");
-    item.append(" · " + hit.section + " — ", highlight(query, hit.snippet));
-    list.append(item);
-  }
-  return list;
-}
-
-function sourceDetails(query, group, kind, name, open) {
-  const hits = group[kind];
-  const details = element("details");
-  details.name = name;
-  details.open = open;
-  const label = kind === "slides" ? "Slides" : "Video";
-  details.append(element("summary", label + " (" + hits.length + ")"));
-  details.append(hitList(query, group, kind, hits.slice(0, 1)));
-  if (hits.length > 1) {
-    const more = element("details");
-    more.append(element("summary", "More matches (" + (hits.length - 1) + ")"));
-    // Wait until requested before building long lists for common search terms.
-    more.addEventListener("toggle", () => more.append(hitList(query, group, kind, hits.slice(1))), {once: true});
-    details.append(more);
-  }
-  return details;
-}
-
-function render(query, groups) {
-  results.replaceChildren();
-  const mode = sort.value;
-  function sortKey(group) {
-    if (mode === "relevance") return -group.score;
-    if (!Number.isFinite(group.talk.dateMs)) return Infinity;
-    return mode === "oldest" ? group.talk.dateMs : -group.talk.dateMs;
-  }
-  groups.sort((a, b) => sortKey(a) - sortKey(b) || a.talk.title.localeCompare(b.talk.title));
-  for (const [i, group] of groups.entries()) {
-    const {talk, slides, video} = group;
-    const article = element("article");
-    article.className = "panel panel-default";
-    const body = element("div");
-    body.className = "panel-body";
-    const heading = element("h4");
-    if (talk.anchor) {
-      const link = element("a", talk.title);
-      link.href = "#" + talk.anchor;
-      heading.append(link);
-    } else {
-      heading.textContent = talk.title;
-    }
-    body.append(heading);
-    if (talk.speaker) body.append(element("p", [talk.speaker, talk.date].filter(Boolean).join(" · ")));
-    const preferVideo = video.length > 0 && (!slides.length || video[0].score > slides[0].score);
-    if (slides.length) body.append(sourceDetails(query, group, "slides", "talk-source-" + i, !preferVideo));
-    if (video.length) body.append(sourceDetails(query, group, "video", "talk-source-" + i, preferVideo));
-    article.append(body);
-    results.append(article);
-  }
-}
-
+let current;
 let revision = 0;
 let timer;
-let current;
-async function search() {
-  clearTimeout(timer);
-  const submitted = ++revision;
-  current = null;
-  sortControls.hidden = true;
-  results.replaceChildren();
-  status.textContent = "";
-  try {
-    const query = parseQuery(input.value);
-    if (!query) return;
-    status.textContent = "Searching…";
-    const [slides, transcripts] = await Promise.allSettled([loadIndex("slides"), loadIndex("transcripts")]);
-    if (submitted !== revision) return;
-    const groups = searchTalks(query, slides.value || [], transcripts.value || []);
-    current = {query, groups};
-    sortControls.hidden = groups.length === 0;
-    const messages = [];
-    if (slides.value || transcripts.value) {
-      messages.push(groups.length ? groups.length + (groups.length === 1 ? " matching talk." : " matching talks.") : "No matches.");
-    }
-    if (!slides.value) messages.push("Slide index unavailable.");
-    if (!transcripts.value) messages.push("Transcript index unavailable.");
-    if (!slides.value || !transcripts.value) messages.push("Search again to retry.");
-    status.textContent = messages.join(" ");
-    render(query, groups);
-  } catch (error) {
-    if (submitted === revision) status.textContent = error.message;
+let dispatch;
+
+// Start the worker on the first valid query. Some browsers and content policies
+// disable module workers. Use exactly the same engine in the page in that case.
+function startEngine() {
+  function fallback() {
+    const engine = import("./presentation-engine.js").then(module => module.createSearch(receive));
+    dispatch = message => engine.then(search => search(message)).catch(() => {
+      if (current?.id !== message.id) return;
+      dispatch = null;
+      results.setAttribute("aria-busy", "false");
+      status.textContent = "Search unavailable. Search again to retry.";
+    });
   }
+  try {
+    const worker = new Worker(new URL("./presentation-worker.js", import.meta.url), {type: "module"});
+    worker.onmessage = event => receive(event.data);
+    worker.onerror = event => {
+      event.preventDefault();
+      worker.terminate();
+      fallback();
+      if (current) dispatch(current.request);
+    };
+    dispatch = message => worker.postMessage(message);
+  } catch {
+    fallback();
+  }
+}
+
+function expand(talk, kind, target) {
+  if (!current) return;
+  current.expansions.set(talk.key + kind, {talk, target});
+  dispatch({id: current.id, key: talk.key, kind});
+}
+
+function receive(message) {
+  if (message.id !== current?.id) return;
+  if (message.key) {
+    const {key, kind, hits} = message;
+    const {talk, target} = current.expansions.get(key + kind);
+    target.append(hitList(current.query, talk, kind, hits));
+    return;
+  }
+  current.reports.set(message.collection, message);
+  // Coalesce intermediate reports, but don't add a frame of latency to a
+  // complete result when all the data is already cached.
+  if (!message.pending && !isPending()) {
+    cancelAnimationFrame(current.frame);
+    render();
+  } else if (!current.frame) {
+    current.frame = requestAnimationFrame(() => {
+      if (message.id === current?.id) render();
+    });
+  }
+}
+
+function isPending() {
+  return current.reports.size < current.collections.length ||
+    Array.from(current.reports.values()).some(report => report.pending);
+}
+
+function render() {
+  current.frame = null;
+  const reports = Array.from(current.reports.values());
+  const pending = isPending();
+  const matches = reports.flatMap(r => r.results).sort(compareResults(sort.value));
+  const count = matches.length;
+  const messages = [];
+  if (count) messages.push(count + (count === 1 ? " matching talk." : " matching talks."));
+  if (pending) messages.push("Searching…");
+  const errors = new Set(reports.flatMap(r => r.errors));
+  if (errors.has("catalog")) messages.push("Talk catalog unavailable.");
+  if (errors.has("slides")) messages.push("Slide index unavailable.");
+  if (errors.has("transcripts")) messages.push("Transcript index unavailable.");
+  if (errors.size) messages.push("Search again to retry.");
+  status.textContent = messages.join(" ") || "No matches.";
+  sortControls.hidden = !count;
+  more.hidden = count <= current.limit;
+  const cards = [];
+  for (const group of matches.slice(0, current.limit)) {
+    const {key} = group.talk;
+    // Keep existing disclosures and lazily loaded hits as other collections arrive.
+    const previous = current.cards.get(key);
+    if (!previous || previous.slides !== !!group.slides || previous.video !== !!group.video) {
+      const card = resultCard(group, current, expand);
+      current.cards.set(key, {card, slides: !!group.slides, video: !!group.video});
+    }
+    cards.push(current.cards.get(key).card);
+  }
+  const focus = document.activeElement;
+  results.replaceChildren(...cards);
+  if (results.contains(focus)) focus.focus({preventScroll: true});
+  results.setAttribute("aria-busy", String(pending));
+}
+
+let editing = false;
+function updateUrl(live) {
+  const url = new URL(location.href);
+  const term = input.value.trim();
+  if (term) url.searchParams.set("q", term);
+  else url.searchParams.delete("q");
+  if (term && sort.value !== "relevance") url.searchParams.set("sort", sort.value);
+  else url.searchParams.delete("sort");
+  if (url.href !== location.href) {
+    if (live && editing) history.replaceState(null, "", url);
+    else history.pushState(null, "", url);
+  }
+  editing = Boolean(live && term);
+}
+
+function search(live = false, fromHistory = false) {
+  clearTimeout(timer);
+  const id = ++revision;
+  current = null;
+  sortControls.hidden = more.hidden = true;
+  results.replaceChildren();
+  results.setAttribute("aria-busy", "false");
+  status.textContent = "";
+  const term = input.value.trim();
+  if (fromHistory) editing = false;
+  else updateUrl(live);
+  if (!term) return;
+  let query, nameQuery;
+  try {
+    query = parseQuery(term);
+    nameQuery = parseQuery(foldName(term)) || query;
+  } catch (error) {
+    status.textContent = error.message;
+    return;
+  }
+
+  const collections = [widget.dataset.source];
+  const request = {id, term, collections};
+  current = {id, request, collections, query, nameQuery, limit: pageSize,
+             reports: new Map(), cards: new Map(), expansions: new Map()};
+  results.setAttribute("aria-busy", "true");
+  status.textContent = "Searching…";
+  if (!dispatch) startEngine();
+  dispatch(request);
+}
+
+function restore() {
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") || "";
+  const mode = params.get("sort");
+  sort.value = ["recent", "oldest"].includes(mode) ? mode : "relevance";
+  search(false, true);
 }
 
 input.addEventListener("input", () => {
-  revision++;
   clearTimeout(timer);
-  if (input.value.trim()) timer = setTimeout(search, 250);
+  current = null;
+  if (dispatch) dispatch({id: ++revision, term: ""});
+  if (input.value.trim()) timer = setTimeout(() => search(true), 250);
   else search();
 });
 form.addEventListener("submit", event => { event.preventDefault(); search(); });
-sort.addEventListener("change", () => { if (current) render(current.query, current.groups); });
-document.getElementById("seminar-search-widget").hidden = false;
+sort.addEventListener("change", () => {
+  updateUrl(false);
+  if (current) render();
+});
+more.addEventListener("click", () => {
+  if (!current) return;
+  const next = current.limit;
+  current.limit += pageSize;
+  render();
+  results.children[next]?.querySelector("a, summary")?.focus();
+});
+window.addEventListener("popstate", restore);
+widget.hidden = false;
+restore();

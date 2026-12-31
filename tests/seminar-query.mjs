@@ -57,7 +57,7 @@ test("dense snippets and ranking by frequency, phrase, proximity and talk metada
 test("prepared entries preserve positions and carry sections only within a talk", () => {
   const caption = "ＧＰＵ   mesh refinement";
   const [first, second] = prepareIndex([
-    {video: "a", cues: [[0, "Methods"], [83, caption]]},
+    {video: "a", sections: [[0, "Methods"]], cues: [[0, "Methods"], [83, caption]]},
     {video: "b", cues: [[12, "A different talk"]]}
   ]);
   const entry = first.entries[1];

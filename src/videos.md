@@ -760,6 +760,16 @@ This talk will present our recent advances towards the development of computatio
 
 ---
 
+#### Som Dutta (Utah State University)
+#### *Quantifying the Potential of Covid-19 Transmission Across Scales: Using SEM based Navier-Stokes solver and the CEAT*
+##### **February 7, 2023** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+
+<a class="youtube" href="https://www.youtube.com/watch?v=qBTe46xu42Q"><img src="https://img.youtube.com/vi/qBTe46xu42Q/hqdefault.jpg"></img></a>
+
+Som Dutta discusses the use of Nek5000 and NekRS for high-order flow simulations and the Covid-19 Exposure Assessment Tool (CEAT). [Seminar abstract and slides](seminar.md#som-dutta-utah-state-university)
+
+---
+
 #### Stefan Henneking (University of Texas at Austin)
 #### *Bayesian Inversion of an Acoustic-Gravity Model for Predictive Tsunami Simulation*
 ##### **January 10, 2023** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
@@ -774,7 +784,7 @@ To improve tsunami preparedness, early-alert systems and real-time monitoring ar
 #### *An Efficient and Effective FEM Solver for Diffusion Equation with Strong Anisotropy*
 ##### **December 13, 2022** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
 
-<a class="youtube" href="https://www.youtube.com/watch?v=wMZqz3AoL3E"><img src="https://img.youtube.com/vi/2b9XKH4lcHE/maxresdefault.jpg"></img></a>
+<a class="youtube" href="https://www.youtube.com/watch?v=2b9XKH4lcHE"><img src="https://img.youtube.com/vi/2b9XKH4lcHE/maxresdefault.jpg"></img></a>
 
 The Diffusion equation with strong anisotropy has broad applications. In this project, we discuss numerical solution of diffusion equations with strong anisotropy on meshes not aligned with the anisotropic vector field, focusing on application to magnetic confinement fusion. In order to resolve the numerical pollution for simulations on a non-anisotropy-aligned mesh and reduce the associated high computational cost, we developed a high-order discontinuous Galerkin scheme with an efficient preconditioner. The auxiliary space preconditioning framework is designed by employing a continuous finite element space as the auxiliary space for the discontinuous finite element space. An effective line smoother that can mitigate the high-frequency error perpendicular to the magnetic field has been designed by a graph-based approach to pick the line smoother that is approximately perpendicular to the vector fields when the mesh does not align with anisotropy. Numerical experiments for several benchmark problems are presented to validate the effectiveness and robustness.
 

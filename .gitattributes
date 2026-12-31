@@ -1,1 +1,1 @@
-src/data/seminar-*.json linguist-generated=true -diff
+src/data/*.json linguist-generated=true -diff

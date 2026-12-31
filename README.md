@@ -39,20 +39,44 @@ If your existing Python 3.9 environment has Jinja2 3.1.x, use `python3.9 old-mkd
 
 #### Updating seminar search
 
-1. Add the talk to [`src/seminar.md`](src/seminar.md) in date order. Keep the speaker, title, date, PDF link and recording link together, following the preceding entry. The regular site search picks up the title, speaker and abstract on the next MkDocs build, even when the talk has no slides or recording.
-2. Put slides in `src/pdf/seminar/` and link the recording on YouTube when available. Refresh the indexes from the repository root, then commit the changed files in `src/data/`.
+1. Add the speaker, title, date and abstract to [the seminar page](src/seminar.md). A future talk can have just a speaker and date. Link any slides in `src/pdf/seminar/` and add the recording to [Videos](src/videos.md).
+2. Run the update from the repository root. Commit the changed files under `src/data/` with the page.
 
    ```sh
-   python3 tools/build-seminar-indexes.py
+   python3 tools/build-search.py
+   python3 tools/build-search.py --check
    ```
 
-   Use `--pdf-only` or `--youtube-only` to update one source. The PDF builder needs Poppler (`pdftotext` and `pdfinfo`) for new or changed decks. The transcript builder uses `yt-dlp` to get English captions from the seminar playlist and recordings linked on the page. Both builders reuse the committed indexes. Pass `--force` to refresh existing material. A failed caption download keeps the previous transcript. See `.cache/seminar/youtube-index.report.json` for skipped recordings.
+The update reuses unchanged PDFs and saved transcripts. New PDFs need Poppler (`pdftotext` and `pdfinfo`). The recording updater uses `yt-dlp` for English captions from the playlist and the links on the page. It keeps the previous text if a download fails. See `.cache/seminar/youtube-index.report.json` for skipped recordings.
 
-The seminar page loads these indexes on the first search. It checks each PDF page and caption for the query, groups hits by talk and links to the matching slide or video time. Nearby mentions in a recording share one link. Section labels such as Methods and Results are inferred from headings. Results default to relevance. Most recent and Oldest use the dates listed on the seminar page for both sources.
+| To do this | Add this option |
+| --- | --- |
+| Update titles, speakers, abstracts and links offline | `--metadata-only` |
+| Refresh slide text offline | `--pdf-only` |
+| Update only YouTube captions | `--youtube-only` |
+| Refresh previously indexed sources | `--force` |
+| Validate page links, thumbnails, PDF checksums, cue order and generated data offline without writing | `--check` |
 
-Double quotes match a phrase. Adjacent terms mean AND. For example, `"partial assembly" (gpu OR cuda) -mesh` requires the phrase and either GPU term, and excludes matches containing “mesh.” The search also accepts `&`, `|` and `NOT`.
+The previous `tools/build-seminar-{indexes,slides,transcripts}.py` commands still work.
 
-To check both sources in the local preview, search for `"Chebyshev smoother"`. Open Fischer’s slide 60 and the 35:38 timestamp in Kronbichler’s recording. The query parser and ranking tests run with `node --test tests/seminar-query.mjs`.
+**Local recordings.** If a caption track is missing or has no timing, name an audio or video file after its YouTube ID, e.g. `WJ5dAhOR6Gg.mp4`. Use `WJ5dAhOR6Gg+30.m4a` if the clip starts 30 seconds into the linked recording. Check the time alignment, especially with an edited recording. Keep media, models and drafts outside the repository.
+
+```sh
+python3 tools/build-search.py --recordings /path/to/recordings --model /path/to/ggml-large-v3-turbo.bin
+```
+
+This mode uses FFmpeg and whisper.cpp's `whisper-cli` locally. Add `--no-gpu` for CPU-only transcription. Review technical terms and spot-check timestamp links. To supply corrected captions directly, use a `VIDEO_ID.vtt` file instead and omit `--model`. Existing timed captions are kept unless you request `--force`.
+
+**How search works.** [The catalog reader](tools/search_catalog.py) extracts metadata from Markdown. [The index builder](tools/search_index.py) writes a small catalog and two versioned text files. PDF entries are arrays of pages. Video entries pair a start time in seconds with the spoken text. Sparse section markers store an entry index and a label inferred from headings. [The search engine](src/js/presentation-engine.js) loads the catalog on the first query and reports results as each file arrives. It runs in a browser worker with an in-page fallback. [The query parser](src/js/seminar-query.js) is shared by all sources.
+
+**Try it.** Search for `"Chebyshev smoother"` and check Fischer’s slide 60 and Kronbichler’s recording at 35:38. Quoted phrases can span nearby captions. Terms separated by spaces mean AND. For example, `"partial assembly" (gpu OR cuda) -mesh` excludes matches containing “mesh.” You can also use `&`, `|` and `NOT`. Choose a sort order and copy the URL to share the search.
+
+Run the offline tests with
+
+```sh
+python3 -m unittest discover -s tests
+node --test tests/*.mjs
+```
 
 #### Breadcrumbs:
 

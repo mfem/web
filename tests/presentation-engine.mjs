@@ -1,0 +1,122 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {test} from "node:test";
+import {createSearch} from "../src/js/presentation-engine.js";
+import {compareResults} from "../src/js/presentation-results.js";
+
+async function readLocal(url) {
+  return {ok: true, json: async () => JSON.parse(await readFile(url, "utf8"))};
+}
+
+// Use the worker's public message protocol, including progressive and lazy results.
+function setup(request = readLocal) {
+  const calls = [];
+  const messages = [];
+  let resolve;
+  let id = 0;
+  const search = createSearch(message => {
+    messages.push(message);
+    if (message.id === id && message.pending === 0) resolve(message);
+  }, async (url, options) => {
+    calls.push({url, options});
+    return request(url, options);
+  });
+  function run(term, collection = "seminar", videosOnly = false) {
+    return new Promise(done => {
+      resolve = done;
+      search({id: ++id, term, collections: [collection], videosOnly});
+    });
+  }
+  function hits(group, kind) {
+    if (!group[kind]) return [];
+    search({id, key: group.talk.key, kind});
+    const all = [group[kind].first, ...messages.at(-1).hits];
+    assert.equal(all.length, group[kind].count);
+    return all;
+  }
+  return {run, hits, messages, calls};
+}
+
+test("names, titles and abstracts work before either media index loads", async () => {
+  const {run, messages, calls} = setup();
+  const {results} = await run("Harshitha Menon");
+  assert.match(results[0].talk.url, /^seminar\/#harshitha-menon/);
+  assert.equal(messages[0].pending, 2);
+  assert.equal(messages[0].results[0].talk.url, results[0].talk.url);
+  assert.equal((await run("Tobin Isaac")).results[0].talk.speaker, "Tobin Isaac (Georgia Tech)");
+  for (const term of ["Schoberl", "Schöberl", '"The Netgen/NGSolve Finite Element Software"']) {
+    const {results} = await run(term);
+    assert.match(results.sort(compareResults("relevance"))[0].talk.speaker, /Schöberl/);
+  }
+  const abstracts = (await run('"long-context reasoning"')).results;
+  assert.match(abstracts.find(g => g.talk.speaker.includes("Menon")).abstract, /long-context reasoning/);
+  assert.equal(calls.length, 3);
+  for (const {url} of calls.slice(1)) assert.match(url.search, /^\?v=[0-9a-f]{16}$/);
+});
+
+test("a phrase split between real captions links to the start of the phrase", async () => {
+  const {run, hits} = setup();
+  const {results} = await run('"partial assembly"');
+  const wells = results.find(result => result.talk.video === "D-YcVd4-_2E");
+  const match = hits(wells, "video").find(hit => hit.at === 3812);
+  assert.match(match.snippet, /partial assembly\?/);
+  const llvm = (await run("llvm")).results;
+  const dates = mode => llvm.sort(compareResults(mode)).map(g => g.talk.date);
+  assert.deepEqual(dates("recent"), dates("oldest").reverse());
+  assert.deepEqual(hits(llvm.find(g => g.talk.video === "D-YcVd4-_2E"), "video")
+    .map(h => h.at).sort(), [3365, 3383]);
+});
+
+function fixture() {
+  return {
+    "seminar.json": {
+      talks: [{title: "An example", video: "one", pdf: "a.pdf"}, {title: "Two", video: "two"}],
+      slides: "a", transcripts: "b"
+    },
+    "seminar-slides.json": [{pdf: "a.pdf", pages: ["First", "GPU solver", "GPU result"]}],
+    "seminar-transcripts.json": [
+      {video: "one", cues: [[5, "partial"], [7, "assembly"], [15, "partial"], [17, "assembly"],
+                            [50, "partial"], [80, "assembly"], [100, "A mixed"], [101, "mixed finite"],
+                            [103, "finite element"], [105, "solver"], [200, "partial"]]},
+      {video: "two", cues: [[0, "assembly"], [10, "GPU"]], transcript: "Original edited caption"}
+    ]
+  };
+}
+
+function mock(url) {
+  return {ok: true, json: () => fixture()[url.pathname.split("/").pop()]};
+}
+
+test("phrases handle overlaps and stay within a talk and nearby cues", async () => {
+  const {run, hits} = setup(mock);
+  const {results} = await run('"partial assembly"');
+  assert.equal(results.length, 1);
+  assert.deepEqual(hits(results[0], "video").map(h => [h.at, h.count]), [[5, 2]]);
+  const mixed = (await run('"mixed finite element solver"')).results;
+  assert.equal(mixed[0].video.first.at, 100);
+  assert.equal(mixed[0].video.first.snippet, "A mixed finite element solver");
+  assert.equal((await run('"edited caption"')).results[0].talk.untimed, true);
+  const gpu = (await run("GPU", "seminar", true)).results;
+  assert.equal(gpu.length, 1);
+  assert.equal(gpu[0].slides, null);
+  assert.equal(gpu[0].video.first.at, 10);
+});
+
+test("ignore stale searches, reuse successful requests and reload a failed source", async () => {
+  let fail = true;
+  const {run, hits, calls, messages} = setup(url => {
+    if (fail && url.pathname.endsWith("transcripts.json")) return {ok: false};
+    return mock(url);
+  });
+  run("old query");
+  const partial = await run("gpu");
+  assert.deepEqual(partial.errors, ["transcripts"]);
+  assert.ok(messages.every(m => m.id === 2));
+  assert.deepEqual(hits(partial.results[0], "slides").map(h => h.at), [1, 2]);
+  fail = false;
+  const complete = await run("gpu");
+  assert.deepEqual(complete.errors, []);
+  assert.equal(complete.results.length, 2);
+  assert.equal(calls.length, 4);
+  assert.equal(calls.at(-1).options.cache, "reload");
+});
