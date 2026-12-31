@@ -157,7 +157,11 @@ cue-4
                 talk = dict(video="abcdefghijk", title="Example")
                 result = media.local_captions(recording, talk, model, True, "Whitney")
             self.assertEqual(result["cues"], [[35, "Whitney forms"]])
-            self.assertEqual(recording.with_suffix(".vtt").read_text(), draft)
+            saved = recording.with_suffix(".vtt")
+            self.assertTrue(saved.read_text().startswith(media.WHISPER_HEADER))
+            saved.write_text(saved.read_text().replace("Whitney forms", "Whitney 1-forms"))
+            self.assertEqual(media.local_captions(saved, talk, None, False),
+                             dict(cues=[[35, "Whitney 1-forms"]], source="Whisper"))
 
     def test_form_feeds_inside_a_page_keep_slide_numbering(self):
         with patch.object(media, "run_pdf_tool", side_effect=[

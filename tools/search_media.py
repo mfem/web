@@ -6,7 +6,6 @@ import json
 import os
 import plistlib
 import re
-import shutil
 import subprocess
 import unicodedata
 import zlib
@@ -165,6 +164,7 @@ def read_playlist(downloader, playlist_url):
 
 
 DRAFTS = Path(__file__).resolve().parents[1] / ".cache" / "seminar" / "whisper"
+WHISPER_HEADER = "WEBVTT - Automatic transcript (whisper.cpp)"
 
 
 def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
@@ -187,9 +187,11 @@ def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
         # Keep an editable draft outside the published site, including any clip offset.
         draft = DRAFTS / (path.stem + ".vtt")
         draft.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(output.with_suffix(".vtt"), draft)
+        text = output.with_suffix(".vtt").read_text(encoding="utf-8-sig")
+        # Keep the automatic transcript label when a corrected draft is reimported.
+        draft.write_text(text.replace("WEBVTT", WHISPER_HEADER, 1), encoding="utf-8")
         print(f"  Review {draft}")
-        return parse_vtt(draft.read_text(encoding="utf-8-sig"))
+        return parse_vtt(text)
 
 
 def local_captions(path, talk, model, cpu_only, vocabulary=""):
@@ -198,8 +200,9 @@ def local_captions(path, talk, model, cpu_only, vocabulary=""):
     if video != talk["video"] or (separator and not offset.isdecimal()):
         raise ValueError(f"Expected a video ID and optional +seconds in {path.name}")
     if path.suffix.lower() == ".vtt":
-        cues = parse_vtt(path.read_text(encoding="utf-8-sig"))
-        source = "WebVTT"
+        text = path.read_text(encoding="utf-8-sig")
+        cues = parse_vtt(text)
+        source = "Whisper" if text.startswith(WHISPER_HEADER) else "WebVTT"
     else:
         prompt = "MFEM. " + talk.get("speaker", "") + ". " + talk["title"] + "."
         cues = transcribe(path, model, prompt, cpu_only, vocabulary)

@@ -44,7 +44,8 @@ title and abstract. A single untimed transcript links to the recording.
    especially if the recording has been edited. External players show a time
    to seek to manually.
 4. To apply corrections, save the edited `.vtt` in a separate folder, keeping
-   any `+seconds` in its name. Import it with
+   any `+seconds` in its name. Leave the `WEBVTT` header intact to preserve the
+   automatic transcript label. Import it with
 
    ```sh
    python3 tools/build-search.py --recordings /path/to/corrected --force

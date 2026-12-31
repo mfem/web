@@ -107,6 +107,22 @@ test("phrases handle overlaps and stay within a talk and nearby cues", async () 
   assert.equal(gpu[0].video.first.at, 10);
 });
 
+test("only timed speech matches use the automatic transcript label", async () => {
+  const files = fixture();
+  files["seminar-transcripts.json"] = [
+    {video: "one", source: "Whisper", cueDeltas: [[30, "Background"], [7, "Whitney forms"]],
+     transcript: "Earlier untimed text"}
+  ];
+  const {run} = setup(url => ({ok: true, json: () => files[url.pathname.split("/").pop()]}));
+  const [timed] = (await run('"Whitney forms"')).results;
+  assert.equal(timed.talk.automatic, true);
+  assert.equal(timed.video.first.at, 37);
+  const [fallback] = (await run("earlier")).results;
+  assert.equal(fallback.talk.untimed, true);
+  assert.equal(fallback.talk.automatic, false);
+  assert.equal((await run("Whitney")).results[0].talk.automatic, true);
+});
+
 test("ignore stale searches, reuse successful requests and reload a failed source", async () => {
   let fail = true;
   const {run, hits, calls, messages} = setup(url => {
