@@ -43,6 +43,27 @@ def text(markup):
     return " ".join(html.unescape(markup).replace("**", "").strip("* \n").split())
 
 
+def code_links():
+    """Collect the source paths already linked from example and miniapp sections."""
+    result = {}
+    link = re.compile(r"\[([^\]\n]+)\]\(https://github\.com/mfem/mfem/blob/master/([\w./-]+\.cpp)\)")
+    for name in ("examples", "miniapps"):
+        page = (SRC / (name + ".md")).read_text(encoding="utf-8")
+        for block in re.split(r"^##(?!#)", page, flags=re.MULTILINE)[1:]:
+            title = text(block.splitlines()[0])
+            files = []
+            for label, path in link.findall(block):
+                if label.endswith(".cpp") and not path.endswith("/" + label):
+                    raise ValueError(f"{name}.md: {label} links to {path}")
+                if path not in files:
+                    files.append(path)
+            if files:
+                if title in result:
+                    raise ValueError(f"Duplicate example or miniapp title: {title}")
+                result[title] = files
+    return result
+
+
 def anchor(heading, used):
     """Match Python-Markdown's heading ids, including repeated speakers."""
     ascii_text = unicodedata.normalize("NFKD", heading).encode("ascii", "ignore").decode()

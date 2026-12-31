@@ -1,0 +1,114 @@
+# Maintaining MFEM search
+
+For a new talk, follow the [update checklist](../README.md#updating-seminar-search).
+All commands here run from the repository root. Only the generated JSON goes in
+[the site data directory](../src/data/). The website needs no search server.
+
+## Update one part of the index
+
+Use `python3 tools/build-search.py` with the options below.
+The earlier `build-seminar-{indexes,slides,transcripts}.py` commands still work.
+
+| Task | Option |
+| --- | --- |
+| Refresh only titles, speakers, abstracts and links | `--metadata-only` |
+| Work on one collection | `--collection seminar`, `--collection workshop26` or `--collection other` |
+| Refresh slides offline with Poppler’s `pdftotext` and `pdfinfo` | `--pdf-only` |
+| Update English captions with `yt-dlp` | `--youtube-only` |
+| Reprocess previously indexed sources | `--force` |
+| Check the generated data offline without writing it | `--check` |
+
+The updater uses both the seminar playlist and the recording links in the pages.
+If a download fails it keeps the previous text and reports the problem in
+`.cache/seminar/`. A talk with no captions is still searchable by speaker, date,
+title and abstract. A single untimed transcript links to the recording.
+
+## Fill a gap in the captions
+
+1. Put a local recording in its own folder outside the repository. Name it after
+   the YouTube ID, e.g. `WJ5dAhOR6Gg.mp4`. If a clip begins 30 seconds into the
+   linked recording, call it `WJ5dAhOR6Gg+30.m4a`. An external player uses the
+   page filename without its extension, e.g. `202503201053-Kolev.mp4` for BIRS.
+2. Use FFmpeg, whisper.cpp’s `whisper-cli` and a local speech model.
+
+   ```sh
+   python3 tools/build-search.py --recordings /path/to/recordings \
+       --model /path/to/ggml-large-v3-turbo.bin
+   ```
+
+   Add `--no-gpu` for CPU-only transcription. With a recent whisper.cpp, use
+   `--vocabulary "MFEM, CutFEM, Nitsche, Dirichlet"` to supply technical terms
+   throughout a talk. Media and models stay on your machine.
+3. Review the WebVTT draft in `.cache/seminar/whisper/`. Check names and technical
+   terms against the slides. Check links near the beginning, middle and end,
+   especially if the recording has been edited. External players show a time
+   to seek to manually.
+4. To apply corrections, save the edited `.vtt` in a separate folder, keeping
+   any `+seconds` in its name. Import it with
+
+   ```sh
+   python3 tools/build-search.py --recordings /path/to/corrected --force
+   python3 tools/build-search.py --check
+   ```
+
+   Existing timings are kept unless you specify `--force`. A supplied WebVTT
+   file needs no audio tools or model. Keep your edited copy outside the cache.
+
+## Make an image-only deck searchable
+
+If extraction gives blank pages or only slide numbers, put reviewed text in
+`tools/slide-text/<collection>/<PDF name without .pdf>.txt`. Start with the PDF’s
+SHA-256 checksum and add one line per physical page, including blank pages.
+See [Sevilla](slide-text/seminar/sevilla.txt) and
+[Fadness](slide-text/workshop25/13_Fadness_Darcy_Problem.txt). Run the builder
+with `--pdf-only`. Results label these snippets as page notes. Check the notes
+again if the PDF changes.
+
+## Where to make changes
+
+| Task | Files |
+| --- | --- |
+| Read seminar, workshop or video entries and example source links | [search_catalog.py](search_catalog.py) |
+| Extract PDF pages, captions and speech | [search_media.py](search_media.py) |
+| Generate or validate the JSON | [search_index.py](search_index.py) |
+| Add an MFEM acronym or a direct link to a tutorial or example | [mfem-topics.js](../src/js/mfem-topics.js) |
+| Change how queries match words and phrases | [seminar-query.js](../src/js/seminar-query.js) |
+| Change ranking, caption grouping or data loading | [presentation-engine.js](../src/js/presentation-engine.js) |
+| Change presentation controls or result cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
+| Change documentation scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
+
+The small `presentations.json` directory lists collections. Each catalog gives
+the versions of its slide and transcript files. PDF pages stay in physical
+order. When Poppler emits LaTeXiT metadata, the builder extracts the formula as
+plain TeX. In `cueDeltas` each pair holds seconds since the previous cue and
+normalized text. The first time is relative to the beginning of the recording.
+Section markers store the entry index where a heading changes.
+
+The browser reports results as each file arrives. A worker keeps the controls
+responsive. The same engine runs on the page when workers are unavailable.
+Workshop pages load only that year. The Videos page skips slides. Documentation-only
+queries skip all presentation downloads. The example and miniapp source links
+come from the existing Markdown and load only for relevant results.
+
+## Test a change
+
+```sh
+python3 tools/build-search.py --check
+python3 -m unittest discover -s tests
+node --test tests/*.mjs
+```
+
+The check covers page links, thumbnails, PDF checksums, cue order and generated
+files. Use the [local preview](../README.md) for the following checks.
+
+- Search the seminars for `"Chebyshev smoother"`. Open Fischer’s slide 60 and
+  Kronbichler’s recording at 35:38. Phrases can span adjacent captions.
+- Try `"\nabla \times"` for a TeX formula and `"partial assembly" (gpu OR cuda) -mesh`
+  for a Boolean expression. Adjacent terms mean AND in presentation searches.
+  You can also use `&`, `|` and `NOT`.
+- Search for `llvm` and sort by date. Talks without recordings should sort by
+  seminar date too. Copy the URL to check the query and sort order.
+- Try `search/?q=multigrid&source=workshops` and `search/?q=AMG&source=examples`.
+  Documentation uses Lunr for ordinary queries and the shared parser for
+  phrases and Boolean expressions. Only a whole unquoted topic expands to
+  related terms. Direct matches rank first.

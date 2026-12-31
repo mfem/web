@@ -1,11 +1,15 @@
 """Extract page text and English caption cues for the presentation search indexes."""
 
+import base64
 import html
 import json
 import os
+import plistlib
 import re
+import shutil
 import subprocess
 import unicodedata
+import zlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -28,6 +32,38 @@ def reviewed_pages(pdf, checksum):
     return pages
 
 
+# LaTeXiT exports sometimes appear in pdftotext as long strings of encoded
+# metadata. Keep the actual formula as searchable plain text after the slide.
+LATEXIT = re.compile(r'sha1_base64="[^"]+">([A-Za-z0-9+/=]+)</latexit>')
+
+
+def normalize_text(raw):
+    return " ".join(unicodedata.normalize("NFKC", raw).split())
+
+
+def page_text(raw):
+    text = normalize_text(raw)
+    if "latexit" not in text:
+        return text
+    formulas = []
+    for encoded in LATEXIT.findall(text):
+        try:
+            # A four-byte size precedes the compressed binary property list.
+            packed = base64.b64decode(encoded, validate=True)
+            data = zlib.decompressobj().decompress(packed[4:], 1024 * 1024)
+            source = plistlib.loads(data, fmt=plistlib.FMT_BINARY)["source"]
+        except (ValueError, TypeError, KeyError, zlib.error, plistlib.InvalidFileException):
+            continue
+        if isinstance(source, str):
+            # Skip comments and macro definitions preceding the equation.
+            if r"\newcommand" in source:
+                source = source.rsplit(r"\newcommand", 1)[1].partition("\n")[2]
+            formulas.append(re.sub(r"(?<!\\)%[^\n]*", "", source))
+    visible = LATEXIT.sub(" ", text).replace("<latexit", " ")
+    combined = " ".join([visible, *dict.fromkeys(formulas)])
+    return " ".join(combined.split())
+
+
 def slide_pages(pdf, notes=None):
     info = run_pdf_tool(["pdfinfo", str(pdf)])
     count = re.search(r"^Pages:\s+(\d+)$", info, re.MULTILINE)
@@ -47,13 +83,15 @@ def slide_pages(pdf, notes=None):
     # for these decks so links to all following slides stay accurate.
     if len(pages) != page_count:
         pages = [extract("-f", str(i), "-l", str(i)) for i in range(1, page_count + 1)]
-    return [" ".join(unicodedata.normalize("NFKC", page).split()) for page in pages]
+    return [page_text(page) for page in pages]
 
 
 def deduplicate(cues):
     """Rolling subtitles repeat a shorter line at the very same timestamp."""
     result = []
     for at, text in cues:
+        # Save normalized text once so browsers don't redo this for every cue.
+        text = normalize_text(text)
         if result and result[-1][0] == at:
             previous = result[-1][1]
             if text == previous or text.startswith(previous + " "):
@@ -126,7 +164,10 @@ def read_playlist(downloader, playlist_url):
     return {entry["id"]: entry.get("title") or entry["id"] for entry in entries if entry.get("id")}
 
 
-def transcribe(path, model, prompt, cpu_only=False):
+DRAFTS = Path(__file__).resolve().parents[1] / ".cache" / "seminar" / "whisper"
+
+
+def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
     """Transcribe a local recording without sending media to a service."""
     if not model or not model.is_file():
         raise ValueError("Pass --model with the path to a whisper.cpp model.")
@@ -137,14 +178,21 @@ def transcribe(path, model, prompt, cpu_only=False):
                         "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(audio)], check=True)
         command = ["whisper-cli", "-m", str(model), "-f", str(audio), "-l", "en",
                    "-ovtt", "-of", str(output), "-ml", "100", "-sow", "-sns", "-pp",
-                   "--prompt", prompt]
+                   "--prompt", (prompt + " " + vocabulary).strip()]
+        if vocabulary:
+            command.append("--carry-initial-prompt")
         if cpu_only:
             command += ["--no-gpu", "--threads", str(min(os.cpu_count() or 4, 8))]
         subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
-        return parse_vtt(output.with_suffix(".vtt").read_text(encoding="utf-8-sig"))
+        # Keep an editable draft outside the published site, including any clip offset.
+        draft = DRAFTS / (path.stem + ".vtt")
+        draft.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(output.with_suffix(".vtt"), draft)
+        print(f"  Review {draft}")
+        return parse_vtt(draft.read_text(encoding="utf-8-sig"))
 
 
-def local_captions(path, talk, model, cpu_only):
+def local_captions(path, talk, model, cpu_only, vocabulary=""):
     # A clip named VIDEO+30.m4a begins 30 seconds into the linked recording.
     video, separator, offset = path.stem.partition("+")
     if video != talk["video"] or (separator and not offset.isdecimal()):
@@ -154,7 +202,7 @@ def local_captions(path, talk, model, cpu_only):
         source = "WebVTT"
     else:
         prompt = "MFEM. " + talk.get("speaker", "") + ". " + talk["title"] + "."
-        cues = transcribe(path, model, prompt, cpu_only)
+        cues = transcribe(path, model, prompt, cpu_only, vocabulary)
         source = "Whisper"
     if not cues:
         raise ValueError(f"No speech cues in {path.name}")

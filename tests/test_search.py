@@ -1,12 +1,15 @@
 """Offline tests for the presentation data builders, using only the standard library."""
 
+import base64
 import contextlib
 import hashlib
 import io
 import json
+import plistlib
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from unittest.mock import patch
 
@@ -60,6 +63,17 @@ class CatalogTests(unittest.TestCase):
         lecture = next(t for t in collections["other"] if "birs.ca" in t.get("recording", ""))
         self.assertEqual(lecture["video"], "202503201053-Kolev")
 
+    def test_example_and_miniapp_source_links_follow_markdown(self):
+        sources = catalog.code_links()
+        self.assertIn("examples/ex1p.cpp", sources["Example 1: Poisson Problem"])
+        self.assertIn("miniapps/shifted/diffusion.cpp", sources["Shifted Diffusion Miniapp"])
+        self.assertIn("miniapps/nurbs/nurbs_ex3.cpp", sources["NURBS Example 3: Definite Maxwell Problem"])
+        with tempfile.TemporaryDirectory() as folder, patch.object(catalog, "SRC", Path(folder)):
+            (Path(folder) / "examples.md").write_text(
+                "##Example\n[file.cpp](https://github.com/mfem/mfem/blob/master/examples/other.cpp)\n")
+            with self.assertRaisesRegex(ValueError, "file.cpp links to"):
+                catalog.code_links()
+
     def test_workshop_archive_follows_the_year_in_the_page(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(catalog, "SRC", Path(directory)):
             current = catalog.SRC / "workshop.md"
@@ -106,6 +120,10 @@ cue-4
         self.assertEqual(media.parse_vtt(captions), [[2, "First line Second & third"], [3723, "Last"]])
         self.assertEqual(media.parse_vtt("WEBVTT\n"), [])
 
+    def test_normalize_caption_text_before_storing_it(self):
+        self.assertEqual(media.deduplicate([[8, "ＧＰＵ   mesh"], [8, "GPU mesh refinement…"]]),
+                         [[8, "GPU mesh refinement..."]])
+
     def test_recording_clips_keep_the_youtube_time_and_need_no_download(self):
         with tempfile.TemporaryDirectory() as directory:
             clip = Path(directory) / "abcdefghijk+30.vtt"
@@ -117,10 +135,39 @@ cue-4
                 result = media.local_captions(clip.with_suffix(".mp4"), talk, None, True)
                 self.assertEqual(result, dict(cues=[[37, "An introduction"]], source="Whisper"))
 
+    def test_whisper_keeps_a_reviewable_draft_with_the_clip_offset(self):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            directory = Path(folder)
+            recording = directory / "abcdefghijk+30.m4a"
+            model = directory / "model.bin"
+            model.touch()
+            draft = "WEBVTT\n\n00:05.000 --> 00:08.000\nWhitney forms\n"
+            def run(command, **options):
+                if command[0] == "whisper-cli":
+                    self.assertIn("--no-gpu", command)
+                    self.assertIn("--carry-initial-prompt", command)
+                    self.assertIn("Whitney", command[command.index("--prompt") + 1])
+                    Path(command[command.index("-of") + 1] + ".vtt").write_text(draft)
+
+            with patch.object(media, "DRAFTS", directory), patch.object(media.subprocess, "run", run):
+                talk = dict(video="abcdefghijk", title="Example")
+                result = media.local_captions(recording, talk, model, True, "Whitney")
+            self.assertEqual(result["cues"], [[35, "Whitney forms"]])
+            self.assertEqual(recording.with_suffix(".vtt").read_text(), draft)
+
     def test_form_feeds_inside_a_page_keep_slide_numbering(self):
         with patch.object(media, "run_pdf_tool", side_effect=[
                 "Pages: 2\n", "First\fpage\fSecond\f", "First\fpage\f", "Second\f"]):
             self.assertEqual(media.slide_pages("talk.pdf"), ["First page", "Second"])
+
+    def test_latexit_preserves_visible_words_and_restores_only_the_equation(self):
+        source = "\\newcommand{\\foo}{macro}\n\\nabla u % author notes\n= f"
+        data = plistlib.dumps(dict(source=source, preamble="hidden"), fmt=plistlib.FMT_BINARY)
+        payload = base64.b64encode(len(data).to_bytes(4, "big") + zlib.compress(data)).decode()
+        field = 'sha1_base64="abc">' + payload + '</latexit>'
+        self.assertEqual(media.page_text("Title " + field + " <latexit end"), "Title end \\nabla u = f")
+        self.assertEqual(media.page_text("A <latexit " + field.replace(payload, "abc") + " B"), "A B")
+        self.assertEqual(media.page_text("The gradient of u"), "The gradient of u")
 
     def test_page_notes_are_bound_to_the_right_pdf_and_page_count(self):
         pdf = catalog.SRC / "pdf/workshop25/13_Fadness_Darcy_Problem.pdf"

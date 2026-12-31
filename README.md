@@ -39,52 +39,21 @@ If your existing Python 3.9 environment has Jinja2 3.1.x, use `python3.9 old-mkd
 
 #### Updating seminar search
 
-The same search serves the seminars, each workshop agenda and the Videos page. A workshop search loads only that year. The Videos page searches recordings across years and skips slide downloads.
+Search reads the talk descriptions from Markdown. Add new recordings to [Videos](src/videos.md) as well as the agenda or seminar page.
 
-1. Add the speaker, title, date and abstract to [the seminar page](src/seminar.md). A future talk can have just a speaker and date. Link any slides in `src/pdf/seminar/` and add the recording to [Videos](src/videos.md).
-2. For a workshop, link each slide deck and recording in its agenda row. When several speakers share a recording, link it once at the session level and link each PDF with its talk. Set `data-source="workshop26"` on the search widget for the 2026 workshop, for example. This matches the PDF directory name. Keep it unchanged when archiving the page as `workshop26.md`. The next workshop needs only its new year on `workshop.md`.
-3. Run the update from the repository root. Commit the changed files under `src/data/` with the page.
+- For a [seminar](src/seminar.md), add the speaker, title, date, abstract and links. A future talk can start with just a speaker and date. Put slides in `src/pdf/seminar/`.
+- For a [workshop](src/workshop.md), link slides and recordings in the agenda. Link a shared recording once for the session. The widget’s `data-source` must match the PDF folder, e.g. `workshop26`. Keep that value on the archived page and set the new year on `workshop.md`.
 
-   ```sh
-   python3 tools/build-search.py
-   python3 tools/build-search.py --check
-   ```
-
-The update reuses unchanged PDFs and saved transcripts. New PDFs need Poppler (`pdftotext` and `pdfinfo`). The recording updater uses `yt-dlp` for English captions from the playlist and the links on the page. It keeps the previous text if a download fails. See `.cache/seminar/` for reports of skipped recordings.
-
-| To do this | Add this option |
-| --- | --- |
-| Update titles, speakers, abstracts and links offline | `--metadata-only` |
-| Limit work to one collection | `--collection seminar`, `--collection workshop26` or `--collection other` |
-| Refresh slide text offline | `--pdf-only` |
-| Update only YouTube captions | `--youtube-only` |
-| Refresh previously indexed sources | `--force` |
-| Validate page links, thumbnails, PDF checksums, cue order and generated data offline without writing | `--check` |
-
-The previous `tools/build-seminar-{indexes,slides,transcripts}.py` commands still work.
-
-**Image-only slides.** If extraction yields empty pages or just slide numbers, add reviewed text in `tools/slide-text/<collection>/<PDF name without .pdf>.txt`. The first line is the PDF’s SHA-256 checksum. Follow it with one line per physical page, including blank pages. The examples for [Sevilla](tools/slide-text/seminar/sevilla.txt) and [Fadness](tools/slide-text/workshop25/13_Fadness_Darcy_Problem.txt) use slide headings and readable text from the images. Run `--pdf-only`. Results label these snippets as page notes. Replacing a PDF requires reviewing its notes.
-
-**Local recordings.** If a caption track is missing or has no timing, name an audio or video file after its YouTube ID, e.g. `WJ5dAhOR6Gg.mp4`. Use `WJ5dAhOR6Gg+30.m4a` if the clip starts 30 seconds into the linked recording. Check the time alignment, especially with an edited recording. Keep media, models and drafts outside the repository.
+From the repository root, run
 
 ```sh
-python3 tools/build-search.py --recordings /path/to/recordings --model /path/to/ggml-large-v3-turbo.bin
+python3 tools/build-search.py
+python3 tools/build-search.py --check
 ```
 
-This mode uses FFmpeg and whisper.cpp's `whisper-cli` locally. Add `--no-gpu` for CPU-only transcription. Review technical terms and spot-check timestamp links. To supply corrected captions directly, use a `VIDEO_ID.vtt` file and omit `--model`. Existing timed captions are kept unless you request `--force`. For an external recording, use the page’s filename without its extension, e.g. `202503201053-Kolev.mp4` for the BIRS talk. Results show a time to seek to in the external player.
+Commit the updated files in `src/data/` with the pages. The builder reuses unchanged slides and saved transcripts. For a text-only change, run the first command with `--metadata-only` to work offline. New PDFs need Poppler. Downloading YouTube captions needs `yt-dlp`.
 
-**How search works.** [The catalog reader](tools/search_catalog.py) extracts metadata from Markdown. [The index builder](tools/search_index.py) writes `presentations.json` and, for each collection, a catalog with content versions for the slides and transcripts. PDF entries are arrays of pages. In `cueDeltas` each pair holds the seconds since the previous cue and its spoken text. The first time is measured from the start of the recording. The reader adds these intervals once when the file loads. Sparse section markers store an entry index and a label inferred from headings. [The search engine](src/js/presentation-engine.js) loads the catalog on the first query and reports results as each file arrives. It runs in a browser worker with an in-page fallback. [The query parser](src/js/seminar-query.js) is shared by all sources.
-
-**Site search.** The main [search page](src/search.md) accepts `?q=multigrid&source=workshops`, `?q=AMG&source=examples` and `?q=partial+assembly`. Documentation searches use the existing MkDocs index. Restricting the search to documentation, examples, miniapps, tutorials or publications skips all presentation downloads. Edit [the MFEM topics](src/js/mfem-topics.js) to add aliases and direct links to examples or guides. Related terms apply only to a complete unquoted query and rank below direct matches.
-
-**Try it.** Search for `"Chebyshev smoother"` and check Fischer’s slide 60 and Kronbichler’s recording at 35:38. Quoted phrases can span nearby captions. Terms separated by spaces mean AND. For example, `"partial assembly" (gpu OR cuda) -mesh` excludes matches containing “mesh.” You can also use `&`, `|` and `NOT`. Choose a sort order and copy the URL to share the search.
-
-Run the offline tests with
-
-```sh
-python3 -m unittest discover -s tests
-node --test tests/*.mjs
-```
+The [search maintenance guide](tools/README.md) covers missing captions, local recording transcription, scanned slides, topic links and tests.
 
 #### Breadcrumbs:
 
@@ -103,6 +72,7 @@ node --test tests/*.mjs
 - Add an image under `src/img/examples/`, e.g. `src/img/examples/ex1.png`.
 - Add a brief description in `src/examples.md` based on the top of the C++ file. Follow the surrounding entries for the image and source links, and give the entry a unique ID, e.g. `<div id="ex1" markdown="1">`.
 - Add a `showExample(...)` call with the same ID and the appropriate categories to `evaluate()` in `src/js/example-filters.js`.
+- When editing C++ source links or section titles in Examples or Miniapps, run `python3 tools/build-search.py --metadata-only` and commit `src/data/code-links.json` with the page.
 
 The Examples page (`src/examples.md`) and the Miniapps page (`src/miniapps.md`) share the filters and filter expressions in `src/js/example-filters.js`. When a filter is selected, each page links to the matching entries on the other page and shows their count.
 

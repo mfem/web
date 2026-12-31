@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from search_catalog import SRC, catalog, collection_label, video_links
+from search_catalog import SRC, catalog, code_links, collection_label, video_links
 from search_media import deduplicate, fetch_captions, local_captions, read_playlist, reviewed_pages, slide_pages
 
 DATA = SRC / "data"
@@ -200,7 +200,7 @@ def import_recordings(talks, captions, files, args):
             print(f"  Keeping existing timing for {video} (use --force to replace)")
             continue
         print(f"  Reading {path.name}", flush=True)
-        download = local_captions(path, talk, args.model, args.no_gpu)
+        download = local_captions(path, talk, args.model, args.no_gpu, args.vocabulary)
         row = captions.setdefault(video, dict(video=video, title=talk["title"]))
         row.update(download)
 
@@ -310,11 +310,12 @@ def main(argv=None):
                       help="Import local audio, video or WebVTT files named by recording ID, offline.")
     parser.add_argument("--model", type=Path, help="Local whisper.cpp model for --recordings.")
     parser.add_argument("--no-gpu", action="store_true", help="Run Whisper on the CPU.")
+    parser.add_argument("--vocabulary", default="", help="Technical names and terms to supply throughout transcription.")
     args = parser.parse_args(argv)
     if args.recordings and not args.recordings.is_dir():
         parser.error("--recordings must name a directory")
-    if not args.recordings and (args.model or args.no_gpu):
-        parser.error("--model and --no-gpu require --recordings")
+    if not args.recordings and (args.model or args.no_gpu or args.vocabulary):
+        parser.error("--model, --no-gpu and --vocabulary require --recordings")
     errors = []
     try:
         links = video_links((SRC / "videos.md").read_text(encoding="utf-8"))
@@ -329,6 +330,9 @@ def main(argv=None):
             files = recording_files(args.recordings, talks)
         directory = (json.dumps(labels, ensure_ascii=False, indent=2) + "\n").encode()
         store(DATA / "presentations.json", directory, args.check, errors)
+        if not args.collection:
+            links_data = (json.dumps(code_links(), ensure_ascii=False, indent=2) + "\n").encode()
+            store(DATA / "code-links.json", links_data, args.check, errors)
         for name in selected:
             print(labels[name])
             errors.extend(build(name, collections[name], links, args, files))
