@@ -1,5 +1,7 @@
 """Rebuild the FEM@LLNL slide search index using Poppler's PDF tools."""
 
+import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -14,21 +16,6 @@ SRC = Path(__file__).resolve().parents[1] / "src"
 INDEX = SRC / "data" / "seminar-slides.json"
 
 
-def linked_slides():
-    """Read each slide link with its preceding speaker and talk title."""
-    speaker = title = ""
-    for line in (SRC / "seminar.md").read_text(encoding="utf-8").splitlines():
-        if line.startswith("#### "):
-            speaker = line[5:].strip()
-            title = ""
-        elif line.startswith("##### ") and not title:
-            title = line[6:].strip().strip("*")
-        for name in re.findall(r"\]\(pdf/seminar/([^/)]+\.pdf)\)", line):
-            if not speaker or not title:
-                sys.exit(f"Missing speaker or talk title before the link to {name}")
-            yield speaker, title, name
-
-
 def run_pdf_tool(command):
     result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
     if result.returncode:
@@ -36,8 +23,7 @@ def run_pdf_tool(command):
     return result.stdout
 
 
-def slide_pages(name):
-    pdf = SRC / "pdf" / "seminar" / name
+def slide_pages(pdf):
     info = run_pdf_tool(["pdfinfo", str(pdf)])
     count = re.search(r"^Pages:\s+(\d+)$", info, re.MULTILINE)
     if not count:
@@ -56,19 +42,27 @@ def slide_pages(name):
 
 
 def main():
-    if not shutil.which("pdftotext") or not shutil.which("pdfinfo"):
-        sys.exit("Install Poppler (pdftotext and pdfinfo) to update the seminar slide index.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--force", action="store_true", help="Re-extract even unchanged PDFs.")
+    args = parser.parse_args()
+    previous = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else []
+    cached = {deck["pdf"]: deck for deck in previous}
     entries = []
     page_count = 0
-    for speaker, title, name in linked_slides():
-        pages = slide_pages(name)
-        if not any(pages):
-            print(f"No searchable text in {name}", file=sys.stderr)
-        deck = dict(speaker=speaker, title=title, pdf=name, pages=pages)
+    for pdf in sorted((SRC / "pdf" / "seminar").glob("*.pdf")):
+        checksum = hashlib.sha256(pdf.read_bytes()).hexdigest()
+        deck = cached.get(pdf.name, {})
+        if args.force or deck.get("sha256") != checksum:
+            if not shutil.which("pdftotext") or not shutil.which("pdfinfo"):
+                sys.exit("Install Poppler (pdftotext and pdfinfo) to update the seminar slide index.")
+            pages = slide_pages(pdf)
+            if not any(pages):
+                print(f"No searchable text in {pdf.name}", file=sys.stderr)
+            deck = dict(pdf=pdf.name, sha256=checksum, pages=pages)
         entries.append(json.dumps(deck, ensure_ascii=False, separators=(",", ":")))
-        page_count += len(pages)
+        page_count += len(deck["pages"])
     if not entries:
-        sys.exit("No seminar slide links found in src/seminar.md")
+        sys.exit("No PDFs found in src/pdf/seminar")
 
     INDEX.parent.mkdir(exist_ok=True)
     # One line per deck keeps changes localized when adding or replacing slides.

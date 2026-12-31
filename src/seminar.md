@@ -8,6 +8,29 @@ The FEM@LLNL seminar series is focused on finite element research and applicatio
 
 Fill in [this form](https://docs.google.com/forms/d/e/1FAIpQLScrJ9QT7v7abx2ELcETKJnhWaU7_Wa2V3d7WIPdf3_JYK4JmA/viewform?usp=sf_link) to sign-up for future FEM@LLNL seminar announcements.
 
+### <i class="fa fa-search" aria-hidden="true"></i> Search
+
+<noscript>Enable JavaScript to search slides and recordings, or browse the talks below.</noscript>
+<div id="seminar-search-widget" hidden>
+<form id="seminar-search" class="form-inline" role="search" aria-label="Seminar slides and recordings">
+  <label for="seminar-query">Search slides and recordings</label>
+  <input id="seminar-query" class="form-control" type="search" placeholder="Word or phrase" aria-describedby="seminar-search-help">
+  <button class="btn btn-default" type="submit">Search</button>
+  <span id="seminar-sort-controls" hidden>
+    <label for="seminar-sort">Sort by</label>
+    <select id="seminar-sort" class="form-control">
+      <option value="relevance">Relevance</option>
+      <option value="recent">Most recent</option>
+      <option value="oldest">Oldest</option>
+    </select>
+  </span>
+</form>
+<p id="seminar-search-help" class="help-block">Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.</p>
+<p id="seminar-status" role="status"></p>
+<div id="seminar-results"></div>
+</div>
+<script type="module" src="../js/seminar-search.js"></script>
+
 ---
 
 ### <i class="fa fa-star"></i> Next Talk
@@ -31,15 +54,6 @@ Fill in [this form](https://docs.google.com/forms/d/e/1FAIpQLScrJ9QT7v7abx2ELcET
 ---
 
 ### <i class="fa fa-check" aria-hidden="true"></i> Previous Talks
-
-<form id="seminar-slide-search" class="form-inline" role="search" aria-label="Seminar slides" hidden>
-  <label for="slide-query">Search seminar slides</label>
-  <input id="slide-query" class="form-control" type="search" placeholder="Word or phrase">
-  <button class="btn btn-default" type="submit">Search</button>
-</form>
-<p id="slide-search-status" role="status"></p>
-<div id="slide-search-results"></div>
-<script src="../js/seminar-slides.js" defer></script>
 
 </div><div class="col-md-3" markdown="1">
 

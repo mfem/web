@@ -37,24 +37,22 @@ If your existing Python 3.9 environment has Jinja2 3.1.x, use `python3.9 old-mkd
 - To check the build, replace `serve` with `build --strict`. To publish, replace it with `gh-deploy`.
   If MkDocs 1.0.4 reports a previous deployment with 1.6.1, append `--ignore-version` to the `gh-deploy` command.
 
-#### Updating seminar slides
+#### Updating seminar search
 
-Add the PDF under `src/pdf/seminar/` and link it from the talk in
-[`src/seminar.md`](src/seminar.md). After adding or replacing slides, or
-changing the speaker, title, or PDF link, rebuild the slide index.
+1. Add the talk to [`src/seminar.md`](src/seminar.md) in date order. Keep the speaker, title, date, PDF link and recording link together, following the preceding entry. The regular site search picks up the title, speaker and abstract on the next MkDocs build, even when the talk has no slides or recording.
+2. Put slides in `src/pdf/seminar/` and link the recording on YouTube when available. Refresh the indexes from the repository root, then commit the changed files in `src/data/`.
 
-```sh
-python3 tools/build-seminar-slides.py
-```
+   ```sh
+   python3 tools/build-seminar-indexes.py
+   ```
 
-Commit `src/data/seminar-slides.json` with the edit. The script uses Poppler's
-`pdftotext` and `pdfinfo` to extract text and preserve PDF page numbers.
-The normal MkDocs build uses the committed index. To check it locally, search for
-`Chebyshev smoother` on the seminar page and open Fischer's slide 60.
+   Use `--pdf-only` or `--youtube-only` to update one source. The PDF builder needs Poppler (`pdftotext` and `pdfinfo`) for new or changed decks. The transcript builder uses `yt-dlp` to get English captions from the seminar playlist and recordings linked on the page. Both builders reuse the committed indexes. Pass `--force` to refresh existing material. A failed caption download keeps the previous transcript. See `.cache/seminar/youtube-index.report.json` for skipped recordings.
 
-Slide results follow the order of talks in `src/seminar.md` (newest first).
-For a talk with only an abstract, add the talk to that page as usual. The
-site search indexes its speaker, title, and abstract on the next MkDocs build.
+The seminar page loads these indexes on the first search. It checks each PDF page and caption for the query, groups hits by talk and links to the matching slide or video time. Nearby mentions in a recording share one link. Section labels such as Methods and Results are inferred from headings. Results default to relevance. Most recent and Oldest use the dates listed on the seminar page for both sources.
+
+Double quotes match a phrase. Adjacent terms mean AND. For example, `"partial assembly" (gpu OR cuda) -mesh` requires the phrase and either GPU term, and excludes matches containing “mesh.” The search also accepts `&`, `|` and `NOT`.
+
+To check both sources in the local preview, search for `"Chebyshev smoother"`. Open Fischer’s slide 60 and the 35:38 timestamp in Kronbichler’s recording. The query parser and ranking tests run with `node --test tests/seminar-query.mjs`.
 
 #### Breadcrumbs:
 

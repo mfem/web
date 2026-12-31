@@ -1,0 +1,171 @@
+// Compile the query once, then apply the same predicate to a slide, caption, or abstract.
+function normalize(text) {
+  return text.normalize("NFKC").replace(/\s+/g, " ").trim();
+}
+
+// Keep the seminar index's English word endings. Scientific terms such as C++
+// and p-refinement are literals; their individual words are searchable too.
+function stem(word) {
+  if (word.length <= 3 || /[^a-z0-9]/.test(word)) return word;
+  if (word.endsWith("sses")) word = word.slice(0, -2);
+  else if (word.endsWith("ies") && word.length > 4) word = word.slice(0, -3) + "y";
+  else if (word.endsWith("s") && !word.endsWith("ss") && word.length > 4) word = word.slice(0, -1);
+  for (const suffix of ["ingly", "edly", "ing", "ed", "ly"]) {
+    if (word.endsWith(suffix) && word.length > suffix.length + 2) {
+      word = word.slice(0, -suffix.length);
+      break;
+    }
+  }
+  if (word.endsWith("tion") && word.length > 6) word = word.slice(0, -3);
+  if (word.endsWith("ment") && word.length > 7) word = word.slice(0, -4);
+  if (word.endsWith("ness") && word.length > 7) word = word.slice(0, -4);
+  return word;
+}
+
+function makeAtom(value, phrase) {
+  const word = !phrase && /^[\p{L}\p{N}]+$/u.test(value);
+  const root = word ? stem(value) : value;
+  // 'study' and 'studies' share a stem. Skip whole captions without its prefix.
+  const prefix = word && root.length > 2 ? root.replace(/y$/, "") : root;
+  const literal = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // PDF extraction can join Latin words to math symbols or Greek letters (e.g. Ωh).
+  const letters = /^[\x00-\x7F]+$/.test(value) ? "a-z0-9" : "\\p{L}\\p{N}";
+  const spelling = word ? literal + "[" + letters + "]*" : literal;
+  // A technical term ending in punctuation also matches a version, e.g. C++14.
+  const boundary = /[\p{L}\p{N}]$/u.test(value) ? "(?![" + letters + "])" : "";
+  const pattern = phrase ? "(" + literal + ")"
+    : "(?:^|[^" + letters + "])(" + spelling + ")" + boundary;
+  return {value, phrase, root, word, prefix, pattern: new RegExp(pattern, "giu")};
+}
+
+export function parseQuery(input) {
+  // Recognize H(curl) before interpreting parentheses as Boolean grouping.
+  const tokens = normalize(input).toLowerCase().match(/"[^"]*(?:"|$)|[a-z]\([a-z]+\)|[-()&|]|[^\s()&|"]+/gu) || [];
+  if (!tokens.length) return null;
+  let cursor = 0;
+  const atoms = [];
+  const positive = [];
+  function take(...values) {
+    if (!values.includes(tokens[cursor])) return false;
+    cursor++;
+    return true;
+  }
+
+  // Precedence is NOT, then AND (including adjacent terms), then OR.
+  function unary(negated) {
+    if (take("not", "-")) {
+      const child = unary(!negated);
+      return hits => !child(hits);
+    }
+    if (take("(")) {
+      const group = disjunction(negated);
+      if (!take(")")) throw new Error("Missing closing parenthesis.");
+      return group;
+    }
+    const token = tokens[cursor++];
+    if (!token || [")", "and", "or", "&", "|"].includes(token)) throw new Error("Expected a search term or phrase.");
+    const phrase = token.startsWith('"');
+    if (phrase && (token.length === 1 || !token.endsWith('"'))) throw new Error("Unterminated quoted phrase.");
+    const value = phrase ? token.slice(1, -1).trim() : token;
+    if (!value) throw new Error("Empty quoted phrase.");
+    // Punctuation can separate words in an unquoted atom, e.g. solver/grid.
+    // Extracted H(curl) is often split into 'H' and 'curl'; quotes request exact spelling.
+    const words = /[\p{L}\p{N}\p{S}]+(?:-[\p{L}\p{N}\p{S}]+)*/gu;
+    const terms = phrase ? [value] : (value.match(words) || [value]);
+    const indices = terms.map(term => {
+      const index = atoms.push(makeAtom(term, phrase)) - 1;
+      if (!negated) positive.push(index);
+      return index;
+    });
+    return hits => indices.every(i => hits[i].length > 0);
+  }
+  function conjunction(negated) {
+    const parts = [unary(negated)];
+    while (cursor < tokens.length && ![")", "or", "|"].includes(tokens[cursor])) {
+      take("and", "&");
+      parts.push(unary(negated));
+    }
+    return hits => parts.every(test => test(hits));
+  }
+  function disjunction(negated) {
+    const parts = [conjunction(negated)];
+    while (take("or", "|")) parts.push(conjunction(negated));
+    return hits => parts.some(test => test(hits));
+  }
+  const test = disjunction(false);
+  if (cursor < tokens.length) throw new Error("Unexpected closing parenthesis.");
+  if (!positive.length) throw new Error("Include a positive term when using NOT.");
+  return {atoms, positive, test};
+}
+
+function occurrences(atom, text, lower) {
+  const ranges = [];
+  if (!lower.includes(atom.prefix)) return ranges;
+  for (const match of text.matchAll(atom.pattern)) {
+    const spelling = match[1];
+    if (atom.word && stem(spelling.toLowerCase()) !== atom.root) continue;
+    const end = match.index + match[0].length;
+    ranges.push([end - spelling.length, end]);
+  }
+  return ranges;
+}
+
+// Center the snippet on the greatest concentration of matches in a 220-character window.
+function bestSnippet(text, ranges) {
+  let left = 0;
+  let bestCount = 0;
+  let center = 0;
+  for (let right = 0; right < ranges.length; right++) {
+    while (ranges[right][0] - ranges[left][0] > 220) left++;
+    const count = right - left + 1;
+    if (count > bestCount) {
+      bestCount = count;
+      center = Math.floor((ranges[left][0] + ranges[right][0]) / 2);
+    }
+  }
+  const start = Math.max(0, center - 170);
+  const end = Math.min(text.length, center + 170);
+  return (start ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
+}
+
+export function matchText(query, text) {
+  text = normalize(text);
+  const lower = text.toLowerCase();
+  if (!query.positive.some(i => lower.includes(query.atoms[i].prefix))) return null;
+  const hits = query.atoms.map(atom => occurrences(atom, text, lower));
+  const ranges = query.positive.flatMap(i => hits[i]).sort((a, b) => a[0] - b[0]);
+  // Even a disjunction such as 'gpu OR NOT cuda' requires a positive match.
+  if (!ranges.length || !query.test(hits)) return null;
+  const first = query.positive.filter(i => hits[i].length).map(i => hits[i][0][0]);
+  const proximity = 6 / (1 + (Math.max(...first) - Math.min(...first)) / 80);
+  const phraseHits = query.positive.reduce((n, i) => n + (query.atoms[i].phrase ? hits[i].length : 0), 0);
+  return {score: ranges.length * 10 + phraseHits * 60 + proximity, snippet: bestSnippet(text, ranges)};
+}
+
+export function metadataBoost(query, talk) {
+  const fields = [[talk.title, 50], [talk.speaker, 35], [talk.date, 25]];
+  let score = 0;
+  for (const [field, weight] of fields) {
+    const lower = String(field || "").toLowerCase();
+    for (const i of query.positive) if (lower.includes(query.atoms[i].value)) score += weight;
+  }
+  return score;
+}
+
+export function highlight(query, snippet) {
+  const fragment = document.createDocumentFragment();
+  const lower = snippet.toLowerCase();
+  const ranges = query.positive.flatMap(i => occurrences(query.atoms[i], snippet, lower));
+  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  let offset = 0;
+  for (const [start, end] of ranges) {
+    if (end <= offset) continue;
+    fragment.append(snippet.slice(offset, start));
+    const mark = document.createElement("mark");
+    mark.textContent = snippet.slice(Math.max(offset, start), end);
+    fragment.append(mark);
+    offset = end;
+  }
+  fragment.append(snippet.slice(offset));
+  return fragment;
+}
