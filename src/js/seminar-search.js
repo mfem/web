@@ -1,5 +1,5 @@
 // The seminar page supplies talk metadata. The two JSON files contain searchable text.
-import {parseQuery, matchText, highlight, metadataBoost} from "./seminar-query.js";
+import {parseQuery, prepareIndex, matchText, highlight, metadataBoost} from "./seminar-query.js";
 
 const form = document.getElementById("seminar-search");
 const input = document.getElementById("seminar-query");
@@ -49,7 +49,7 @@ function loadIndex(name) {
     const request = fetch("../data/seminar-" + name + ".json").then(response => {
       if (!response.ok) throw new Error(response.statusText);
       return response.json();
-    }).catch(error => {
+    }).then(prepareIndex).catch(error => {
       requests.delete(name); // Keep successful downloads, retry failed ones on the next search.
       throw error;
     });
@@ -58,22 +58,11 @@ function loadIndex(name) {
   return requests.get(name);
 }
 
-// These are approximate section labels. Carry the last heading forward until the next one.
-const sections = [
-  ["Abstract", /\babstract\b/i], ["Introduction", /\bintroduction\b/i],
-  ["Methods", /\b(methods?|methodology|approach)\b/i], ["Results", /\bresults?\b/i],
-  ["Conclusion", /\bconclusions?\b/i], ["References", /\breferences?\b/i]
-];
-
-function findHits(query, entries, headingLength) {
+function findHits(query, entries) {
   const hits = [];
-  let section = "General";
-  for (const [at, text] of entries) {
-    const head = text.slice(0, headingLength);
-    const heading = sections.find(([, pattern]) => pattern.test(head));
-    if (heading) section = heading[0];
-    const match = matchText(query, text);
-    if (match) hits.push({...match, at, section});
+  for (const entry of entries) {
+    const match = matchText(query, entry);
+    if (match) hits.push({...match, at: entry.at, section: entry.section});
   }
   return hits;
 }
@@ -101,15 +90,15 @@ function searchTalks(query, slides, recordings) {
     if (!groups.has(talk)) groups.set(talk, {talk, slides: [], video: []});
     return groups.get(talk);
   }
-  for (const {pdf, pages} of slides) {
-    const hits = findHits(query, pages.entries(), 300);
+  for (const {pdf, entries} of slides) {
+    const hits = findHits(query, entries);
     if (!hits.length) continue;
     const group = groupFor(directory.byPdf.get(pdf) || {title: pdf});
     group.pdf = pdf;
     group.slides = hits.sort((a, b) => b.score - a.score || a.at - b.at);
   }
-  for (const {video, title, cues} of recordings) {
-    const hits = findHits(query, cues, 200);
+  for (const {video, title, entries} of recordings) {
+    const hits = findHits(query, entries);
     if (!hits.length) continue;
     const group = groupFor(directory.byVideo.get(video) || {title});
     group.videoId = video;

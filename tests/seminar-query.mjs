@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
-import {matchText, metadataBoost, parseQuery} from "../src/js/seminar-query.js";
+import {matchText, metadataBoost, parseQuery, prepareIndex} from "../src/js/seminar-query.js";
 
 const matches = (query, text) => Boolean(matchText(parseQuery(query), text));
 
@@ -54,14 +54,30 @@ test("dense snippets and ranking by frequency, phrase, proximity and talk metada
   assert.ok(metadataBoost(parseQuery("2024"), {date: "March 12, 2024"}) > 0);
 });
 
+test("prepared entries preserve positions and carry sections only within a talk", () => {
+  const caption = "ＧＰＵ   mesh refinement";
+  const [first, second] = prepareIndex([
+    {video: "a", cues: [[0, "Methods"], [83, caption]]},
+    {video: "b", cues: [[12, "A different talk"]]}
+  ]);
+  const entry = first.entries[1];
+  assert.equal(entry.at, 83);
+  assert.equal(entry.section, "Methods");
+  assert.equal(second.entries[0].section, "General");
+  for (const input of ['"gpu mesh"', "refinement -cpu", "gpu AND cpu"]) {
+    const query = parseQuery(input);
+    assert.deepEqual(matchText(query, entry), matchText(query, caption));
+  }
+});
+
 test("the same search finds Fischer's slide and Kronbichler's recording time", async () => {
   async function index(source) {
     const url = new URL(`../src/data/seminar-${source}.json`, import.meta.url);
-    return JSON.parse(await readFile(url, "utf8"));
+    return prepareIndex(JSON.parse(await readFile(url, "utf8")));
   }
   const query = parseQuery('"Chebyshev smoother"');
   const slides = (await index("slides")).find(deck => deck.pdf === "fischer.pdf");
   const video = (await index("transcripts")).find(recording => recording.video === "46xUzWbU2GI");
-  assert.ok(matchText(query, slides.pages[60 - 1]));
-  assert.ok(video.cues.some(([seconds, text]) => seconds === 2138 && matchText(query, text)));
+  assert.ok(slides.entries.some(page => page.at === 60 - 1 && matchText(query, page)));
+  assert.ok(video.entries.some(cue => cue.at === 2138 && matchText(query, cue)));
 });

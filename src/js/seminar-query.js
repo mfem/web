@@ -1,6 +1,38 @@
-// Compile the query once, then apply the same predicate to a slide, caption, or abstract.
+// Each search uses the same matching rules for PDF pages and video captions.
 function normalize(text) {
   return text.normalize("NFKC").replace(/\s+/g, " ").trim();
+}
+
+// These are approximate section labels. Carry the last heading forward until the next one.
+const sections = [
+  ["Abstract", /\babstract\b/i], ["Introduction", /\bintroduction\b/i],
+  ["Methods", /\b(methods?|methodology|approach)\b/i], ["Results", /\bresults?\b/i],
+  ["Conclusion", /\bconclusions?\b/i], ["References", /\breferences?\b/i]
+];
+
+function prepareText(raw) {
+  const text = normalize(raw);
+  return {text, lower: text.toLowerCase()};
+}
+
+function prepareEntries(entries, headingLength) {
+  let section = "General";
+  const prepared = [];
+  for (const [at, raw] of entries) {
+    const head = raw.slice(0, headingLength);
+    const heading = sections.find(([, pattern]) => pattern.test(head));
+    if (heading) section = heading[0];
+    prepared.push({at, section, ...prepareText(raw)});
+  }
+  return prepared;
+}
+
+// Prepare each download once. The position is a zero-based PDF page or a video time in seconds.
+export function prepareIndex(records) {
+  return records.map(({pdf, pages, video, title, cues}) => {
+    if (pages) return {pdf, entries: prepareEntries(pages.entries(), 300)};
+    return {video, title, entries: prepareEntries(cues, 200)};
+  });
 }
 
 // Keep the seminar index's English word endings. Scientific terms such as C++
@@ -128,9 +160,8 @@ function bestSnippet(text, ranges) {
   return (start ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
 }
 
-export function matchText(query, text) {
-  text = normalize(text);
-  const lower = text.toLowerCase();
+export function matchText(query, entry) {
+  const {text, lower} = typeof entry === "string" ? prepareText(entry) : entry;
   if (!query.positive.some(i => lower.includes(query.atoms[i].prefix))) return null;
   const hits = query.atoms.map(atom => occurrences(atom, text, lower));
   const ranges = query.positive.flatMap(i => hits[i]).sort((a, b) => a[0] - b[0]);
