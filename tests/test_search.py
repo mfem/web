@@ -37,6 +37,26 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "speaker or date"):
             list(catalog.seminar_talks("#### New Speaker\n##### Missing date"))
 
+    def test_all_workshop_media_and_other_recordings_are_reachable_once(self):
+        page = (catalog.SRC / "videos.md").read_text(encoding="utf-8")
+        collections = catalog.catalog()
+        linked = [talk["video"] for talks in collections.values()
+                  for talk in talks if talk.get("video")]
+        self.assertEqual(len(linked), len(set(linked)))
+        self.assertEqual(set(linked), set(catalog.video_links(page)))
+        for name in catalog.WORKSHOPS:
+            pdfs = [talk["pdf"] for talk in collections[name] if talk.get("pdf")]
+            self.assertEqual(len(pdfs), len(set(pdfs)))
+            self.assertEqual(set(pdfs), {p.name for p in (catalog.SRC / "pdf" / name).glob("*.pdf")})
+        workshop = collections["workshop26"]
+        lightning = next(t for t in workshop if t.get("video") == "4DY6cLtHp-U")
+        self.assertNotIn("pdf", lightning)
+        self.assertIn("Maxwell Paik", lightning["abstract"])
+        poster = next(t for t in workshop if t.get("pdf") == "Poster_Yu.pdf")
+        self.assertTrue(poster["poster"])
+        self.assertEqual(poster["date"], "2026-09-24")
+        self.assertTrue(any("birs.ca" in t.get("recording", "") for t in collections["other"]))
+
     def test_thumbnail_and_link_must_agree(self):
         youtube = '<a href="https://www.youtube.com/watch?v=abcdefghijk">'
         thumbnail = '<img src="https://img.youtube.com/vi/12345678901/preview.jpg">'

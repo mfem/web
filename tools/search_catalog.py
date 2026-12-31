@@ -7,7 +7,11 @@ from datetime import datetime
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
-COLLECTIONS = {"seminar": "FEM@LLNL seminars"}
+WORKSHOPS = {f"workshop{year}": "workshop" if year == 26 else f"workshop{year}"
+             for year in range(26, 20, -1)}
+COLLECTIONS = {"seminar": "FEM@LLNL seminars",
+               **{name: "MFEM Workshop 20" + name[-2:] for name in WORKSHOPS},
+               "other": "Conferences and other videos"}
 YOUTUBE = re.compile(r"(?:youtu\.be/|youtube\.com/watch\?v=)([\w-]{11})(?![\w-])")
 PDF = re.compile(r"\]\(pdf/([^/]+)/([^/()]+\.pdf)\)")
 DATE = re.compile(r"\b[A-Za-z]+ \d{1,2}, \d{4}\b")
@@ -15,7 +19,7 @@ DATE = re.compile(r"\b[A-Za-z]+ \d{1,2}, \d{4}\b")
 
 def text(markup):
     """Keep the visible label of a Markdown link, including numbered references."""
-    markup = re.sub(r"\[([^\n]*?)\]\(https?://[^\s)]*\)", r"\1", markup)
+    markup = re.sub(r"\[([^\]\n]+)\]\([^\n)]*\)", r"\1", markup)
     markup = re.sub(r"</?[a-zA-Z][^>]*>", " ", markup)
     return " ".join(html.unescape(markup).replace("**", "").strip("* \n").split())
 
@@ -78,9 +82,110 @@ def video_links(page):
     return seen
 
 
+def recordings(page):
+    """Read each Videos entry, including talks with no speaker heading."""
+    used = set()
+    headings = list(re.finditer(r"^(?:#### .+\n){1,2}##### .+", page, re.M))
+    for i, heading in enumerate(headings):
+        stop = headings[i + 1].start() if i + 1 < len(headings) else len(page)
+        block = page[heading.start():stop]
+        block = re.split(r"^---\s*$|</div>", block, maxsplit=1, flags=re.M)[0]
+        labels = [text(h) for h in re.findall(r"^#### (.*)", block, re.M)]
+        title = labels[-1]
+        speaker = labels[0] if len(labels) > 1 else ""
+        date_line = re.search(r"^##### (.*)", block, re.M)[1]
+        date = DATE.search(re.sub(r"(\d+)[–-]\d+,", r"\1,", date_line))
+        link = re.search(r'<a class="youtube" href="(https?://[^"]+)">.*?</a>', block)
+        if not date or not link or not title:
+            raise ValueError(f"Incomplete videos.md entry for {title}")
+        talk = dict(speaker=speaker, title=title,
+                    date=datetime.strptime(date[0], "%B %d, %Y").date().isoformat(),
+                    url="videos/#" + anchor(title, used), abstract=text(block[link.end():]))
+        youtube = YOUTUBE.search(link[1])
+        if youtube:
+            talk["video"] = youtube[1]
+        else:
+            talk["recording"] = link[1]
+        yield talk
+
+
+def agenda_title(markup):
+    return text(re.split(r"\s*\(\[(?:PDF|video|Instructions)\]", markup)[0])
+
+
+def workshop_talks(name, page, videos):
+    """Each agenda row has one or more talks, or a poster. Student sessions
+    can have individual slides but a single recording for the whole session.
+    """
+    day = None
+    poster_day = None
+    for line in page.splitlines():
+        heading = re.match(r"^#{3,4} (\w+day, (\w+ \d+))$", line)
+        if heading:
+            day = datetime.strptime(heading[2] + " 20" + name[-2:], "%B %d %Y").date().isoformat()
+            section = anchor(heading[1], set())
+        if "(#poster-session)" in line:
+            poster_day = day
+        if line == "### Poster Session":
+            day, section = poster_day, "poster-session"
+        if not line.startswith("|") or not ("<details>" in line or PDF.search(line) or YOUTUBE.search(line)):
+            continue
+        if not day:
+            raise ValueError(f"Missing workshop date near {line[:70]!r}")
+        context = dict(date=day, url=WORKSHOPS[name] + "/#" + section)
+
+        # A title, speaker and optional abstract in a collapsible agenda item.
+        for item in re.finditer(r"<details><summary>(.*?)</summary>(.*?)</details>", line):
+            labels = re.split(r"\||<br>|</details>", line[:item.start()])
+            speaker = next((text(part) for part in reversed(labels) if text(part)), "")
+            talk = dict(context, speaker=speaker, title=agenda_title(item[1]), abstract=text(item[2]))
+            pdf = PDF.search(item[1])
+            video = YOUTUBE.search(item[1])
+            if pdf:
+                talk["pdf"] = pdf[2]
+            if video:
+                talk["video"] = video[1]
+                if not talk["abstract"] and video[1] in videos:
+                    talk["abstract"] = videos[video[1]]["abstract"]
+            if not talk["title"] or not speaker:
+                raise ValueError(f"Incomplete {name} agenda item: {item[1]}")
+            yield talk
+
+        # Opening talks, shared recordings and older agendas use plain links.
+        plain = re.sub(r"<details>.*?</details>", "", line)
+        start = 0
+        for video in YOUTUBE.finditer(plain):
+            if video[1] not in videos:
+                raise ValueError(f"Missing {name} recording in videos.md: {video[1]}")
+            talk = dict(videos[video[1]], **context)
+            pdf = PDF.search(plain[start:video.start()])
+            if pdf:
+                talk["pdf"] = pdf[2]
+            start = video.end()
+            yield talk
+        if not YOUTUBE.search(plain) and PDF.search(plain):
+            speaker, poster = plain.strip("|").split("|", 1)
+            yield dict(context, speaker=text(speaker), title=agenda_title(poster),
+                       pdf=PDF.search(poster)[2], poster=True)
+
+
 def catalog():
-    page = (SRC / "seminar.md").read_text(encoding="utf-8")
-    talks = list(seminar_talks(page))
-    if not talks:
+    def read(page):
+        return (SRC / (page + ".md")).read_text(encoding="utf-8")
+
+    result = {"seminar": list(seminar_talks(read("seminar")))}
+    if not result["seminar"]:
         raise ValueError("No speaker headings in seminar.md")
-    return {"seminar": talks}
+    items = list(recordings(read("videos")))
+    videos = {t["video"]: t for t in items if t.get("video")}
+    for name, page in WORKSHOPS.items():
+        agenda = read(page)
+        talks = list(workshop_talks(name, agenda, videos))
+        if {pdf for _, pdf in PDF.findall(agenda)} != {t["pdf"] for t in talks if t.get("pdf")}:
+            raise ValueError(f"Unrecognized PDF links in {page}.md")
+        if set(YOUTUBE.findall(agenda)) != {t["video"] for t in talks if t.get("video")}:
+            raise ValueError(f"Unrecognized recording links in {page}.md")
+        result[name] = talks
+    linked = {t["video"] for talks in result.values() for t in talks if t.get("video")}
+    result["other"] = [t for t in items if t.get("video") not in linked]
+    return result

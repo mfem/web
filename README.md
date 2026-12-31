@@ -39,19 +39,21 @@ If your existing Python 3.9 environment has Jinja2 3.1.x, use `python3.9 old-mkd
 
 #### Updating seminar search
 
-1. Add the speaker, title, date and abstract to [the seminar page](src/seminar.md). A future talk can have just a speaker and date. Link any slides in `src/pdf/seminar/` and add the recording to [Videos](src/videos.md).
-2. Run the update from the repository root. Commit the changed files under `src/data/` with the page.
+The same search serves the seminars, each workshop agenda and the Videos page. A workshop search loads only that year. The Videos page searches recordings across years and skips slide downloads.\n\n1. Add the speaker, title, date and abstract to [the seminar page](src/seminar.md). A future talk can have just a speaker and date. Link any slides in `src/pdf/seminar/` and add the recording to [Videos](src/videos.md).
+2. For a workshop, link each slide deck and recording in its agenda row. When several speakers share a recording, link it once at the session level and link each PDF with its talk. [The workshop list](tools/search_catalog.py) maps PDF directories to page names.
+3. Run the update from the repository root. Commit the changed files under `src/data/` with the page.
 
    ```sh
    python3 tools/build-search.py
    python3 tools/build-search.py --check
    ```
 
-The update reuses unchanged PDFs and saved transcripts. New PDFs need Poppler (`pdftotext` and `pdfinfo`). The recording updater uses `yt-dlp` for English captions from the playlist and the links on the page. It keeps the previous text if a download fails. See `.cache/seminar/youtube-index.report.json` for skipped recordings.
+The update reuses unchanged PDFs and saved transcripts. New PDFs need Poppler (`pdftotext` and `pdfinfo`). The recording updater uses `yt-dlp` for English captions from the playlist and the links on the page. It keeps the previous text if a download fails. See `.cache/seminar/` for reports of skipped recordings.
 
 | To do this | Add this option |
 | --- | --- |
 | Update titles, speakers, abstracts and links offline | `--metadata-only` |
+| Limit work to one collection | `--collection seminar`, `--collection workshop26` or `--collection other` |
 | Refresh slide text offline | `--pdf-only` |
 | Update only YouTube captions | `--youtube-only` |
 | Refresh previously indexed sources | `--force` |
@@ -67,7 +69,7 @@ python3 tools/build-search.py --recordings /path/to/recordings --model /path/to/
 
 This mode uses FFmpeg and whisper.cpp's `whisper-cli` locally. Add `--no-gpu` for CPU-only transcription. Review technical terms and spot-check timestamp links. To supply corrected captions directly, use a `VIDEO_ID.vtt` file instead and omit `--model`. Existing timed captions are kept unless you request `--force`.
 
-**How search works.** [The catalog reader](tools/search_catalog.py) extracts metadata from Markdown. [The index builder](tools/search_index.py) writes a small catalog and two versioned text files. PDF entries are arrays of pages. Video entries pair a start time in seconds with the spoken text. Sparse section markers store an entry index and a label inferred from headings. [The search engine](src/js/presentation-engine.js) loads the catalog on the first query and reports results as each file arrives. It runs in a browser worker with an in-page fallback. [The query parser](src/js/seminar-query.js) is shared by all sources.
+**How search works.** [The catalog reader](tools/search_catalog.py) extracts metadata from Markdown. [The index builder](tools/search_index.py) writes `presentations.json` and, for each collection, a catalog with content versions for the slides and transcripts. PDF entries are arrays of pages. Video entries pair a start time in seconds with the spoken text. Sparse section markers store an entry index and a label inferred from headings. [The search engine](src/js/presentation-engine.js) loads the catalog on the first query and reports results as each file arrives. It runs in a browser worker with an in-page fallback. [The query parser](src/js/seminar-query.js) is shared by all sources.
 
 **Try it.** Search for `"Chebyshev smoother"` and check Fischer’s slide 60 and Kronbichler’s recording at 35:38. Quoted phrases can span nearby captions. Terms separated by spaces mean AND. For example, `"partial assembly" (gpu OR cuda) -mesh` excludes matches containing “mesh.” You can also use `&`, `|` and `NOT`. Choose a sort order and copy the URL to share the search.
 

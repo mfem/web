@@ -1,0 +1,126 @@
+{
+  "label": "Conferences and other videos",
+  "talks": [
+    {
+      "speaker": "Tzanio Kolev (LLNL)",
+      "title": "MFEM: Accelerating Efficient Solution of PDEs at Exascale",
+      "date": "2025-03-20",
+      "url": "videos/#mfem-accelerating-efficient-solution-of-pdes-at-exascale",
+      "abstract": "Tzanio Kolev presented at the Banff International Research Station's (BIRS) workshop on Geometric Mechanics Formulations for Continuum Mechanics. Modern GPU-based exascale architectures require rethinking of the numerical algorithms used in large-scale PDE-based applications. These architectures favor algorithms, such as high-order finite elements, that expose fine-grain parallelism and maximize the ratio of floating-point operations to energy intensive data movement. He presented an overview of MFEM, a scalable library for high-order finite element discretization of PDEs on general unstructured grids that employs partial assembly and matrix-free algorithms to power a wide variety of HPC applications. Our approach to efficient operator evaluation is based on a decomposed representation of the finite element operator, that factors a bilinear form into a series of sparse and dense components corresponding to the parallelism, mesh topology, basis, geometry, and pointwise physics in the problem. This exposes several layers of parallelism, enables the use of batched dgemms and tensor contractions, and only requires quadrature point values to be assembled for computing the action. The \"partial assembly\" formulation is a natural fit for modern HPC hardware because it results both in less (nearly optimal) computation and less (optimal) data movement compared to assembling a global sparse matrix, therefore increasing performance and reducing time to solution. In addition to discussing MFEM's capabilities and algorithms, the talk demonstrated their impact in several large-scale applications from the US Department of Energy.",
+      "recording": "https://www.birs.ca/events/2025/5-day-workshops/25w5441/videos/watch/202503201053-Kolev.html"
+    },
+    {
+      "speaker": "Tzanio Kolev (LLNL)",
+      "title": "Advancing Computational Science with High-Order Finite Elements",
+      "date": "2025-02-12",
+      "url": "videos/#advancing-computational-science-with-high-order-finite-elements",
+      "abstract": "The demand for modeling and simulation in large-scale computational science has consistently driven the development of new numerical algorithms that are tailored to new architectures. For example, exascale architectures favor algorithms, such as high-order finite elements, that expose fine-grain parallelism and maximize the ratio of floating-point operations to energy intensive data movement. In this talk we review recent work on GPU-oriented algorithms and software for high-order meshing, discretizations and solvers, and demonstrate their impact in several large-scale applications from the US Department of Energy. SIAM-SC's Supercomputing Spotlights is a new webinar series featuring short presentations that highlight the impact and successes of HPC.",
+      "video": "Fa_KqW7np14"
+    },
+    {
+      "speaker": "Tzanio Kolev (LLNL)",
+      "title": "PDE Simulations on Unstructured Grids with Finite Element Discretizations",
+      "date": "2023-03-15",
+      "url": "videos/#pde-simulations-on-unstructured-grids-with-finite-element-discretizations",
+      "abstract": "LLNL computational mathematician Tzanio Kolev presented an overview of MFEM as part of the long program on *New Mathematics for the Exascale: Applications to Materials Science* at the Institute for Pure and Applied Mathematics.",
+      "video": "lJl1_LkyU1g"
+    },
+    {
+      "speaker": "Vladimir Tomov (LLNL)",
+      "title": "Finite Element Algorithms and Research Topics in ALE Hydrodynamics",
+      "date": "2022-11-17",
+      "url": "videos/#finite-element-algorithms-and-research-topics-in-ale-hydrodynamics",
+      "abstract": "LLNL computational mathematician Vladimir Tomov discussed high-order finite element methods research, development, and application in the context of shock hydrodynamics simulations. The method is based on an Arbitrary Lagrangian-Eulerian (ALE) formulation consisting of separate Lagrangian, mesh optimization, and remap phases. The presentation addressed the following topics: Lagrangian shock hydrodynamics on curved meshes; multi-material closure models; coupling to multigroup radiation diffusion; optimization, r-adaptivity, and surface fitting of high-order meshes; advection-based remap with nonlinear sharpening of material interfaces; synchronization between the max/min bounds of primal and conservative fields during remap; computationally efficient finite element kernels based on partial assembly and sum factorization. The talk also covered the existing methods followed by a discussion about the outstanding research challenges and ongoing work to address them.",
+      "video": "WrV_rB4pAnE"
+    },
+    {
+      "speaker": "Aaron Fisher (LLNL) and collaborators",
+      "title": "Unstructured Meshes with MFEM/PUMI",
+      "date": "2022-08-09",
+      "url": "videos/#unstructured-meshes-with-mfempumi",
+      "abstract": "Presented at the Argonne Training Program on Extreme-Scale Computing 2022.",
+      "video": "1TCi9CccNHo"
+    },
+    {
+      "speaker": "John Camier (LLNL)",
+      "title": "All-Out Kernel Fusion: Reaching Peak Performance Faster in High-Order Finite Element Simulations",
+      "date": "2022-03-21",
+      "url": "videos/#all-out-kernel-fusion-reaching-peak-performance-faster-in-high-order-finite-element-simulations",
+      "abstract": "LLNL research scientist John Camier described recent improvements of high-order finite element CUDA kernels that can reduce the time-to-solution by a factor of 10. Augmenting traditional compiler representations with a general mathematical description enables a sustainable way to generate optimized kernels, matching the peak performance of hand-tuned CUDA code. Such intermediate graph-based representation provides significant potential for optimization, both in terms of minimizing the number of kernel launches and in reducing the memory bandwidth. Camier also presented results on single and multiple GPUs that demonstrate significant reduction in the local problem size required to reach peak performance, leading to faster time-to-solution in finite element applications.",
+      "video": "M2a1eW9XMJQ"
+    },
+    {
+      "speaker": "Tzanio Kolev (LLNL)",
+      "title": "Efficient Finite Element Discretizations for Exascale Applications",
+      "date": "2021-02-25",
+      "url": "videos/#efficient-finite-element-discretizations-for-exascale-applications",
+      "abstract": "ExCALIBUR SLE (Exascale Computing for System-Level Engineering) is a Design and Development Working Group that brings together working groups of experts from computer science, mathematics and engineering to address the challenge of how to simulate coupled physical process at a system level on future exascale systems.",
+      "video": "lsBSctsSMFY"
+    },
+    {
+      "speaker": "Tzanio Kolev (LLNL), Mark Shephard (RPI), and Cameron Smith (RPI)",
+      "title": "Unstructured Meshing Technologies",
+      "date": "2018-08-06",
+      "url": "videos/#unstructured-meshing-technologies",
+      "abstract": "Presented at the Argonne Training Program on Extreme-Scale Computing 2018. Slides for this presentation are available here.",
+      "video": "Zh6pFjkmr0g"
+    },
+    {
+      "speaker": "Tzanio Kolev (LLNL) and Mark Shephard (RPI)",
+      "title": "Unstructured Meshing Technologies",
+      "date": "2017-08-07",
+      "url": "videos/#unstructured-meshing-technologies_1",
+      "abstract": "Presented at the Argonne Training Program on Extreme-Scale Computing 2017. Slides for this presentation are available here.",
+      "video": "eJ6hRN7TeEU"
+    },
+    {
+      "speaker": "Tzanio Kolev (LLNL) and Mark Shephard (RPI)",
+      "title": "Conforming & Nonconforming Adaptivity for Unstructured Meshes",
+      "date": "2017-08-07",
+      "url": "videos/#conforming-nonconforming-adaptivity-for-unstructured-meshes",
+      "abstract": "Presented at the Argonne Training Program on Extreme-Scale Computing 2017. Slides for this presentation are available here.",
+      "video": "RLIZWXggXqU"
+    },
+    {
+      "speaker": "",
+      "title": "LLNL HPC Software Tutorials: MFEM",
+      "date": "2025-09-09",
+      "url": "videos/#llnl-hpc-software-tutorials-mfem_1",
+      "abstract": "Instructions for a self-paced overview of MFEM.",
+      "video": "Sq1EwYyjFzc"
+    },
+    {
+      "speaker": "",
+      "title": "LLNL HPC Software Tutorials: MFEM",
+      "date": "2024-08-22",
+      "url": "videos/#llnl-hpc-software-tutorials-mfem_2",
+      "abstract": "Instructions for a self-paced overview of MFEM.",
+      "video": "Ps0wAuMbLVU"
+    },
+    {
+      "speaker": "",
+      "title": "MFEM: Advanced Simulation Algorithms for HPC Applications",
+      "date": "2020-06-24",
+      "url": "videos/#mfem-advanced-simulation-algorithms-for-hpc-applications",
+      "abstract": "Overview of MFEM 4.0 featuring some of its developers.",
+      "video": "Rpccj3NopSE"
+    },
+    {
+      "speaker": "",
+      "title": "Center for Applied Scientific Computing",
+      "date": "2019-07-12",
+      "url": "videos/#center-for-applied-scientific-computing",
+      "abstract": "Overview of the Center for Applied Scientific Computing at Lawrence Livermore National Laboratory, including a highlight of MFEM.",
+      "video": "5CIeSLWs7hI"
+    },
+    {
+      "speaker": "",
+      "title": "S&TR Preview: Exascale Computing",
+      "date": "2016-10-06",
+      "url": "videos/#str-preview-exascale-computing",
+      "abstract": "Some early MFEM results in the BLAST project.",
+      "video": "ePWyiDf_XTg"
+    }
+  ],
+  "transcripts": "ab0e498394d6aeb1"
+}

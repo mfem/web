@@ -40,7 +40,7 @@ export function hitList(query, talk, kind, hits) {
     let link;
     if (kind === "slides") {
       const page = hit.at + 1;
-      link = mediaLink("Slide " + page, pdfUrl(talk) + "#page=" + page, talk.title);
+      link = mediaLink(talk.poster ? "Poster" : "Slide " + page, pdfUrl(talk) + "#page=" + page, talk.title);
     } else if (talk.untimed) {
       link = mediaLink("Recording", videoUrl(talk), talk.title);
     } else {
@@ -57,7 +57,7 @@ export function hitList(query, talk, kind, hits) {
 function sourceDetails(query, group, kind, open, expand) {
   const {talk} = group;
   const {count, first} = group[kind];
-  const label = kind === "slides" ? "Slides" : "Video";
+  const label = kind === "video" ? "Video" : talk.poster ? "Poster" : "Slides";
   const details = element("details", element("summary", label + " (" + count + ")"));
   details.name = talk.key;
   details.open = open;
@@ -104,7 +104,7 @@ export function resultCard(group, search, expand) {
   if (video) body.append(sourceDetails(query, group, "video", preferVideo, expand));
   if (!slides && !video) {
     // A title, speaker or abstract can match even when there is no indexed text.
-    if (talk.pdf && !videosOnly) body.append(mediaLink("Slides", pdfUrl(talk), talk.title), " ");
+    if (talk.pdf && !videosOnly) body.append(mediaLink(talk.poster ? "Poster" : "Slides", pdfUrl(talk), talk.title), " ");
     if (talk.video || talk.recording) body.append(mediaLink("Recording", videoUrl(talk), talk.title));
   }
   const article = element("article", body);

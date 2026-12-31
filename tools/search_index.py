@@ -52,6 +52,13 @@ def write(path, data):
     Path(tmp.name).replace(path)
 
 
+def store(path, data, check, errors):
+    if not check:
+        write(path, data)
+    elif not path.is_file() or path.read_bytes() != data:
+        errors.append(f"Missing or stale {path.name}")
+
+
 def records(path, key):
     saved = json.loads(path.read_bytes()) if path.exists() else []
     result = {row[key]: row for row in saved}
@@ -226,12 +233,9 @@ def build(collection, talks, links, args):
             manifest[kind] = hashlib.sha256(data).hexdigest()[:16]
             updates[path] = data
     updates[DATA / f"{collection}.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
-    for path, data in updates.items():
-        if args.check:
-            if not path.is_file() or path.read_bytes() != data:
-                errors.append(f"Missing or stale {path.name}")
-        elif not issues:
-            write(path, data)
+    if not issues:
+        for path, data in updates.items():
+            store(path, data, args.check, errors)
     summary = f"{collection}: {len(talks)} entries, {len(slides)} PDFs, {len(captions)} transcripts"
     if not args.check:
         after = {**slides, **captions}
@@ -262,6 +266,8 @@ def main(argv=None):
     try:
         links = video_links((SRC / "videos.md").read_text(encoding="utf-8"))
         collections = catalog()
+        directory = (json.dumps(COLLECTIONS, ensure_ascii=False, indent=2) + "\n").encode()
+        store(DATA / "presentations.json", directory, args.check, errors)
         for name in [args.collection] if args.collection else collections:
             print(COLLECTIONS[name])
             errors.extend(build(name, collections[name], links, args))

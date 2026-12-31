@@ -32,6 +32,24 @@ const status = document.getElementById("seminar-status");
 const results = document.getElementById("seminar-results");
 const more = document.getElementById("seminar-more");
 const pageSize = 12;
+const source = widget.dataset.source;
+if (source === "videos") {
+  input.labels[0].textContent = "Search recordings";
+  more.textContent = "Show more recordings";
+} else if (source.startsWith("workshop")) {
+  input.labels[0].textContent = "Search this workshop";
+}
+
+let directory;
+async function collectionsFor(scope) {
+  if (!["videos", "all", "workshops", "talks"].includes(scope)) return [scope];
+  if (!directory) {
+    const response = await fetch(new URL("../data/presentations.json", import.meta.url), {cache: "no-cache"});
+    if (!response.ok) throw new Error("Presentation catalog unavailable. Search again to retry.");
+    directory = Object.keys(await response.json());
+  }
+  return scope === "workshops" ? directory.filter(name => name.startsWith("workshop")) : directory;
+}
 
 let current;
 let revision = 0;
@@ -104,7 +122,8 @@ function render() {
   const matches = reports.flatMap(r => r.results).sort(compareResults(sort.value));
   const count = matches.length;
   const messages = [];
-  if (count) messages.push(count + (count === 1 ? " matching talk." : " matching talks."));
+  const noun = current.videosOnly ? "recording" : current.scope === "seminar" ? "talk" : "presentation";
+  if (count) messages.push(count + " matching " + noun + (count === 1 ? "." : "s."));
   if (pending) messages.push("Searching…");
   const errors = new Set(reports.flatMap(r => r.errors));
   if (errors.has("catalog")) messages.push("Talk catalog unavailable.");
@@ -146,7 +165,7 @@ function updateUrl(live) {
   editing = Boolean(live && term);
 }
 
-function search(live = false, fromHistory = false) {
+async function search(live = false, fromHistory = false) {
   clearTimeout(timer);
   const id = ++revision;
   current = null;
@@ -167,14 +186,23 @@ function search(live = false, fromHistory = false) {
     return;
   }
 
-  const collections = [widget.dataset.source];
-  const request = {id, term, collections};
-  current = {id, request, collections, query, nameQuery, limit: pageSize,
-             reports: new Map(), cards: new Map(), expansions: new Map()};
+  const scope = source;
+  const videosOnly = scope === "videos";
   results.setAttribute("aria-busy", "true");
   status.textContent = "Searching…";
   if (!dispatch) startEngine();
-  dispatch(request);
+  try {
+    const collections = await collectionsFor(scope);
+    if (id !== revision) return;
+    const request = {id, term, collections, videosOnly};
+    current = {id, request, scope, collections, videosOnly, query, nameQuery, limit: pageSize,
+               reports: new Map(), cards: new Map(), expansions: new Map()};
+    dispatch(request);
+  } catch (error) {
+    if (id !== revision) return;
+    status.textContent = error.message;
+    results.setAttribute("aria-busy", "false");
+  }
 }
 
 function restore() {
