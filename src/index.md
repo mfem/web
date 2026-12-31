@@ -1,8 +1,8 @@
-<div class="col-md-6" markdown="1">
+<section class="col-md-6" markdown="1">
 
-<div id="myCarousel" class="carousel slide" data-ride="carousel" markdown="1" style="margin-top:-10px;margin-bottom:0px;height:360px;">
-  <!-- Indicators -->
-  <ol class="carousel-indicators">
+<article id="myCarousel" class="carousel slide" data-ride="carousel" markdown="span" style="margin-top:0.5px;margin-bottom:0px;height:360px;">
+ <!-- Indicators -->
+ <ol class="carousel-indicators">
     <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
     <li data-target="#myCarousel" data-slide-to="1"></li>
     <li data-target="#myCarousel" data-slide-to="2"></li>
@@ -10,24 +10,23 @@
     <li data-target="#myCarousel" data-slide-to="4"></li>
     <li data-target="#myCarousel" data-slide-to="5"></li>
     <li data-target="#myCarousel" data-slide-to="6"></li>
-    <li data-target="#myCarousel" data-slide-to="7"></li>
   </ol>
 
-  <!-- Wrapper for slides -->
-  <div class="carousel-inner">
+ <!-- Wrapper for slides -->
+ <div class="carousel-inner" markdown="span">
     <div class="item active">
-      [<img class="d-block w-100" src="img/logo-300.png" >](gallery.md)
+      [<img class="d-block w-100" src="img/logo-300.png" srcset="img/logo-300@2x.png 2x">](gallery.md)
     </div>
     <div class="item">
-      [<img class="d-block w-100" width="450" height="300" src="img/gallery/workshop25/cascadia.png">](gallery.md#cascadia)
+      [<img class="d-block w-100" width="500" height="500" src="img/gallery/workshop26/RR2D-small.jpg">](gallery.md#rocha)
       <div class="carousel-caption d-none" style="margin-top:-15px;">
-        2025 Visualization Contest Winner [Cascadia](https://arxiv.org/abs/2504.16344) team
+        2026 Visualization Contest Winner Henrique Bergallo Rocha
       </div>
     </div>
     <div class="item">
-      [<img class="d-block w-100" width="225" height="160" src="img/gallery/workshop25/RFA-ElectricField.png">](gallery.md#molinari)
+      [<img class="d-block w-100" width="400" height="400" src="img/gallery/workshop26/gearbox-small.jpg">](gallery.md#legrain)
       <div class="carousel-caption d-none" style="margin-top:-15px;">
-        2025 Visualization Contest Winner Leonardo Molinari
+        2026 Visualization Contest Winner Grégory Legrain
       </div>
     </div>
     <div class="item">
@@ -56,16 +55,16 @@
     </div>
   </div>
 
-  <!-- Left and right controls -->
+ <!-- Left and right controls -->
   <a class="left carousel-control" href="#myCarousel" data-slide="prev">
-    <span class="glyphicon glyphicon-chevron-left"></span>
+    <span class="fa fa-chevron-left" aria-hidden="true"></span>
     <span class="sr-only">Previous</span>
   </a>
   <a class="right carousel-control" href="#myCarousel" data-slide="next">
-    <span class="glyphicon glyphicon-chevron-right"></span>
+    <span class="fa fa-chevron-right" aria-hidden="true"></span>
     <span class="sr-only">Next</span>
   </a>
-</div>
+</article>
 
 MFEM is a _free_, _lightweight_, _scalable_ C++ library for finite element methods.
 
@@ -81,36 +80,37 @@ and [spaces](features.md#higher-order-finite-element-spaces).
 
 MFEM is used in many projects, including [BLAST](https://www.llnl.gov/casc/blast), [Cardioid](https://github.com/llnl/cardioid), [Palace](https://github.com/awslabs/palace), [VisIt](https://visit.llnl.gov), [RF-SciDAC](https://www.rfscidac4.org/), [FASTMath](https://scidac5-fastmath.lbl.gov/), [xSDK](https://xsdk.info/), and [CEED](https://ceed.exascaleproject.org) in the [Exascale Computing Project](https://exascaleproject.org).
 
-We host an annual [workshop](workshop.md) and [FEM@LLNL seminar series](seminar.md) series.
+We host an annual [workshop](workshop.md) and [FEM@LLNL seminar](seminar.md) series.
 
 See also our [Gallery](gallery.md), [Publications](publications.md), [Videos](videos.md) and [News](news.md) pages.
 
 
-</div><div class="col-md-6 news-table" markdown="1">
+</section><div class="col-md-6 news-table" markdown="1">
 
 ## News
 
 Date         | Message
 ------------ | -----------------------------------------------------------------
-Dec 11, 2025 | Version 4.9 [released](https://github.com/mfem/mfem/blob/v4.9/CHANGELOG).
+Dec 1, 2026  | Initial [∂FEM documentation](dfem/index.md).
+Nov 24, 2026 | New [Julia wrapper](https://github.com/mfem/MFEM.jl) for MFEM.
+Nov 2, 2026  | 2026 [workshop](workshop.md) recordings [available](https://www.youtube.com/playlist?list=PLU5kMEXndglQ).
+Sep 1, 2026  | Version 4.10 [released](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG).
+Mar 2026     | MFEM in LLNL's [FY25 LDRD Report](https://ldrd-annual.llnl.gov/sites/ldrd_annual/files/2026-03/fy2025-ldrd-overview.pdf#page=15).
 Nov 22, 2025 | [2025 ACM Gordon Bell Prize](https://www.llnl.gov/article/53636/llnl-ut-ucsd-win-gordon-bell-prize-exascale-tsunami-forecasting) &nbsp;[<i class="fa fa-trophy"></i>](https://awards.acm.org/bell)
-Nov 13, 2025 | [Recap](https://computing.llnl.gov/about/newsroom/mfem-workshop-2025) of 2025 [community workshop](workshop.md).
-Oct 8, 2025  | [Postdoc position](https://jobs.smartrecruiters.com/LLNL/3743990009818416-casc-postdoctoral-research-staff-member) on the MFEM team. &nbsp;&nbsp;**[<i class="fa fa-envelope-o"></i>&nbsp;Apply](https://jobs.smartrecruiters.com/LLNL/3743990009818416-casc-postdoctoral-research-staff-member)**
-Sep 18, 2025 | [PyMFEM](https://github.com/mfem/PyMFEM) version 4.8 [released](https://github.com/mfem/PyMFEM/releases/tag/v_4.8.0).
 
 ## Latest Release
 
-[New features](https://github.com/mfem/mfem/blob/v4.9/CHANGELOG)
+[New features](https://github.com/mfem/mfem/blob/v4.10/CHANGELOG)
 ┊ [Examples](examples.md)
+┊ [Miniapps](miniapps.md)
 ┊ [Code documentation](dox.md)
 ┊ [Sources](https://github.com/mfem/mfem)
 
 [<button type="button" class="btn btn-success">
-**Download mfem-4.9.tgz**
-</button>](https://bit.ly/mfem-4-9)
+**Download mfem-4.10.tgz**
+</button>](https://bit.ly/4iEAcbE)
 
-[Older releases](download.md) ┊ [Python wrapper](https://github.com/mfem/PyMFEM) ┊
-[![Launch Colab](https://colab.research.google.com/assets/colab-badge.svg){style="display:inline;margin:0"}](https://colab.research.google.com/github/GLVis/pyglvis/blob/main/examples/ex1.ipynb "Python Jupyter notebook")
+[Older releases](download.md) ┊ [Python wrapper](https://github.com/mfem/PyMFEM) ┊ [Jupyter](https://colab.research.google.com/github/GLVis/pyglvis/blob/main/examples/ex1.ipynb) ┊ [Julia wrapper](https://github.com/mfem/MFEM.jl)
 
 ## Documentation
 

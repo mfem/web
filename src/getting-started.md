@@ -4,7 +4,7 @@ We recommend that new users start with these articles:
 
 ### Building and Running Examples
 
-- [Building MFEM](building.md)
+- [Building MFEM](building.md) ([CMake instructions](building.md#building-mfem-with-cmake))
 - [Serial Tutorial](serial-tutorial.md)
 - [Parallel Tutorial](parallel-tutorial.md)
 - [Browse Example Codes](examples.md)
@@ -20,6 +20,16 @@ We recommend that new users start with these articles:
 
 - [GPU Support](gpu-support.md)
 - [Performance and Partial Assembly](performance.md)
+- [Differentiable Finite Elements (∂FEM)](dfem/index.md)
+
+### Annotated MFEM Examples
+
+- [Example 1 / Finite Element Basics](tutorial/fem.md)
+- [Example 2 / Linear Elasticity](annotated/ex2.md)
+- [Example 3 / Definite Maxwell Problem](annotated/ex3.md)
+- [Example 6 / Poisson Problem with AMR](annotated/ex6.md)
+- [Example 36 / The Obstacle Problem](annotated/ex36.md)
+- [(All examples)](examples.md)
 
 ### Example Mini Applications
 
@@ -27,6 +37,7 @@ We recommend that new users start with these articles:
 - [Fluid Dynamics Miniapp](fluids.md)
 - [Meshing Miniapps](meshing-miniapps.md)
 - [AD Miniapps](autodiff.md)
+- [(All Miniapps)](miniapps.md)
 
 ### Mini Application Theory Notes
 

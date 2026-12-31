@@ -1,0 +1,10 @@
+{% extends "main.html" %}
+{# Error pages must resolve navigation and assets from the site root at any depth. #}
+{% set base_url = base_url or '/' %}
+
+{% block content %}
+<main class="container text-center">
+    <h1 id="404-page-not-found">404</h1>
+    <p><strong>Page not found</strong></p>
+</main>
+{% endblock %}

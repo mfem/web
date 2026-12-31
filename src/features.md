@@ -25,7 +25,20 @@ In addition to classical Galerkin methods, MFEM enables the quick prototyping of
  - Discontinuous Galerkin ([DG](examples.md?dg)) methods,
  - [isogeometric](examples.md?nurbs) analysis methods,
  - Discontinuous Petrov-Galerkin ([DPG](examples.md?dpg)) approaches,
+ - Local and Hybridizable Discontinuous Galerkin ([LDG](examples.md?ldg) and [HDG](examples.md?hdg)) approaches, 
  - [Hybridization](examples.md?hybr) and [static condensation](examples.md?staticcond) for high-order problems.
+
+## Differentiable Operators
+
+On the `dfem-dev` branch, [∂FEM](dfem/index.md) builds finite element operators from
+user-provided quadrature-point functions and differentiates them automatically.
+It supports
+
+ - automatic differentiation with [Enzyme](https://enzyme.mit.edu) or dual numbers,
+ - matrix-free, partially assembled, and fully assembled Jacobians, as well as transpose actions,
+ - gradients and Hessians of scalar functionals,
+ - derivatives with respect to fields, parameters, and mesh node coordinates,
+ - execution on CPUs and GPUs.
 
 <img src="../img/examples/ex6.png" align="right" width="230">
 
@@ -38,7 +51,7 @@ MFEM supports arbitrary element [transformations][ElementTransformation] and inc
  - conforming local mesh refinement (triangular/tetrahedral meshes),
  - non-conforming mesh refinement (quadrilateral/hexahedral meshes), including anisotropic refinement,
  - [mesh optimization][HyperelasticModel] based on the Target-Matrix Optimization Paradigm (TMOP),
- - higher-order elements with [curved](mesh-formats.md#curvilinear-vtk-meshes) boundaries,
+ - higher-order elements with [curved](mesh-format-v1.0.md#curvilinear-and-more-general-meshes) boundaries,
  - [surface](https://github.com/mfem/mfem/blob/master/data/square-disc-surf.mesh) meshes embedded in 3D, topologically [periodic](https://github.com/mfem/mfem/blob/master/data/periodic-hexagon.mesh) meshes, 1D meshes.
 
 Additional support for automated adaptive analysis and parallel unstructured modifications on simplex meshes is provided via integration with the [PUMI](https://scorec.rpi.edu/pumi) distributed mesh management system.
@@ -68,10 +81,10 @@ A variety of solvers are available for the resulting linear algebra systems (or 
  - high-performance preconditioners from the *[hypre](https://www.llnl.gov/CASC/hypre)* library including the [BoomerAMG](examples.md?amg), [AMS](examples.md?ams) and [ADS](examples.md?ads) solvers,
  - many linear and nonlinear solvers, preconditioners and time integrators from the [PETSc](https://www.mcs.anl.gov/petsc) suite,
  - several eigensolvers from the [SLEPc](https://slepc.upv.es/) suite,
- - various iterative solvers and preconditioners on multiple architectures (OpenMP, CUDA and HIP) from the [Ginkgo](https://github.com/ginkgo-project/ginkgo) library.
+ - various iterative solvers and preconditioners on multiple architectures (OpenMP, CUDA and HIP), including MPI-distributed solvers, from the [Ginkgo](https://github.com/ginkgo-project/ginkgo) library.
  - time integrators and non-linear solvers from the CVODE, ARKODE and KINSOL libraries of the [SUNDIALS](https://computing.llnl.gov/projects/sundials/sundials-software) suite,
  - discretization-specific solvers for electromagnetic, elasticity, hybridization and DPG methods,
- - [parallel](examples.md?superlu) and [serial](examples.md?umfpack) sparse direct solvers based on [SuperLU](https://crd-legacy.lbl.gov/~xiaoye/SuperLU), [STRUMPACK](https://portal.nersc.gov/project/sparse/strumpack) and the [SuiteSparse](https://faculty.cse.tamu.edu/davis/suitesparse.html) library,
+ - [parallel](examples.md?superlu) and [serial](examples.md?umfpack) sparse direct solvers based on [SuperLU](https://crd-legacy.lbl.gov/~xiaoye/SuperLU), [STRUMPACK](https://portal.nersc.gov/project/sparse/strumpack), the [SuiteSparse](https://faculty.cse.tamu.edu/davis/suitesparse.html) library, and GPU-accelerated direct solvers from [cuDSS](https://developer.nvidia.com/cudss),
  - explicit and implicit high-order Runge-Kutta [time integrators][ODESolver],
  - solvers for nonlinear problems (Newton, [HiOp](https://github.com/LLNL/hiop)) and for single linearly constrained [quadratic minimization][SLBQPOptimizer] problems.
 
@@ -126,13 +139,14 @@ Most of the examples have a serial and a parallel version, illustrating the ease
 
 Many of the examples also have modifications that take advantage of optional third-party libraries such as [PETSc](https://docs.mfem.org/html/petsc_8hpp.html), [SLEPc](https://docs.mfem.org/html/slepc_8hpp.html), [SUNDIALS](https://docs.mfem.org/html/sundials_8hpp.html), [PUMI](https://docs.mfem.org/html/pumi_8hpp.html), [Ginkgo](https://docs.mfem.org/html/ginkgo_8hpp.html) and [HiOp](https://docs.mfem.org/html/hiop_8hpp.html).
 
-Beyond the examples, a number of miniapps are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
+Beyond the examples, a number of [miniapps](miniapps.md) are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
 
  - [Volta](https://docs.mfem.org/html/volta_8cpp_source.html): simple electrostatics simulation code,
  - [Tesla](https://docs.mfem.org/html/tesla_8cpp_source.html): simple magnetostatics simulation code,
  - [Maxwell](https://docs.mfem.org/html/electromagnetics_2maxwell_8cpp_source.html): transient electromagnetics simulation code,
  - [Joule](https://docs.mfem.org/html/joule_8cpp_source.html): transient magnetics and Joule heating miniapp,
  - [Lorentz](https://docs.mfem.org/html/lorentz_8cpp_source.html): charged particle tracking miniapp,
+ - [Electrostatic PIC](https://github.com/mfem/mfem/blob/master/miniapps/plasma/pic/electrostatic-pic.cpp): electrostatic particle-in-cell miniapp,
  - [Navier](https://docs.mfem.org/html/classmfem_1_1navier_1_1NavierSolver.html#details): solver for the incompressible time-dependent Navier-Stokes equations,
  - [Mesh Explorer](https://docs.mfem.org/html/mesh-explorer_8cpp_source.html): visualize and manipulate meshes,
  - [Mesh Optimizer](https://docs.mfem.org/html/mesh-optimizer_8cpp_source.html): optimize high-order meshes,
@@ -154,7 +168,8 @@ Beyond the examples, a number of miniapps are available that are more representa
  - [Tribol](https://docs.mfem.org/html/contact-patch-test_8cpp_source.html): mortar contact patch test for elasticity using the [Tribol](https://github.com/LLNL/Tribol) library,
  - [Contact](https://docs.mfem.org/html/contact_8cpp_source.html): Frictionless contact examples using [IP optimization](https://docs.mfem.org/html/ip_8hpp_source.html) and the [AMGF solver](https://docs.mfem.org/html/filteredsolver_8hpp_source.html),
  - [Multidomain](https://docs.mfem.org/html/multidomain_8cpp_source.html): Multidomain and SubMesh demonstration Miniapp,
- - [DPG](https://github.com/mfem/mfem/tree/master/miniapps/dpg):  Discontinuous Petrov-Galerkin (DPG) for various examples.
+ - [DPG](https://github.com/mfem/mfem/tree/master/miniapps/dpg): Discontinuous Petrov-Galerkin (DPG) for various examples,
+ - [L/HDG](https://github.com/mfem/mfem/tree/master/miniapps/hdg): Local and Hybridizable Discontinuous Galerkin (L/HDG) for various examples.
 
 In addition, the sources for several external benchmark/proxy-apps build on top of MFEM are available:
 

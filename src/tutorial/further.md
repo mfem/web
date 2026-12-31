@@ -33,7 +33,7 @@ pages before this lesson.
 ---
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Explore additional examples and miniapps
-MFEM includes a number of well-documented [example codes and miniapps](https://mfem.org/examples)
+MFEM includes a number of well-documented [example codes](../examples.md) and [miniapps](../miniapps.md)
 that can be used as tutorials, as well as simple starting points for user applications.
 
 These examples and miniapps are available in the `mfem/examples` and `mfem/miniapps`
@@ -90,18 +90,18 @@ Most of these examples have a serial and a parallel version, illustrating the ea
 
 Many examples also have modifications that take advantage of optional third-party libraries such as [PETSc](https://docs.mfem.org/html/petsc_8hpp.html), [SLEPc](https://docs.mfem.org/html/slepc_8hpp.html), [SUNDIALS](https://docs.mfem.org/html/sundials_8hpp.html), [PUMI](https://docs.mfem.org/html/pumi_8hpp.html), [Ginkgo](https://docs.mfem.org/html/ginkgo_8hpp.html), and [HiOp](https://docs.mfem.org/html/hiop_8hpp.html).
 
-Beyond the examples, a number of miniapps are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
+Beyond the examples, a number of [miniapps](../miniapps.md) are available that are more representative of the advanced usage of the library in physics/application codes. Some of the included miniapps are:
 
 - [Volta](https://docs.mfem.org/html/volta_8cpp_source.html) &mdash; Simple electrostatics simulation code.
 - [Tesla](https://docs.mfem.org/html/tesla_8cpp_source.html) &mdash; Simple magnetostatics simulation code.
-<img class="floatright" src="../../img/examples/maxwell.gif", width="200"/>
+<img class="floatright" src="../../img/examples/maxwell.gif" width="200"/>
 - [Maxwell](https://docs.mfem.org/html/electromagnetics_2maxwell_8cpp_source.html) &mdash; Transient electromagnetics simulation code.
 - [Joule](https://docs.mfem.org/html/joule_8cpp_source.html) &mdash; Transient magnetics and Joule heating miniapp.
 - [Navier](https://docs.mfem.org/html/classmfem_1_1navier_1_1NavierSolver.html#details) &mdash; Solver for the incompressible time-dependent Navier-Stokes equations.
 - [Mesh Explorer](https://docs.mfem.org/html/mesh-explorer_8cpp_source.html) &mdash; Visualize and manipulate meshes.
 - [Mesh Optimizer](https://docs.mfem.org/html/mesh-optimizer_8cpp_source.html) &mdash; Optimize high-order meshes.
 - [Shaper](https://docs.mfem.org/html/shaper_8cpp_source.html) &mdash; Resolve material interfaces by mesh refinement.
-<img class="floatright" src="../../img/examples/navier_shear4.png", width="150"/>
+<img class="floatright" src="../../img/examples/navier_shear4.png" width="150"/>
 - [Interpolation](https://docs.mfem.org/html/findpts_8cpp_source.html) &mdash; Evaluation of high-order finite element functions in physical space.
 - [Overlapping Grids](https://github.com/mfem/mfem/blob/master/miniapps/gslib/schwarz_ex1.cpp) &mdash; Schwarz coupling of single- and multi-physics problems.
 - [Extrapolation](https://docs.mfem.org/html/extrapolate_8cpp_source.html) &mdash; Finite element extrapolation solver.
@@ -113,9 +113,10 @@ Beyond the examples, a number of miniapps are available that are more representa
 - [SPDE](https://github.com/mfem/mfem/blob/master/miniapps/spde/generate_random_field.cpp) &mdash; Generate a Gaussian random field via the SPDE method; i.e., by solving a fractional PDE with random load.
 - [Contact](https://github.com/mfem/mfem/blob/master/miniapps/tribol/contact-patch-test.cpp) &mdash; Mortar contact patch test for elasticity using the [Tribol](https://github.com/LLNL/Tribol) library.
 - [Multidomain](https://github.com/mfem/mfem/blob/master/miniapps/multidomain/multidomain.cpp) &mdash; Multidomain and SubMesh demonstration Miniapp.
-- [DPG](https://github.com/mfem/mfem/blob/master/miniapps/dpg) &mdash; Discontinuous Petrov-Galerkin (DPG) for various examples.
+- [DPG](https://github.com/mfem/mfem/tree/master/miniapps/dpg) &mdash; Discontinuous Petrov-Galerkin (DPG) for various examples.
+- [L/HDG](https://github.com/mfem/mfem/tree/master/miniapps/hdg) &mdash; Local and Hybridizable Discontinuous Galerkin (L/HDG) for various examples.
 
-<img class="floatright" src="../../img/examples/laghos.png", width="150"/>
+<img class="floatright" src="../../img/examples/laghos.png" width="150"/>
 
 In addition, the sources for several external benchmark/proxy-apps built on top of MFEM are available:
 
@@ -127,7 +128,7 @@ A handful of "toy" miniapps of a less serious nature demonstrate the flexibility
 
 - [Automata](https://docs.mfem.org/html/automata_8cpp_source.html) &mdash; Model of a simple cellular automata.
 - [Life](https://docs.mfem.org/html/life_8cpp_source.html) &mdash; Model of Conway's game of life.
-<img class="floatright" src="../../img/examples/mandel.png", width="200"/>
+<img class="floatright" src="../../img/examples/mandel.png" width="200"/>
 - [Lissajous](https://docs.mfem.org/html/lissajous_8cpp_source.html) &mdash; Spinning optical illusion.
 - [Mandel](https://docs.mfem.org/html/mandel_8cpp_source.html) &mdash; Fractal visualization with AMR.
 - [Mondrian](https://docs.mfem.org/html/mondrian_8cpp_source.html) &mdash; Convert any image to an AMR mesh.
@@ -147,7 +148,7 @@ using the `shaper` miniapp (modified for the cable shape) to define the mesh and
 `ex1` or `ex1p` to solve it (modified to include separate coefficients for air
 and cable).
 
-Please consult the MFEM [code documentation](https://mfem.org/dox/) and
+Please consult the MFEM [code documentation](../dox.md) and
 don't hesitate to ask if you have any implementation questions.
 
 <div class="panel panel-success">
@@ -163,21 +164,21 @@ Post your visualization images in the <a href="https://radiuss-llnl.slack.com/ar
 
 ### <i class="fa fa-check-square-o"></i>&nbsp; Install MFEM + GLVis on your own machine
 
-Download MFEM from [mfem.org/download](https://mfem.org/download) or clone it
+Download MFEM from [mfem.org/download](../download.md) or clone it
 from [GitHub](https://github.com/mfem/mfem/) and follow the building
-instructions here: [mfem.org/building](https://mfem.org/building).
+instructions here: [mfem.org/building](../building.md).
 
 You should be able to download and install the serial version in 10 minutes.
-The parallel version of MFEM requires installing _hypre_ and METIS (see the [building instructions](https://mfem.org/building/#parallel-mpi-version-of-mfem)).
+The parallel version of MFEM requires installing _hypre_ and METIS (see the [building instructions](../building.md#parallel-mpi-version-of-mfem)).
 
 Alternatively, if you already have Spack, you can build with `spack install mfem glvis`.
 
 With your own installation, you can explore additional topics not covered in this
 tutorial such as:
 
-- [Partial Assembly](../../howto/assembly_levels/) and the [Finite Element Operator Decomposition](../../performance#finite-element-operator-decomposition).
+- [Partial Assembly](../howto/assembly_levels.md) and the [Finite Element Operator Decomposition](../performance.md#finite-element-operator-decomposition).
 
-- [GPU Support](../../gpu-support/) on NVIDIA and AMD hardware.
+- [GPU Support](../gpu-support.md) on NVIDIA and AMD hardware.
 
 - Integrations with [PETSc](https://docs.mfem.org/html/petsc_8hpp.html), [SUNDIALS](https://docs.mfem.org/html/sundials_8hpp.html), [SuperLU](https://docs.mfem.org/html/superlu_8hpp.html), [libCEED](https://github.com/CEED/libCEED), [PUMI](https://docs.mfem.org/html/pumi_8hpp.html), [Ginkgo](https://docs.mfem.org/html/ginkgo_8hpp.html), [HiOp](https://docs.mfem.org/html/hiop_8hpp.html), and more.
 
@@ -189,12 +190,13 @@ tutorial such as:
 
 For more information about MFEM, visit the website, [mfem.org](https://mfem.org), including the
 
-- [Features](https://mfem.org/features),
-- [Examples](https://mfem.org/examples/),
-- [Publications](https://mfem.org/publications/), and
-- [Finite Elements](https://mfem.org/fem/), pages.
+- [Features](../features.md),
+- [Examples](../examples.md),
+- [Miniapps](../miniapps.md),
+- [Publications](../publications.md), and
+- [Finite Elements](../fem.md), pages.
 
-Review the [Videos](https://mfem.org/videos) for recordings from MFEM [seminars](https://mfem.org/seminar/), [workshops](https://mfem.org/workshop/), and conference presentations:
+Review the [Videos](../videos.md) for recordings from MFEM [seminars](../seminar.md), [workshops](../workshop.md), and conference presentations:
 
 <div class="col-md-6"  markdown="1">
 ![YouTube](Zh6pFjkmr0g)
@@ -234,6 +236,3 @@ Thank you for participating in the MFEM tutorial. Please let us know if you have
 ---
 
 Back to the [MFEM tutorial page](index.md)
-
-<script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>

@@ -73,7 +73,7 @@ Physical Surface(1) = {1,6,8};
 Mesh.MshFileVersion = 2.2;
 ```
 
-The first line from the above snippet defines physical volume 1 to coincide with the geometry volume 50, which is the final volume obtained by the Boolean operation. The second line defines physical surface 1 to include geometric surfaces {1,6,8}. Finally, the last line specifies the file format. Note that MFEM can only read ASCII Gmsh format version 2.2.
+The first line from the above snippet defines physical volume 1 to coincide with the geometry volume 50, which is the final volume obtained by the Boolean operation. The second line defines physical surface 1 to include geometric surfaces {1,6,8}. Finally, the last line specifies the file format.
 
 <div class="col-md-6" markdown="1">
 <img src="../img/gmsh2.png">
@@ -159,7 +159,7 @@ Once compiled, it can be executed in the same directory by typing in the termina
 ./mesh-explorer
 ```
 
-Before executing it, users should ensure that the GLVis window is [open](../start#set-up-glvis)  and connected to the AWS machine. Once started, many options will appear in the terminal window. An example screenshot of provided below
+Before executing it, users should ensure that the GLVis window is [open](start.md#set-up-glvis)  and connected to the AWS machine. Once started, many options will appear in the terminal window. An example screenshot of provided below
 
 <img src="../img/mesh2.png" width="600">
 
@@ -300,6 +300,3 @@ Depending on your interests pick one of the following lessons:<br>
 ---
 
 Back to the [MFEM tutorial page](index.md)
-
-<script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>

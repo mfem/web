@@ -4,10 +4,10 @@ tag-gettingstarted:
 
 The `miniapps/meshing` directory contains a collection of meshing-related miniapps based on MFEM.
 
-Compared to the [example codes](examples.md), the miniapps are more complex,
-demonstrating more advanced usage of the library. They are intended to be more
-representative of MFEM-based application codes. We recommend that new users
-start with the example codes before moving to the miniapps.
+Compared to the [example codes](examples.md), the [miniapps](miniapps.md) are
+more complex, demonstrating more advanced usage of the library. They are
+intended to be more representative of MFEM-based application codes. We recommend
+that new users start with the example codes before moving to the miniapps.
 
 The current meshing miniapps are described below.
 
@@ -176,4 +176,4 @@ Two problems can be run:
    This problem is solved using the Picard iterations: $$\int_\Omega\frac{\nabla{u_{n+1}}\cdot\nabla{v}}{\sqrt{1+|\nabla{u_n}|^2}}dx = 0$$
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

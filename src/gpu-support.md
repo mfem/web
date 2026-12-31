@@ -35,8 +35,10 @@ To get the pointer `T*` from a `Memory<T>` object, one has to use the `Read()`, 
 
 `Read()`, `Write()`, and `ReadWrite()` automatically handle data movement between the host and device. They can optimize data transfer, since e.g. data that is declared as `Write()` on the host/device need not be updated from the device/host.
 
-The method `void UseDevice(bool)` specifies if a `Memory<T>` object is intended for computation on host or on device.
-The `Read()`,`Write()`, and `ReadWrite()` methods will return device pointer if using the device has been set to `true` with `UseDevice`, by default it is `false` and will return a host pointer.
+The method `void UseDevice(bool)` marks whether an object is intended for device computation; many vector operations use this flag to choose their execution location.
+For `Vector` and `Array<T>`, however, `Read()`, `Write()`, and `ReadWrite()` default to `on_dev = true`: they select the configured device memory class and also set the device-use flag, even if `UseDevice(true)` was not called before.
+To request host access explicitly, pass `false` to these access methods, or equivalently, use `HostRead()`, `HostWrite()`, or `HostReadWrite()`.
+The lower-level `Memory<T>` methods take an explicit memory class and size.
 
 Sometimes, it is necessary to access the data specifically on the host. In this case the `HostRead()`, `HostWrite()`, and `HostReadWrite()` methods should be used.
 
@@ -88,6 +90,8 @@ mfem::forall(N, [=] MFEM_HOST_DEVICE (int n)
 Several variants of `mfem::forall` exist, such as `mfem::forall_2D` and `mfem::forall_3D`, to help map 2D or 3D blocks of threads to the hardware more efficiently.
 In the case of a GPU, `mfem::forall_3D(N, X,Y,Z, [=] MFEM_HOST_DEVICE (int n){...})` will declare `N` block of threads each of size `X`x`Y`x`Z` threads, whereas `mfem::forall` uses `N/MFEM_CUDA_BLOCKS` block of threads each of size `MFEM_CUDA_BLOCKS = 256` threads.
 Using `mfem::forall_3D` (and `mfem::forall_2D`) over `mfem::forall` results in a higher level of parallelism, the former using `N`x`X`x`Y`x`Z` software threads and the latter only `N` software threads.
+
+The `mfem::forall_2D` and `mfem::forall_3D` wrappers also accept an optional template parameter specifying the GPU kernel launch bounds, i.e. the maximum number of threads per block, for the native and RAJA GPU backends. For example, `mfem::forall_3D<MAX_THREADS_PER_BLOCK>(N, X, Y, Z, ...)` lets the compiler optimize register usage when the thread block size is known at compile time.
 
 In order to exploit 2D or 3D blocks of threads, it is convenient to use the macro `MFEM_FOREACH_THREAD(i,x,p)` to use threads as a `for` loop.
 The first variable `i` is the name of the "loop" variable, `x` is the threadId (it can take the values `x`, `y`, or `z`), and `p` is the loop upper bound.
@@ -211,13 +215,16 @@ In order to make sure that the host data is synchronized one should use `HostRea
 similarly to ensure synchronized data on the device one should use `Read()`.
 
 ### Do not use GetData
-Do not use `GetData()` to access a pointer for device work since this will always return the host pointer without synchronizing the data with the device.
+`GetData()` returns a host pointer without synchronizing data or updating its validity flags.
+This also matters for host work: after device operations, use `HostRead()` before reading, `HostReadWrite()` before modifying existing values, or `HostWrite()` when overwriting every entry.
+Prefer the pointer returned by the appropriate access method. Direct entry access (`v(i)`, `v[i]`) and STL iterators have the same host synchronization requirement.
+Use `Read()`, `ReadWrite()`, or `Write()` for device work, according to the intended access.
 
 ### Tracking data movements and allocations
-Compiling MFEM with `MFEM_TRACK_CUDA_MEM` can help by printing when data is transferred, allocated, etc.
+Compiling MFEM with `MFEM_TRACK_CUDA_MEM` or `MFEM_TRACK_HIP_MEM` can help by printing when data is transferred, allocated, etc.
 Large amount of data movement between host and device should be avoided at all costs.
 Pinpoint where this is occurring and see if you can refactor your code so the data stays mainly on the device.
-Avoid allocating GPU memory too frequently, CUDA `malloc` calls are slow and can hinder performance.
+Avoid allocating GPU memory too frequently, CUDA and HIP `malloc` calls are slow and can hinder performance.
 If you really need to allocate frequently GPU memory, consider using a memory pool (e.g. [Umpire](https://github.com/LLNL/Umpire)), that way the mallocs are much cheaper on the GPU.
 
 ### The UseDevice function
@@ -229,7 +236,7 @@ Be aware that `UseDevice()` is not the same as `UseDevice(true)`, the first one 
 
 ### Using constexpr inside mfem::forall
 ```c++
-constexpr P = ...; // Results in an error on MSVC
+constexpr int P = ...; // Results in an error on MSVC
 mfem::forall(N, [=] MFEM_HOST_DEVICE (int n)
 {
    double my_data[P];
@@ -244,7 +251,7 @@ However, on MSVC (e.g. in the MFEM AppVeyor CI checks), this can result in error
 
 A simple fix for this error is to declare the `constexpr` variable as `static constexpr`.
 ```c++
-static constexpr P = ...; // Omitting the static results in an error on MSVC
+static constexpr int P = ...; // Omitting the static results in an error on MSVC
 mfem::forall(N, [=] MFEM_HOST_DEVICE (int n)
 {
    double my_data[P];
@@ -318,6 +325,6 @@ This is done by calling `w.SyncMemory(v)` which simply copies the validity flags
 
 On the other hand, if in the example you moved `w` to host and modified it there, and then you want to access the data through the base `Vector v` (you can think of the more general case here, when `w` is smaller than `v`) then you need to call `w.SyncAliasMemory(v)`.
 In this particular case, the call will move the subvector described by `w` from host to device and update the validity flags of `w` to be the same as the ones of `v`.
-This way the whole `Vector v` gets the real data in one location -- before the call part of it was on device and the part described by w was on host.
+This way the whole `Vector v` gets the real data in one location -- before the call, part of it was on device and the part described by `w` was on host.
 
 Both `w.SyncMemory(v)` and `w.SyncAliasMemory(v)` ensure that `w` gets the validity flags of `v`, the difference is where the real data is before the call -- in the first case the real data is in `v` and in the second, it is in `w`.

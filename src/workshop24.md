@@ -4,10 +4,10 @@
 
 **Speakers' slides** are linked in the agenda below. Watch the
 [**video playlist**](https://www.youtube.com/playlist?list=PLy9rIbGDXrG0yTf7zZZ0o0_VAOG2Z4rSj) of
-workshop presentations (linked individually below and available on the [videos page](videos.md)),
-and view **contest submissions** in the [gallery](gallery.md).
+workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2024)),
+and view **contest submissions** in the [gallery](gallery.md#2024-visualization-contest).
 
-![MFEM Logo](img/logo-300.png)
+![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 
 ### Overview
 
@@ -55,7 +55,7 @@ This will be the first hybrid edition of the MFEM community workshop that will i
 - Student lightning talks and visualization contest
 - Office hours on the last day
 
-See also the agenda for the previous [2023](../workshop23), [2022](../workshop22) and [2021](../workshop21) MFEM workshops.
+See also the agenda for the previous [2023](workshop23.md), [2022](workshop22.md) and [2021](workshop21.md) MFEM workshops.
 
 Workshop participants are encouraged to join the
 [MFEM Community Slack workspace](https://join.slack.com/t/mfemworkshop/shared_invite/zt-1hxasxnlt-erkRWQTMLmBoHUdXlB0Wfg)
@@ -130,14 +130,14 @@ committee) will receive an MFEM T-shirt. We will also feature the images in the
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop23/excavator.png"><img src="https://mfem.org/img/gallery/workshop23/excavator.png" height="200"></a>
-<center>
+<center markdown="1">
 **Mehran Ebrahimi**: *Displacement distribution of a loaded excavator arm under static equilibrium*
 </center>
 </div>
 
 <div class="col-md-6" markdown="1">
 <a href="https://mfem.org/img/gallery/workshop23/lf_vortex_rings.mp4"><img src="https://mfem.org/img/gallery/workshop23/lf_vortex_rings.png" width="215"></a>
-<center>
+<center markdown="1">
 **John Camier**: *Leapfrogging vortex rings using an incompressible Schrödinger fluid solver*
 </center>
 </div>
@@ -160,7 +160,7 @@ We invite workshop participants to use the virtual backgrounds designed for this
 Click each image to enlarge, then right-click to save locally.
 </div>
 
-<center>
+<center markdown="1">
 
 <div class="col-md-4"  markdown="1">
 [![](img/workshop-vb/mfem-blueprint-text.png)](img/workshop-vb/mfem-blueprint-text.png)

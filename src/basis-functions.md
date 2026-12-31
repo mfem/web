@@ -26,7 +26,7 @@ nodes $x_{i \in {0,...,n}}$ in the sense that $l_j(x_i)=\delta_{ij}$, i.e. is a
 Lagrange basis, we call it a *nodal* basis and all its associated DoFs
 correspond to values of the approximated function.
 
-<center>**Cubic basis functions on [0,1]**</center>
+<center markdown="span">**Cubic basis functions on [0,1]**</center>
 ![](img/basis-functions.png)
 
 - `GaussLegendre`: open and nodal basis; the basis of order $n$ interpolates
@@ -107,9 +107,13 @@ open, closed and/or nodal. In practice, in MFEM, the basis functions for
 simplices are obtained as products of a hierarchical, one-dimensional basis of
 Chebyshev polynomials of the first kind.
 Triangular prisms and, more generally, wedge elements are the tensor product of
-a triangle and segment element, while pyramids are based on [Fuentes, F. et al.
-(2015). Orientation embedded high order shape functions for the exact sequence
-elements of all shapes](https://doi.org/10.1016/j.camwa.2015.04.027).
+a triangle and segment element, while pyramids are based by default on [Fuentes,
+F. et al. (2015). Orientation embedded high order shape functions for the exact
+sequence elements of all shapes](https://doi.org/10.1016/j.camwa.2015.04.027),
+with the alternative basis of [Bergot, M. et al. (2010). Higher-order finite
+elements for hybrid meshes using new nodal pyramidal elements](https://doi.org/10.1007/s10915-009-9334-9)
+selectable in the `H1_FECollection` and `L2_FECollection` classes and the
+`SetCurvature` methods of `Mesh` and `ParMesh`.
 
 The user can use the [`display-basis` miniapp](tools.md#display-basis) to
 visualize various types of basis functions on a single mesh element of their
@@ -140,4 +144,4 @@ and Gauss-Lobatto plus IntegratedGLL bases for both ND and RT spaces. Note that
 if a different choice is made, MFEM issues a warning but will still proceed.
 
 <script type="text/x-mathjax-config">MathJax.Hub.Config({TeX: {equationNumbers: {autoNumber: "all"}}, tex2jax: {inlineMath: [['$','$']]}});</script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_HTML"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.2/MathJax.js?config=TeX-AMS_CHTML"></script>

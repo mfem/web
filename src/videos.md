@@ -1,261 +1,283 @@
+<div class="col-md-12"  markdown="1">
+
 # MFEM Videos
 
 A collection of MFEM-related videos, including recorded talks from the MFEM workshops, conferences, and other presentations.
 
-<div class="col-md-12"  markdown="1">
-
-## MFEM Workshop 2025
+## MFEM Workshop 2026
 
 ---
 
 </div><div class="col-md-6"  markdown="1">
 
-#### Will Pazner (Portland State)
+#### Qi Tang (Georgia Tech)
 #### *Welcome and Overview*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
 
-<a class="youtube" href="https://youtu.be/mLq6F0JwEfQ"><img src="https://img.youtube.com/vi/mLq6F0JwEfQ/maxresdefault.jpg"></img></a>
+<a class="youtube" href="https://youtu.be/-y19oid1N1U"><img src="https://img.youtube.com/vi/-y19oid1N1U/maxresdefault.jpg"></img></a>
 
-Will Pazner of Portland State University kicked off the event with an overview of the workshop agenda, participant demographics, and community resources.
+Welcome to attendees with an overview of the workshop agenda, participant demographics, and community resources.
 
 ---
 
 #### Tzanio Kolev (LLNL)
 #### *The State of MFEM*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/x5tgSjyvL28"><img src="https://img.youtube.com/vi/x5tgSjyvL28/maxresdefault.jpg"></img></a>
 
-<a class="youtube" href="https://youtu.be/MiBT-MHz3SE"><img src="https://img.youtube.com/vi/MiBT-MHz3SE/maxresdefault.jpg"></img></a>
-
-MFEM project lead Tzanio Kolev described the project’s past, present, and future with an emphasis on its key capabilities, examples, and mini-apps. Kolev also highlighted the growth of the global community as well as features developed during 2025.
+Summary of the project’s past, present, and future with an emphasis on key capabilities and examples.
 
 ---
 
 #### Veselin Dobrev (LLNL)
 #### *Recent Developments*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/eoG9BACT8xk"><img src="https://img.youtube.com/vi/eoG9BACT8xk/maxresdefault.jpg"></img></a>
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/XF9ThTKei-w"><img src="https://img.youtube.com/vi/XF9ThTKei-w/maxresdefault.jpg"></img></a>
 
-Veselin Dobrev of LLNL detailed the project’s recent developments including C++17 requirements, meshing and discretization improvements, enhanced GPU support, and updated solvers.
-
----
-
-#### Stefan Henneking (UT Austin)
-#### *Real-Time Bayesian Inference at Extreme Scale*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/cIHR7PnN9sw"><img src="https://img.youtube.com/vi/cIHR7PnN9sw/maxresdefault.jpg"></img></a>
-
-Stefan Henneking of UT Austin presented a Bayesian inversion-based digital twin that employs acoustic pressure data from seafloor sensors, along with 3D coupled acoustic-gravity wave equations, to infer earthquake-induced spatiotemporal seafloor motion in real time and forecast tsunami propagation toward coastlines for early warning with quantified uncertainties. The target is the Cascadia subduction zone, with one billion parameters. Computing the posterior mean alone would require 50 years on a 512 GPU machine. Instead, exploiting the shift invariance of the parameter-to-observable map and devising novel parallel algorithms, we induce a fast offline-online decomposition. The offline component requires just one adjoint wave propagation per sensor; using MFEM, the team scaled this part of the computation to the full El Capitan system (43,520 GPUs) with 92% weak parallel efficiency. Moreover, given real-time data, the online component exactly solves the Bayesian inverse and forecasting problems in 0.2 seconds on a modest GPU system, a ten-billion-fold speedup.
+Review of MFEM features developed during 2026.
 
 ---
 
-#### Thomas Helfer and Clément Introïni (CEA)
-#### *MFEM/MGIS and SLOTH*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/VzHeuxrie68"><img src="https://img.youtube.com/vi/VzHeuxrie68/maxresdefault.jpg"></img></a>
+#### Shani Martinez-Weissberg (Tel-Aviv University)
+#### *FEA of Very Large Bone Models Based on Micro-CT Scans*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/SeNiglEmCSY"><img src="https://img.youtube.com/vi/SeNiglEmCSY/maxresdefault.jpg"></img></a>
 
-Thomas Helfer and Clément Introïni presented two applications developed at the French Atomic Commission in the Nuclear Fuel Department, MFEM-MGIS and SLOTH: MFEM/MGIS aims at providing a general-purpose quasistatic thermomechanical solver coupling MFEM and MFront, a code generation tool handling complex mechanical behaviours. Several examples of simulations were discussed, including crack propagation in brittle media using a micromorphic approach and computations at the microstructural scale performed in the context of the Opera-HPC European project. SLOTH is an open-source, multiphase-field, multicomponent framework dedicated to studying fuel behavior at different scales, from nominal operating conditions to severe accident conditions. It is based on the two main phase-field models, Cahn-Hilliard and Allen-Cahn, and offers a suite of features for performing multiphysics simulations, including phase-field, thermal diffusion, multicomponent diffusion, and CALPHAD thermodynamic calculations. This presentation provided a general overview of SLOTH, with a particular focus on the code architecture, the main physical systems modeled, recent and ongoing developments regarding code performance, and multiphysics couplings.
-
----
-
-#### Matt Chandler (CFMS Services Ltd)
-#### *Bounce: An HPC-Scale Elastodynamic Solver*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/pGfOqpm3HbQ"><img src="https://img.youtube.com/vi/pGfOqpm3HbQ/maxresdefault.jpg"></img></a>
-
-Matt Chandler (CFMS Services Ltd) presented the Bounce solver. In ultrasonic non-destructive evaluation (NDE), components are inspected using high frequency elastic waves to determine fitness for service without causing damage or destruction in the process. This is a highly valuable tool for many industrial applications: in the aerospace and energy industries, bespoke components are produced for use in situations where safety is critical. Technicians must therefore have a high confidence that any flaws which are introduced in manufacturing or during service will be identified, which requires large quantities of high fidelity data to qualify inspection methods. Further, with the increasing use of data-intensive processing methods such as machine learning, this requirement is compounded. As real flaws are rare, it is difficult and often infeasible to produce large amounts of data from genuinely defective components. CFMS have therefore been developing an explicit elastodynamic solver using MFEM to simulate ultrasonic inspection. Relying on the integration of MFEM with MPI, this has allowed the deployment of this solver for HPC-scale simulations, evaluating large models on the scale of metres, up to 1 billion elements. Additionally, materials with anisotropic elastic properties have been modelled to simulate inspections of high-performance materials including composite and titanium. Complex forcing profiles have also been implemented to study the interaction of an ultrasonic wave with arbitrary embedded flaws. In this talk, an overview of these applications was discussed.
+High-resolution micro-computed tomography (µCT)-based micro-finite element (µFE) models provide a powerful framework for investigating bone mechanics but remain computationally challenging at anatomically relevant scales. This work presents a scalable µFE framework for large-scale biomechanical analysis of an intact New Zealand White rabbit femur using predominantly open-source tools. Bone geometries were segmented from µCT images and converted into voxel-based finite element meshes containing more than 8×10^8 degrees of freedom. Simulations were performed using the MFEM library, employing both full assembly and matrix-free element-by-element formulations for large-scale linear elasticity problems. Numerical results were verified against a commercial finite element solver and experimentally validated using compression testing and digital image correlation measurements. In addition, the influence of image resolution on displacement and principal strain predictions was investigated. The study demonstrates the feasibility of performing anatomically realistic µFE analyses at unprecedented scales using moderate high-performance computing resources and highlights the potential of MFEM for image-based biomechanical applications.
 
 ---
 
-#### John Camier (LLNL)
-#### *A Guided Tour of MFEM GPU Kernel Optimization Techniques*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/_sRXcYk66ko"><img src="https://img.youtube.com/vi/_sRXcYk66ko/maxresdefault.jpg"></img></a>
+#### Ryan Black (Children’s Hospital of Philadelphia)
+#### *Immersed FSI Modeling Using FEBio and MFEM*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/iBR5jpUu6DY"><img src="https://img.youtube.com/vi/iBR5jpUu6DY/maxresdefault.jpg"></img></a>
 
-LLNL collaborator John Camier’s presentation explores a variety of kernel optimization strategies for MFEM, leveraging its GPU abstraction layer to achieve high performance on AMD and NVIDIA GPUs. Focusing on the Cascadia application code, he detailed the journey toward optimal implementations, highlighting techniques to navigate compiler possibilities and to unlock architectural opportunities. The discussion provides practical insights for enhancing finite element computations in high-performance computing environments. Joint work with Veselin Dobrev (LLNL), Stefan Henneking (UT Austin), Tzanio Kolev (LLNL), and Jiqun Tu (NVIDIA).
+Heart valve disease and dysfunction present significant challenges in pediatric populations, where heterogeneous anatomy often requires highly individualized treatment strategies. Computational fluid–structure interaction (FSI) modeling offers a promising tool for the evaluation and optimization of patient-specific repairs by predicting both valve mechanics and the resulting hemodynamics. In this talk, we present an open-source computational framework for immersed FSI modeling using FEBio and MFEM (FEBioMFEMiFSI). FSI coupling is achieved using a fictitious domain/distributed Lagrange multiplier methodology with variational multiscale stabilization to enhance accuracy on under-resolved grids characteristic of unfitted FSI methods. A fully implicit, monolithic scheme provides robust coupling for the strongly coupled fluid–solid interactions characteristic of cardiovascular applications. The method is implemented by coupling MFEM, a GPU-ready and scalable finite element library with state-of-the-art parallel performance, with FEBio, which provides advanced solid modeling capabilities and an extensive material library for biomechanics. We demonstrate the capabilities of the framework using several test problems, including a three-dimensional semilunar heart valve simulation. We will also discuss ongoing GPU acceleration efforts for the framework leveraging matrix-free finite element methods.
 
 ---
 
-#### 2025 Student Lightning Talks
+#### Andrew Ho (LLNL)
+#### *Upcoming changes to the MFEM memory manager*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/QH0c2e8RFnM"><img src="https://img.youtube.com/vi/QH0c2e8RFnM/maxresdefault.jpg"></img></a>
+
+This talk presents recent and upcoming developments for GPU programming in MFEM. These include improved wrapper abstractions for writing code that maps efficiently to CPU and GPU execution, as well as enhancements to the memory manager alias tracking. Practical guidance and tips will be given on using these capabilities effectively, including important edge cases to be aware of.
+
+---
+
+#### Arturo Vargas (LLNL)
+#### *Accelerating MFEM MAGMA solvers for packed symmetric matrices*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/WpGwCAsAsdo"><img src="https://img.youtube.com/vi/WpGwCAsAsdo/maxresdefault.jpg"></img></a>
+
+High-order L2 discontinuous FEM discretizations in scientific computing often require repeated solution of many small dense linear systems, for example in mass matrix operations. This work presents new MAGMA kernels for batched symmetric positive definite systems in packed storage, reducing memory traffic and improving throughput on GPU and APU platforms. By storing only one triangular half of each matrix, the packed format substantially lowers memory footprint while maintaining performance. We present integration results from MFEM and an LLNL high-order ALE hydrodynamics code, showing reduced memory use and strong performance for representative high-order assembly and mass matrix workflows. These results demonstrate the value of packed storage and fused solves for end-to-end application performance.
+
+---
+
+#### 2026 Student Lightning Talks
 #### *Session 1*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/fNvSZiJLcMM"><img src="https://img.youtube.com/vi/fNvSZiJLcMM/maxresdefault.jpg"></img></a>
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/4DY6cLtHp-U"><img src="https://img.youtube.com/vi/4DY6cLtHp-U/maxresdefault.jpg"></img></a>
 
-The following students presented lightning talks in this video. See the [2025 workshop page](workshop.md) for abstracts.
+The following students presented lightning talks in this video. See the [2026 workshop page](workshop.md) for abstracts.
 
-- Patrick Saber (Penn State): "An Explicit Description of Implementation of 4D, H(div)-conforming Simplicial Finite Elements in MFEM"
-- Matthew Blomquist (UC Merced): "Characteristic Bending - A Robust Advection Scheme for Incompressible Flows"
-- Ramin Pahnabi (Brigham Young University): "High-order Space–Time Finite Element Simulations of Fluid Mechanics Using MFEM"
-
----
-
-#### 2025 Student Lightning Talks
-#### *Session 2*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/GIMKHkU7m90"><img src="https://img.youtube.com/vi/GIMKHkU7m90/maxresdefault.jpg"></img></a>
-
-The following students presented lightning talks in this video. See the [2025 workshop page](workshop.md) for abstracts.
-
-- Topher Eyre (Brigham Young University): "Parameter Extraction from Electromagnetic Eigenmode Simulations of Multimodal Cavities using MFEM"
-- Tyler Fara (Oregon State University): "A Stable FEM Framework for Coupled PDE–ODE Bioheat Models with Nonlinear Boundary Conditions"
-- Barry Fadness (Portland State University): "Algebraic Hybridization for the Darcy Problem"
-- Anthony Kolshorn (Portland State University): "Implementation of IMEX Integrators in MFEM with Examples"
+- Maxwell Paik (NYU): “AMGF-Schwarz: improving the scalability of algebraic multigrid with filtering”
+- Kevin Sweet (Portland State University): “High-order ALE hydrodynamics with tangential movement on curved boundaries”
+- Ashvin Oli (Vanderbilt University): “Scalable phase-field fracture simulations on Frontier using MFEM”
+- David Winters (Georgia Tech): “Lagrangian information geometric regularization”
 
 ---
 
-#### 2025 Student Lightning Talks
-#### *Session 3*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/8OChIOPRfPM"><img src="https://img.youtube.com/vi/8OChIOPRfPM/maxresdefault.jpg"></img></a>
+#### Leonardo Molinari (LLNL)
+#### *Differentiable finite elements in MFEM*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/iT4EG2rKnYs"><img src="https://img.youtube.com/vi/iT4EG2rKnYs/maxresdefault.jpg"></img></a>
 
-The following students presented lightning talks in this video. See the [2025 workshop page](workshop.md) for abstracts.
-
-- Rushan Zhang (Georgia Tech): "Structure-preserving Transfer of Grad-Shafranov Equilibria to Magnetohydrodynamic Solvers"
-- Leonardo Molinari (Emory University): "A Domain-Decomposition Framework for Multiphysics Biomedical Modeling: Application to Cardiac Radiofrequency Ablation"
-- Vimarsh Sathia (UIUC): "AD-aware Compiler Optimizations in Enzyme MLIR"
+We will take a detailed look into the recent developments of Automatic Differentiation in MFEM which leverages modern compiler framework techniques of the LLVM project. The presentation is concluded with exciting new experiments as well as news about recent developments.
 
 ---
 
-#### Julian Andrej (LLNL)
-#### *dFEM: Differentiating Large-Scale Finite Element Applications with MFEM*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/ulgFLxXqmz4"><img src="https://img.youtube.com/vi/ulgFLxXqmz4/maxresdefault.jpg"></img></a>
+#### Siyuan Brant Qian (UIUC)
+#### *Hardware-adaptive numerics for MFEM through compiler-based rewriting*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/qVcUrb1jTko"><img src="https://img.youtube.com/vi/qVcUrb1jTko/maxresdefault.jpg"></img></a>
 
-LLNL's Julian Andrej presented a detailed look into the recent developments of Automatic Differentiation (dFEM) in MFEM which leverages modern compiler framework techniques of the LLVM project. The presentation concluded with exciting new experiments as well as news about recent developments.
-
----
-
-#### Joseph Signorelli (UIUC)
-#### *Particles in MFEM*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/oL8ThrRqRVw"><img src="https://img.youtube.com/vi/oL8ThrRqRVw/maxresdefault.jpg"></img></a>
-
-Joseph Signorelli (University of Illinois at Urbana-Champaign) discussed particles in MFEM. Accurately and efficiently modeling billions of particles computationally at-scale is essential for research in a wide range of fields such as electromagnetics and fluid dynamics. This talk introduced a new scalable particle tracking framework in MFEM. Key features are discussed including (i) support for an arbitrary number of “fields” (vector data of any vector dimension), “tags” (integer data), and a global identifier associated with each particle, (ii) rebalancing of particle data across MPI ranks, (iii) seamless integration with existing MFEM data structures such as Vector, making it easy to leverage GPU acceleration, and (iv) IO functionality for visualizing particle trajectories in GLVis and ParaView. Example usage was demonstrated through new and improved miniapps, including an electromagnetics example and a new incompressible Navier-Stokes particle solver.
+The finite element method is foundational to science and engineering, and is now used at scales that demand GPU accelerators. Portability solutions enable one code base to execute across devices, but performance portability does not necessarily follow: FP64 throughput ranges from 1/2 to 1/64 of FP32, while much of modern GPU throughput is concentrated in reduced-precision tensor cores. Moreover, directly implementing a mathematical formulation in floating point can sacrifice either accuracy or performance. MFEM-Poseidon applies the Poseidon profile-guided compiler to MFEM. Users write operators and custom physics and specify an accuracy target; the compiler then rewrites kernels, choosing precisions, algebraic transformations, and specialized hardware units for the target device. Rewritten programs run 9.14× faster for elasticity operator evaluation, 5.05× faster for its conjugate-gradient solve, and 1.57× faster for a diffusion kernel while preserving near-FP64 accuracy on an RTX 5090. On a GH200, the same operator is instead mapped onto FP64 tensor cores, achieving a 2.48× end-to-end speedup. Rewrite strategies also transfer from surrogate profiles to production problem sizes. In this talk, I will present the MFEM-Poseidon workflow, show how it integrates with MFEM operators and user-defined physics, and discuss how the compiler adapts the same application to GPUs with very different arithmetic capabilities. I will also describe our experience using profile-guided numerical rewriting in MFEM and optimization opportunities for compiler-assisted performance portability in future MFEM applications.
 
 ---
 
-#### Christopher Vogl (LLNL)
-#### *Coupling MFEM with Structured Mesh Libraries*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/MONG1T7YXb8"><img src="https://img.youtube.com/vi/MONG1T7YXb8/maxresdefault.jpg"></img></a>
+#### Rui Peng Li (LLNL)
+#### *Learning AMG operators with graph neural networks: AMGLearn with PyMFEM*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/zTgWVN_Eqmo"><img src="https://img.youtube.com/vi/zTgWVN_Eqmo/maxresdefault.jpg"></img></a>
 
-LLNL's Christopher Vogl discussed coupling MFEM with structured mesh libraries. When solving partial differential equations, scientific software libraries typically target either structured mesh or unstructured mesh approaches. Recent investment in those libraries has resulted in powerful capabilities; however, users are typically restricted to one of the two meshing approaches. With multiphysics application needs in mind, recent work removes that restriction by developing features in the MFEM library to enable coupling with structured mesh libraries. One such feature is the ability to transfer fields between the element-based adaptive mesh refinement framework in MFEM and the patched-based AMR framework in structured mesh libraries. Another feature is the generalization of the 2:1 AMR capability in MFEM to support the N:1 refinement common in structured mesh libraries. To showcase these features, this demo included results coupling MFEM with the PISALE library and coupling MFEM with the AMReX library.
-
----
-
-#### Hugh Carson (AWS Center for Quantum Computing)
-#### *Electromagnetic Simulation with Palace*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/y8wgFts5Juo"><img src="https://img.youtube.com/vi/y8wgFts5Juo/maxresdefault.jpg"></img></a>
-
-Hugh Carson (AWS Center for Quantum Computing) described the Palace solver, a 3D electromagnetics solver built within the AWS Center for Quantum Computing and making use of the MFEM and libCEED projects for efficient large-scale solving. In this talk he introduced Palace, its capabilities, and recent developments.
+We develop ML and data-driven strategies to accelerate algebraic multigrid (AMG) by learning the key operators. Using graph neural networks (GNNs) and reinforcement learning (RL), we model sparse matrices as graphs and optimize AMG coarsening directly from data. Our results demonstrate that neural operators can reproduce and potentially improve AMG components using LLNL’s expertise in scalable PDE solvers and scientific machine learning.
 
 ---
 
-#### Jaewook Lee (TU Wien)
-#### *Spline-Based Framework for Fluid-Structure-Contact Interaction Modeling*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/7aE7lIBdWLM"><img src="https://img.youtube.com/vi/7aE7lIBdWLM/maxresdefault.jpg"></img></a>
+#### Vladimir Fedorov (Raiden Numerics LLC)
+#### *Design of a GPU-accelerated DGTD Maxwell solver*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/TZq3PSEW31E"><img src="https://img.youtube.com/vi/TZq3PSEW31E/maxresdefault.jpg"></img></a>
 
-Jaewook Lee (TU Wien) presented a framework for modeling the secondary shear-zone in orthogonal cutting as a fluid–structure–contact interaction problem. The structural solver, built on MFEM’s NURBS discretization, is coupled to an in-house fluid solver. He highlighted how MFEM’s modular architecture enabled our spline-based extensions and their seamless integration into the coupled process. This work provides a starting point for exploring complex multiphysics phenomena in the orthogonal cutting contact zone.
+We present mufem, a Python-native finite element framework developed at Raiden Numerics for scalable multiphysics simulations, with a primary focus on electromagnetics, plasma, and coupled thermal problems. mufem is built directly on top of MFEM and exposes its high-order finite elements, adaptive mesh refinement, and CPU/GPU performance portability through a high-level Python API targeted at industrial users and automated design workflows. The main part of the talk centers on mufem's discontinuous Galerkin time-domain (DGTD) solver for the full Maxwell system. We discuss how MFEM's existing infrastructure — DG spaces, face integrators, parallel mesh handling, and the partial-assembly machinery — provided the majority of the building blocks needed for a parallel DGTD implementation. We then describe the components we had to introduce ourselves: custom bilinear-form integrators for the upwind numerical flux and material couplings, together with a manual partial-assembly implementation of these integrators to enable efficient execution on GPUs. To bring everything together, we plan to walk through a few real-world applications from electromagnetic and photonic device design. These examples will let us show mufem in action — how it scales on multi-GPU systems, where we still hit walls today, and where we plan to take the framework next.
+
+---
+
+#### Gregory Legrain (Ecole Centrale de Nantes)
+#### *A comparative study of finite‑element techniques for analyzing complex geometries*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/1bsKUwoF77E"><img src="https://img.youtube.com/vi/1bsKUwoF77E/maxresdefault.jpg"></img></a>
+
+The integration of complex geometries into numerical simulations remains a significant challenge in computational mechanics, particularly in applications such as additive manufacturing, biomedical imaging, and materials science. To provide practical guidelines for selecting the most suitable method based on problem complexity and desired accuracy, advancing the seamless integration of image-based computations and complex geometric modeling in engineering simulations, we compare different numerical methods. Only methods involving minimal geometrical pre-treatment are considered here: voxel-based FEM, conformal decomposition FEM (CDFEM) and fictitious domain methods. The geometry is represented thanks to level-set functions which can be obtained from a segmentation or recalculated from a meshed surface. To validate and compare these methods, convergence analyses are conducted for 2D and 3D scalar and vector problems of increased complexity.
+
+---
+
+#### Boyan Lazarov (LLNL)
+#### *Scalable design and optimization for frequency-domain wave and vibration problems*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/zK-NDk3_0S4"><img src="https://img.youtube.com/vi/zK-NDk3_0S4/maxresdefault.jpg"></img></a>
+
+Topology optimization offers an effective approach for controlling wave propagation and structural vibration. However, high-resolution frequency-domain design is computationally intensive, as each optimization step requires repeated state and adjoint solutions for large systems. The conditioning of these systems deteriorates with mesh refinement, significant material contrast, and proximity to resonance. This work presents a scalable density-based framework for time-harmonic acoustic and elastic design. Its core contribution is reformulating the complex finite-element equations as coupled real block systems, enabling parallel iterative solvers and multilevel preconditioning within the optimization process. Frequency-response formulations address forced-response and resonance-oriented design. Adjoint sensitivities are integrated with gradient-based updates, while filtering and projection techniques provide regularization, length-scale control, and robustness to both uniform and non-uniform geometric variations. The implementation leverages the MFEM finite-element library and distributes state, adjoint, sensitivity, and optimization computations across distributed-memory resources. Representative acoustic and three-dimensional structural examples examine mesh scalability, material contrast, and excitation-frequency selection.
+
+---
+
+#### Dohyun Kim (Brown University)
+#### *Multi-material topology optimization with general convex polytopal constraints*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/5gfqzK5kb-o"><img src="https://img.youtube.com/vi/5gfqzK5kb-o/maxresdefault.jpg"></img></a>
+
+We introduce an efficient and scalable method for density-based multi-material topology optimization, integrating classical mirror descent techniques with point-wise polytopal design constraints. Such constraints arise naturally in this class of problems, wherein the vertices of convex polytopes correspond to distinct design states, only one of which should be occupied at each point in space. The framework generates a descending sequence of iterates by penalizing the design space around the previous iterate with a generalized distance function tailored to the convex geometry of the n-dimensional polytope. This distance function, called a Bregman divergence, smooths the optimization landscape, ensuring that each iterate strictly satisfies the point-wise constraints. Subsequently, global constraints (e.g., bounds on the structural mass) can be enforced easily by solving a small, finite-dimensional dual problem. The resulting method is simple to implement and demonstrates robustness and efficiency when combined with an Armijo-type line search algorithm. We validate the method in structural design problems involving the optimal arrangement of both isotropic and anisotropic materials, as well as magnetic flux optimization in electric motors.
 
 </div><div class="col-md-6"  markdown="1">
 
+#### Alexander Blair (UKAEA)
+#### *MFEM in MOOSE: a framework for coupled multiphysics*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/r7dTUhQ6SeU"><img src="https://img.youtube.com/vi/r7dTUhQ6SeU/maxresdefault.jpg"></img></a>
+
+Last year, initial support for setting up and solving MFEM-based FE problems was added to MOOSE; a large-scale open-source parallel FE multiphysics framework originating from Idaho National Laboratory (INL). Since then, MOOSE's MFEM capabilities have developed at pace. This year, support for solving nonlinear problems, eigenproblems, and DG problems using MFEM have been added, alongside capabilities to enable interpolative transfers between MFEM-based and libMesh-based variables to facilitate coupling with existing problems in the MOOSE framework. In this presentation, we shall present the range of new MFEM capabilities added to MOOSE this year, and outline how users can get started with using MOOSE with MFEM.
+
+---
+
+#### Henrique Bergallo Rocha (UKAEA)
+#### *Composing problems in MFEM-MOOSE*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/q8VEBgx-PhU"><img src="https://img.youtube.com/vi/q8VEBgx-PhU/maxresdefault.jpg"></img></a>
+
+MFEM-MOOSE's recently-merged ProblemComposer feature allows users to wire external MFEM problem operators and equation systems to be used within the MOOSE framework and interface with MOOSE submodules. In this presentation, we demonstrate how the ProblemComposer works and how a custom ProblemOperator can be written for MFEM-MOOSE. We use as an example a transient nonlinear 2D plasma model initially written in native MFEM and subsequently ported to MFEM-MOOSE through the new ProblemComposer.
+
+---
+
+#### 2026 Student Lightning Talks
+#### *Session 2*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/CwMGCw9vo_Q"><img src="https://img.youtube.com/vi/CwMGCw9vo_Q/maxresdefault.jpg"></img></a>
+
+The following students presented lightning talks in this video. See the [2026 workshop page](workshop.md) for abstracts.
+
+- Jielin Yang (University of Notre Dame): "An h-adaptive entropy-stable oscillation-eliminating discontinuous Galerkin method for the Euler equations on curvilinear meshes"
+- Anthony Kolshorn (Portland State University): "Implicit-explicit Runge Kutta methods in design optimization with applications to heat transfer"
+- Pablo Cortes Castillo (Portland State University): "Transient PDE-constrained optimization for hyperbolic phenomena"
+- Amit Rotem (Virginia Tech): "WaveHoltz: a general-purpose GPU Helmholtz solver in MFEM"
+
+---
+
+#### 2026 Student Lightning Talks
+#### *Session 3*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/iHJtJdN4pOw"><img src="https://img.youtube.com/vi/iHJtJdN4pOw/maxresdefault.jpg"></img></a>
+
+The following students presented lightning talks in this video. See the [2026 workshop page](workshop.md) for abstracts.
+
+- Radovan Dabetić (ETH Zurich): "Multigrid for FEEC using mass-lumping and transforming smoothers: algorithms and results"
+- Christine Tseng (Brown University): "Explicit-implicit-null time stepping from stiff, nonlinear anisotropic diffusion to linear solves"
+
+---
+
+#### Shipeng Mao (Chinese Academy of Sciences)
+#### Structure-preserving, high-order, efficient MHD simulation with MFEM*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/Nqd5iToBdo4"><img src="https://img.youtube.com/vi/Nqd5iToBdo4/maxresdefault.jpg"></img></a>
+
+Magnetohydrodynamics (MHD) governs the behavior of electrically conducting fluids such as plasmas, liquid metals, and the solar corona, with important applications in astrophysics, geophysics, and magnetic confinement fusion. The MHD model has important physical properties, such as the divergence-free constraints on the velocity and magnetic fields, helicity conservation, the topology of magnetic field lines, the energy law, and positivity of density, which must be preserved in numerical simulations to ensure reliable long-time results. In this talk, we present a family of structure-preserving, high-order finite element methods implemented in MFEM that exactly maintain these properties. Built on finite element exterior calculus (FEEC), these methods include Eulerian, arbitrary Lagrangian–Eulerian (ALE), and fully Lagrangian formulations for compressible and incompressible MHD, and are high-order accurate and efficient enough for large-scale GPU simulations. Numerical benchmarks demonstrate their accuracy, efficiency, and robustness in extreme regimes, including high Reynolds numbers and magnetic Reynolds numbers.
+
+---
+
 #### Jan Nikl (LLNL)
-#### *Framework for Hybridization of Mixed Systems in MFEM*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/1H8WI0itwdY"><img src="https://img.youtube.com/vi/1H8WI0itwdY/maxresdefault.jpg"></img></a>
+#### *Updates in the framework for mixed systems of MFEM*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/F9WvtxppwVA"><img src="https://img.youtube.com/vi/F9WvtxppwVA/maxresdefault.jpg"></img></a>
 
-LLNL's Jan Nikl introduced the framework for mixed systems in MFEM, which enables an easy construction of such systems for problems from hydrodynamics, thermodynamics, electromagnetics and other disciplines. It also enables automatic elimination of the discontinuous potentials or fluxes to reduce the size of the discrete system. However, the key feature of the framework is the single-line hybridization procedure, which weakly enforces continuity of the total flux, reducing the whole problem to only a discrete system for the trace variables defined on the skeleton of the mesh. This reformulation offers manyfold benefits in terms of more efficient preconditioning, increased stability and performance. Usage of the framework is shown on multiple examples spanning from steady-state diffusion to time resolved convection-diffusion problems. Additionally, new extensions and features are summarized, like reconstruction of the superconvergent quantities or support for systems of equations.
-
----
-
-#### Ketan Mittal (LLNL)
-#### *A Method for Bounding High-Order Functions*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/7sIrIJmUEYI"><img src="https://img.youtube.com/vi/7sIrIJmUEYI/maxresdefault.jpg"></img></a>
-
-LLNL's Ketan Mittal introduced a novel method for bounding high-order multi-dimensional polynomials in finite element approximations. The method involves precomputing optimal piecewise-linear bounding boxes for polynomial basis functions, which can then be used to locally bound any combination of these basis functions. This approach can be applied to any element/basis type at any approximation order and can be evaluated efficiently on-the-fly in simulations. He also presented some recent developments to high-order mesh optimization in MFEM. These include a technique for tangential relaxation on curved boundaries, detecting mesh validity through bounds on the determinant of the Jacobian of the nodal position function, and a PDE-constrained approach for r-adaptivity that improves mesh quality to reduce error in the PDE solution.
+The talk summarizes the overall design of the framework for mixed systems in MFEM and its recent updates. This framework offers a user-friendly way of setting up mixed systems for problems of hydrodynamics, thermodynamics, electromagnetics, elasticity and others. On top of that, it enables a single-line algebraic reduction of the system by eliminating discontinuous potentials or fluxes, like in the Local Discontinuous Galerkin (LDG) method. However, even more appealing feature is the single-line hybridization of the total flux (e.g. Hybridizable Discontinuous Galerkin (HDG) or Broken Raviart-Thomas (HBRT)). The discrete system is formed only for the trace unknowns on the skeleton of the mesh, while overall stability is improved. Moreover, such discrete systems can be efficiently preconditioned by algebraic multigrid methods, for example. The new additions to the framework include more choices of the trace space, which enables setups with the Embedded Discontinuous Galerkin method, which even further reduces size of the hybridized system. Secondly, LDG and HDG methods have been extended for problems of linear elasticity with demonstration in modified MFEM examples, including AMR based on the native HDG error estimator. Finally, hybridized methods have been introduced to the world of mesh optimization, where the native HDG error estimator can be used as a metric in the Target Matrix Optimization Paradigm for PDE-driven mesh optimization. This kind of adaptivity becomes very useful in problems of strongly anisotropic diffusion, where it naturally aligns the high-order mesh with the direction of anisotropy and reduces the number of refinement levels needed.
 
 ---
 
-#### Vladimir Tomov (LLNL)
-#### *Remap Through Interpolation and Optimization*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/LlShUFat_bY"><img src="https://img.youtube.com/vi/LlShUFat_bY/maxresdefault.jpg"></img></a>
+#### Zhang Chunyu (Sun Yat-Sen University)
+#### *A two-scale higher-order damage elasticity theory and solution procedure for quasi-brittle fracture*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/IB4zY_ENY6c"><img src="https://img.youtube.com/vi/IB4zY_ENY6c/maxresdefault.jpg"></img></a>
 
-LLNL's Vladimir Tomov introduced a novel field remap method and its application to multimaterial Arbitrary Lagrangian–Eulerian (ALE) hydrodynamics. Given an initial and a final mesh, we first perform a direct interpolation in physical space. This step is computationally practical thanks to recent advances in GPU-accelerated interpolation routines provided by the GSLIB library. The interpolation produces bounded fields with low diffusion but does not guarantee conservation. To recover conservation while maintaining physical bounds, we apply two complementary optimization strategies. The first uses interior-point methods implemented in C. Petra's HiOp optimization library. The second, based on B. Keith's Proximal Galerkin framework, performs optimization in a latent space that inherently enforces bounds without explicit constraints. The approach achieves minimal diffusion for finite element fields of arbitrary order and supports direct remapping of integration-point quantities, eliminating the need for projection onto finite element spaces. It also circumvents long-standing difficulties in synchronizing primal variables and conserved quantities inherent to advection-based remap methods. We demonstrate results on standard 2D and 3D benchmarks as well as full ALE hydrodynamics simulations.
-
----
-
-#### Syun'ichi Shiraiwa (PPPL)
-#### *Radio-Frequency Wave Simulation in Hot Magnetized Plasma*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/-oJ9cgYWenc"><img src="https://img.youtube.com/vi/-oJ9cgYWenc/maxresdefault.jpg"></img></a>
-
-As Syun'ichi Shiraiwa (Princeton Plasma Physics Laboratory) explained, the dielectric response of plasma with finite temperature is non-local, due to freely moving charged particles. For the finite element method, such a non-locality presents significant challenges, in both assembling and solving a linear system. In fact, the majority of radio-frequency wave simulation for fusion plasmas based on finite elements, to date, uses a some-sort of localized response. In our previous work (presented in the 2023 workshop), we proposed to utilize the numerical techniques to solve the fractional differential equation, in order to introduce the non-local dielectric response in the Maxwell equations. We demonstrated that such an approach can reproduce an expected propagation pattern of the electron Bernstein wave that can exist only when the plasma response is non-local. This work generalize the previous work. We start from a dielectric response of a uniform magnetized Maxwellian plasma, and we construct a semi-differential form of dielectric currents. At this point, the expression contains non-locality as perpendicular and parallel wave numbers. Then, we transform them to a set of PDEs using directional Laplacians. This approach yields a more generalized differential operator for the dielectric response, which can be used to simulate a variety of waves in fusion plasmas. We also discuss an approach to guarantee the self-adjointness of the operator, when plasma is loss-less. Using the new operator, 2D simulations of various waves in tokamak plasmas will be presented.
+To rigorously capture the tight coupling between elastic deformation and damage initiation/propagation in quasi-brittle fracture processes, a two-scale damaged elasticity theory is proposed that accounts for the meso-scale inhomogeneity of both the strain and the damage fields. It formulates a degraded strain energy density to capture size effects and localized damage initiation and propagation through a homogenization operation. This approach takes a simplified and unified physics and offers a consistent treatment of higher-order deformation and damage, enabling natural incorporation of size effects on fracture strength. No additional regularization is needed to maintain damage localization. Structural deformation is solved using the principle of minimum potential energy, where the Augmented Lagrangian Method (ALM) reduces the order of gradient operators. All boundary conditions are free of high-order terms and can be applied in the conventional manner. Numerical investigations demonstrate the theory's capability to predict non-singular deformation at crack tips, accurately model size-dependent fracture in perforated brittle plates, and achieve mesh-independent failure predictions in benchmark problems.
 
 ---
 
-#### Alexander Blair (UK Atomic Energy Authority)
-#### *MFEM in MOOSE*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/o5YZnw587HA"><img src="https://img.youtube.com/vi/o5YZnw587HA/maxresdefault.jpg"></img></a>
+#### Jacopo Rodeschini (University of Bergamo)
+#### *A scalable state-space Python package for spatio-temporal geostatistics*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/0L9H5g4X-qk"><img src="https://img.youtube.com/vi/0L9H5g4X-qk/maxresdefault.jpg"></img></a>
 
-Alexander Blair (UK Atomic Energy Authority) gave this talk. In order to suitably assess complex components in challenging multiphysics environments, engineers must have access to performant, scalable simulation tools with simple user interfaces for design qualification. Earlier this year, support for MFEM as an available back-end was added to the large-scale open-source FE simulation framework MOOSE through a collaborative effort between UKAEA, STFC, and INL, enabling MOOSE's extensive user community to assemble and solve FE multiphysics problems on GPU architectures with MOOSE for the first time. In this talk, he presented an overview of MOOSE's current MFEM capabilities, show examples tackling thermal, electromagnetic, and solid mechanics use-cases, and outline our future plans for extending MFEM support in MOOSE for non-linear problems.
-
----
-
-#### Tucker Hartland (LLNL)
-#### *A Scalable Interior-Point Gauss-Newton Method*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/vKXhtSMTChQ"><img src="https://img.youtube.com/vi/vKXhtSMTChQ/maxresdefault.jpg"></img></a>
-
-LLNL's Tucker Hartland presented a scalable method for large-scale PDE- and bound-constrained optimization. Such problems are a means to learn unknown aspects of PDE-based models. It is assumed that such model uncertainty is mathematically manifest in an unknown spatially distributed parameter field, ρ(x). Bound-constraints ρ(x)≥ρℓ(x) are a natural means to introduce additional knowledge of an unknown parameter field, e.g., nonnegativity of a diffusivity parameter field. Bound-constraints are, however, the source of additional computational challenges as they introduce complementarity conditions into the nonlinear optimality system. We utilize a robust, full-space, interior-point method to solve the optimization problem. In order to avoid the computational costs required to regularize the inertia of the linearized optimality system matrix, use a Gauss-Newton search direction. He discussed two related preconditioned Krylov-subspace solution strategies for said linear system. He showed that the number of preconditioned Krylov-subspace iterations is independent of not only discretization but also the ill-conditioning that notoriously plagues interior-point linear systems. He concluded with parallel scaling results on a nonlinear elliptic and linear parabolic PDE- and bound-constrained optimization example problems. The results were generated with a native implementation of the computational framework that makes extensive use of MFEM, a scalable C++ finite element library.
+This work presents a novel low-rank approximation of the multivariate State-Space Model (SSM) for high-dimensional spatio-temporal data, where the temporal dynamics follow a first-order autoregressive process. The approach is based on the Stochastic Partial Differential Equation (SPDE) representation of the Matérn Gaussian spatial covariance function, applied component-wise to the spatial processes that are independent over time. This formulation yields a sparse representation of the latent process on a finite element mesh, enabling scalable inference. Model parameters are estimated using an Expectation-Maximization (EM) algorithm. Simulation studies and a real-world environmental application demonstrate the model's effectiveness in capturing complex spatio-temporal dependencies while maintaining computational efficiency in high-dimensional settings.
 
 ---
 
-#### Socratis Petrides (LLNL)
-#### *AMG with Filtering*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/4DFOH6-C6zU"><img src="https://img.youtube.com/vi/4DFOH6-C6zU/maxresdefault.jpg"></img></a>
+#### Guosheng Fu (Notre Dame)
+#### *Entropy-stable and physical-constraint-preserving DGSEM for general-relativistic hydrodynamics*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/IDYVQWugUUQ"><img src="https://img.youtube.com/vi/IDYVQWugUUQ/maxresdefault.jpg"></img></a>
 
-Socratis Petrides (LLNL) gave this talk. Large-scale contact mechanics simulations are crucial in many engineering fields such as structural design and manufacturing. In the case of frictionless contact, the problems can be modeled by minimizing an energy functional; however, they are often nonlinear, non-convex, and become harder to solve with higher mesh resolution. In this work, we employ a Newton-based interior-point (IP) filter line-search method; an effective approach for large-scale constrained optimization. While this method converges rapidly, each iteration requires solving a large saddle-point linear system that becomes ill-conditioned as the optimization process converges to the optimizer, largely due to IP treatment of the contact constraints. Such ill-conditioning can hinder scalability and increase iteration counts as the mesh is refined. To address this challenge, we introduce a novel preconditioner, AMG with Filtering (AMGF), tailored to the Schur complement of the saddle-point system. Building on the classical algebraic multigrid (AMG) solver, routinely used for large-scale elasticity problems, we add a specialized subspace correction to filter the near null space components arising from the enforcement of contact interface constraints. Through theoretical analysis and numerical experiments on various linear and nonlinear contact problems, we showcase that the proposed solver demonstrates mesh-independent convergence and is robust to the ill-conditioning that notoriously plagues IP methods. These results indicate that the proposed preconditioner makes contact mechanics simulations more tractable and broadens the applicability of Newton-based IP methods in challenging engineering scenarios. More generally, the approach is well suited for problems, optimization or otherwise, where standard solvers perform well except on a low-dimensional subspace, such as those arising from localized constraints, interface conditions or model heterogeneities. This makes the method widely applicable beyond contact mechanics and constrained optimization.
-
----
-
-#### David Williams (Penn State)
-#### *Quadrature Procedures for 4D Applications and Beyond*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/H4JM_akcWOM"><img src="https://img.youtube.com/vi/H4JM_akcWOM/maxresdefault.jpg"></img></a>
-
-David Williams (Penn State) gave this talk. Quadrature (i.e. numerical integration) is a frequently overlooked aspect of finite element methods. In this talk, he discussed the importance of quadrature, and the advantages/disadvantages of various quadrature procedures for hypercubic and simplicial finite elements. We are particularly concerned with unexpected pathologies related to numerical stability and accuracy, which arise for applications in dimensions 4D to 7D. This topic is relevant for researchers who are interested in solving space-time problems consisting of three spatial dimensions and one temporal dimension (3D+t problems), as well as radiation transport problems consisting of three spatial dimensions, three phase-space dimensions, and one temporal dimension (3D+3D+t) problems.
+High-order methods for relativistic hydrodynamics must preserve both nonlinear stability and physical constraints, including positive density and pressure and subluminal velocity. This talk presents an entropy-stable discontinuous Galerkin spectral element framework combined with physical-constraint-preserving limiting. Building on the W-form formulation introduced by Kailiang Wu, we develop entropy-stable discretizations for general relativistic hydrodynamics on stationary spacetimes and for symmetry-reduced two-dimensional models with compatible entropy laws. A unified DGSEM combines entropy-conservative fluxes, compatible geometric source discretizations, and discrete geometric conservation laws on curvilinear meshes. Numerical results demonstrate high-order accuracy and robustness for special relativistic flows and black-hole accretion problems.
 
 ---
 
-#### Ziheng Yu (Cambridge University)
-#### *MFEM in Glacier Isostatic Adjustment*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/XTuyP0d8Dxw"><img src="https://img.youtube.com/vi/XTuyP0d8Dxw/maxresdefault.jpg"></img></a>
+#### Hennes Hajduk (TU Dortmund University)
+#### *Property-preserving numerical methods for the shallow-water equations with source terms*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/_3DCuMsQcMo"><img src="https://img.youtube.com/vi/_3DCuMsQcMo/maxresdefault.jpg"></img></a>
 
-Ziheng Yu (Cambridge University) presented this research. Glacial isostatic adjustment (GIA) couples solid-Earth deformation, self-gravitation, and sea-level change—but the gravitational potential lives on an unbounded exterior, while our meshes do not. This talk presented MFEM-based treatments that bring the “infinite domain” into finite computations with controlled accuracy and stability. Yu outlined a compact, linearized GIA formulation (an elasticity–gravity core with optional rotation, sea level, and viscoelastic effects) and focus on three exterior closures for self-gravitation: (1) a Dirichlet-to-Neumann operator that enforces the exact exterior decay on a spherical outer boundary; once computed, it can be reused across solves and iterations; (2) a multipole continuation that represents the exterior field with spherical harmonics and injects it as a modification to the RHS, providing tunable accuracy and diagnostic access to modes; and (3) an infinite-element approach that captures far-field decay in a mapped radial layer. These methods are benchmarked against the "very-large-domain" fallback, showing why boundary operators win on both accuracy and cost. He also demonstrated a linearized gravity problem driven by a prescribed displacement field, illustrating how these operators integrate into forward and adjoint workflows in MFEM.
-
----
-
-#### Sandilya Kambampati (Intact Solutions)
-#### *Scalable Deployment of MFEM for Generative Design and Additive Manufacturing*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/eK_QYNK7ORs"><img src="https://img.youtube.com/vi/eK_QYNK7ORs/maxresdefault.jpg"></img></a>
-
-Sandilya Kambampati (Intact Solutions) discussed the integration of MFEM within Intact.Simulation, a high-performance platform for generative design and additive manufacturing (AM). Intact.Simulation virtually eliminates manual pre-processing by enabling mesh-free analysis of extreme geometries and heterogeneous material models through commercial plugins and cloud services. The project seeks to deliver scalable, high-fidelity finite element analysis (FEA) for AM applications by leveraging MFEM’s capabilities, including immersed discretizations, advanced integration schemes, and support for high-performance computing. Our initial focus is on feasibility: embedding MFEM to automate grid generation, quadrature enforcement, and boundary condition handling. The overall goal is to scale the solution to handle industrial-grade nonlinear and viscoelastic models on non-conforming meshes. The anticipated outcomes of this project include optimized lattice-structured components for aerospace, defense, and medical sectors, thus accelerating adoption of AM technologies via robust generative design and simulation workflows.
+The shallow water equations are a fundamental mathematical model used to describe the motion of water in rivers, coastal regions, oceans, and other large-scale geophysical settings. Despite their relatively simple form, these equations capture a wide range of important phenomena, including tsunami propagation, storm surges, and flooding caused by dam failures. Reliable simulations of such events play an important role in risk assessment, disaster management, and environmental planning. Designing numerical methods that simultaneously satisfy all of these requirements is a longstanding challenge. Existing approaches often preserve only some of these properties or achieve them at the expense of excessive numerical diffusion, which can reduce accuracy in practical simulations. In this presentation, I will present a recently developed framework for constructing numerical methods that preserve positivity, entropy stability, and well-balancedness simultaneously. My talk will conclude with numerical examples demonstrating the performance of the method on standard benchmark problems, followed by a discussion of future research directions.
 
 ---
 
-#### Pierson Guthrey (LLNL)
-#### *Finite Element Tensor Network Solvers for High Dimensional PDE*
-##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop.md)
-<a class="youtube" href="https://youtu.be/1gCK-AFHSBA"><img src="https://img.youtube.com/vi/1gCK-AFHSBA/maxresdefault.jpg"></img></a>
+#### 2026 Student Lightning Talks
+#### *Session 4*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/C4lnVcDxS6U"><img src="https://img.youtube.com/vi/C4lnVcDxS6U/maxresdefault.jpg"></img></a>
 
-Pierson Guthrey of LLNL gave this talk. High-dimensional kinetic equations, such as those arising in radiation transport and Vlasov models, present significant computational challenges due to the curse of dimensionality. He presented a novel framework that combines the MFEM finite element library with the BoBa tensor network package to construct finite element tensor network solvers for these complex systems. He further discussed the architectural design for coupling finite element discretizations with tensor network representations, enabling efficient handling of high-dimensional state spaces.
+The following students presented lightning talks in this video. See the [2026 workshop page](workshop.md) for abstracts.
+
+- Yiming Yu (Brown University): “Topology optimization for inspectability”
+- Brook Eyob (Georgia Tech): “Information geometric regularization for Euler equations in discontinuous Galerkin methods”
+- Rushan Zhang (Georgia Tech): “Particle-in-cell in MFEM”
+- Mitchell Scott (Emory University): “Accelerating multigrid prolongation via bipartite graph attention networks”
+
+---
+
+#### Noe Reyes Rivas (Brown University)
+#### *Proximal Galerkin for contact mechanics*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/IZnTAm0M3pQ"><img src="https://img.youtube.com/vi/IZnTAm0M3pQ/maxresdefault.jpg"></img></a>
+
+The proximal Galerkin method is a numerical method for solving variational problems with inequality constraints. We apply the method to Signorini’s problem, the classical model of a three-dimensional linearly elastic body resting on a rigid, frictionless surface, and multi-body contact problems. We also introduce a regularized primal form of proximal Galerkin and provide implementations using the finite element software MFEM.
+
+---
+
+#### Patrick Saber (Penn State)
+#### *Implementation details for the 4D MFEM branch*
+##### **September 22-25, 2026** | [MFEM Workshop 2026](workshop.md)
+<a class="youtube" href="https://youtu.be/Ke5jDfoof-I"><img src="https://img.youtube.com/vi/Ke5jDfoof-I/maxresdefault.jpg"></img></a>
+
+In this talk, we will provide an explicit description of our implementation of simplicial finite elements for the complete de Rham complex in 4D. We choose to develop finite elements in 4D because of their usefulness in spacetime applications. Specifically, we are interested in simplex elements for the potential of mesh adaptivity. Our work modifies and updates a previously generated MFEM branch developed by Andreas Schafelner and Martin Neumueller. Our work consists of the following stages: defining degrees of freedom on a reference element, constructing a Vandermonde matrix to transfer modal functions to nodal functions, methods for computing both the value of conforming basis functions and their derivatives, and finally orientation matching for neighboring elements. We then demonstrate the capabilities of our functions with an order of accuracy study on appropriate canonical PDEs.
 
 </div><div class="col-md-12"  markdown="1">
 
@@ -264,6 +286,96 @@ Pierson Guthrey of LLNL gave this talk. High-dimensional kinetic equations, such
 ---
 
 </div><div class="col-md-6"  markdown="1">
+
+#### Eric Cyr (Sandia National Laboratories)
+#### *Applying Scientific Computing Perspectives to Neural Network Training*
+##### **December 8, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/97DIlOiETXY"><img src="https://img.youtube.com/vi/97DIlOiETXY/maxresdefault.jpg"></img></a>
+
+Machine learning techniques and their AI decedents are increasingly important part of modern science and engineering. They have proven to be powerful in areas such as surrogate model development, hypothesis generation, and data analysis. Often, these approaches rely on a parameterized function approximation known as the neural network. These approximators are renowned for their flexibility and relative ease of use (if not accuracy). With that ease of use comes a large computational expense. For instance, recent work has demonstrated that pre-training a LLM on the Frontier supercomputer would require two years with ideal parallelization. This talk seeks to examine the neural network with a scientific computing lens to enhance our ability to understand details of the approximation and improve training. Underpinning these ideas is an aspirational hypothesis that insights will lead to multilevel (or hierarchical) methodologies to accelerate training using dramatically fewer resources. This talk proceeds in two parts. In the first part, we discuss an adaptive basis perspective that has proved fruitful in Scientific Machine Learning (SciML). The central idea is that the output of the penultimate layer can be seen as providing a basis for the approximation space. With this perspective we develop efficient “operator-split” training algorithms, and new initialization strategies motivated by stability concerns. The second part extends the adaptive basis perspective by considering all layers of the neural network to be basis functions in a learned approximation space. We discuss the challenges associated with the typical neural network architectures that use globally supported basis functions. We then describe Kolmogorov-Arnold networks (KANs) as an alternate architecture built on locally supported splines basis functions. A one-to-one relationship between KANs and a multi-channel ReLU network is shown and used to argue a relaxation property reminiscent of properties of matrix-split iterative linear solvers. Finally, using a natural refinement algorithm combined with the relaxation property, we develop a multilevel training algorithm for KANs demonstrating it on problems in SciML.
+
+---
+
+#### Will Pazner (Portland State University)
+#### *Matrix-Free Preconditioners for High-Order Finite Elements on Triangles via the Duffy de Rham Complex*
+##### **November 9, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/emofftLpNmc"><img src="https://img.youtube.com/vi/emofftLpNmc/maxresdefault.jpg"></img></a>
+
+The efficient solution of high-order finite element problems necessitates the use of matrix-free solvers. On meshes consisting of tensor-product elements, this technology is well-established. Sum factorization and partial assembly techniques allow for the efficient operator evaluation, and solvers such as p-multigrid or low-order-refined (LOR) result in uniformly well-conditioned systems. On simplicial meshes, matrix-free solver techniques are much less established. In this talk, we develop low-order-refined preconditioners for high-order finite elements on triangles. We construct new finite element spaces that are defined by means of a triangular lattice on each element. These spaces form a discrete de Rham complex we call the Duffy de Rham complex. The resulting high-order elements give rise to systems that are spectrally equivalent, independent of polynomial degree, to their lowest-order counterparts on the refined mesh defined by the same lattice. The new spaces are supersets of the standard Lagrange, Nédélec, and L2 spaces, and LOR solvers for the Duffy spaces can be used to precondition the standard systems using a fictitious space approach. This talk will describe the construction of the spaces, the theory of spectral equivalence, practical AMG algorithms for the low-order system, and demonstrate numerical results on a variety of high-order test cases.
+
+---
+
+#### Dylan Copeland (LLNL)
+#### *Conforming NURBS Meshes with Non-Conforming Patch Topology*
+##### **October 20, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/qH8zq03TnbI"><img src="https://img.youtube.com/vi/qH8zq03TnbI/maxresdefault.jpg"></img></a>
+
+We present a new type of NURBS finite element mesh with the powerful flexibility of allowing nonconforming patches, while still producing conforming elements and finite element spaces. Allowing patches to intersect in nonconforming ways has practical advantages in resolving physical regions and enables specification of spacing formulas for graded refinement, associated with patch edges. A further feature enabled by this type of mesh is refinement by local factors in each direction of each patch, which enables generation of minimal coarse meshes. Within a simulation workflow, minimal coarse meshes can be refined in various ways for efficient variation of mesh parameters. We outline a general algorithm for generating these meshes, with complex, realistic examples including isogeometric analysis computations. The advantages of this new mesh type can be exploited even for applications without NURBS or curved geometry, by converting to a high-order finite element mesh in a post-processing step.
+
+---
+
+#### Ben Southworth (Los Alamos National Laboratory)
+#### *BRoken-Space Additive Schwarz (BRAS) for Mass Matrix Preconditioning*
+##### **September 15, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/f8FAua-ZQh0"><img src="https://img.youtube.com/vi/f8FAua-ZQh0/maxresdefault.jpg"></img></a>
+
+Finite-element mass matrix solves and approximate inverses arise often in explicit time integration as well as Schur-complement-based block preconditioning, and are often treated as one of the easy parts of a finite-element calculation. A diagonal approximation of the mass matrix is cheap and widely used, but can be surprisingly ineffective, particularly for high-order elements and certain basis functions. This talk presents the BRoken-space Additive Schwarz (BRAS) inverse approximation, a sparse mass-matrix preconditioner that applies exact element-local mass inverses in the broken finite-element space and then averages back to the conforming space. BRAS uses the same element-level ingredients and assembly operators already present in finite-element codes, applies naturally across H1, H(curl), and H(div) spaces, and substantially reduces condition numbers, Krylov iterations, and time to solution compared with diagonal preconditioning in our experiments. In certain highly ill-conditioned regimes such as high-order Bernstein basis functions, BRAS-preconditioned CG requires more than 100x fewer iterations than diagonal preconditioned CG. I will describe a sequence of results that develops the basic algorithm, explains its performance through a sharp spectral theory on tensor-product de Rham complexes, including strong eigenvalue clustering and favorable high-order behavior for common MFEM bases, and extends the construction to strongly nonuniform and nonconforming adaptively refined meshes. I will also discuss an essentially matrix-free MFEM implementation, and demonstrate efficacy on both standalone mass solves and Schur-complement-based block preconditioning, yielding meaningful speedups in all cases.
+
+---
+
+#### Xevi Roca (Barcelona Supercomputing Center)
+#### *Enabling High-Fidelity Aeronautic Simulations with High-Order Methods: Geometry, Numerics, and Physics*
+##### **June 9, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/8lcEPPuSMXE"><img src="../img/videos/8lcEPPuSMXE-1280x720.png"></img></a>
+
+Future aviation designs will exploit physical interactions that will challenge current simulation technologies. They use low-order geometric and numerical discretizations that can neglect the key physical interactions. Fortunately, new high-order methods feature high geometric and numerical accuracy and preserve physical structures. This talk overviews our work on geometric, numerical, and physical challenges of high-order methods. First, straight-edged meshes lack the geometric accuracy required by high-order methods. They fail to match the curvature of design boundaries (e.g., wings) or the solution field within the volume (e.g., shocks). This unnecessarily increases the element count, thereby hampering simulation performance. Addressing these issues, we will present our optimization-based methods for mesh curving and curved adaptivity. Our meshes provide the geometric accuracy required for high-fidelity analysis. They also reduce the number of field solver iterations and enable the qualitative reproduction of the experimental oil-flow observations. Second, standard numerical solvers do not address the stiffer and denser coupling of high-order methods. As a result, solver iterations and memory consumption can become unaffordable. Regarding these issues, we will present specific-purpose solvers for mesh curving and curved adaptivity. We will also present preliminary results on low-order preconditioning for high-order discontinuous Galerkin (dG) simplicial discretizations. By handling stiffness and memory consumption, we reduce the number of iterations and the energy use, making high-order methods more affordable. Finally, high-order methods feature low dissipation and dispersion but may fail to preserve relevant physics. Specifically, for time-domain Maxwell equations, standard dG methods do not preserve the underlying Poisson structure. Consequently, in long-time simulations, they lead to significant drifts in conserved quantities, such as energy. In this regard, we will present observability results and preliminary efforts to preserve the Poisson structure. We expect to enhance the physical fidelity of high-order methods in our applications. In perspective, by combining solutions to geometric, numerical, and physical challenges of high-order methods, we aim to enable high-fidelity analysis for the next generation of aviation designs.
+
+---
+
+#### Brendan Keith (Brown University)
+#### *Proximal Galerkin: A Unified Framework for Variational Problems with Inequality Constraints*
+##### **May 5, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/o2prkGMiw6s"><img src="../img/videos/o2prkGMiw6s-1280x720.png"></img></a>
+
+This talk presents the Proximal Galerkin (PG) method, a high-order numerical method for solving variational problems with inequality constraints. PG combines two foundational ideas from applied mathematics: Galerkin discretizations of partial differential equations (PDEs) and proximal point algorithms for constrained optimization. Conceptually, PG is a discretized Riemannian gradient flow within a finite-dimensional function space, such as a finite element space. Each iteration of the method involves solving a regularized subproblem equivalent to a nonlinear PDE formulated as a nonlinear saddle-point system. This unified framework systematically handles a broad class of variational inequalities, yielding constraint-preserving solution approximations without relying on specialized or low-order basis functions. The talk will outline the theoretical foundations of PG, highlight its connections to differential geometry and convex analysis, and showcase recent applications in contact mechanics, fracture, and multi-phase flows, among others.
+
+---
+
+#### Jed Brown (CU Boulder)
+#### *Performance-portable multiscale mechanics with libCEED*
+##### **April 21, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/w4csXSjV3Yo"><img src="https://img.youtube.com/vi/w4csXSjV3Yo/maxresdefault.jpg"></img></a>
+
+libCEED is a library offering fast algebra for finite-element discretizations, with optimized support for GPUs from NVIDIA, AMD, and Intel. In this talk, we will examine two applications built on libCEED, Ratel for solid mechanics and HONEE for fluids. Ratel offers a range of inelastic (finite-strain poro-visco-elasto-plasticity with phase-field fracture) models, including support for implicit material-point methods (iMPM) for large-deformation problems such as post-failure analysis of bonded granular media. The iMPM and contact mechanics capability has been implemented using recently-developed "at-points" capability, which provides a flexible algorithmic framework for approximation methods that do not cleanly map to standard quadrature. HONEE provides implicit solvers for compressible scale-resolving turbulence, including data-driven subgrid stress models and RANS. We will assess versatility and performance implications of this approach to multiscale mechanics.
+
+---
+
+#### David Moxey and Edward Erasmie-Jones (King's College London)
+#### *NektarIR: A Domain-Specific Compiler for High-Order Finite Element Operations on Heterogeneous Hardware*
+##### **February 10, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/rVx4LQtqEOg"><img src="https://img.youtube.com/vi/rVx4LQtqEOg/maxresdefault.jpg"></img></a>
+
+The transition to heterogeneous or GPU-dominated hardware in high-performance computing (HPC) infrastructure has highlighted the need for hardware-extensible implementations of HPC applications in scientific computing and AI. Ensuring that these implementations are optimised for the specific hardware target poses a significant challenge, as the optimisation process requires specific hardware-level knowledge that is not only outside the scientific domain but also varies across different hardware types and vendors. In this talk, we present some of the approaches being used to enable this transition within the Nektar++ framework, which aims to present an interface for the development of solvers based on the spectral/hp element method. We first focus on our present redevelopment efforts to enable Nektar++ to transition from solely CPU to GPU architectures. Here, we have a particular interest in the performance of matrix-free operators for unstructured three-dimensional meshes of different element types (e.g. tetrahedra, prisms). These are a critical component in the simulation of problems that involve complex geometries, which is a key focus of our framework. In the second half of the talk, we present a second approach that is designed to provide longer-term flexibility for Nektar++, and potentially other software frameworks based on the high-order finite element method. This project, NektarIR, is a domain-specific compiler for high-order finite element operations on CPU and GPU hardwares. Using the MLIR project, we have created an intermediate representation of a high-level abstraction of the operations that is rewritten and lowered through a series of passes to optimised and hardware-specific kernels. These kernels are then just-in-time (JIT) compiled for the specific hardware and architecture using LLVM and can be used in the construction of spectral/hp element solvers for computational fluid dynamics. We present benchmarks for the overhead introduced by our compiler pipeline and a run-time performance comparison of our kernels against the Nektar++ spectral/hp element framework.
+
+---
+
+#### Andrea Beck (University of Stuttgart)
+#### *Efficient solution strategies for multiscale flow problems: combining adaptive high order discretizations, models and data*
+##### **February 2, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/vMODQyiF4Xs"><img src="https://img.youtube.com/vi/vMODQyiF4Xs/maxresdefault.jpg"></img></a>
+
+Multiscale and multiphysics problems are typically governed by a wide range of interacting temporal and spatial scales, with different physical processes often dominating the opposing ends of the scale range. The simulation of these phenomena requires highly accurate and efficient numerical schemes that should allow for adaptive and flexible discretization strategies to tailor the approximation scheme to the locally dominating physical effect. Still, for practical applications, the occurring scale range in relevant engineering applications typically remains too immense even for well-parallelized simulations on nascent exascale architectures. Here, scale-bridging models must supplement upscaled governing equations to enable simulations of for example turbulent flows, flows with phase interfaces and so on. In this talk, I will present contributions and recent advances to both fields: First, I will discuss highly accurate and locally adaptive numerical schemes based on DGSEM for solving the compressible Navier-Stokes equations on pre-exascale systems and beyond with a focus on applications in the aerospace engineering sector. In the second part of my talk, I will discuss how and where (and where not) machine learning methods can help devise the necessary scale bridging models that are numerically and mathematically consistent and provide examples of successful CFD/ML hybrid applications.
+
+---
+
+#### Jay Gopalakrishnan (Portland State University)
+#### *Matrix-valued finite elements*
+##### **January 20, 2026** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+<a class="youtube" href="https://youtu.be/aK_Q72evHQE"><img src="https://img.youtube.com/vi/aK_Q72evHQE/maxresdefault.jpg"></img></a>
+
+Matrix-valued finite elements arise naturally in continuum models, with stress elements in structural mechanics as typical examples. This talk begins by describing a recent element for viscous stresses in fluid mechanics. Its development is motivated by recent H(div)-conforming approximations of fluid velocity, in which the divergence-free constraint of viscous incompressible flows can be enforced exactly. We identify a natural companion space for viscous stresses and develop simple elements with nt-continuity (where n and t denote normal and tangential components on element interfaces, respectively), corresponding to shear continuity of traceless viscous stresses. The associated Sobolev space is a low-regularity, nonstandard space H(curl div) of matrix-valued functions. The resulting method, termed the Mass-Conserving Stress-yielding (MCS) method, is exactly mass conserving, pressure robust, yields optimal-order approximations for velocity, pressure, stress, and vorticity, and relies only on facet-based coupling, making it amenable to hybridization. The talk then places these developments in the broader context of other matrix-valued finite elements, including nn-continuous Hellan–Herrmann–Johnson elements and tt-continuous Regge elements. We present a recent avenue for connecting these apparently disparate developments in nn-, nt-, and tt-continuous matrix-valued finite elements, and conclude with challenges in seeking unifying principles for tensor-valued discretizations beyond the de Rham complex.
+
+---
 
 #### Robert Falgout (LLNL)
 #### *New Advances in hypre 3.0 for Mixed Precision and Semi-Structured Problems*
@@ -422,7 +534,7 @@ We present the latest developments of our High-Order Spectral Element Solver (HO
 
 Numerical methods for the simulation of transient systems with structure-preserving properties are known to exhibit greater accuracy and physical reliability, in particular over long durations. These schemes are often built on powerful geometric ideas for broad classes of problems, such as Hamiltonian or reversible systems. However, there remain difficulties in devising higher-order- in-time structure-preserving discretizations for nonlinear problems, and in conserving non-polynomial  invariants. In this work we propose a new, general framework for the construction of structure-preserving timesteppers via finite elements in time and the systematic introduction of auxiliary variables. The framework reduces to Gauss methods where those are structure-preserving, but extends to generate arbitrary-order structure-preserving schemes for nonlinear problems, and allows for the construction of schemes that conserve multiple higher-order invariants. We demonstrate the ideas by devising novel schemes that exactly conserve all known invariants of the Kepler and Kovalevskaya problems, arbitrary-order schemes for the compressible Navier–Stokes equations that conserve mass, momentum, and energy, and provably dissipate entropy, and multi-conservative schemes for the Benjamin-Bona-Mahony equation.
 
----
+</div><div class="col-md-6"  markdown="1">
 
 #### Gonzalo de Diego (Courant Institute)
 #### *Numerical Solvers for Viscous Contact Problems in Glaciology*
@@ -472,7 +584,7 @@ Long-term geological and tectonic processes associated with large deformation hi
 
 Numerous cutting-edge scientific technologies originate at the laboratory scale, but transitioning them to practical industry applications can be a formidable challenge. Traditional pilot projects at intermediate scales are costly and time-consuming. Alternatives such as E-pilots can rely on high-fidelity numerical simulations, but even these simulations can be computationally prohibitive at larger scales. To overcome these limitations, we propose a scalable, component reduced order model (CROM) method. We employ Discontinuous Galerkin Domain Decomposition (DG-DD) to decompose the physics governing equation for a large-scale system into repeated small-scale unit components. Critical physics modes are identified via proper orthogonal decomposition (POD) from small-scale unit component samples. The computationally expensive, high-fidelity discretization of the physics governing equation is then projected onto these modes to create a reduced order model (ROM) that retains essential physics details. The combination of DG-DD and POD enables ROMs to be used as building blocks comprised of unit components and interfaces, which can then be used to construct a global large-scale ROM without data at such large scales. This method is demonstrated on the Poisson and Stokes flow equations, showing that it can solve equations about 15−40 times faster with only ∼ 1% relative error, even at scales 1000 times larger than the unit components. This research is ongoing, with efforts to apply these methods to more complex physics such as Navier-Stokes equation, highlighting their potential for transitioning laboratory-scale technologies to practical industrial use.
 
-</div><div class="col-md-6"  markdown="1">
+---
 
 #### Brian Young
 #### *A Full-Wave Electromagnetic Simulator for Frequency-Domain S-Parameter Calculations*
@@ -480,7 +592,7 @@ Numerous cutting-edge scientific technologies originate at the laboratory scale,
 
 <a class="youtube" href="https://www.youtube.com/watch?v=uknQqYw-d0o"><img src="https://img.youtube.com/vi/uknQqYw-d0o/maxresdefault.jpg"></img></a>
 
-An open-source and free full-wave electromagnetic simulator is presented that addresses the engineering community’s need for the calculation of frequency-domain S-parameters. Two-dimensional port simulations are used to excite the 3D space and to extract S-parameters using modal projections. Matrix solutions are performed using complex computations. Features enabled by the MFEM library include adaptive mesh refinement, arbitrary order finite elements, and parallel processing using MPI. Implementation details are presented along with sample results and accuracy demonstrations.
+Presented is an open-source and free full-wave electromagnetic simulator that addresses the engineering community’s need for the calculation of frequency-domain S-parameters. Two-dimensional port simulations are used to excite the 3D space and to extract S-parameters using modal projections. Matrix solutions are performed using complex computations. Features enabled by the MFEM library include adaptive mesh refinement, arbitrary order finite elements, and parallel processing using MPI. Implementation details are presented along with sample results and accuracy demonstrations.
 
 ---
 
@@ -500,7 +612,7 @@ High order discontinuous Galerkin (DG) methods provide high order accuracy and g
 
 <a class="youtube" href="https://www.youtube.com/watch?v=nWOC_BR3x-8"><img src="../img/videos/nWOC_BR3x-8-1280x720.png"></img></a>
 
-A computationally demanding physical simulation often presents a significant impediment to scientific and technological progress. Fortunately, recent advancements in machine learning (ML) and artificial intelligence have given rise to data-driven methods that can expedite these simulations. For instance, a well-trained 2D convolutional deep neural network can provide a 100,000-fold acceleration in solving complex problems like Richtmyer-Meshkov instability [[1](https://arxiv.org/abs/2208.11477)]. However, conventional black-box ML models lack the integration of fundamental physics principles, such as the conservation of mass, momentum, and energy. Consequently, they often run afoul of critical physical laws, raising concerns among physicists. These models attempt to compensate for the absence of physics information by relying on vast amounts of data. Additionally, they suffer from various drawbacks, including a lack of structure-preservation, computationally intensive training phases, reduced interpretability, and susceptibility to extrapolation issues. To address these shortcomings, we propose an approach that incorporates physics into the data-driven framework. This integration occurs at different stages of the modeling process, including the sampling and model-building phases. A physics-informed greedy sampling procedure minimizes the necessary training data while maintaining target accuracy [[2](https://arxiv.org/abs/2204.12005)]. A physics-guided data-driven model not only preserves the underlying physical structure more effectively but also demonstrates greater robustness in extrapolation compared to traditional black-box ML models. We will showcase numerical results in areas such as hydrodynamics [[3](https://arxiv.org/abs/2104.11404),[4](https://arxiv.org/abs/2009.11990)], particle transport [[5](https://doi.org/10.1016/j.jcp.2020.109845)], plasma physics, pore-collapse, and 3D printing to highlight the efficacy of these data-driven approaches. The advantages of these methods will also become apparent in multi-query decision-making applications, such as design optimization [[6](https://doi.org/10.1016/j.cma.2021.113813),[7](https://doi.org/10.1016/j.jcp.2020.109787)].
+Computationally demanding physical simulations often present a significant impediment to scientific and technological progress. Fortunately, recent advancements in machine learning (ML) and artificial intelligence have given rise to data-driven methods that can expedite these simulations. For instance, a well-trained 2D convolutional deep neural network can provide a 100,000-fold acceleration in solving complex problems like Richtmyer-Meshkov instability [[1](https://arxiv.org/abs/2208.11477)]. However, conventional black-box ML models lack the integration of fundamental physics principles, such as the conservation of mass, momentum, and energy. Consequently, they often run afoul of critical physical laws, raising concerns among physicists. These models attempt to compensate for the absence of physics information by relying on vast amounts of data. Additionally, they suffer from various drawbacks, including a lack of structure-preservation, computationally intensive training phases, reduced interpretability, and susceptibility to extrapolation issues. To address these shortcomings, we propose an approach that incorporates physics into the data-driven framework. This integration occurs at different stages of the modeling process, including the sampling and model-building phases. A physics-informed greedy sampling procedure minimizes the necessary training data while maintaining target accuracy [[2](https://arxiv.org/abs/2204.12005)]. A physics-guided data-driven model not only preserves the underlying physical structure more effectively but also demonstrates greater robustness in extrapolation compared to traditional black-box ML models. We will showcase numerical results in areas such as hydrodynamics [[3](https://arxiv.org/abs/2104.11404),[4](https://arxiv.org/abs/2009.11990)], particle transport [[5](https://doi.org/10.1016/j.jcp.2020.109845)], plasma physics, pore-collapse, and 3D printing to highlight the efficacy of these data-driven approaches. The advantages of these methods will also become apparent in multi-query decision-making applications, such as design optimization [[6](https://doi.org/10.1016/j.cma.2021.113813),[7](https://doi.org/10.1016/j.jcp.2020.109787)].
 
 ---
 
@@ -774,7 +886,7 @@ An axisymmetric model leads, when suitable, to a substantial cut in the computat
 
 <a class="youtube" href="https://www.youtube.com/watch?v=I0kTJdR8oZU"><img src="https://img.youtube.com/vi/I0kTJdR8oZU/maxresdefault.jpg"></img></a>
 
-As additively manufactured (AM) parts become increasingly more popular in industry, a growing need exists to help expediate the certifying process of parts. The ExaAM project seeks to help this process by producing a workflow to model the AM process from the melt pool process all the way up to the part scale response by leveraging multiple physics codes run on upcoming exascale computing platforms. As part of this workflow, ExaConstit is a next-generation quasi-static, solid mechanics FEM code built upon MFEM used to connect local microstructures and local properties within the part scale response. Within this talk, we will first provide an overview of ExaConstit, how we have ported it over to the GPU, and some performance numbers on a number of different platforms. Next, we will discuss how we have leveraged MFEM and the FLUX workflow to run hundreds of high-fidelity simulations on Summit in-order to generate the local properties needed to drive the part scale simulation in the ExaAM workflow. Finally, we will show case a few other areas ExaConstit has been used in.
+Additively manufactured (AM) parts are becoming increasingly more popular in industry, so a growing need exists to help expedite the certifying process of parts. The ExaAM project seeks to help this process by producing a workflow to model the AM process from the melt pool process all the way up to the part scale response by leveraging multiple physics codes run on upcoming exascale computing platforms. As part of this workflow, ExaConstit is a next-generation quasi-static, solid mechanics FEM code built upon MFEM used to connect local microstructures and local properties within the part scale response. Within this talk, we will first provide an overview of ExaConstit, how we have ported it over to the GPU, and some performance numbers on a number of different platforms. Next, we will discuss how we have leveraged MFEM and the FLUX workflow to run hundreds of high-fidelity simulations on Summit in-order to generate the local properties needed to drive the part scale simulation in the ExaAM workflow. Finally, we will show case a few other areas ExaConstit has been used in.
 
 ---
 
@@ -799,7 +911,7 @@ Immersed/embedded/unfitted boundary methods obviate the need for continual re-me
 ##### **March 20, 2025** | [Banff International Research Station for Mathematical Innovation and Discovery](https://www.birs.ca/events/2025/5-day-workshops/25w5441)
 <a class="youtube" href="https://www.birs.ca/events/2025/5-day-workshops/25w5441/videos/watch/202503201053-Kolev.html"><img src="../img/videos/birs-kolev-march2025-1280x720.png"></img></a>
 
-Tzanio Kolev presented at the Banff International Research Station's (BIRS) workshop on [Geometric Mechanics Formulations for Continuum Mechanics](https://www.birs.ca/events/2025/5-day-workshops/25w5441). Modern GPU-based exascale architectures require rethinking of the numerical algorithms used in large-scale PDE-based applications. These architectures favor algorithms, such as high-order finite elements, that expose fine-grain parallelism and maximize the ratio of floating-point operations to energy intensive data movement. He presented an overview of MFEM, a scalable library for high-order finite element discretization of PDEs on general unstructured grids that employs partial assembly and matrix-free algorithms to power a wide variety of HPC applications. Our approach to efficient operator evaluation is based on a decomposed representation of the finite element operator, that factors a bilinear form into a series of sparse and dense components corresponding to the parallelism, mesh topology, basis, geometry, and pointwise physics in the problem. This exposes several layers of parallelism, enables the use of batched dgemss and tensor contractions, and only requires quadrature point values to be assembled for computing the action. The "partial assembly" formulation is a natural fit for modern HPC hardware because it results both in less (nearly optimal) computation and less (optimal) data movement compared to assembling a global sparse matrix, therefore increasing performance and reducing time to solution. In addition to discussing MFEM's capabilities and algorithms, the talk demonstrated their impact in several large-scale applications from the US Department of Energy.
+Tzanio Kolev presented at the Banff International Research Station's (BIRS) workshop on [Geometric Mechanics Formulations for Continuum Mechanics](https://www.birs.ca/events/2025/5-day-workshops/25w5441). Modern GPU-based exascale architectures require rethinking of the numerical algorithms used in large-scale PDE-based applications. These architectures favor algorithms, such as high-order finite elements, that expose fine-grain parallelism and maximize the ratio of floating-point operations to energy intensive data movement. He presented an overview of MFEM, a scalable library for high-order finite element discretization of PDEs on general unstructured grids that employs partial assembly and matrix-free algorithms to power a wide variety of HPC applications. Our approach to efficient operator evaluation is based on a decomposed representation of the finite element operator, that factors a bilinear form into a series of sparse and dense components corresponding to the parallelism, mesh topology, basis, geometry, and pointwise physics in the problem. This exposes several layers of parallelism, enables the use of batched dgemms and tensor contractions, and only requires quadrature point values to be assembled for computing the action. The "partial assembly" formulation is a natural fit for modern HPC hardware because it results both in less (nearly optimal) computation and less (optimal) data movement compared to assembling a global sparse matrix, therefore increasing performance and reducing time to solution. In addition to discussing MFEM's capabilities and algorithms, the talk demonstrated their impact in several large-scale applications from the US Department of Energy.
 
 ---
 
@@ -893,6 +1005,261 @@ Slides for this presentation are available [here](https://extremecomputingtraini
 
 Presented at the Argonne Training Program on Extreme-Scale Computing 2017.
 Slides for this presentation are available [here](https://extremecomputingtraining.anl.gov/files/2017/08/ATPESC_2017_Track-4_13_8-7_630pm_Kolev-Shephard-Adaptivity_for_Unstructured_Meshes.pdf).
+
+</div><div class="col-md-12"  markdown="1">
+
+## MFEM Workshop 2025
+
+---
+
+</div><div class="col-md-6"  markdown="1">
+
+#### Will Pazner (Portland State)
+#### *Welcome and Overview*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+
+<a class="youtube" href="https://youtu.be/mLq6F0JwEfQ"><img src="https://img.youtube.com/vi/mLq6F0JwEfQ/maxresdefault.jpg"></img></a>
+
+Will Pazner of Portland State University kicked off the event with an overview of the workshop agenda, participant demographics, and community resources.
+
+---
+
+#### Tzanio Kolev (LLNL)
+#### *The State of MFEM*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+
+<a class="youtube" href="https://youtu.be/MiBT-MHz3SE"><img src="https://img.youtube.com/vi/MiBT-MHz3SE/maxresdefault.jpg"></img></a>
+
+MFEM project lead Tzanio Kolev described the project’s past, present, and future with an emphasis on its key capabilities, examples, and mini-apps. Kolev also highlighted the growth of the global community as well as features developed during 2025.
+
+---
+
+#### Veselin Dobrev (LLNL)
+#### *Recent Developments*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/eoG9BACT8xk"><img src="https://img.youtube.com/vi/eoG9BACT8xk/maxresdefault.jpg"></img></a>
+
+Veselin Dobrev of LLNL detailed the project’s recent developments including C++17 requirements, meshing and discretization improvements, enhanced GPU support, and updated solvers.
+
+---
+
+#### Stefan Henneking (UT Austin)
+#### *Real-Time Bayesian Inference at Extreme Scale*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/cIHR7PnN9sw"><img src="https://img.youtube.com/vi/cIHR7PnN9sw/maxresdefault.jpg"></img></a>
+
+Stefan Henneking of UT Austin presented a Bayesian inversion-based digital twin that employs acoustic pressure data from seafloor sensors, along with 3D coupled acoustic-gravity wave equations, to infer earthquake-induced spatiotemporal seafloor motion in real time and forecast tsunami propagation toward coastlines for early warning with quantified uncertainties. The target is the Cascadia subduction zone, with one billion parameters. Computing the posterior mean alone would require 50 years on a 512 GPU machine. Instead, exploiting the shift invariance of the parameter-to-observable map and devising novel parallel algorithms, we induce a fast offline-online decomposition. The offline component requires just one adjoint wave propagation per sensor; using MFEM, the team scaled this part of the computation to the full El Capitan system (43,520 GPUs) with 92% weak parallel efficiency. Moreover, given real-time data, the online component exactly solves the Bayesian inverse and forecasting problems in 0.2 seconds on a modest GPU system, a ten-billion-fold speedup.
+
+---
+
+#### Thomas Helfer and Clément Introïni (CEA)
+#### *MFEM/MGIS and SLOTH*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/VzHeuxrie68"><img src="https://img.youtube.com/vi/VzHeuxrie68/maxresdefault.jpg"></img></a>
+
+Thomas Helfer and Clément Introïni presented two applications developed at the French Atomic Commission in the Nuclear Fuel Department, MFEM-MGIS and SLOTH: MFEM/MGIS aims at providing a general-purpose quasistatic thermomechanical solver coupling MFEM and MFront, a code generation tool handling complex mechanical behaviours. Several examples of simulations were discussed, including crack propagation in brittle media using a micromorphic approach and computations at the microstructural scale performed in the context of the Opera-HPC European project. SLOTH is an open-source, multiphase-field, multicomponent framework dedicated to studying fuel behavior at different scales, from nominal operating conditions to severe accident conditions. It is based on the two main phase-field models, Cahn-Hilliard and Allen-Cahn, and offers a suite of features for performing multiphysics simulations, including phase-field, thermal diffusion, multicomponent diffusion, and CALPHAD thermodynamic calculations. This presentation provided a general overview of SLOTH, with a particular focus on the code architecture, the main physical systems modeled, recent and ongoing developments regarding code performance, and multiphysics couplings.
+
+---
+
+#### Matt Chandler (CFMS Services Ltd)
+#### *Bounce: An HPC-Scale Elastodynamic Solver*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/pGfOqpm3HbQ"><img src="https://img.youtube.com/vi/pGfOqpm3HbQ/maxresdefault.jpg"></img></a>
+
+Matt Chandler (CFMS Services Ltd) presented the Bounce solver. In ultrasonic non-destructive evaluation (NDE), components are inspected using high frequency elastic waves to determine fitness for service without causing damage or destruction in the process. This is a highly valuable tool for many industrial applications: in the aerospace and energy industries, bespoke components are produced for use in situations where safety is critical. Technicians must therefore have a high confidence that any flaws which are introduced in manufacturing or during service will be identified, which requires large quantities of high fidelity data to qualify inspection methods. Further, with the increasing use of data-intensive processing methods such as machine learning, this requirement is compounded. As real flaws are rare, it is difficult and often infeasible to produce large amounts of data from genuinely defective components. CFMS have therefore been developing an explicit elastodynamic solver using MFEM to simulate ultrasonic inspection. Relying on the integration of MFEM with MPI, this has allowed the deployment of this solver for HPC-scale simulations, evaluating large models on the scale of metres, up to 1 billion elements. Additionally, materials with anisotropic elastic properties have been modelled to simulate inspections of high-performance materials including composite and titanium. Complex forcing profiles have also been implemented to study the interaction of an ultrasonic wave with arbitrary embedded flaws. In this talk, an overview of these applications was discussed.
+
+---
+
+#### John Camier (LLNL)
+#### *A Guided Tour of MFEM GPU Kernel Optimization Techniques*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/_sRXcYk66ko"><img src="https://img.youtube.com/vi/_sRXcYk66ko/maxresdefault.jpg"></img></a>
+
+LLNL collaborator John Camier’s presentation explores a variety of kernel optimization strategies for MFEM, leveraging its GPU abstraction layer to achieve high performance on AMD and NVIDIA GPUs. Focusing on the Cascadia application code, he detailed the journey toward optimal implementations, highlighting techniques to navigate compiler possibilities and to unlock architectural opportunities. The discussion provides practical insights for enhancing finite element computations in high-performance computing environments. Joint work with Veselin Dobrev (LLNL), Stefan Henneking (UT Austin), Tzanio Kolev (LLNL), and Jiqun Tu (NVIDIA).
+
+---
+
+#### 2025 Student Lightning Talks
+#### *Session 1*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/fNvSZiJLcMM"><img src="https://img.youtube.com/vi/fNvSZiJLcMM/maxresdefault.jpg"></img></a>
+
+The following students presented lightning talks in this video. See the [2025 workshop page](workshop25.md) for abstracts.
+
+- Patrick Saber (Penn State): "An Explicit Description of Implementation of 4D, H(div)-conforming Simplicial Finite Elements in MFEM"
+- Matthew Blomquist (UC Merced): "Characteristic Bending - A Robust Advection Scheme for Incompressible Flows"
+- Ramin Pahnabi (Brigham Young University): "High-order Space–Time Finite Element Simulations of Fluid Mechanics Using MFEM"
+
+---
+
+#### 2025 Student Lightning Talks
+#### *Session 2*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/GIMKHkU7m90"><img src="https://img.youtube.com/vi/GIMKHkU7m90/maxresdefault.jpg"></img></a>
+
+The following students presented lightning talks in this video. See the [2025 workshop page](workshop25.md) for abstracts.
+
+- Topher Eyre (Brigham Young University): "Parameter Extraction from Electromagnetic Eigenmode Simulations of Multimodal Cavities using MFEM"
+- Tyler Fara (Oregon State University): "A Stable FEM Framework for Coupled PDE–ODE Bioheat Models with Nonlinear Boundary Conditions"
+- Barry Fadness (Portland State University): "Algebraic Hybridization for the Darcy Problem"
+- Anthony Kolshorn (Portland State University): "Implementation of IMEX Integrators in MFEM with Examples"
+
+---
+
+#### 2025 Student Lightning Talks
+#### *Session 3*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/8OChIOPRfPM"><img src="https://img.youtube.com/vi/8OChIOPRfPM/maxresdefault.jpg"></img></a>
+
+The following students presented lightning talks in this video. See the [2025 workshop page](workshop25.md) for abstracts.
+
+- Rushan Zhang (Georgia Tech): "Structure-preserving Transfer of Grad-Shafranov Equilibria to Magnetohydrodynamic Solvers"
+- Leonardo Molinari (Emory University): "A Domain-Decomposition Framework for Multiphysics Biomedical Modeling: Application to Cardiac Radiofrequency Ablation"
+- Vimarsh Sathia (UIUC): "AD-aware Compiler Optimizations in Enzyme MLIR"
+
+---
+
+#### Julian Andrej (LLNL)
+#### *dFEM: Differentiating Large-Scale Finite Element Applications with MFEM*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/ulgFLxXqmz4"><img src="https://img.youtube.com/vi/ulgFLxXqmz4/maxresdefault.jpg"></img></a>
+
+LLNL's Julian Andrej presented a detailed look into the recent developments of Automatic Differentiation (dFEM) in MFEM which leverages modern compiler framework techniques of the LLVM project. The presentation concluded with exciting new experiments as well as news about recent developments.
+
+---
+
+#### Joseph Signorelli (UIUC)
+#### *Particles in MFEM*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/oL8ThrRqRVw"><img src="https://img.youtube.com/vi/oL8ThrRqRVw/maxresdefault.jpg"></img></a>
+
+Joseph Signorelli (University of Illinois at Urbana-Champaign) discussed particles in MFEM. Accurately and efficiently modeling billions of particles computationally at-scale is essential for research in a wide range of fields such as electromagnetics and fluid dynamics. This talk introduced a new scalable particle tracking framework in MFEM. Key features are discussed including (i) support for an arbitrary number of “fields” (vector data of any vector dimension), “tags” (integer data), and a global identifier associated with each particle, (ii) rebalancing of particle data across MPI ranks, (iii) seamless integration with existing MFEM data structures such as Vector, making it easy to leverage GPU acceleration, and (iv) IO functionality for visualizing particle trajectories in GLVis and ParaView. Example usage was demonstrated through new and improved miniapps, including an electromagnetics example and a new incompressible Navier-Stokes particle solver.
+
+---
+
+#### Christopher Vogl (LLNL)
+#### *Coupling MFEM with Structured Mesh Libraries*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/MONG1T7YXb8"><img src="https://img.youtube.com/vi/MONG1T7YXb8/maxresdefault.jpg"></img></a>
+
+LLNL's Christopher Vogl discussed coupling MFEM with structured mesh libraries. When solving partial differential equations, scientific software libraries typically target either structured mesh or unstructured mesh approaches. Recent investment in those libraries has resulted in powerful capabilities; however, users are typically restricted to one of the two meshing approaches. With multiphysics application needs in mind, recent work removes that restriction by developing features in the MFEM library to enable coupling with structured mesh libraries. One such feature is the ability to transfer fields between the element-based adaptive mesh refinement framework in MFEM and the patched-based AMR framework in structured mesh libraries. Another feature is the generalization of the 2:1 AMR capability in MFEM to support the N:1 refinement common in structured mesh libraries. To showcase these features, this demo included results coupling MFEM with the PISALE library and coupling MFEM with the AMReX library.
+
+---
+
+#### Hugh Carson (AWS Center for Quantum Computing)
+#### *Electromagnetic Simulation with Palace*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/y8wgFts5Juo"><img src="https://img.youtube.com/vi/y8wgFts5Juo/maxresdefault.jpg"></img></a>
+
+Hugh Carson (AWS Center for Quantum Computing) described the Palace solver, a 3D electromagnetics solver built within the AWS Center for Quantum Computing and making use of the MFEM and libCEED projects for efficient large-scale solving. In this talk he introduced Palace, its capabilities, and recent developments.
+
+---
+
+#### Jaewook Lee (TU Wien)
+#### *Spline-Based Framework for Fluid-Structure-Contact Interaction Modeling*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/7aE7lIBdWLM"><img src="https://img.youtube.com/vi/7aE7lIBdWLM/maxresdefault.jpg"></img></a>
+
+Jaewook Lee (TU Wien) presented a framework for modeling the secondary shear-zone in orthogonal cutting as a fluid–structure–contact interaction problem. The structural solver, built on MFEM’s NURBS discretization, is coupled to an in-house fluid solver. He highlighted how MFEM’s modular architecture enabled our spline-based extensions and their seamless integration into the coupled process. This work provides a starting point for exploring complex multiphysics phenomena in the orthogonal cutting contact zone.
+
+</div><div class="col-md-6"  markdown="1">
+
+#### Jan Nikl (LLNL)
+#### *Framework for Hybridization of Mixed Systems in MFEM*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/1H8WI0itwdY"><img src="https://img.youtube.com/vi/1H8WI0itwdY/maxresdefault.jpg"></img></a>
+
+LLNL's Jan Nikl introduced the framework for mixed systems in MFEM, which enables an easy construction of such systems for problems from hydrodynamics, thermodynamics, electromagnetics and other disciplines. It also enables automatic elimination of the discontinuous potentials or fluxes to reduce the size of the discrete system. However, the key feature of the framework is the single-line hybridization procedure, which weakly enforces continuity of the total flux, reducing the whole problem to only a discrete system for the trace variables defined on the skeleton of the mesh. This reformulation offers manyfold benefits in terms of more efficient preconditioning, increased stability and performance. Usage of the framework is shown on multiple examples spanning from steady-state diffusion to time resolved convection-diffusion problems. Additionally, new extensions and features are summarized, like reconstruction of the superconvergent quantities or support for systems of equations.
+
+---
+
+#### Ketan Mittal (LLNL)
+#### *A Method for Bounding High-Order Functions*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/7sIrIJmUEYI"><img src="https://img.youtube.com/vi/7sIrIJmUEYI/maxresdefault.jpg"></img></a>
+
+LLNL's Ketan Mittal introduced a novel method for bounding high-order multi-dimensional polynomials in finite element approximations. The method involves precomputing optimal piecewise-linear bounding boxes for polynomial basis functions, which can then be used to locally bound any combination of these basis functions. This approach can be applied to any element/basis type at any approximation order and can be evaluated efficiently on-the-fly in simulations. He also presented some recent developments to high-order mesh optimization in MFEM. These include a technique for tangential relaxation on curved boundaries, detecting mesh validity through bounds on the determinant of the Jacobian of the nodal position function, and a PDE-constrained approach for r-adaptivity that improves mesh quality to reduce error in the PDE solution.
+
+---
+
+#### Vladimir Tomov (LLNL)
+#### *Remap Through Interpolation and Optimization*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/LlShUFat_bY"><img src="https://img.youtube.com/vi/LlShUFat_bY/maxresdefault.jpg"></img></a>
+
+LLNL's Vladimir Tomov introduced a novel field remap method and its application to multimaterial Arbitrary Lagrangian–Eulerian (ALE) hydrodynamics. Given an initial and a final mesh, we first perform a direct interpolation in physical space. This step is computationally practical thanks to recent advances in GPU-accelerated interpolation routines provided by the GSLIB library. The interpolation produces bounded fields with low diffusion but does not guarantee conservation. To recover conservation while maintaining physical bounds, we apply two complementary optimization strategies. The first uses interior-point methods implemented in C. Petra's HiOp optimization library. The second, based on B. Keith's Proximal Galerkin framework, performs optimization in a latent space that inherently enforces bounds without explicit constraints. The approach achieves minimal diffusion for finite element fields of arbitrary order and supports direct remapping of integration-point quantities, eliminating the need for projection onto finite element spaces. It also circumvents long-standing difficulties in synchronizing primal variables and conserved quantities inherent to advection-based remap methods. We demonstrate results on standard 2D and 3D benchmarks as well as full ALE hydrodynamics simulations.
+
+---
+
+#### Syun'ichi Shiraiwa (PPPL)
+#### *Radio-Frequency Wave Simulation in Hot Magnetized Plasma*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/-oJ9cgYWenc"><img src="https://img.youtube.com/vi/-oJ9cgYWenc/maxresdefault.jpg"></img></a>
+
+As Syun'ichi Shiraiwa (Princeton Plasma Physics Laboratory) explained, the dielectric response of plasma with finite temperature is non-local, due to freely moving charged particles. For the finite element method, such a non-locality presents significant challenges, in both assembling and solving a linear system. In fact, the majority of radio-frequency wave simulation for fusion plasmas based on finite elements, to date, uses a some-sort of localized response. In our previous work (presented in the 2023 workshop), we proposed to utilize the numerical techniques to solve the fractional differential equation, in order to introduce the non-local dielectric response in the Maxwell equations. We demonstrated that such an approach can reproduce an expected propagation pattern of the electron Bernstein wave that can exist only when the plasma response is non-local. This work generalize the previous work. We start from a dielectric response of a uniform magnetized Maxwellian plasma, and we construct a semi-differential form of dielectric currents. At this point, the expression contains non-locality as perpendicular and parallel wave numbers. Then, we transform them to a set of PDEs using directional Laplacians. This approach yields a more generalized differential operator for the dielectric response, which can be used to simulate a variety of waves in fusion plasmas. We also discuss an approach to guarantee the self-adjointness of the operator, when plasma is loss-less. Using the new operator, 2D simulations of various waves in tokamak plasmas will be presented.
+
+---
+
+#### Alexander Blair (UK Atomic Energy Authority)
+#### *MFEM in MOOSE*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/o5YZnw587HA"><img src="https://img.youtube.com/vi/o5YZnw587HA/maxresdefault.jpg"></img></a>
+
+Alexander Blair (UK Atomic Energy Authority) gave this talk. In order to suitably assess complex components in challenging multiphysics environments, engineers must have access to performant, scalable simulation tools with simple user interfaces for design qualification. Earlier this year, support for MFEM as an available back-end was added to the large-scale open-source FE simulation framework MOOSE through a collaborative effort between UKAEA, STFC, and INL, enabling MOOSE's extensive user community to assemble and solve FE multiphysics problems on GPU architectures with MOOSE for the first time. In this talk, he presented an overview of MOOSE's current MFEM capabilities, show examples tackling thermal, electromagnetic, and solid mechanics use-cases, and outline our future plans for extending MFEM support in MOOSE for non-linear problems.
+
+---
+
+#### Tucker Hartland (LLNL)
+#### *A Scalable Interior-Point Gauss-Newton Method*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/vKXhtSMTChQ"><img src="https://img.youtube.com/vi/vKXhtSMTChQ/maxresdefault.jpg"></img></a>
+
+LLNL's Tucker Hartland presented a scalable method for large-scale PDE- and bound-constrained optimization. Such problems are a means to learn unknown aspects of PDE-based models. It is assumed that such model uncertainty is mathematically manifest in an unknown spatially distributed parameter field, ρ(x). Bound-constraints ρ(x)≥ρℓ(x) are a natural means to introduce additional knowledge of an unknown parameter field, e.g., nonnegativity of a diffusivity parameter field. Bound-constraints are, however, the source of additional computational challenges as they introduce complementarity conditions into the nonlinear optimality system. We utilize a robust, full-space, interior-point method to solve the optimization problem. In order to avoid the computational costs required to regularize the inertia of the linearized optimality system matrix, use a Gauss-Newton search direction. He discussed two related preconditioned Krylov-subspace solution strategies for said linear system. He showed that the number of preconditioned Krylov-subspace iterations is independent of not only discretization but also the ill-conditioning that notoriously plagues interior-point linear systems. He concluded with parallel scaling results on a nonlinear elliptic and linear parabolic PDE- and bound-constrained optimization example problems. The results were generated with a native implementation of the computational framework that makes extensive use of MFEM, a scalable C++ finite element library.
+
+---
+
+#### Socratis Petrides (LLNL)
+#### *AMG with Filtering*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/4DFOH6-C6zU"><img src="https://img.youtube.com/vi/4DFOH6-C6zU/maxresdefault.jpg"></img></a>
+
+Socratis Petrides (LLNL) gave this talk. Large-scale contact mechanics simulations are crucial in many engineering fields such as structural design and manufacturing. In the case of frictionless contact, the problems can be modeled by minimizing an energy functional; however, they are often nonlinear, non-convex, and become harder to solve with higher mesh resolution. In this work, we employ a Newton-based interior-point (IP) filter line-search method; an effective approach for large-scale constrained optimization. While this method converges rapidly, each iteration requires solving a large saddle-point linear system that becomes ill-conditioned as the optimization process converges to the optimizer, largely due to IP treatment of the contact constraints. Such ill-conditioning can hinder scalability and increase iteration counts as the mesh is refined. To address this challenge, we introduce a novel preconditioner, AMG with Filtering (AMGF), tailored to the Schur complement of the saddle-point system. Building on the classical algebraic multigrid (AMG) solver, routinely used for large-scale elasticity problems, we add a specialized subspace correction to filter the near null space components arising from the enforcement of contact interface constraints. Through theoretical analysis and numerical experiments on various linear and nonlinear contact problems, we showcase that the proposed solver demonstrates mesh-independent convergence and is robust to the ill-conditioning that notoriously plagues IP methods. These results indicate that the proposed preconditioner makes contact mechanics simulations more tractable and broadens the applicability of Newton-based IP methods in challenging engineering scenarios. More generally, the approach is well suited for problems, optimization or otherwise, where standard solvers perform well except on a low-dimensional subspace, such as those arising from localized constraints, interface conditions or model heterogeneities. This makes the method widely applicable beyond contact mechanics and constrained optimization.
+
+---
+
+#### David Williams (Penn State)
+#### *Quadrature Procedures for 4D Applications and Beyond*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/H4JM_akcWOM"><img src="https://img.youtube.com/vi/H4JM_akcWOM/maxresdefault.jpg"></img></a>
+
+David Williams (Penn State) gave this talk. Quadrature (i.e. numerical integration) is a frequently overlooked aspect of finite element methods. In this talk, he discussed the importance of quadrature, and the advantages/disadvantages of various quadrature procedures for hypercubic and simplicial finite elements. We are particularly concerned with unexpected pathologies related to numerical stability and accuracy, which arise for applications in dimensions 4D to 7D. This topic is relevant for researchers who are interested in solving space-time problems consisting of three spatial dimensions and one temporal dimension (3D+t problems), as well as radiation transport problems consisting of three spatial dimensions, three phase-space dimensions, and one temporal dimension (3D+3D+t) problems.
+
+---
+
+#### Ziheng Yu (Cambridge University)
+#### *MFEM in Glacier Isostatic Adjustment*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/XTuyP0d8Dxw"><img src="https://img.youtube.com/vi/XTuyP0d8Dxw/maxresdefault.jpg"></img></a>
+
+Ziheng Yu (Cambridge University) presented this research. Glacial isostatic adjustment (GIA) couples solid-Earth deformation, self-gravitation, and sea-level change—but the gravitational potential lives on an unbounded exterior, while our meshes do not. This talk presented MFEM-based treatments that bring the “infinite domain” into finite computations with controlled accuracy and stability. Yu outlined a compact, linearized GIA formulation (an elasticity–gravity core with optional rotation, sea level, and viscoelastic effects) and focus on three exterior closures for self-gravitation: (1) a Dirichlet-to-Neumann operator that enforces the exact exterior decay on a spherical outer boundary; once computed, it can be reused across solves and iterations; (2) a multipole continuation that represents the exterior field with spherical harmonics and injects it as a modification to the RHS, providing tunable accuracy and diagnostic access to modes; and (3) an infinite-element approach that captures far-field decay in a mapped radial layer. These methods are benchmarked against the "very-large-domain" fallback, showing why boundary operators win on both accuracy and cost. He also demonstrated a linearized gravity problem driven by a prescribed displacement field, illustrating how these operators integrate into forward and adjoint workflows in MFEM.
+
+---
+
+#### Sandilya Kambampati (Intact Solutions)
+#### *Scalable Deployment of MFEM for Generative Design and Additive Manufacturing*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/eK_QYNK7ORs"><img src="https://img.youtube.com/vi/eK_QYNK7ORs/maxresdefault.jpg"></img></a>
+
+Sandilya Kambampati (Intact Solutions) discussed the integration of MFEM within Intact.Simulation, a high-performance platform for generative design and additive manufacturing (AM). Intact.Simulation virtually eliminates manual pre-processing by enabling mesh-free analysis of extreme geometries and heterogeneous material models through commercial plugins and cloud services. The project seeks to deliver scalable, high-fidelity finite element analysis (FEA) for AM applications by leveraging MFEM’s capabilities, including immersed discretizations, advanced integration schemes, and support for high-performance computing. Our initial focus is on feasibility: embedding MFEM to automate grid generation, quadrature enforcement, and boundary condition handling. The overall goal is to scale the solution to handle industrial-grade nonlinear and viscoelastic models on non-conforming meshes. The anticipated outcomes of this project include optimized lattice-structured components for aerospace, defense, and medical sectors, thus accelerating adoption of AM technologies via robust generative design and simulation workflows.
+
+---
+
+#### Pierson Guthrey (LLNL)
+#### *Finite Element Tensor Network Solvers for High Dimensional PDE*
+##### **September 10-11, 2025** | [MFEM Workshop 2025](workshop25.md)
+<a class="youtube" href="https://youtu.be/1gCK-AFHSBA"><img src="https://img.youtube.com/vi/1gCK-AFHSBA/maxresdefault.jpg"></img></a>
+
+Pierson Guthrey of LLNL gave this talk. High-dimensional kinetic equations, such as those arising in radiation transport and Vlasov models, present significant computational challenges due to the curse of dimensionality. He presented a novel framework that combines the MFEM finite element library with the BoBa tensor network package to construct finite element tensor network solvers for these complex systems. He further discussed the architectural design for coupling finite element discretizations with tensor network representations, enabling efficient handling of high-dimensional state spaces.
 
 </div><div class="col-md-12"  markdown="1">
 
@@ -1601,7 +1968,7 @@ Jamie Bramwell of LLNL presented an overview of the open-source [Serac project](
 
 <a class="youtube" href="https://www.youtube.com/watch?v=oUk6tkHWjI4"><img src="https://img.youtube.com/vi/oUk6tkHWjI4/maxresdefault.jpg"></img></a>
 
-Veselin Dobrev of LLNL detailed the project’s recent developments including memory manager improvements; serial support for p- and hp-refinement; high-order/low-order refined solution transfer; GLVis visualization via Jupyter Notebooks; and additional GPU support regarding HYPRE preconditioners, PETSc tools, and mesh optimization. MFEM now also integrates with various new libraries (AmgX, Gingko, FMS, and others), and continuous integration testing has been conducted on LLNL’s Quartz, Lassen, and Corona machines. Additionally, Dobrev summarized MFEM’s integrations with other software libraries and the team’s engagements with the Exascale Computing Project, SciDAC, the FASTMath Institute, and other projects.
+Veselin Dobrev of LLNL detailed the project’s recent developments including memory manager improvements; serial support for p- and hp-refinement; high-order/low-order refined solution transfer; GLVis visualization via Jupyter Notebooks; and additional GPU support regarding HYPRE preconditioners, PETSc tools, and mesh optimization. MFEM now also integrates with various new libraries (AmgX, Ginkgo, FMS, and others), and continuous integration testing has been conducted on LLNL’s Quartz, Lassen, and Corona machines. Additionally, Dobrev summarized MFEM’s integrations with other software libraries and the team’s engagements with the Exascale Computing Project, SciDAC, the FASTMath Institute, and other projects.
 
 ---
 
@@ -1633,6 +2000,15 @@ The MFEM community workshop held virtually on October 20, 2021, brought together
 </div><div class="col-md-6"  markdown="1">
 
 #### *LLNL HPC Software Tutorials: MFEM*
+##### **September 22, 2026**
+
+<a class="youtube" href="https://youtu.be/gzGWRXlZBwA"><img src="https://img.youtube.com/vi/gzGWRXlZBwA/maxresdefault.jpg"></img></a>
+
+Instructions for a self-paced overview of MFEM.
+
+---
+
+#### *LLNL HPC Software Tutorials: MFEM*
 ##### **September 9, 2025**
 
 <a class="youtube" href="https://youtu.be/Sq1EwYyjFzc"><img src="https://img.youtube.com/vi/Sq1EwYyjFzc/maxresdefault.jpg"></img></a>
@@ -1648,7 +2024,7 @@ Instructions for a self-paced overview of MFEM.
 
 Instructions for a self-paced overview of MFEM.
 
----
+</div><div class="col-md-6"  markdown="1">
 
 #### *MFEM: Advanced Simulation Algorithms for HPC Applications*
 ##### **June 24, 2020**
@@ -1657,7 +2033,7 @@ Instructions for a self-paced overview of MFEM.
 
 Overview of MFEM 4.0 featuring some of its developers.
 
-</div><div class="col-md-6"  markdown="1">
+---
 
 #### *Center for Applied Scientific Computing*
 ##### **July 12, 2019**
