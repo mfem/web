@@ -142,12 +142,12 @@ cue-4
                 self.assertEqual(result, dict(cues=[[37, "An introduction"]], source="Whisper"))
 
     def test_whisper_keeps_a_reviewable_draft_with_the_clip_offset(self):
-        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as output:
             directory = Path(folder)
             recording = directory / "abcdefghijk+30.m4a"
             model = directory / "model.bin"
             model.touch()
-            draft = "WEBVTT\n\n00:05.000 --> 00:08.000\nWhitney forms\n"
+            draft = "WEBVTT\n\n00:05.000 --> 00:05.000\nWhitney forms\n"
             def run(command, **options):
                 if command[0] == "whisper-cli":
                     self.assertIn("--no-gpu", command)
@@ -163,9 +163,11 @@ cue-4
                     patch.object(media.shutil, "which", return_value=True):
                 result = media.local_captions(recording, talk, model, True, "Whitney")
             self.assertEqual(result["cues"], [[35, "Whitney forms"]])
+            self.assertIn("zero-duration cues at 00:05.000", output.getvalue())
             saved = recording.with_suffix(".vtt")
             self.assertTrue(saved.read_text().startswith(media.WHISPER_HEADER))
-            saved.write_text(saved.read_text().replace("Whitney forms", "Whitney 1-forms"))
+            corrected = saved.read_text().replace("Whitney forms", "Whitney 1-forms")
+            saved.write_text(corrected.replace("--> 00:05", "--> 00:08"))
             self.assertEqual(media.local_captions(saved, talk, None, False),
                              dict(cues=[[35, "Whitney 1-forms"]], source="Whisper"))
 

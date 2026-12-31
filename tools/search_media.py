@@ -195,6 +195,10 @@ def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
         # Keep the automatic transcript label when a corrected draft is reimported.
         draft.write_text(text.replace("WEBVTT", WHISPER_HEADER, 1), encoding="utf-8")
         print(f"  Review {draft}")
+        # Whisper sometimes assigns a whole passage the same start and end time.
+        empty = re.findall(r"^([\d:.]+) --> \1$", text, re.MULTILINE)
+        if empty:
+            print("  Check zero-duration cues at " + ", ".join(dict.fromkeys(empty)))
         return parse_vtt(text)
 
 

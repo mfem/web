@@ -40,9 +40,10 @@ title and abstract. A single untimed transcript links to the recording.
    `--vocabulary "MFEM, CutFEM, Nitsche, Dirichlet"` to supply technical terms
    throughout a talk. Media and models stay on your machine.
 3. Review the WebVTT draft in `.cache/seminar/whisper/`. Check names and technical
-   terms against the slides. Check links near the beginning, middle and end,
-   especially if the recording has been edited. External players show a time
-   to seek to manually.
+   terms against the slides. Listen around any zero-duration cues flagged by
+   the builder. Whisper can put a whole passage at the same time. Check links
+   near the beginning, middle and end, especially after video edits. External
+   players show a time to seek to manually.
 4. To apply corrections, save the edited `.vtt` in a separate folder, keeping
    any `+seconds` in its name. Leave the `WEBVTT` header intact to preserve the
    automatic transcript label. Import it with
@@ -104,6 +105,8 @@ files. Use the [local preview](../README.md) for the following checks.
 
 - Search the seminars for `"Chebyshev smoother"`. Open Fischer’s slide 60 and
   Kronbichler’s recording at 35:38. Phrases can span adjacent captions.
+- In Workshop 2021, search for `HypreParMatrixFromBlocks`. The result links
+  to slide 13 and the 12:20 mark in the phase change talk.
 - Try `"\nabla \times"` for a TeX formula and `"partial assembly" (gpu OR cuda) -mesh`
   for a Boolean expression. Adjacent terms mean AND in presentation searches.
   You can also use `&`, `|` and `NOT`.
