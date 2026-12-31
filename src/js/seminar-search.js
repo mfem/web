@@ -265,6 +265,9 @@ function restore() {
   search(false, true);
 }
 
+// Fetch the small worker modules as the user starts typing, before the debounce.
+// Only a valid query can start an index request.
+input.addEventListener("focus", () => { if (!dispatch) startEngine(); }, {once: true});
 input.addEventListener("input", () => {
   clearTimeout(timer);
   current = null;

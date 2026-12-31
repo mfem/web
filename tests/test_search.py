@@ -117,6 +117,14 @@ cue-4
 
 
 class IndexTests(unittest.TestCase):
+    def test_timing_round_trip_preserves_repeated_seconds_and_long_offsets(self):
+        row = dict(video="one", cues=[[8, "a"], [8, "b"], [3601, "c"]])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "captions.json"
+            index.write(path, index.encode([row]))
+            self.assertEqual(index.records(path, "video")["one"], row)
+            self.assertEqual(json.loads(path.read_bytes())[0]["cueDeltas"][1], [0, "b"])
+
     def test_duplicate_records_and_repeatable_writes(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "captions.json"

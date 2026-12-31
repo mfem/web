@@ -17,11 +17,13 @@ function prepareText(raw) {
 
 // Section changes refer to entry indices. A hit links to a PDF page or video second.
 export function prepareIndex(records) {
-  return records.map(({pdf, pages, video, title, cues, transcript, source, sections = []}) => {
+  return records.map(({pdf, pages, video, title, cues, cueDeltas, transcript, source, sections = []}) => {
     let section = "General";
     const changes = new Map(sections);
     const entries = [];
-    for (const [at, raw] of pages ? pages.entries() : cues) {
+    let at = 0;
+    for (const [position, raw] of pages ? pages.entries() : cueDeltas || cues) {
+      at = cueDeltas ? at + position : position;
       section = changes.get(entries.length) || section;
       entries.push({at, section, ...prepareText(raw)});
     }
@@ -124,8 +126,9 @@ export function parseQuery(input) {
   // Only test adjacent captions for actual phrases or an implicit multiword query.
   const phrases = atoms.filter(a => a.phrase && a.value.includes(" ")).map(a => a.value);
   const plain = normalize(input).toLowerCase();
-  if (atoms.length > 1 && atoms.map(a => a.value).join(" ") === plain) phrases.push(plain);
-  return {atoms, positive, test,
+  const adjacent = atoms.length > 1 && atoms.map(a => a.value).join(" ") === plain ? plain : "";
+  if (adjacent) phrases.push(adjacent);
+  return {atoms, positive, test, adjacent,
           phrases: phrases.map(phrase => ({phrase, prefix: phrase.split(" ", 1)[0]}))};
 }
 
@@ -137,15 +140,22 @@ export function presentationQuery(input) {
     query.related = parseQuery(terms.join(" OR "));
     query.phrases.push(...query.related.phrases);
   }
+  if (query) {
+    // A match needs at least one positive term, possibly just the beginning
+    // of a phrase when it spans two consecutive captions.
+    const parts = query.related ? [query, query.related] : [query];
+    query.prefixes = parts.flatMap(q => q.positive.map(i => q.atoms[i].prefix.split(" ", 1)[0]));
+  }
   return query;
 }
 
 function occurrences(atom, text, lower) {
   const ranges = [];
   if (!lower.includes(atom.prefix)) return ranges;
-  for (const match of text.matchAll(atom.pattern)) {
+  let match;
+  while ((match = atom.pattern.exec(text))) {
     const spelling = match[1];
-    if (atom.word && stem(spelling.toLowerCase()) !== atom.root) continue;
+    if (atom.word && spelling !== atom.value && stem(spelling.toLowerCase()) !== atom.root) continue;
     const end = match.index + match[0].length;
     ranges.push([end - spelling.length, end]);
   }
@@ -183,6 +193,13 @@ export function matchText(query, entry) {
 
 function matchLiteral(query, entry) {
   const {text, lower} = typeof entry === "string" ? prepareText(entry) : entry;
+  if (query.atoms.length === 1) {
+    const atom = query.atoms[0];
+    const ranges = occurrences(atom, text, lower);
+    if (!ranges.length) return null;
+    const score = ranges.length * (atom.phrase ? 70 : 10) + 6;
+    return {score, get snippet() { return bestSnippet(text, ranges); }};
+  }
   if (!query.positive.some(i => lower.includes(query.atoms[i].prefix))) return null;
   const hits = query.atoms.map(atom => occurrences(atom, text, lower));
   const ranges = query.positive.flatMap(i => hits[i]).sort((a, b) => a[0] - b[0]);
@@ -192,7 +209,8 @@ function matchLiteral(query, entry) {
   const proximity = 6 / (1 + (Math.max(...first) - Math.min(...first)) / 80);
   const phraseHits = query.positive.reduce((n, i) => n + (query.atoms[i].phrase ? hits[i].length : 0), 0);
   // The result list initially needs just the best snippet from each source.
-  const score = ranges.length * 10 + phraseHits * 60 + proximity;
+  const contiguous = query.adjacent && lower.includes(query.adjacent) ? 60 : 0;
+  const score = ranges.length * 10 + phraseHits * 60 + proximity + contiguous;
   return {score, get snippet() { return bestSnippet(text, ranges); }};
 }
 

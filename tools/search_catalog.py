@@ -7,14 +7,30 @@ from datetime import datetime
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "src"
-WORKSHOPS = {f"workshop{year}": "workshop" if year == 26 else f"workshop{year}"
-             for year in range(26, 20, -1)}
-COLLECTIONS = {"seminar": "FEM@LLNL seminars",
-               **{name: "MFEM Workshop 20" + name[-2:] for name in WORKSHOPS},
-               "other": "Conferences and other videos"}
 YOUTUBE = re.compile(r"(?:youtu\.be/|youtube\.com/watch\?v=)([\w-]{11})(?![\w-])")
 PDF = re.compile(r"\]\(pdf/([^/]+)/([^/()]+\.pdf)\)")
 DATE = re.compile(r"\b[A-Za-z]+ \d{1,2}, \d{4}\b")
+
+
+def workshop_pages():
+    """The widget's data-source stays the same when workshop.md is archived."""
+    pages = {}
+    for path in SRC.glob("workshop*.md"):
+        if not re.fullmatch(r"workshop(?:[0-9]{2})?", path.stem):
+            continue
+        source = re.search(r'data-source="(workshop[0-9]{2})"', path.read_text(encoding="utf-8"))
+        if not source or (path.stem != "workshop" and path.stem != source[1]):
+            raise ValueError(f"Expected a workshop year in the search widget in {path.name}")
+        if source[1] in pages:
+            raise ValueError(f"Two workshop pages use {source[1]}")
+        pages[source[1]] = path.stem
+    return dict(sorted(pages.items(), reverse=True))
+
+
+WORKSHOPS = workshop_pages()
+COLLECTIONS = {"seminar": "FEM@LLNL seminars",
+               **{name: "MFEM Workshop 20" + name[-2:] for name in WORKSHOPS},
+               "other": "Conferences and other videos"}
 
 
 def text(markup):
@@ -86,6 +102,8 @@ def recordings(page):
     """Read each Videos entry, including talks with no speaker heading."""
     used = set()
     headings = list(re.finditer(r"^(?:#### .+\n){1,2}##### .+", page, re.M))
+    if len(headings) != page.count('class="youtube"'):
+        raise ValueError("Expected a heading and date for each recording in videos.md")
     for i, heading in enumerate(headings):
         stop = headings[i + 1].start() if i + 1 < len(headings) else len(page)
         block = page[heading.start():stop]
@@ -181,11 +199,14 @@ def catalog():
     for name, page in WORKSHOPS.items():
         agenda = read(page)
         talks = list(workshop_talks(name, agenda, videos))
-        if {pdf for _, pdf in PDF.findall(agenda)} != {t["pdf"] for t in talks if t.get("pdf")}:
-            raise ValueError(f"Unrecognized PDF links in {page}.md")
+        linked_pdfs = {(folder, pdf) for folder, pdf in PDF.findall(agenda)}
+        if linked_pdfs != {(name, t["pdf"]) for t in talks if t.get("pdf")}:
+            raise ValueError(f"Unrecognized PDF links in {page}.md, expected pdf/{name}/")
         if set(YOUTUBE.findall(agenda)) != {t["video"] for t in talks if t.get("video")}:
             raise ValueError(f"Unrecognized recording links in {page}.md")
         result[name] = talks
-    linked = {t["video"] for talks in result.values() for t in talks if t.get("video")}
+    linked = [t["video"] for talks in result.values() for t in talks if t.get("video")]
+    if len(set(linked)) != len(linked):
+        raise ValueError("A recording is assigned to more than one presentation")
     result["other"] = [t for t in items if t.get("video") not in linked]
     return result

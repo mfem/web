@@ -61,15 +61,39 @@ def store(path, data, check, errors):
 
 def records(path, key):
     saved = json.loads(path.read_bytes()) if path.exists() else []
+    for row in saved:
+        if "cueDeltas" in row:
+            row["cues"] = row.pop("cueDeltas")
+            at = 0
+            for cue in row["cues"]:
+                at += cue[0]
+                cue[0] = at
+        elif "cues" in row and len(row["cues"]) == 1:
+            # Old indexes used one timestamp for an entire transcript.
+            row["transcript"] = row["cues"].pop()[1]
     result = {row[key]: row for row in saved}
     if len(result) != len(saved):
         raise ValueError(f"Duplicate {key} in {path}")
     return result
 
 
+def compact(row):
+    """Small, repeated time differences compress better than absolute times."""
+    if "cues" not in row:
+        return row
+    item = row.copy()
+    cues = item.pop("cues")
+    previous = 0
+    item["cueDeltas"] = []
+    for at, text in cues:
+        item["cueDeltas"].append([at - previous, text])
+        previous = at
+    return item
+
+
 def encode(items):
     # One line per deck or recording keeps changes localized.
-    rows = (json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in items)
+    rows = (json.dumps(compact(row), ensure_ascii=False, separators=(",", ":")) for row in items)
     return ("[\n" + ",\n".join(rows) + "\n]\n").encode()
 
 
@@ -83,7 +107,11 @@ def current_slide_text(pdf, checksum, deck):
 
 
 def update_slides(directory, slides, force):
-    for pdf in sorted(directory.glob("*.pdf")):
+    files = {pdf.name: pdf for pdf in directory.glob("*.pdf")}
+    for obsolete in slides.keys() - files.keys():
+        print(f"  Removed PDF from index: {obsolete}")
+        del slides[obsolete]
+    for pdf in sorted(files.values()):
         checksum = hashlib.sha256(pdf.read_bytes()).hexdigest()
         if not force and current_slide_text(pdf, checksum, slides.get(pdf.name)):
             continue
@@ -172,7 +200,8 @@ def verify(collection, talks, slides, transcripts, links):
         if len(names) != len(set(names)):
             errors.append(f"A {key} is assigned to more than one talk")
     linked = {t["pdf"] for t in talks if t.get("pdf")}
-    for name in sorted(linked | slides.keys()):
+    files = {pdf.name for pdf in directory.glob("*.pdf")}
+    for name in sorted(linked | slides.keys() | files):
         path = directory / name
         if not path.is_file():
             errors.append(f"Missing PDF {path}")
@@ -185,7 +214,7 @@ def verify(collection, talks, slides, transcripts, links):
 
     videos = {t["video"] for t in talks if t.get("video")}
     for video in sorted(videos - links.keys()):
-        print(f"  Missing from videos.md: {video}")
+        errors.append(f"Missing from videos.md: {video}")
     for video in sorted(videos - transcripts.keys()):
         print(f"  No indexed captions: {video}")
     for video, row in transcripts.items():
@@ -194,7 +223,7 @@ def verify(collection, talks, slides, transcripts, links):
             errors.append(f"Invalid captions for {video}")
         elif any(a[0] > b[0] for a, b in zip(cues, cues[1:])):
             errors.append(f"Out-of-order captions for {video}")
-        elif len(cues) <= 1:
+        elif not cues:
             print(f"  Untimed transcript: {video}")
         if video not in videos:
             print(f"  Recording without a talk entry: {video}")
@@ -207,11 +236,6 @@ def build(collection, talks, links, args):
     slides = records(slide_path, "pdf")
     captions = records(caption_path, "video")
     before = {name: row.copy() for name, row in {**slides, **captions}.items()}
-    # Older files used a single timestamp for a complete transcript.
-    for row in captions.values():
-        if len(row["cues"]) == 1:
-            row["transcript"] = row["cues"].pop()[1]
-
     errors = []
     if args.recordings:
         import_recordings(talks, captions, args)
@@ -254,7 +278,8 @@ def build(collection, talks, links, args):
         after = {**slides, **captions}
         added = len(after.keys() - before.keys())
         updated = sum(after[key] != before[key] for key in after.keys() & before.keys())
-        summary += f" ({added} new, {updated} updated)"
+        unchanged = len(after) - added - updated
+        summary += f" ({added} new, {updated} updated, {unchanged} unchanged)"
     print(summary)
     return errors
 

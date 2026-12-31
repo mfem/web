@@ -50,6 +50,7 @@ test("names, titles and abstracts work before either media index loads", async (
   }
   const abstracts = (await run('"long-context reasoning"')).results;
   assert.match(abstracts.find(g => g.talk.speaker.includes("Menon")).abstract, /long-context reasoning/);
+  assert.equal(messages.filter(message => message.id === 2).length, 1);
   assert.equal(calls.length, 3);
   for (const {url} of calls.slice(1)) assert.match(url.search, /^\?v=[0-9a-f]{16}$/);
 });

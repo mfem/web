@@ -56,7 +56,9 @@ function clusterCues(hits) {
 
 function findHits(query, entries, video) {
   const hits = [];
-  for (const [index, entry] of entries.entries()) {
+  for (let index = 0; index < entries.length; index++) {
+    const entry = entries[index];
+    if (query.prefixes.length === 1 && !entry.lower.includes(query.prefixes[0])) continue;
     const candidate = video && query.phrases.length ? continuePhrase(entries, index, query.phrases) : entry;
     const match = matchText(query, candidate);
     if (match) hits.push({match, score: match.score, at: entry.at, section: entry.section});
@@ -68,11 +70,11 @@ function metadata(talk, query, nameQuery) {
   const speaker = foldName(talk.speaker || "");
   const title = talk.title || "";
   const abstract = talk.abstract || "";
+  const combined = matchText(nameQuery, [speaker, title, talk.date, abstract].join(" "));
+  if (!combined) return null;
   const name = matchText(nameQuery, speaker);
   const subject = matchText(query, title);
   const description = matchText(query, abstract);
-  const combined = matchText(nameQuery, [speaker, title, talk.date, abstract].join(" "));
-  if (!combined) return null;
   const score = (name ? speakerBonus : 0) + (subject ? titleBonus : 0) + combined.score;
   return {score, related: combined.related, snippet: description?.snippet || ""};
 }
@@ -95,8 +97,7 @@ function preview(hits) {
 
 function summary(group) {
   const {talk, info, slides, video, boost, scores} = group;
-  const best = scores.sort((a, b) => b - a).slice(0, topHits);
-  const score = best.reduce((sum, value) => sum + value, boost + (info?.score || 0));
+  const score = scores.reduce((sum, value) => sum + value, boost + (info?.score || 0));
   return {talk, score, related: !group.exact, abstract: info?.snippet, slides: preview(slides), video: preview(video)};
 }
 
@@ -111,7 +112,12 @@ function addHits(group, query, record) {
   }
   if (!hits.length) return;
   for (const hit of hits) {
-    group.scores.push(hit.score);
+    const scores = group.scores;
+    if (scores.length < topHits || hit.score > scores[topHits - 1]) {
+      scores.push(hit.score);
+      scores.sort((a, b) => b - a);
+      if (scores.length > topHits) scores.pop();
+    }
     if (!hit.match.related) group.exact = true;
   }
   if (record.video) {
@@ -134,17 +140,22 @@ export function createSearch(send, requestFile = fetch) {
       // The small catalog supplies content versions for the larger files.
       // Bypass even a cached error response on retry.
       const policy = cache.has(file) ? "reload" : version ? "force-cache" : "no-cache";
-      const request = requestFile(url, {cache: policy})
+      const entry = {};
+      entry.promise = requestFile(url, {cache: policy})
         .then(response => {
           if (!response.ok) throw new Error(response.statusText);
           return response.json();
         })
-        .then(data => version ? prepareIndex(data) : data)
+        .then(data => {
+          if (!version && !Array.isArray(data.talks)) throw new Error("Invalid talk catalog");
+          entry.data = version ? prepareIndex(data) : data;
+          return entry.data;
+        })
         .catch(error => {
           cache.set(file, null);
           throw error;
         });
-      cache.set(file, request);
+      cache.set(file, entry);
     }
     return cache.get(file);
   }
@@ -153,7 +164,7 @@ export function createSearch(send, requestFile = fetch) {
     const {id, query, nameQuery, videosOnly} = search;
     let catalog;
     try {
-      catalog = await load(collection);
+      catalog = await load(collection).promise;
     } catch {
       send({id, collection, results: [], errors: ["catalog"], pending: 0});
       return;
@@ -173,23 +184,32 @@ export function createSearch(send, requestFile = fetch) {
       if (talk.video) byVideo.set(talk.video, group);
     }
 
-    const sources = [];
-    if (catalog.slides && !videosOnly) sources.push("slides");
-    if (catalog.transcripts) sources.push("transcripts");
+    // Cached sources can contribute to a single report. Send intermediate
+    // results only when another file is actually still downloading.
+    function include(records) {
+      for (const record of records) {
+        const group = record.pdf ? byPdf.get(record.pdf) : byVideo.get(record.video);
+        if (group) addHits(group, query, record);
+      }
+    }
+    const downloads = [];
+    for (const kind of videosOnly ? ["transcripts"] : ["slides", "transcripts"]) {
+      if (!catalog[kind]) continue;
+      const asset = load(collection + "-" + kind, catalog[kind]);
+      if (asset.data) include(asset.data);
+      else downloads.push({kind, promise: asset.promise});
+    }
+
     const errors = [];
-    let pending = sources.length;
+    let pending = downloads.length;
     function report() {
       const matches = groups.filter(g => g.info || g.slides.length || g.video.length);
       send({id, collection, results: matches.map(summary), errors: [...errors], pending});
     }
     report();
-    for (const kind of sources) {
-      load(collection + "-" + kind, catalog[kind]).then(records => {
-        if (active !== search) return;
-        for (const record of records) {
-          const group = record.pdf ? byPdf.get(record.pdf) : byVideo.get(record.video);
-          if (group) addHits(group, query, record);
-        }
+    for (const {kind, promise} of downloads) {
+      promise.then(records => {
+        if (active === search) include(records);
       }).catch(() => errors.push(kind)).finally(() => {
         pending--;
         if (active === search) report();
@@ -201,14 +221,16 @@ export function createSearch(send, requestFile = fetch) {
     const {id, key, kind, term, collections, videosOnly} = message;
     if (key) {
       if (active?.id !== id) return;
-      const hits = active.groups.get(key)[kind];
+      const hits = active.groups.get(key)?.[kind];
+      if (!hits) return;
       send({id, key, kind, hits: hits.slice(1).map(displayHit)});
       return;
     }
     active = null;
     if (!term) return;
     const query = presentationQuery(term);
-    const nameQuery = presentationQuery(foldName(term)) || query;
+    const folded = foldName(term);
+    const nameQuery = folded && folded !== term ? presentationQuery(folded) : query;
     active = {id, query, nameQuery, videosOnly, groups: new Map()};
     for (const collection of collections) searchCollection(active, collection);
   };
