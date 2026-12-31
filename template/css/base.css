@@ -471,6 +471,9 @@ img.floatright.small-thumbnail {
 }
 .search-panel {
     container-type: inline-size;
+}
+/* Only the local search forms need an outer frame. */
+.presentation-intro + .search-panel {
     padding: 2px 12px;
     border: 1px solid #e5e5e5;
     border-radius: 12px;
@@ -500,6 +503,13 @@ img.floatright.small-thumbnail {
     color: #606060;
     font-size: 13px;
     margin: 6px 3px;
+}
+#search-results h2 {
+    margin: 14px 0 4px;
+}
+#search-results .search-status {
+    margin: 0;
+    gap: 4px 6px;
 }
 .search-panel #search-resources p {
     margin: 4px 0;
@@ -646,23 +656,26 @@ img.floatright.small-thumbnail {
     .presentation-matches p { flex-basis: 100%; }
     .presentation-matches [role=tab] { font-size: 14px; padding: 6px; }
 }
+@container (max-width: 380px) {
+    #search-results #seminar-sort-controls { gap: 5px; }
+    #search-results #seminar-sort-controls label { gap: 2px; }
+}
 @container (max-width: 320px) {
-    .search-status { margin-inline: 0; --sort-height: 24px; }
+    .search-status { margin-inline: 0; }
+    #search-results .search-status { min-height: 24px; }
     #seminar-sort-controls:not([hidden]) { gap: 5px; font-size: 12px; }
-    #seminar-sort-controls label { gap: 2px; min-height: var(--sort-height); }
+    #seminar-sort-controls label { gap: 2px; min-height: 24px; }
     #sort-label { display: none; }
     .presentation-matches [role=tab] { padding: 6px 4px; margin-right: 0; }
 }
 @media (min-width: 992px) {
     #search-jumps { display: none; }
 
-    /* Align the counts and first cards when the sort controls take a line. */
-    #search-results:has(#seminar-sort-controls:not([hidden])) .col-md-4 .search-status {
-        min-height: calc(var(--sort-height, 1lh) + 6px + 1lh);
-        align-content: flex-end;
-    }
+    /* Use narrower Bootstrap gutters between the three result groups. */
+    #search-results { margin-inline: -9px; }
+    #search-results > section { padding-inline: 9px; }
 }
 @media (max-width: 540px) {
-    .search-panel { padding: 4px; }
+    .presentation-intro + .search-panel { padding: 4px; }
     .search-panel header, .result-body { padding: 8px; }
 }

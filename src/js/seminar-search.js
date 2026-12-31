@@ -31,7 +31,7 @@ ${selector ? "<h2>Presentations</h2>" : localIntro}
     <div id="seminar-sort-controls" role="radiogroup" aria-labelledby="sort-label" hidden>
       <span id="sort-label">Sort by</span>
       <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>
-      <label><input type="radio" name="sort" form="seminar-search" value="recent"> Most Recent</label>
+      <label><input type="radio" name="sort" form="seminar-search" value="recent"> ${selector ? "Newest" : "Most Recent"}</label>
       <label><input type="radio" name="sort" form="seminar-search" value="oldest"> Oldest</label>
     </div>
     <span id="seminar-status" role="status"></span>
@@ -177,7 +177,8 @@ function render() {
   const count = matches.length;
   const messages = [];
   const noun = current.videosOnly ? "recording" : current.scope === "seminar" ? "talk" : "presentation";
-  if (count) messages.push(count + " matching " + noun + (count === 1 ? "." : "s."));
+  const label = current.scope === "all" ? "result" : "matching " + noun;
+  if (count) messages.push(count + " " + label + (count === 1 ? "." : "s."));
   if (pending) messages.push("Searching…");
   const errors = new Set(reports.flatMap(r => r.errors));
   if (errors.has("catalog")) messages.push("Talk catalog unavailable.");
