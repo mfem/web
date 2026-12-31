@@ -664,7 +664,7 @@ second-generation
 [shifted boundary method](https://www.sciencedirect.com/science/article/pii/S0045782520305260).
 
 _The miniapp has only a parallel
-([diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/shifted/distance.cpp)) version._
+([diffusion.cpp](https://github.com/mfem/mfem/blob/master/miniapps/shifted/diffusion.cpp)) version._
 _**We recommend that new users start with the example codes before moving to the miniapps.**_
 <div style="clear:both;"/></div>
 <br></div>
@@ -846,8 +846,8 @@ Poisson problem on overlapping grids. The serial version is restricted to use
 two overlapping grids, while the parallel version supports arbitrary number of
 overlapping grids.
 
-- The _Navier Conjugate Heat Transfer_ miniapp in `miniapps/navier`
-([navier_cht.cpp](https://github.com/mfem/mfem/blob/master/miniapps/navier/navier_cht.cpp))
+- The _Navier Conjugate Heat Transfer_ miniapp in `miniapps/fluids/navier`
+([navier_cht.cpp](https://github.com/mfem/mfem/blob/master/miniapps/fluids/navier/navier_cht.cpp))
 demonstrates how a conjugate heat transfer problem can be solved with the fluid
 dynamics (incompressible Navier-Stokes equations) and heat transfer
 (advection-diffusion equation) PDEs modeled on different meshes.

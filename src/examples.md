@@ -1252,7 +1252,7 @@ this example is the same as [Example 1](#ex1).
 _The example has a serial ([nurbs_ex1.cpp](https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex1.cpp))
 and a parallel ([nurbs_ex1p.cpp](https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex1p.cpp)) version.
 There is also a version that demonstrates efficient patchwise quadrature
-([nurbs_ex1 patch.cpp](https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_patch_ex1.cpp))._
+([nurbs_patch_ex1.cpp](https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_patch_ex1.cpp))._
 <div style="clear:both;"></div>
 <br></div>
 
@@ -1271,7 +1271,7 @@ Here, we use a given exact solution $E$ and compute the corresponding r.h.s.
 $f$. We discretize with NURBS-based $H(curl)$elements in 2D or 3D.
 The problem solved in this example is the same as [Example 3](#ex3).
 
-_The example has only a serial ([nurbs_ex1.cpp](https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex3.cpp)) version._
+_The example has only a serial ([nurbs_ex3.cpp](https://github.com/mfem/mfem/blob/master/miniapps/nurbs/nurbs_ex3.cpp)) version._
 <div style="clear:both;"></div>
 <br></div>
 
