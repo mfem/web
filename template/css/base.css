@@ -390,8 +390,32 @@ img.floatright.small-thumbnail {
     }
 }
 
-/* Site search and the presentation search on seminar, workshop and video pages. */
-#seminar-search.form-inline,
+/* Inset the Bootstrap caret to match the text padding. Leave the native
+   arrow in place for forced colors and browsers without appearance. */
+.search-scope {
+    position: relative;
+}
+.search-scope .caret {
+    display: none;
+}
+@supports (appearance: none) {
+    @media (forced-colors: none) {
+        #search-source {
+            appearance: none;
+            padding-right: 31px;
+        }
+        .search-scope .caret {
+            display: block;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    }
+}
+
+/* Shared presentation results and local search controls. */
 .presentation-intro,
 .presentation-status,
 #seminar-sort-controls:not([hidden]),
@@ -401,17 +425,8 @@ img.floatright.small-thumbnail {
     flex-wrap: wrap;
     gap: 6px 10px;
 }
-#seminar-search label,
 #seminar-search-widget label {
     margin: 0;
-}
-#seminar-search.form-inline input {
-    flex: 1 1 18em;
-    max-width: 32em;
-    min-width: 0;
-}
-#seminar-search select {
-    max-width: 100%;
 }
 #search-documents,
 #seminar-search-widget {
@@ -629,11 +644,6 @@ img.floatright.small-thumbnail {
 }
 @media (min-width: 992px) {
     #search-jumps { display: none; }
-}
-@media (max-width: 767px) {
-    #seminar-search label:not(.sr-only) { flex-basis: 100%; }
-    #seminar-search.form-inline input { max-width: none; }
-    #seminar-search select { flex: 1 1 11em; width: auto; min-width: 0; }
 }
 @media (max-width: 540px) {
     .presentation-search { padding: 4px; }

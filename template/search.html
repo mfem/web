@@ -1,27 +1,40 @@
 {% include "content.html" %}
 
-<form id="seminar-search" class="form-inline" role="search" aria-label="Search">
-  <label for="mkdocs-search-query" class="sr-only">Search</label>
-  <input name="q" id="mkdocs-search-query" class="form-control" type="search" size="36"
-         placeholder="Topic, speaker or class name" aria-describedby="search-help" autocomplete="off" autofocus>
-  <label for="search-source">Search in</label>
-  <select id="search-source" name="source" class="form-control">
-    <option value="all">All MFEM</option>
-    <optgroup label="Documentation">
-      <option value="docs">All documentation</option>
-      <option value="examples">Examples</option>
-      <option value="miniapps">Miniapps</option>
-      <option value="guides">Tutorials and how-to articles</option>
-      <option value="publications">Publications</option>
-    </optgroup>
-    <optgroup label="Presentations">
-      <option value="talks">All presentations</option>
-      <option value="seminar">FEM@LLNL seminars</option>
-      <option value="workshops">Workshops</option>
-      <option value="videos">Recordings</option>
-    </optgroup>
-  </select>
-  <button type="submit" class="btn btn-default">Search</button>
+<form id="seminar-search" role="search" aria-label="Search">
+  <div class="row">
+    <div class="form-group col-sm-5 col-md-4 col-lg-3">
+      <label for="search-source" class="sr-only">Search in</label>
+      <div class="search-scope">
+        <select id="search-source" name="source" class="form-control">
+          <option value="all">All MFEM</option>
+          <optgroup label="Documentation">
+            <option value="docs">All documentation</option>
+            <option value="examples">Examples</option>
+            <option value="miniapps">Miniapps</option>
+            <option value="guides">Tutorials and how-to articles</option>
+            <option value="publications">Publications</option>
+          </optgroup>
+          <optgroup label="Presentations">
+            <option value="talks">All presentations</option>
+            <option value="seminar">FEM@LLNL seminars</option>
+            <option value="workshops">Workshops</option>
+            <option value="videos">Recordings</option>
+          </optgroup>
+        </select>
+        <span class="caret" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="form-group col-sm-7 col-md-8 col-lg-9">
+      <label for="mkdocs-search-query" class="sr-only">Search</label>
+      <div class="input-group">
+        <input name="q" id="mkdocs-search-query" class="form-control" type="search"
+               placeholder="Topic, speaker or class name" aria-describedby="search-help" autocomplete="off" autofocus>
+        <span class="input-group-btn">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </span>
+      </div>
+    </div>
+  </div>
 </form>
 <p id="search-help" class="help-block">
   Try <a href="?q=partial+assembly">partial assembly</a>,
