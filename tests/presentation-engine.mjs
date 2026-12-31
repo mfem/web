@@ -136,3 +136,17 @@ test("direct matches precede related results even when an alternate term occurs 
                    ["A method", "Algebraic multigrid"]);
   assert.equal((await run('"AMG"')).results.length, 1);
 });
+
+test("page notes make scanned talks searchable at the correct PDF page", async () => {
+  const {run, hits} = setup();
+  for (const [collection, pdf, term, page] of [
+    ["workshop25", "13_Fadness_Darcy_Problem.pdf", '"Schur complement"', 11],
+    ["seminar", "sevilla.pdf", '"AI predicted meshes"', 25],
+    ["workshop26", "18a_JielinYang.pdf", '"Zhang-Shu positivity-preserving limiter"', 18]
+  ]) {
+    const {results} = await run(term, collection);
+    const group = results.find(result => result.talk.pdf === pdf);
+    assert.ok(group.talk.notes);
+    assert.ok(hits(group, "slides").some(hit => hit.at === page - 1));
+  }
+});

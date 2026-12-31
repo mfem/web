@@ -61,6 +61,8 @@ The update reuses unchanged PDFs and saved transcripts. New PDFs need Poppler (`
 
 The previous `tools/build-seminar-{indexes,slides,transcripts}.py` commands still work.
 
+**Image-only slides.** If extraction yields empty pages or just slide numbers, add reviewed text in `tools/slide-text/<collection>/<PDF name without .pdf>.txt`. The first line is the PDF’s SHA-256 checksum. Follow it with one line per physical page, including blank pages. The examples for [Sevilla](tools/slide-text/seminar/sevilla.txt) and [Fadness](tools/slide-text/workshop25/13_Fadness_Darcy_Problem.txt) use slide headings and readable text from the images. Run `--pdf-only`. Results label these snippets as page notes. Replacing a PDF requires reviewing its notes.
+
 **Local recordings.** If a caption track is missing or has no timing, name an audio or video file after its YouTube ID, e.g. `WJ5dAhOR6Gg.mp4`. Use `WJ5dAhOR6Gg+30.m4a` if the clip starts 30 seconds into the linked recording. Check the time alignment, especially with an edited recording. Keep media, models and drafts outside the repository.
 
 ```sh

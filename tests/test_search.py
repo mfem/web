@@ -100,6 +100,17 @@ cue-4
                 "Pages: 2\n", "First\fpage\fSecond\f", "First\fpage\f", "Second\f"]):
             self.assertEqual(media.slide_pages("talk.pdf"), ["First page", "Second"])
 
+    def test_page_notes_are_bound_to_the_right_pdf_and_page_count(self):
+        pdf = catalog.SRC / "pdf/workshop25/13_Fadness_Darcy_Problem.pdf"
+        notes = media.reviewed_pages(pdf, hashlib.sha256(pdf.read_bytes()).hexdigest())
+        self.assertEqual(len(notes), 11)
+        self.assertIn("Schur complement", notes[10])
+        with self.assertRaisesRegex(ValueError, "Review"):
+            media.reviewed_pages(pdf, "different version")
+        with patch.object(media, "run_pdf_tool", return_value="Pages: 11"):
+            with self.assertRaisesRegex(ValueError, "11 lines"):
+                media.slide_pages(pdf, notes[:-1])
+
     def test_only_store_section_changes(self):
         self.assertEqual(index.sections(["intro", "Methods", "Approach", "results"], 300),
                          [[1, "Methods"], [3, "Results"]])

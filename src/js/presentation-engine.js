@@ -115,8 +115,10 @@ function addHits(group, query, record) {
     if (!hit.match.related) group.exact = true;
   }
   if (record.video) {
+    group.talk.automatic = record.source === "Whisper";
     group.video = clusterCues(hits);
   } else {
+    group.talk.notes = record.source === "page notes";
     group.slides = hits.sort((a, b) => b.score - a.score || a.at - b.at);
   }
 }

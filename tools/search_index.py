@@ -11,7 +11,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from search_catalog import COLLECTIONS, SRC, catalog, video_links
-from search_media import deduplicate, fetch_captions, local_captions, read_playlist, slide_pages
+from search_media import deduplicate, fetch_captions, local_captions, read_playlist, reviewed_pages, slide_pages
 
 DATA = SRC / "data"
 REPORT = SRC.parent / ".cache" / "seminar" / "youtube-index.report.json"
@@ -73,14 +73,27 @@ def encode(items):
     return ("[\n" + ",\n".join(rows) + "\n]\n").encode()
 
 
+def current_slide_text(pdf, checksum, deck):
+    if not deck or deck.get("sha256") != checksum:
+        return False
+    notes = reviewed_pages(pdf, checksum)
+    if notes is None:
+        return "source" not in deck
+    return deck.get("source") == "page notes" and deck["pages"] == notes
+
+
 def update_slides(directory, slides, force):
     for pdf in sorted(directory.glob("*.pdf")):
         checksum = hashlib.sha256(pdf.read_bytes()).hexdigest()
-        if not force and slides.get(pdf.name, {}).get("sha256") == checksum:
+        if not force and current_slide_text(pdf, checksum, slides.get(pdf.name)):
             continue
         if not shutil.which("pdftotext") or not shutil.which("pdfinfo"):
             raise ValueError("Install Poppler (brew install poppler or apt install poppler-utils).")
-        slides[pdf.name] = dict(pdf=pdf.name, sha256=checksum, pages=slide_pages(pdf))
+        notes = reviewed_pages(pdf, checksum)
+        deck = dict(pdf=pdf.name, sha256=checksum, pages=slide_pages(pdf, notes))
+        if notes is not None:
+            deck["source"] = "page notes"
+        slides[pdf.name] = deck
 
 
 def update_captions(collection, talks, transcripts, force):
@@ -163,7 +176,7 @@ def verify(collection, talks, slides, transcripts, links):
         path = directory / name
         if not path.is_file():
             errors.append(f"Missing PDF {path}")
-        elif name not in slides or slides[name]["sha256"] != hashlib.sha256(path.read_bytes()).hexdigest():
+        elif not current_slide_text(path, hashlib.sha256(path.read_bytes()).hexdigest(), slides.get(name)):
             errors.append(f"Slide index is missing or stale for {name}")
         elif not any(slides[name]["pages"]):
             print(f"  No searchable text in {name}")

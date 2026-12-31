@@ -58,7 +58,8 @@ function sourceDetails(query, group, kind, open, expand) {
   const {talk} = group;
   const {count, first} = group[kind];
   const label = kind === "video" ? "Video" : talk.poster ? "Poster" : "Slides";
-  const details = element("details", element("summary", label + " (" + count + ")"));
+  const note = kind === "video" ? talk.automatic && "automatic transcript" : talk.notes && "page notes";
+  const details = element("details", element("summary", label + " (" + count + ")" + (note ? " · " + note : "")));
   details.name = talk.key;
   details.open = open;
   details.append(hitList(query, talk, kind, [first]));

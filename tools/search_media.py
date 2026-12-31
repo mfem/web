@@ -16,12 +16,27 @@ def run_pdf_tool(command):
     return result.stdout
 
 
-def slide_pages(pdf):
+def reviewed_pages(pdf, checksum):
+    """An optional text file with a PDF checksum followed by one line per page."""
+    path = Path(__file__).parent / "slide-text" / pdf.parent.name / (pdf.stem + ".txt")
+    if not path.is_file():
+        return None
+    digest, *pages = path.read_text(encoding="utf-8").splitlines()
+    if digest != checksum:
+        raise ValueError(f"Review {path} for the new version of {pdf.name}")
+    return pages
+
+
+def slide_pages(pdf, notes=None):
     info = run_pdf_tool(["pdfinfo", str(pdf)])
     count = re.search(r"^Pages:\s+(\d+)$", info, re.MULTILINE)
     if not count:
         raise ValueError(f"Could not determine the number of pages in {pdf}")
     page_count = int(count[1])
+    if notes is not None:
+        if len(notes) != page_count:
+            raise ValueError(f"Expected {page_count} lines of page text for {pdf.name}")
+        return notes
 
     def extract(*options):
         return run_pdf_tool(["pdftotext", "-enc", "UTF-8", *options, str(pdf), "-"])

@@ -17,7 +17,7 @@ function prepareText(raw) {
 
 // Section changes refer to entry indices. A hit links to a PDF page or video second.
 export function prepareIndex(records) {
-  return records.map(({pdf, pages, video, title, cues, transcript, sections = []}) => {
+  return records.map(({pdf, pages, video, title, cues, transcript, source, sections = []}) => {
     let section = "General";
     const changes = new Map(sections);
     const entries = [];
@@ -25,7 +25,7 @@ export function prepareIndex(records) {
       section = changes.get(entries.length) || section;
       entries.push({at, section, ...prepareText(raw)});
     }
-    return pdf ? {pdf, entries} : {video, title, entries, transcript: transcript && prepareText(transcript)};
+    return pdf ? {pdf, entries, source} : {video, title, entries, source, transcript: transcript && prepareText(transcript)};
   });
 }
 

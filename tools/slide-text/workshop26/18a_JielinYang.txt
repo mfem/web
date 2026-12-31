@@ -1,0 +1,34 @@
+0f795434ddb2cbdb8c448bb3621a73d2a0fd5440d45e2888b205970ec66ee86c
+A h-adaptive Entropy-Stable Oscillation-Eliminating Discontinuous Galerkin Method for the Euler Equations on Curvilinear Meshes. Jielin Yang, Guosheng Fu. Department of Applied and Computational Mathematics and Statistics. University of Notre Dame.
+Outline. Motivation. Entropy-Stable DGSEM on Curvilinear Meshes. Oscillation-Eliminating (OE) Procedure. Adaptive Mesh Refinement. Conclusion.
+We are interested in robust high-order Discontinuous Galerkin (DG) methods for the compressible Euler equations. The target problems contain curved geometry, shocks, low-density regions, and multiscale flow structures. High-order accuracy for smooth solutions.
+Euler Equations and Entropy. We consider the compressible Euler equations. Admissible weak solutions. Entropy stability selects physically relevant solutions after shock formation. Positivity of density and pressure is essential for robustness.
+Curvilinear DGSEM. Domain is decomposed into curvilinear quadrilateral elements, each mapped from the reference element. Contravariant fluxes. Euler equations. DG weak form.
+Curvilinear DGSEM. Approximation space. Lagrange polynomials at the Gauss-Lobatto nodes. Semi-discrete DGSEM. Interface flux integrals. Friedrichs interface flux.
+Entropy-Stable DGSEM. Key idea (Tadmor 1987). Replace the pointwise nonlinear volume flux by entropy-conservative two-point fluxes. Tadmor's entropy-conservative flux. Symmetric, consistent two-point flux. Entropy variables.
+Entropy-Stable DGSEM. Chandrashekar flux (2013) is entropy conservative and kinetic-energy preserving.
+Entropy-Stable DGSEM. To prove global discrete entropy stability, two algebraic ingredients are essential. Summation-by-Parts (SBP). Derivative matrix. Gauss-Lobatto nodes and quadrature weights. This is the discrete analogue of integration by parts.
+Entropy-Stable DGSEM. Theorem (Global discrete entropy stability). Periodic boundary conditions. Entropy-stable interface flux. Curvilinear ES-DGSEM.
+Oscillation-Eliminating (OE). Numerical oscillation near the discontinuous points 11
+Oscillation-Eliminating (OE). Double Mach reflection problem. Dirty contours are caused by numerical oscillation. 12
+Oscillation-Eliminating (OE). Entropy stability alone does not eliminate post-shock oscillations. High-order DG methods typically require additional nonlinear stabilization near discontinuities. Common choices include TVB limiters, WENO reconstructions, and artificial viscosity.
+Oscillation-Eliminating (OE). The OE procedure is defined through a pseudo-time ODE. Projection operator and damping coefficient. On Cartesian meshes, one can use an orthogonal modal basis which gives the exact solution.
+Oscillation-Eliminating (OE). On general curved meshes, an element-local orthogonal modal basis is not readily available. We use the nested projections. This leads to an exact closed-form OE filter on curvilinear elements.
+Oscillation-Eliminating (OE). Damping coefficients.
+Oscillation-Eliminating (OE). The zeroth-order coefficient is especially important. It leads to the element-wise shock indicator. Only troubled elements are filtered. Smooth elements are left unchanged.
+Summary of ES-OEDG. Algorithmic workflow. Advance the entropy-stable DGSEM with strong-stability-preserving third order Runge-Kutta. At each stage, compute the shock indicator. Mark troubled elements and apply the OE filter only there. Apply the Zhang-Shu positivity-preserving limiter.
+Double Mach Reflection. Total number of meshes: 240*960; Cartesian structured elements; 19
+Double Mach Reflection. Density. Shock indicator.
+2D Mach 3 Flow Past Cylinder. Total number of meshes: 126,082; Curvilinear quadrilateral elements; 21
+Adaptive Mesh Refinement. On a nonconforming interface, the fine and coarse trace nodes do not match one-to-one. Standard conforming interface flux pairing is no longer available. As a result, the usual positivity-preserving and entropy-stability arguments break down.
+Mortar-Based Flux. Geometric Picture. Fine/mortar evaluation points on the two fine elements.
+Mortar-Based Flux. Interpolate the coarse-side state values. Construct a one-to-one interface flux on the fine/mortar points, and then project it back to the coarse side.
+Interpolation-Based Flux. Instead of forming a mortar state first, we can assemble the interface flux pairwise. This construction keeps the same pairwise coarse/fine coupling. It empirically retains high-order accuracy. However, the interpolation matrix may contain negative entries.
+Entropy-Stable Flux. The entropy-stable flux modifies the pairwise construction when the interpolation weight changes sign. The sign-aware swapping restores the algebra needed in the entropy proof.
+AMR Summary. Flux. High-order. PP proof. ES proof. Mortar-based flux. Interpolation-based flux. Entropy-stable flux.
+Double Mach Reflection with AMR. Initial number of meshes: 16*64; Max refinement level 5; Max number of elements 19,720; 28
+Double Mach Reflection with AMR. Density.
+2D Mach 3 Flow Past Cylinder with AMR. Initial number of meshes: 10,397; Max refinement level: 3; Max number of elements: 47,681; 30
+Conclusion. Take-home messages. A conforming curvilinear entropy stable DG framework with provable entropy stability. Oscillation-eliminating (OE) procedure to control the oscillation near shocks. AMR on nonconforming meshes with three interface fluxes.
+Question? Comment? Thank you!
+33
