@@ -121,7 +121,7 @@ function addHits(group, query, record) {
     if (!hit.match.related) group.exact = true;
   }
   if (record.video) {
-    group.talk.automatic = record.source === "Whisper";
+    group.talk.automatic = record.source === "Whisper" && !group.talk.untimed;
     group.video = clusterCues(hits);
   } else {
     group.talk.notes = record.source === "page notes";
@@ -174,7 +174,7 @@ export function createSearch(send, requestFile = fetch) {
     const byPdf = new Map();
     const byVideo = new Map();
     for (const [index, source] of catalog.talks.entries()) {
-      if (videosOnly && !source.video && !source.recording) continue;
+      if (videosOnly && !source.video) continue;
       const key = collection + "-" + index;
       const talk = {...source, key, collection, label: catalog.label};
       const group = groupResults(talk, query, nameQuery);

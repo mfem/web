@@ -1,6 +1,8 @@
 """Offline tests for the presentation data builders, using only the standard library."""
 
+import contextlib
 import hashlib
+import io
 import json
 import sys
 import tempfile
@@ -44,7 +46,7 @@ class CatalogTests(unittest.TestCase):
                   for talk in talks if talk.get("video")]
         self.assertEqual(len(linked), len(set(linked)))
         self.assertEqual(set(linked), set(catalog.video_links(page)))
-        for name in catalog.WORKSHOPS:
+        for name in catalog.workshop_pages():
             pdfs = [talk["pdf"] for talk in collections[name] if talk.get("pdf")]
             self.assertEqual(len(pdfs), len(set(pdfs)))
             self.assertEqual(set(pdfs), {p.name for p in (catalog.SRC / "pdf" / name).glob("*.pdf")})
@@ -55,13 +57,33 @@ class CatalogTests(unittest.TestCase):
         poster = next(t for t in workshop if t.get("pdf") == "Poster_Yu.pdf")
         self.assertTrue(poster["poster"])
         self.assertEqual(poster["date"], "2026-09-24")
-        self.assertTrue(any("birs.ca" in t.get("recording", "") for t in collections["other"]))
+        lecture = next(t for t in collections["other"] if "birs.ca" in t.get("recording", ""))
+        self.assertEqual(lecture["video"], "202503201053-Kolev")
+
+    def test_workshop_archive_follows_the_year_in_the_page(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(catalog, "SRC", Path(directory)):
+            current = catalog.SRC / "workshop.md"
+            current.write_text('<div data-source="workshop27"></div>')
+            self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop"})
+            archive = current.with_name("workshop27.md")
+            archive.write_text(current.read_text())
+            with self.assertRaisesRegex(ValueError, "Two workshop pages"):
+                catalog.workshop_pages()
+            current.write_text('<div data-source="workshop28"></div>')
+            self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop27", "workshop28": "workshop"})
+            archive.write_text('<div data-source="workshop28"></div>')
+            with self.assertRaisesRegex(ValueError, "workshop27.md"):
+                catalog.workshop_pages()
 
     def test_thumbnail_and_link_must_agree(self):
         youtube = '<a href="https://www.youtube.com/watch?v=abcdefghijk">'
         thumbnail = '<img src="https://img.youtube.com/vi/12345678901/preview.jpg">'
         with self.assertRaisesRegex(ValueError, "videos.md:1"):
             catalog.video_links(youtube + thumbnail)
+        with self.assertRaisesRegex(ValueError, "videos.md:1"):
+            catalog.video_links(youtube + thumbnail.replace("img.youtube", "i3.ytimg"))
+        with self.assertRaisesRegex(ValueError, "missing thumbnail"):
+            catalog.video_links(youtube + '<img src="../img/videos/no-such-file.png">')
         with self.assertRaisesRegex(ValueError, "repeats"):
             catalog.video_links(youtube + "\n" + youtube)
 
@@ -117,6 +139,41 @@ cue-4
 
 
 class IndexTests(unittest.TestCase):
+    def test_local_recording_files_and_invalid_offsets(self):
+        talk = dict(video="abcdefghijk", title="Example")
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stderr(io.StringIO()):
+            path = Path(folder) / "abcdefghijk.mp4"
+            path.with_name("wrong-video.m4a").touch()
+            with self.assertRaisesRegex(ValueError, "No matching recordings"):
+                index.recording_files(path.parent, [talk])
+            path.touch()
+            self.assertEqual(index.recording_files(path.parent, [talk]), {"abcdefghijk": path})
+            path.with_name("abcdefghijk+30.vtt").touch()
+            with self.assertRaisesRegex(ValueError, "one file"):
+                index.recording_files(path.parent, [talk])
+            for offset in ["+", "+word", "+3.5", "+-30"]:
+                with self.assertRaisesRegex(ValueError, "optional"):
+                    media.local_captions(path.with_name("abcdefghijk" + offset + ".mp4"), talk, None, True)
+
+    def test_external_recording_import_and_existing_timing_protection(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(index, "DATA", Path(folder) / "data"):
+            with contextlib.redirect_stdout(io.StringIO()):
+                key = "202503201053-Kolev"
+                clip = Path(folder) / (key + "+30.vtt")
+                clip.write_text("WEBVTT\n\n00:07.000 --> 00:09.000\nExample speech\n")
+                args = ["--collection", "other", "--recordings", folder]
+                index.main(args)
+                path = index.DATA / "other-transcripts.json"
+                def cues():
+                    return index.records(path, "video")[key]["cues"]
+                self.assertEqual(cues(), [[37, "Example speech"]])
+                clip.write_text("WEBVTT\n\n00:08.000 --> 00:09.000\nRevised speech\n")
+                index.main(args)
+                self.assertEqual(cues(), [[37, "Example speech"]])
+                index.main([*args, "--force"])
+                self.assertEqual(cues(), [[38, "Revised speech"]])
+                index.main(["--collection", "other", "--check"])
+
     def test_timing_round_trip_preserves_repeated_seconds_and_long_offsets(self):
         row = dict(video="one", cues=[[8, "a"], [8, "b"], [3601, "c"]])
         with tempfile.TemporaryDirectory() as directory:

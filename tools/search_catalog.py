@@ -5,6 +5,7 @@ import re
 import unicodedata
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 YOUTUBE = re.compile(r"(?:youtu\.be/|youtube\.com/watch\?v=)([\w-]{11})(?![\w-])")
@@ -27,10 +28,12 @@ def workshop_pages():
     return dict(sorted(pages.items(), reverse=True))
 
 
-WORKSHOPS = workshop_pages()
-COLLECTIONS = {"seminar": "FEM@LLNL seminars",
-               **{name: "MFEM Workshop 20" + name[-2:] for name in WORKSHOPS},
-               "other": "Conferences and other videos"}
+def collection_label(name):
+    if name == "seminar":
+        return "FEM@LLNL seminars"
+    if name == "other":
+        return "Conferences and other videos"
+    return "MFEM Workshop 20" + name[-2:]
 
 
 def text(markup):
@@ -81,17 +84,33 @@ def seminar_talks(page):
         yield talk
 
 
+def recording_id(url):
+    """Use the YouTube ID or the basename of an external recording page."""
+    youtube = YOUTUBE.search(url)
+    if youtube:
+        return youtube[1]
+    link = urlsplit(url)
+    name = Path(link.path).stem
+    if "youtu" in link.netloc or not re.fullmatch(r"[\w-]+", name):
+        raise ValueError(f"Cannot identify recording {url}")
+    return name
+
+
 def video_links(page):
     """Report broken thumbnails and reused links with source line numbers."""
     seen = {}
     for number, line in enumerate(page.splitlines(), 1):
+        link = re.search(r'<a class="youtube" href="([^"]+)"', line)
         video = YOUTUBE.search(line)
-        if not video:
+        if not link and not video:
             continue
-        key = video[1]
-        thumb = re.search(r"img\.youtube\.com/vi/([^/]+)/", line)
+        key = recording_id(link[1]) if link else video[1]
+        thumb = re.search(r"(?:img\.youtube\.com|i\d*\.ytimg\.com)/vi/([^/]+)/", line)
         if thumb and thumb[1] != key:
             raise ValueError(f"videos.md:{number} links to {key} but shows {thumb[1]}")
+        local = re.search(r'src="../img/videos/([^/"]+)"', line)
+        if local and not (SRC / "img/videos" / local[1]).is_file():
+            raise ValueError(f"videos.md:{number} has a missing thumbnail {local[1]}")
         if key in seen:
             raise ValueError(f"videos.md:{number} repeats {key} from line {seen[key]}")
         seen[key] = number
@@ -119,10 +138,8 @@ def recordings(page):
         talk = dict(speaker=speaker, title=title,
                     date=datetime.strptime(date[0], "%B %d, %Y").date().isoformat(),
                     url="videos/#" + anchor(title, used), abstract=text(block[link.end():]))
-        youtube = YOUTUBE.search(link[1])
-        if youtube:
-            talk["video"] = youtube[1]
-        else:
+        talk["video"] = recording_id(link[1])
+        if not YOUTUBE.search(link[1]):
             talk["recording"] = link[1]
         yield talk
 
@@ -131,7 +148,7 @@ def agenda_title(markup):
     return text(re.split(r"\s*\(\[(?:PDF|video|Instructions)\]", markup)[0])
 
 
-def workshop_talks(name, page, videos):
+def workshop_talks(name, slug, page, videos):
     """Each agenda row has one or more talks, or a poster. Student sessions
     can have individual slides but a single recording for the whole session.
     """
@@ -150,7 +167,7 @@ def workshop_talks(name, page, videos):
             continue
         if not day:
             raise ValueError(f"Missing workshop date near {line[:70]!r}")
-        context = dict(date=day, url=WORKSHOPS[name] + "/#" + section)
+        context = dict(date=day, url=slug + "/#" + section)
 
         # A title, speaker and optional abstract in a collapsible agenda item.
         for item in re.finditer(r"<details><summary>(.*?)</summary>(.*?)</details>", line):
@@ -196,9 +213,9 @@ def catalog():
         raise ValueError("No speaker headings in seminar.md")
     items = list(recordings(read("videos")))
     videos = {t["video"]: t for t in items if t.get("video")}
-    for name, page in WORKSHOPS.items():
+    for name, page in workshop_pages().items():
         agenda = read(page)
-        talks = list(workshop_talks(name, agenda, videos))
+        talks = list(workshop_talks(name, page, agenda, videos))
         linked_pdfs = {(folder, pdf) for folder, pdf in PDF.findall(agenda)}
         if linked_pdfs != {(name, t["pdf"]) for t in talks if t.get("pdf")}:
             raise ValueError(f"Unrecognized PDF links in {page}.md, expected pdf/{name}/")

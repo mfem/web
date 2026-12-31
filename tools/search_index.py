@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from search_catalog import COLLECTIONS, SRC, catalog, video_links
+from search_catalog import SRC, catalog, collection_label, video_links
 from search_media import deduplicate, fetch_captions, local_captions, read_playlist, reviewed_pages, slide_pages
 
 DATA = SRC / "data"
@@ -128,7 +128,7 @@ def update_captions(collection, talks, transcripts, force):
     downloader = shutil.which("yt-dlp") or shutil.which("youtube-dl")
     if not downloader:
         raise ValueError("Install yt-dlp to update recording captions.")
-    videos = {t["video"]: t["title"] for t in talks if t.get("video")}
+    videos = {t["video"]: t["title"] for t in talks if t.get("video") and not t.get("recording")}
     failed = False
     if collection == "seminar":
         page = (SRC / "seminar.md").read_text(encoding="utf-8")
@@ -169,25 +169,38 @@ def update_captions(collection, talks, transcripts, force):
     return failed
 
 
-def import_recordings(talks, captions, args):
-    """Import only files corresponding to videos linked in this collection."""
+def recording_files(directory, talks):
+    """Check filenames once, before starting any long transcriptions."""
+    videos = {t["video"] for t in talks if t.get("video")}
+    formats = {".vtt", ".mp3", ".m4a", ".mp4", ".wav", ".mov", ".mkv", ".webm",
+               ".flac", ".ogg", ".opus", ".aac", ".m4v", ".avi", ".aiff"}
+    files = {}
+    for path in sorted(directory.iterdir()):
+        if not path.is_file() or path.suffix.lower() not in formats:
+            continue
+        video = path.stem.partition("+")[0]
+        if video not in videos:
+            print(f"  No matching recording for {path.name}", file=sys.stderr)
+            continue
+        if video in files:
+            raise ValueError(f"Provide one file for {video} in {directory}")
+        files[video] = path
+    if not files:
+        raise ValueError(f"No matching recordings in {directory}. Name files VIDEO_ID.ext or VIDEO_ID+seconds.ext.")
+    return files
+
+
+def import_recordings(talks, captions, files, args):
     for talk in talks:
         video = talk.get("video")
-        if not video:
+        if video not in files:
             continue
-        files = sorted(path for path in args.recordings.glob(video + "*")
-                       if path.stem.partition("+")[0] == video and path.is_file()
-                       and path.suffix.lower() in {".vtt", ".mp3", ".m4a", ".mp4", ".wav",
-                                                 ".mov", ".mkv", ".webm", ".flac", ".ogg"})
-        if not files:
-            continue
-        if len(files) > 1:
-            raise ValueError(f"Provide one file for {video} in {args.recordings}")
+        path = files[video]
         if not args.force and captions.get(video, {}).get("cues"):
             print(f"  Keeping existing timing for {video} (use --force to replace)")
             continue
-        print(f"  Reading {files[0].name}", flush=True)
-        download = local_captions(files[0], talk, args.model, args.no_gpu)
+        print(f"  Reading {path.name}", flush=True)
+        download = local_captions(path, talk, args.model, args.no_gpu)
         row = captions.setdefault(video, dict(video=video, title=talk["title"]))
         row.update(download)
 
@@ -230,7 +243,7 @@ def verify(collection, talks, slides, transcripts, links):
     return errors
 
 
-def build(collection, talks, links, args):
+def build(collection, talks, links, args, files=None):
     slide_path = DATA / f"{collection}-slides.json"
     caption_path = DATA / f"{collection}-transcripts.json"
     slides = records(slide_path, "pdf")
@@ -238,7 +251,7 @@ def build(collection, talks, links, args):
     before = {name: row.copy() for name, row in {**slides, **captions}.items()}
     errors = []
     if args.recordings:
-        import_recordings(talks, captions, args)
+        import_recordings(talks, captions, files, args)
     elif not (args.check or args.metadata_only or args.youtube_only):
         update_slides(SRC / "pdf" / collection, slides, args.force)
     if not (args.check or args.metadata_only or args.pdf_only or args.recordings):
@@ -262,7 +275,7 @@ def build(collection, talks, links, args):
     for name in sorted(slides.keys() - linked):
         talks.append(dict(title=name, pdf=name))
 
-    manifest = dict(label=COLLECTIONS[collection], talks=talks)
+    manifest = dict(label=collection_label(collection), talks=talks)
     updates = {}
     for kind, path, source in (("slides", slide_path, slides), ("transcripts", caption_path, captions)):
         if source:
@@ -286,7 +299,7 @@ def build(collection, talks, links, args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--collection", choices=COLLECTIONS, help="Limit the update to this collection.")
+    parser.add_argument("--collection", help="Limit the update to one collection, e.g. seminar or workshop26.")
     parser.add_argument("--force", action="store_true", help="Refresh previously indexed material too.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--pdf-only", action="store_true", help="Rebuild PDFs without network access.")
@@ -294,21 +307,31 @@ def main(argv=None):
     mode.add_argument("--metadata-only", action="store_true", help="Use the committed pages and captions.")
     mode.add_argument("--check", action="store_true", help="Validate everything offline without writing files.")
     mode.add_argument("--recordings", type=Path, metavar="DIR",
-                      help="Import local audio, video or WebVTT files named by YouTube ID, offline.")
+                      help="Import local audio, video or WebVTT files named by recording ID, offline.")
     parser.add_argument("--model", type=Path, help="Local whisper.cpp model for --recordings.")
     parser.add_argument("--no-gpu", action="store_true", help="Run Whisper on the CPU.")
     args = parser.parse_args(argv)
     if args.recordings and not args.recordings.is_dir():
         parser.error("--recordings must name a directory")
+    if not args.recordings and (args.model or args.no_gpu):
+        parser.error("--model and --no-gpu require --recordings")
     errors = []
     try:
         links = video_links((SRC / "videos.md").read_text(encoding="utf-8"))
         collections = catalog()
-        directory = (json.dumps(COLLECTIONS, ensure_ascii=False, indent=2) + "\n").encode()
+        labels = {name: collection_label(name) for name in collections}
+        if args.collection and args.collection not in collections:
+            parser.error("Choose a collection from " + ", ".join(collections))
+        selected = [args.collection] if args.collection else collections
+        files = None
+        if args.recordings:
+            talks = (talk for name in selected for talk in collections[name])
+            files = recording_files(args.recordings, talks)
+        directory = (json.dumps(labels, ensure_ascii=False, indent=2) + "\n").encode()
         store(DATA / "presentations.json", directory, args.check, errors)
-        for name in [args.collection] if args.collection else collections:
-            print(COLLECTIONS[name])
-            errors.extend(build(name, collections[name], links, args))
+        for name in selected:
+            print(labels[name])
+            errors.extend(build(name, collections[name], links, args, files))
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Cannot update presentation search: {exc}")
     if errors:

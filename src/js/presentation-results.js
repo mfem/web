@@ -41,12 +41,14 @@ export function hitList(query, talk, kind, hits) {
     if (kind === "slides") {
       const page = hit.at + 1;
       link = mediaLink(talk.poster ? "Poster" : "Slide " + page, pdfUrl(talk) + "#page=" + page, talk.title);
-    } else if (talk.untimed) {
+    } else if (talk.untimed || talk.recording) {
+      // An external player might not support YouTube's timestamp parameter.
       link = mediaLink("Recording", videoUrl(talk), talk.title);
     } else {
       link = mediaLink(timestamp(hit.at), videoUrl(talk) + "&t=" + hit.at + "s", talk.title);
     }
     const item = element("li", link);
+    if (kind === "video" && talk.recording && !talk.untimed) item.append(" · Seek to " + timestamp(hit.at));
     if (hit.count > 1) item.append(" (+" + (hit.count - 1) + ")");
     item.append(" · " + hit.section + " — ", highlight(query, hit.snippet));
     list.append(item);
@@ -107,7 +109,7 @@ export function resultCard(group, search, expand) {
   if (!slides && !video) {
     // A title, speaker or abstract can match even when there is no indexed text.
     if (talk.pdf && !videosOnly) body.append(mediaLink(talk.poster ? "Poster" : "Slides", pdfUrl(talk), talk.title), " ");
-    if (talk.video || talk.recording) body.append(mediaLink("Recording", videoUrl(talk), talk.title));
+    if (talk.video) body.append(mediaLink("Recording", videoUrl(talk), talk.title));
   }
   const article = element("article", body);
   article.className = "panel panel-default";

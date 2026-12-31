@@ -2,6 +2,7 @@
 
 import html
 import json
+import os
 import re
 import subprocess
 import unicodedata
@@ -124,6 +125,7 @@ def read_playlist(downloader, playlist_url):
     entries = json.loads(data)["entries"]
     return {entry["id"]: entry.get("title") or entry["id"] for entry in entries if entry.get("id")}
 
+
 def transcribe(path, model, prompt, cpu_only=False):
     """Transcribe a local recording without sending media to a service."""
     if not model or not model.is_file():
@@ -134,17 +136,18 @@ def transcribe(path, model, prompt, cpu_only=False):
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(path), "-vn",
                         "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(audio)], check=True)
         command = ["whisper-cli", "-m", str(model), "-f", str(audio), "-l", "en",
-                   "-ovtt", "-of", str(output), "-ml", "100", "-sow", "-sns", "--prompt", prompt]
+                   "-ovtt", "-of", str(output), "-ml", "100", "-sow", "-sns", "-pp",
+                   "--prompt", prompt]
         if cpu_only:
-            command += ["--no-gpu"]
+            command += ["--no-gpu", "--threads", str(min(os.cpu_count() or 4, 8))]
         subprocess.run(command, check=True, stdout=subprocess.DEVNULL)
         return parse_vtt(output.with_suffix(".vtt").read_text(encoding="utf-8-sig"))
 
 
 def local_captions(path, talk, model, cpu_only):
     # A clip named VIDEO+30.m4a begins 30 seconds into the linked recording.
-    video, _, offset = path.stem.partition("+")
-    if video != talk["video"] or (offset and not offset.isdigit()):
+    video, separator, offset = path.stem.partition("+")
+    if video != talk["video"] or (separator and not offset.isdecimal()):
         raise ValueError(f"Expected a video ID and optional +seconds in {path.name}")
     if path.suffix.lower() == ".vtt":
         cues = parse_vtt(path.read_text(encoding="utf-8-sig"))
