@@ -2,10 +2,12 @@
 
 import base64
 import contextlib
+import copy
 import hashlib
 import io
 import json
 import plistlib
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -153,8 +155,12 @@ cue-4
                     self.assertIn("Whitney", command[command.index("--prompt") + 1])
                     Path(command[command.index("-of") + 1] + ".vtt").write_text(draft)
 
-            with patch.object(media, "DRAFTS", directory), patch.object(media.subprocess, "run", run):
-                talk = dict(video="abcdefghijk", title="Example")
+            talk = dict(video="abcdefghijk", title="Example")
+            with patch.object(media.shutil, "which", side_effect=["ffmpeg", None]):
+                with self.assertRaisesRegex(ValueError, "Missing whisper-cli"):
+                    media.local_captions(recording, talk, model, True)
+            with patch.object(media, "DRAFTS", directory), patch.object(media.subprocess, "run", run), \
+                    patch.object(media.shutil, "which", return_value=True):
                 result = media.local_captions(recording, talk, model, True, "Whitney")
             self.assertEqual(result["cues"], [[35, "Whitney forms"]])
             saved = recording.with_suffix(".vtt")
@@ -203,7 +209,11 @@ class IndexTests(unittest.TestCase):
                 index.recording_files(path.parent, [talk])
             path.touch()
             self.assertEqual(index.recording_files(path.parent, [talk]), {"abcdefghijk": path})
-            path.with_name("abcdefghijk+30.vtt").touch()
+            invalid = path.with_name("abcdefghijk+typo.vtt")
+            invalid.touch()
+            with self.assertRaisesRegex(ValueError, "optional"):
+                index.recording_files(path.parent, [talk])
+            invalid.rename(path.with_name("abcdefghijk+30.vtt"))
             with self.assertRaisesRegex(ValueError, "one file"):
                 index.recording_files(path.parent, [talk])
             for offset in ["+", "+word", "+3.5", "+-30"]:
@@ -228,6 +238,31 @@ class IndexTests(unittest.TestCase):
                 index.main([*args, "--force"])
                 self.assertEqual(cues(), [[38, "Revised speech"]])
                 index.main(["--collection", "other", "--check"])
+
+    def test_refresh_keeps_speech_and_untimed_text_until_new_timings_arrive(self):
+        video = "abcdefghijk"
+        talks = [dict(video=video, title="Example")]
+        saved = {video: dict(video=video, cues=[[15, "An example"]], source="Whisper",
+                             transcript="Edited text")}
+        original = copy.deepcopy(saved)
+        with tempfile.TemporaryDirectory() as folder, patch.object(index, "REPORT", Path(folder) / "report.json"), \
+                patch.object(index.shutil, "which", return_value="yt-dlp"), \
+                patch.object(index, "fetch_captions") as download, contextlib.redirect_stderr(io.StringIO()):
+            index.update_captions("other", talks, saved, False)
+            download.assert_not_called()
+            download.side_effect = subprocess.CalledProcessError(1, ["yt-dlp"])
+            self.assertTrue(index.update_captions("other", talks, saved, True))
+            self.assertEqual(saved, original)
+            download.side_effect = None
+            download.return_value = dict(transcript="Revised text")
+            self.assertFalse(index.update_captions("other", talks, saved, True))
+            self.assertEqual(saved[video]["source"], "Whisper")
+            self.assertEqual(saved[video]["cues"], original[video]["cues"])
+            download.return_value = dict(cues=[[16, "Revised speech"], [22, "Second cue"]])
+            self.assertFalse(index.update_captions("other", talks, saved, True))
+            self.assertNotIn("source", saved[video])
+            self.assertEqual(saved[video]["transcript"], "Revised text")
+            self.assertEqual(saved[video]["cues"], download.return_value["cues"])
 
     def test_timing_round_trip_preserves_repeated_seconds_and_long_offsets(self):
         row = dict(video="one", cues=[[8, "a"], [8, "b"], [3601, "c"]])

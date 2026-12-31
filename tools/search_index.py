@@ -11,7 +11,8 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 from search_catalog import SRC, catalog, code_links, collection_label, video_links
-from search_media import deduplicate, fetch_captions, local_captions, read_playlist, reviewed_pages, slide_pages
+from search_media import (deduplicate, fetch_captions, local_captions, read_playlist,
+                          recording_id, reviewed_pages, slide_pages)
 
 DATA = SRC / "data"
 REPORT = SRC.parent / ".cache" / "seminar" / "youtube-index.report.json"
@@ -178,7 +179,7 @@ def recording_files(directory, talks):
     for path in sorted(directory.iterdir()):
         if not path.is_file() or path.suffix.lower() not in formats:
             continue
-        video = path.stem.partition("+")[0]
+        video, _ = recording_id(path)
         if video not in videos:
             print(f"  No matching recording for {path.name}", file=sys.stderr)
             continue

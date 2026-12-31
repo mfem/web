@@ -6,6 +6,7 @@ import json
 import os
 import plistlib
 import re
+import shutil
 import subprocess
 import unicodedata
 import zlib
@@ -171,6 +172,9 @@ def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
     """Transcribe a local recording without sending media to a service."""
     if not model or not model.is_file():
         raise ValueError("Pass --model with the path to a whisper.cpp model.")
+    for tool in ("ffmpeg", "whisper-cli"):
+        if not shutil.which(tool):
+            raise ValueError(f"Missing {tool}. Install FFmpeg and whisper.cpp or supply WebVTT files.")
     with TemporaryDirectory() as directory:
         audio = Path(directory) / "audio.wav"
         output = Path(directory) / "speech"
@@ -194,11 +198,18 @@ def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
         return parse_vtt(text)
 
 
-def local_captions(path, talk, model, cpu_only, vocabulary=""):
-    # A clip named VIDEO+30.m4a begins 30 seconds into the linked recording.
+def recording_id(path):
+    """A clip named VIDEO+30.m4a begins 30 seconds into the linked recording."""
     video, separator, offset = path.stem.partition("+")
-    if video != talk["video"] or (separator and not offset.isdecimal()):
+    if not video or (separator and not offset.isdecimal()):
         raise ValueError(f"Expected a video ID and optional +seconds in {path.name}")
+    return video, int(offset or 0)
+
+
+def local_captions(path, talk, model, cpu_only, vocabulary=""):
+    video, offset = recording_id(path)
+    if video != talk["video"]:
+        raise ValueError(f"{path.name} does not match {talk['video']}")
     if path.suffix.lower() == ".vtt":
         text = path.read_text(encoding="utf-8-sig")
         cues = parse_vtt(text)
@@ -209,4 +220,4 @@ def local_captions(path, talk, model, cpu_only, vocabulary=""):
         source = "Whisper"
     if not cues:
         raise ValueError(f"No speech cues in {path.name}")
-    return dict(cues=[[at + int(offset or 0), text] for at, text in cues], source=source)
+    return dict(cues=[[at + offset, text] for at, text in cues], source=source)
