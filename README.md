@@ -52,6 +52,10 @@ Commit `src/data/seminar-slides.json` with the edit. The script uses Poppler's
 The normal MkDocs build uses the committed index. To check it locally, search for
 `Chebyshev smoother` on the seminar page and open Fischer's slide 60.
 
+Slide results follow the order of talks in `src/seminar.md` (newest first).
+For a talk with only an abstract, add the talk to that page as usual. The
+site search indexes its speaker, title, and abstract on the next MkDocs build.
+
 #### Breadcrumbs:
 
 - Each article collection has a tag and a base page under `src/`.
