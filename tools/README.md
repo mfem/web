@@ -112,4 +112,5 @@ files. Use the [local preview](../README.md) for the following checks.
 - Try `search/?q=multigrid&source=workshops` and `search/?q=AMG&source=examples`.
   Documentation uses Lunr for ordinary queries and the shared parser for
   phrases and Boolean expressions. Only a whole unquoted topic expands to
-  related terms. Direct matches rank first.
+  related terms. Direct matches rank first. Quoting a word searches for that
+  spelling, e.g. `"PA"` matches `AssemblyLevel::PA` but skips `parallel`.

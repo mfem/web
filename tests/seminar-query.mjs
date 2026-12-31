@@ -20,6 +20,11 @@ test("literal phrases, word endings and scientific notation", () => {
   assert.ok(matches('"partial assembly"', "An example of PARTIAL   assembly"));
   assert.ok(matches("study elements", "Studies of an element"));
   assert.ok(!matches("net", "internet"));
+  assert.ok(matches('"PA"', "AssemblyLevel::PA, GPU"));
+  assert.ok(!matches('"PA"', "parallel and partial assembly"));
+  assert.ok(!matches('"DG"', "A mesh edge"));
+  assert.ok(!matches('"mesh"', "meshes"));
+  assert.ok(matches('"Chebyshev smoother"', "Chebyshev smoothers"));
   assert.ok(matches("H(curl) & C++", "C++ solvers for H(curl)"));
   assert.ok(matches("H(curl)", "H (curl)"));
   assert.ok(matches("H(curl)", "Ωh and curl F"));

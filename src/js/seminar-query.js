@@ -54,19 +54,22 @@ function stem(word) {
 }
 
 function makeAtom(value, phrase) {
-  const word = !phrase && /^[\p{L}\p{N}]+$/u.test(value);
-  const root = word ? stem(value) : value;
+  const singleWord = /^[\p{L}\p{N}]+$/u.test(value);
+  const stemmed = singleWord && !phrase;
+  const root = stemmed ? stem(value) : value;
   // 'study' and 'studies' share a stem. Skip whole captions without its prefix.
-  const prefix = word && root.length > 2 ? root.replace(/y$/, "") : root;
+  const prefix = stemmed && root.length > 2 ? root.replace(/y$/, "") : root;
   const literal = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   // PDF extraction can join Latin words to math symbols or Greek letters (e.g. Ωh).
   const letters = /^[\x00-\x7F]+$/.test(value) ? "a-z0-9" : "\\p{L}\\p{N}";
-  const spelling = word ? literal + "[" + letters + "]*" : literal;
+  const spelling = stemmed ? literal + "[" + letters + "]*" : literal;
   // A technical term ending in punctuation also matches a version, e.g. C++14.
   const boundary = /[\p{L}\p{N}]$/u.test(value) ? "(?![" + letters + "])" : "";
-  const pattern = phrase ? "(" + literal + ")"
+  // A quoted word keeps its boundaries so "PA" skips "parallel".
+  // A longer quoted phrase is a literal text span.
+  const pattern = phrase && !singleWord ? "(" + literal + ")"
     : "(?:^|[^" + letters + "])(" + spelling + ")" + boundary;
-  return {value, phrase, root, word, prefix, pattern: new RegExp(pattern, "giu")};
+  return {value, phrase, root, stemmed, prefix, pattern: new RegExp(pattern, "giu")};
 }
 
 export function parseQuery(input) {
@@ -165,7 +168,7 @@ function occurrences(atom, text, lower) {
   let match;
   while ((match = atom.pattern.exec(text))) {
     const spelling = match[1];
-    if (atom.word && spelling !== atom.value && stem(spelling.toLowerCase()) !== atom.root) continue;
+    if (atom.stemmed && spelling !== atom.value && stem(spelling.toLowerCase()) !== atom.root) continue;
     const end = match.index + match[0].length;
     ranges.push([end - spelling.length, end]);
   }
