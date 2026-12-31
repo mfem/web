@@ -1,5 +1,5 @@
 // The search runs in a worker or, when workers are unavailable, directly in the page.
-import {foldName, matchText, metadataBoost, parseQuery, prepareIndex} from "./seminar-query.js";
+import {foldName, matchText, metadataBoost, presentationQuery, prepareIndex} from "./seminar-query.js";
 
 const nearbySeconds = 10;
 const topHits = 3;
@@ -74,13 +74,13 @@ function metadata(talk, query, nameQuery) {
   const combined = matchText(nameQuery, [speaker, title, talk.date, abstract].join(" "));
   if (!combined) return null;
   const score = (name ? speakerBonus : 0) + (subject ? titleBonus : 0) + combined.score;
-  return {score, snippet: description?.snippet || ""};
+  return {score, related: combined.related, snippet: description?.snippet || ""};
 }
 
 function groupResults(talk, query, nameQuery) {
   const info = metadata(talk, query, nameQuery);
   const {abstract, ...display} = talk;
-  return {talk: display, info, slides: [], video: [], scores: [], boost: metadataBoost(query, talk)};
+  return {talk: display, info, exact: info && !info.related, slides: [], video: [], scores: [], boost: metadataBoost(query, talk)};
 }
 
 // Only the first hit is sent initially. The rest are requested on expansion.
@@ -97,7 +97,7 @@ function summary(group) {
   const {talk, info, slides, video, boost, scores} = group;
   const best = scores.sort((a, b) => b - a).slice(0, topHits);
   const score = best.reduce((sum, value) => sum + value, boost + (info?.score || 0));
-  return {talk, score, abstract: info?.snippet, slides: preview(slides), video: preview(video)};
+  return {talk, score, related: !group.exact, abstract: info?.snippet, slides: preview(slides), video: preview(video)};
 }
 
 function addHits(group, query, record) {
@@ -110,7 +110,10 @@ function addHits(group, query, record) {
     }
   }
   if (!hits.length) return;
-  for (const hit of hits) group.scores.push(hit.score);
+  for (const hit of hits) {
+    group.scores.push(hit.score);
+    if (!hit.match.related) group.exact = true;
+  }
   if (record.video) {
     group.video = clusterCues(hits);
   } else {
@@ -202,8 +205,8 @@ export function createSearch(send, requestFile = fetch) {
     }
     active = null;
     if (!term) return;
-    const query = parseQuery(term);
-    const nameQuery = parseQuery(foldName(term)) || query;
+    const query = presentationQuery(term);
+    const nameQuery = presentationQuery(foldName(term)) || query;
     active = {id, query, nameQuery, videosOnly, groups: new Map()};
     for (const collection of collections) searchCollection(active, collection);
   };

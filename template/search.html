@@ -1,17 +1,41 @@
-{% if page.meta.source %}
-<div class="source-links">
-{% for filename in page.meta.source %}
-    <span class="label label-primary">{{ filename }}</span>
-{% endfor %}
-</div>
-{% endif %}
+{% include "content.html" %}
 
-{{ page.content }}
-
-<div align="center">
-    <label class="sr-only" for="mkdocs-search-query">Search MFEM documentation</label>
-    <input name="q" id="mkdocs-search-query" type="text" autofocus>
+<form id="seminar-search" class="form-inline" role="search" aria-label="Search MFEM">
+  <label for="mkdocs-search-query" class="sr-only">Search MFEM</label>
+  <input name="q" id="mkdocs-search-query" class="form-control" type="search" size="36"
+         placeholder="Topic, speaker or class name" autocomplete="off" autofocus>
+  <label for="search-source">Search in</label>
+  <select id="search-source" name="source" class="form-control">
+    <option value="all">All MFEM</option>
+    <optgroup label="Documentation">
+      <option value="docs">All documentation</option>
+      <option value="examples">Examples</option>
+      <option value="miniapps">Miniapps</option>
+      <option value="guides">Tutorials and how-to articles</option>
+      <option value="publications">Publications</option>
+    </optgroup>
+    <optgroup label="Presentations">
+      <option value="talks">All presentations</option>
+      <option value="seminar">FEM@LLNL seminars</option>
+      <option value="workshops">Workshops</option>
+      <option value="videos">Recordings</option>
+    </optgroup>
+  </select>
+  <button type="submit" class="btn btn-default">Search</button>
+</form>
+<p class="help-block">
+  Try <a href="?q=partial+assembly">partial assembly</a>,
+  <a href="?q=H%28curl%29">H(curl)</a> or
+  <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.
+</p>
+<div id="search-resources"></div>
+<div class="row">
+  <section id="search-documents" class="col-md-6" hidden>
+    <h2>Documentation</h2>
+    <p id="documentation-status" role="status"></p>
+    <div id="mkdocs-search-results"></div>
+    <button type="button" class="btn btn-default" id="documentation-more" hidden>Show more pages</button>
+  </section>
+  <section id="seminar-search-widget" data-source="all" class="col-md-6" hidden></section>
 </div>
-
-<div id="mkdocs-search-results">
-</div>
+<script type="module" src="{{ 'js/seminar-search.js' | url }}"></script>

@@ -1,3 +1,5 @@
+import {topicFor} from "./mfem-topics.js";
+
 // Each search uses the same matching rules for PDF pages and video captions.
 function normalize(text) {
   return text.normalize("NFKC").replace(/\s+/g, " ").trim();
@@ -127,6 +129,17 @@ export function parseQuery(input) {
           phrases: phrases.map(phrase => ({phrase, prefix: phrase.split(" ", 1)[0]}))};
 }
 
+export function presentationQuery(input) {
+  const query = parseQuery(input);
+  const alternatives = topicFor(input)?.aliases;
+  if (query && alternatives?.length) {
+    const terms = alternatives.map(term => term.includes(" ") ? '"' + term + '"' : term);
+    query.related = parseQuery(terms.join(" OR "));
+    query.phrases.push(...query.related.phrases);
+  }
+  return query;
+}
+
 function occurrences(atom, text, lower) {
   const ranges = [];
   if (!lower.includes(atom.prefix)) return ranges;
@@ -158,6 +171,17 @@ function bestSnippet(text, ranges) {
 }
 
 export function matchText(query, entry) {
+  const match = matchLiteral(query, entry);
+  if (match || !query.related) return match;
+  const related = matchLiteral(query.related, entry);
+  if (related) {
+    related.related = true;
+    related.score *= 0.5;
+  }
+  return related;
+}
+
+function matchLiteral(query, entry) {
   const {text, lower} = typeof entry === "string" ? prepareText(entry) : entry;
   if (!query.positive.some(i => lower.includes(query.atoms[i].prefix))) return null;
   const hits = query.atoms.map(atom => occurrences(atom, text, lower));
@@ -186,7 +210,8 @@ export function highlight(query, snippet, names = false) {
   const fragment = document.createDocumentFragment();
   const searchText = names ? foldName(snippet) : snippet;
   const lower = searchText.toLowerCase();
-  const ranges = query.positive.flatMap(i => occurrences(query.atoms[i], searchText, lower));
+  const terms = query.related ? [query, query.related] : [query];
+  const ranges = terms.flatMap(q => q.positive.flatMap(i => occurrences(q.atoms[i], searchText, lower)));
   ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   let offset = 0;
   for (const [start, end] of ranges) {

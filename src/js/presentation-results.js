@@ -96,6 +96,7 @@ export function resultCard(group, search, expand) {
     if (byline.textContent) byline.append(" · ");
     byline.append(talk.label);
   }
+  if (group.related) byline.append(byline.textContent ? " · Related term" : "Related term");
   if (byline.textContent) body.append(byline);
   if (abstract) body.append(element("p", highlight(query, abstract)));
 
@@ -115,6 +116,7 @@ export function resultCard(group, search, expand) {
 export function compareResults(mode) {
   return (a, b) => {
     if (mode === "relevance") {
+      if (a.related !== b.related) return a.related ? 1 : -1;
       if (a.score !== b.score) return b.score - a.score;
     } else {
       if (Boolean(a.talk.date) !== Boolean(b.talk.date)) return a.talk.date ? -1 : 1;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
-import {matchText, metadataBoost, parseQuery, prepareIndex} from "../src/js/seminar-query.js";
+import {matchText, metadataBoost, parseQuery, presentationQuery, prepareIndex} from "../src/js/seminar-query.js";
 
 const matches = (query, text) => Boolean(matchText(parseQuery(query), text));
 
@@ -80,4 +80,20 @@ test("the same search finds Fischer's slide and Kronbichler's recording time", a
   const video = (await index("transcripts")).find(recording => recording.video === "46xUzWbU2GI");
   assert.ok(slides.entries.some(page => page.at === 60 - 1 && matchText(query, page)));
   assert.ok(video.entries.some(cue => cue.at === 2138 && matchText(query, cue)));
+});
+
+test("MFEM aliases broaden plain searches without changing quotes, exclusions or groups", () => {
+  const pairs = [
+    ["PA", "partial assembly"], ["AMG", "algebraic multigrid"],
+    ["DG", "discontinuous Galerkin"], ["AMR", "adaptive mesh refinement"],
+    ["dfem", "∂FEM"], ["Hcurl", "Nédélec"], ["Hdiv", "Raviart-Thomas"]
+  ];
+  for (const [term, alternate] of pairs) {
+    assert.ok(matchText(presentationQuery(term), alternate)?.related, term);
+    assert.ok(matchText(presentationQuery(alternate), term)?.related, alternate);
+    assert.ok(!matchText(presentationQuery(term), term).related);
+    assert.ok(!presentationQuery('"' + term + '"').related);
+    assert.ok(!presentationQuery(term + " -mesh").related);
+    assert.ok(!presentationQuery("(" + term + " OR grid)").related);
+  }
 });

@@ -71,6 +71,8 @@ This mode uses FFmpeg and whisper.cpp's `whisper-cli` locally. Add `--no-gpu` fo
 
 **How search works.** [The catalog reader](tools/search_catalog.py) extracts metadata from Markdown. [The index builder](tools/search_index.py) writes `presentations.json` and, for each collection, a catalog with content versions for the slides and transcripts. PDF entries are arrays of pages. Video entries pair a start time in seconds with the spoken text. Sparse section markers store an entry index and a label inferred from headings. [The search engine](src/js/presentation-engine.js) loads the catalog on the first query and reports results as each file arrives. It runs in a browser worker with an in-page fallback. [The query parser](src/js/seminar-query.js) is shared by all sources.
 
+**Site search.** The main [search page](src/search.md) accepts `?q=multigrid&source=workshops`, `?q=AMG&source=examples` and `?q=partial+assembly`. Documentation searches use the existing MkDocs index. Restricting the search to documentation, examples, miniapps, tutorials or publications skips all presentation downloads. Edit [the MFEM topics](src/js/mfem-topics.js) to add aliases and direct links to examples or guides. Related terms apply only to a complete unquoted query and rank below direct matches.
+
 **Try it.** Search for `"Chebyshev smoother"` and check Fischer’s slide 60 and Kronbichler’s recording at 35:38. Quoted phrases can span nearby captions. Terms separated by spaces mean AND. For example, `"partial assembly" (gpu OR cuda) -mesh` excludes matches containing “mesh.” You can also use `&`, `|` and `NOT`. Choose a sort order and copy the URL to share the search.
 
 Run the offline tests with

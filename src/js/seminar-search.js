@@ -1,31 +1,37 @@
-import {foldName, parseQuery} from "./seminar-query.js";
+import {topicFor} from "./mfem-topics.js";
+import {foldName, presentationQuery} from "./seminar-query.js";
 import {compareResults, hitList, resultCard} from "./presentation-results.js";
 
 const widget = document.getElementById("seminar-search-widget");
-widget.innerHTML = `
+const selector = document.getElementById("search-source");
+const documents = document.getElementById("search-documents");
+const localForm = `
 <form id="seminar-search" class="form-inline" role="search" aria-label="Search presentations">
   <label for="seminar-query">Search talks, slides and recordings</label>
   <input id="seminar-query" class="form-control" type="search" name="q"
          placeholder="Speaker, topic or phrase" aria-describedby="seminar-search-help">
   <button class="btn btn-default" type="submit">Search</button>
-  <span id="seminar-sort-controls" hidden>
+</form>
+<p id="seminar-search-help" class="help-block">
+  Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.
+</p>
+<div id="search-resources"></div>`;
+widget.innerHTML = (selector ? "<h2>Presentations</h2>" : localForm) + `
+  <div class="form-inline" id="seminar-sort-controls" hidden>
     <label for="seminar-sort">Sort by</label>
     <select id="seminar-sort" class="form-control">
       <option value="relevance">Relevance</option>
       <option value="recent">Most recent</option>
       <option value="oldest">Oldest</option>
     </select>
-  </span>
-</form>
-<p id="seminar-search-help" class="help-block">
-  Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.
-</p>
+  </div>
 <p id="seminar-status" role="status"></p>
 <div id="seminar-results"></div>
 <button id="seminar-more" type="button" class="btn btn-default" hidden>Show more talks</button>`;
 
 const form = document.getElementById("seminar-search");
-const input = document.getElementById("seminar-query");
+const input = document.getElementById(selector ? "mkdocs-search-query" : "seminar-query");
+const resources = document.getElementById("search-resources");
 const sort = document.getElementById("seminar-sort");
 const sortControls = document.getElementById("seminar-sort-controls");
 const status = document.getElementById("seminar-status");
@@ -38,6 +44,34 @@ if (source === "videos") {
   more.textContent = "Show more recordings";
 } else if (source.startsWith("workshop")) {
   input.labels[0].textContent = "Search this workshop";
+}
+
+function showResources(term) {
+  resources.replaceChildren();
+  if (!term) return;
+  const topic = topicFor(term);
+  const links = topic ? [...topic.links] : [];
+  if (!selector) {
+    const params = new URLSearchParams({q: term});
+    links.push(["Search all MFEM", "search/?" + params]);
+  }
+  if (links.length) {
+    const paragraph = document.createElement("p");
+    for (const [name, path] of links) {
+      if (paragraph.childNodes.length) paragraph.append(" · ");
+      const link = document.createElement("a");
+      link.href = new URL(path, new URL("../", import.meta.url));
+      link.textContent = name;
+      paragraph.append(link);
+    }
+    resources.append(paragraph);
+  }
+  if (topic?.aliases.length) {
+    const help = document.createElement("p");
+    help.className = "help-block";
+    help.textContent = "Also searching for " + topic.aliases.join(", ") + ". Use quotes for exact spelling.";
+    resources.append(help);
+  }
 }
 
 let directory;
@@ -158,6 +192,10 @@ function updateUrl(live) {
   else url.searchParams.delete("q");
   if (term && sort.value !== "relevance") url.searchParams.set("sort", sort.value);
   else url.searchParams.delete("sort");
+  if (selector) {
+    if (selector.value === "all") url.searchParams.delete("source");
+    else url.searchParams.set("source", selector.value);
+  }
   if (url.href !== location.href) {
     if (live && editing) history.replaceState(null, "", url);
     else history.pushState(null, "", url);
@@ -176,17 +214,27 @@ async function search(live = false, fromHistory = false) {
   const term = input.value.trim();
   if (fromHistory) editing = false;
   else updateUrl(live);
-  if (!term) return;
+  const scope = selector?.value || source;
+  const showTalks = ["all", "talks", "seminar", "workshops", "videos"].includes(scope) ||
+    scope.startsWith("workshop");
+  if (selector) {
+    const showDocs = scope === "all" || !showTalks;
+    widget.hidden = !term || !showTalks;
+    documents.hidden = !term || !showDocs;
+    widget.className = documents.className = scope === "all" ? "col-md-6" : "col-md-12";
+    searchDocumentation(showDocs ? term : "", scope);
+  }
+  showResources(term);
+  if (!term || !showTalks) return;
   let query, nameQuery;
   try {
-    query = parseQuery(term);
-    nameQuery = parseQuery(foldName(term)) || query;
+    query = presentationQuery(term);
+    nameQuery = presentationQuery(foldName(term)) || query;
   } catch (error) {
     status.textContent = error.message;
     return;
   }
 
-  const scope = source;
   const videosOnly = scope === "videos";
   results.setAttribute("aria-busy", "true");
   status.textContent = "Searching…";
@@ -208,6 +256,10 @@ async function search(live = false, fromHistory = false) {
 function restore() {
   const params = new URLSearchParams(location.search);
   input.value = params.get("q") || "";
+  if (selector) {
+    selector.value = params.get("source") || "all";
+    if (!selector.value) selector.value = "all";
+  }
   const mode = params.get("sort");
   sort.value = ["recent", "oldest"].includes(mode) ? mode : "relevance";
   search(false, true);
@@ -220,6 +272,7 @@ input.addEventListener("input", () => {
   if (input.value.trim()) timer = setTimeout(() => search(true), 250);
   else search();
 });
+selector?.addEventListener("change", () => search());
 form.addEventListener("submit", event => { event.preventDefault(); search(); });
 sort.addEventListener("change", () => {
   updateUrl(false);

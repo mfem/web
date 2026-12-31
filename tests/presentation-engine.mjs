@@ -120,3 +120,19 @@ test("ignore stale searches, reuse successful requests and reload a failed sourc
   assert.equal(calls.length, 4);
   assert.equal(calls.at(-1).options.cache, "reload");
 });
+
+test("direct matches precede related results even when an alternate term occurs often", async () => {
+  const {run} = setup(async url => {
+    if (url.pathname.endsWith("seminar.json")) {
+      return {ok: true, json: () => ({talks: [
+        {title: "A method", abstract: "AMG"},
+        {title: "Algebraic multigrid", abstract: "algebraic multigrid ".repeat(10)}
+      ]})};
+    }
+    throw new Error("unexpected file");
+  });
+  const {results} = await run("AMG");
+  assert.deepEqual(results.sort(compareResults("relevance")).map(g => g.talk.title),
+                   ["A method", "Algebraic multigrid"]);
+  assert.equal((await run('"AMG"')).results.length, 1);
+});
