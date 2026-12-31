@@ -8,7 +8,8 @@
       "url": "workshop23/#thursday-october-26",
       "abstract": "Aaron Fisher of LLNL kicked off the event with an overview of the workshop agenda, participant demographics, and community resources.",
       "video": "wgx0e8mdKu8",
-      "pdf": "01_Fisher_Welcome.pdf"
+      "pdf": "01_Fisher_Welcome.pdf",
+      "videoPage": "videos/#welcome-and-overview_3"
     },
     {
       "speaker": "Tzanio Kolev (LLNL)",
@@ -17,7 +18,8 @@
       "url": "workshop23/#thursday-october-26",
       "abstract": "MFEM principal investigator Tzanio Kolev described the project’s past, present, and future with an emphasis on its key capabilities (including adaptive mesh refinement, GPU support, and FEM operator decomposition and partial assembly), examples, and mini-apps. Kolev also highlighted the growth of the global community as well as features included in the recent v4.5 software release.",
       "video": "95OJe5DjjkA",
-      "pdf": "02_Kolev_State_of_MFEM_2023.pdf"
+      "pdf": "02_Kolev_State_of_MFEM_2023.pdf",
+      "videoPage": "videos/#the-state-of-mfem_3"
     },
     {
       "speaker": "Veselin Dobrev (LLNL)",
@@ -26,7 +28,8 @@
       "url": "workshop23/#thursday-october-26",
       "abstract": "Veselin Dobrev of LLNL detailed the project’s recent developments including sub-mesh extraction, linear form assembly on GPUs, coefficient evaluation on GPUs, new mini-apps and examples, Windows 2022 CI testing on GitHub, and more. He also summarized MFEM’s integrations with other software libraries and the team’s engagements with the Extreme-scale Scientific Software Development Kit, SciDAC, and the FASTMath Institute.",
       "video": "1FCP0T5oIeE",
-      "pdf": "03_Dobrev_Recent_Developments.pdf"
+      "pdf": "03_Dobrev_Recent_Developments.pdf",
+      "videoPage": "videos/#recent-developments_3"
     },
     {
       "date": "2023-10-26",
@@ -35,7 +38,12 @@
       "title": "Palace: PArallel LArge-scale Computational Electromagnetics",
       "abstract": "Palace, for PArallel, LArge-scale Computational Electromagnetics, is a parallel finite element code for full-wave electromagnetics simulations based on the MFEM library. Palace is used at the AWS Center for Quantum Computing to perform large-scale 3D simulations of complex electromagnetics models and enable the design of quantum computing hardware. In this talk we will give an overview of the simulation capabilities of Palace as well as some recent developments for conforming and nonconforming adaptive mesh refinement, operator partial assembly, and GPU support.",
       "pdf": "04_Grimberg_Palace.pdf",
-      "video": "jSuFUdLc8i0"
+      "video": "jSuFUdLc8i0",
+      "videoPage": "videos/#palace-parallel-large-scale-computational-electromagnetics",
+      "listing": {
+        "speaker": "Sebastian Grimberg (AWS)",
+        "abstract": "Palace is a parallel finite element code for full-wave electromagnetics simulations based on the MFEM library. Palace is used at the AWS Center for Quantum Computing to perform large-scale 3D simulations of complex electromagnetics models and enable the design of quantum computing hardware. Grimberg provided an overview of the simulation capabilities of Palace as well as some recent developments for conforming and nonconforming adaptive mesh refinement, operator partial assembly, and GPU support."
+      }
     },
     {
       "date": "2023-10-26",
@@ -44,7 +52,11 @@
       "title": "Computation and Reduced Order Modelling of Periodic Flows",
       "abstract": "Many types of periodic flows can be found in nature and industrial applications and their computation is expensive due to lengthy time simulations. Our work aims to reduce the cost of these computations. We solve periodic flows in a space-time domain in which both ends in time are periodic such that we only have to model one period. MFEM is used to discretise the space-time domain and solve our discretised system of equations. We apply a hyper-reduced Proper Orthogonal Decomposition Galerkin reduced order model to speed up our computations. During the presentation we show (results of) our full order model and our advances in de reduced order modelling.",
       "pdf": "05_Lotz_ROM_for_Periodic_Flows.pdf",
-      "video": "lNIXeirM6Gg"
+      "video": "lNIXeirM6Gg",
+      "videoPage": "videos/#computation-and-reduced-order-modelling-of-periodic-flows",
+      "listing": {
+        "abstract": "Many types of periodic flows can be found in nature and industrial applications and their computation is expensive due to lengthy time simulations. His work aims to reduce the cost of these computations. His team solves periodic flows in a space-time domain in which both ends in time are periodic such that they only have to model one period. MFEM is used to discretize the space-time domain and solve our discretized system of equations. Lotz applies a hyper-reduced Proper Orthogonal Decomposition Galerkin reduced order model to speed up our computations. During the presentation he showed (results of) their full order model and their advances in reduced order modelling."
+      }
     },
     {
       "date": "2023-10-26",
@@ -53,7 +65,11 @@
       "title": "Scalable Design and Optimization with MFEM",
       "abstract": "The talk aims to present recently added and ongoing code development facilitating the solution of shape and topology optimization problems. Both topology and shape optimization are gradient-based iterative algorithms aiming to find a material distribution that minimizes an objective and fulfills a set of constraints. Every optimization step includes a solution to a forward optimization problem, an evaluation of the objective and constraints, a solution to an adjoint problem associated with every objective or constraint, an evaluation of gradients, and an update of the design based on mathematical programming techniques. All these steps can be easily implemented and executed by using MFEM in a scalable manner, allowing the design and optimization of large-scale realistic industrial problems. Thus, the goal is to exemplify these features, highlight the techniques that simplify the implementation of new problems, and provide a glimpse into the future.",
       "pdf": "06_Lazarov_Design_and_Optimization.pdf",
-      "video": "7W8OCl5MLfw"
+      "video": "7W8OCl5MLfw",
+      "videoPage": "videos/#scalable-design-and-optimization-with-mfem",
+      "listing": {
+        "abstract": "Lazarov discussed recently added and ongoing code development facilitating the solution of shape and topology optimization problems. Both topology and shape optimization are gradient-based iterative algorithms aiming to find a material distribution that minimizes an objective and fulfills a set of constraints. Every optimization step includes a solution to a forward optimization problem, an evaluation of the objective and constraints, a solution to an adjoint problem associated with every objective or constraint, an evaluation of gradients, and an update of the design based on mathematical programming techniques. All these steps can be easily implemented and executed by using MFEM in a scalable manner, allowing the design and optimization of large-scale realistic industrial problems. Thus, the goal is to exemplify these features, highlight the techniques that simplify the implementation of new problems, and provide a glimpse into the future."
+      }
     },
     {
       "date": "2023-10-26",
@@ -125,7 +141,8 @@
       "date": "2023-10-26",
       "url": "workshop23/#thursday-october-26",
       "abstract": "The following four students presented in this video: - Shani Martinez Weissberg (Tel Aviv University): “µFEA of a Rabbit Femur” - Paul Moujaes (TU-Dortmund): “Dissipation-Based Entropy Stabilization for Slope-Limited Discontinuous Galerkin Approximations of Hyperbolic Problems” - Alejandro Muñoz (Universidad de Granada): “Discontinuous Galerkin in the Time Domain for Maxwell’s Equations” - Bill Ellis (UK Atomic Energy Authority): “Comparing Thermo-Mechanical Solves in MOOSE and MFEM”",
-      "video": "c8WVPnTpvtI"
+      "video": "c8WVPnTpvtI",
+      "videoPage": "videos/#part-1_1"
     },
     {
       "speaker": "2023 Student Lightning Talks",
@@ -133,7 +150,8 @@
       "date": "2023-10-26",
       "url": "workshop23/#thursday-october-26",
       "abstract": "The following four students presented in this video: - Alexander Mote (Oregon State University): “A Neural Network Surrogate Model for Nonlocal Thermal Flux Calculations” (LLNL-PRES-854134) - Amit Rotem (Virginia Tech): “GPU Acceleration of IPDG in MFEM” - Josiah Brown (Relogic Research): “Project Minerva” - Mike Pozulp (UC Berkeley): “An Implicit Monte Carlo Acceleration Scheme”",
-      "video": "Gp88u3Eql2Y"
+      "video": "Gp88u3Eql2Y",
+      "videoPage": "videos/#part-2_1"
     },
     {
       "date": "2023-10-26",
@@ -142,7 +160,8 @@
       "title": "Radio-Frequency Wave Simulation in Hot Magnetized Plasma using Differential Operator for Non-Local Conductivity Response",
       "abstract": "In high-temperature plasmas, the dielectric response to the RF fields is caused by freely moving charged particles, which naturally makes such a response non-local and correspondingly, the Maxwell wave problem becomes an integro-differential equation. A differential form of dielectric operator, based on the small k⊥ρ expansion, is widely used. However, they typically includes up-to the second order terms, and thus the use of such an operator is limited to the waves that satisfy k⊥ρ < 1. We propose an alternative approach to construct a dielectric operator, which includes all-order finite Larmor radius effects without explicitly containing higher order derivatives. We use a rational approximation of the plasma dielectric tensor in the wave number space, in order to yield a differential operator acting on the dielectric current (J). The 1D O-X-B mode-conversion of the electron Bernstein wave in the non-relativistic Maxwellian plasma was modeled using this approach. An agreement with analytic calculation and the conservation of wave energy carried by the Poynting flux and electron thermal motion (“sloshing”) is found. The connection between our construction method and superposition of Green’s function for these screened Poisson’s equations is presented. An approach to extend the operator in a multi-dimensional setting will also be discussed.",
       "pdf": "15_Shiraiwa_Nonlocal_RF_Waves.pdf",
-      "video": "feUk70vXB7k"
+      "video": "feUk70vXB7k",
+      "videoPage": "videos/#radio-frequency-wave-simulation-in-hot-magnetized-plasma-using-differential-operator-for-non-local-conductivity-response"
     },
     {
       "date": "2023-10-26",
@@ -151,7 +170,11 @@
       "title": "Implementation of Hybridizable Discontinuous Galerkin Methods via the HDG Branch",
       "abstract": "In this talk, we present the HDG branch, which was initially developed for HDG discretizations of advection-diffusion problems. Recent updates have made the branch highly adaptable for various applications, allowing a flexible implementation of HDG for many different PDEs. We showcase these enhancements and provide insights into their versatile usage across different problems.",
       "pdf": "16_Horvath_HDG.pdf",
-      "video": "cajYzhxBDkw"
+      "video": "cajYzhxBDkw",
+      "videoPage": "videos/#implementation-of-hybridizable-discontinuous-galerkin-methods-via-the-hdg-branch",
+      "listing": {
+        "abstract": "Horvath presented the HDG branch, which was initially developed for HDG discretizations of advection-diffusion problems. Recent updates have made the branch highly adaptable for various applications, allowing a flexible implementation of HDG for many different PDEs. He showcased these enhancements and provide insights into their versatile usage across different problems."
+      }
     },
     {
       "date": "2023-10-26",
@@ -160,7 +183,12 @@
       "title": "Empowering MFEM Using libCEED: Features and Performance Analysis",
       "abstract": "This presentation will begin with an overview of the features introduced to MFEM through the integration of libCEED. We will particularly emphasize capabilities that are distinct from native MFEM functionalities, marking an enhancement in the software's suite of tools, such as support for simplices, handling of mixed meshes, and support for p-adaptivity. The presentation will conclude by showcasing benchmarks for various problems executed on different HPC architectures, illustrating the performance gains and efficiencies achieved through the libCEED integration.",
       "pdf": "17_Dudouit_MFEM_libCEED.pdf",
-      "video": "32JWerSEQyA"
+      "video": "32JWerSEQyA",
+      "videoPage": "videos/#empowering-mfem-using-libceed",
+      "listing": {
+        "title": "Empowering MFEM Using libCEED",
+        "abstract": "Dudouit began with an overview of the features introduced to MFEM through the integration of libCEED. He emphasized capabilities that are distinct from native MFEM functionalities, marking an enhancement in the software’s suite of tools, such as support for simplices, handling of mixed meshes, and support for p-adaptivity. The presentation concluded by showcasing benchmarks for various problems executed on different HPC architectures, illustrating the performance gains and efficiencies achieved through the libCEED integration."
+      }
     },
     {
       "date": "2023-10-26",
@@ -169,7 +197,8 @@
       "title": "Homogenized Energy Theory for Solution of Elasticity Problems with Consideration of Higher-Order Microscopic Deformations",
       "abstract": "The classical continuum mechanics faces difficulties in solving problems involving highly inhomogeneous deformations. The proposed theory investigates the impact of high-order microscopic deformation on modeling of material behaviors and provides a refined interpretation of strain gradients through the averaged strain energy density. Only one scale parameter, i.e., the size of the Representative Volume Element(RVE), is required by the proposed theory. By employing the variational approach and the Augmented Lagrangian Method(ALM), the governing equations for deformation as well as the numerical solution procedure are derived. It is demonstrated that the homogenized energy theory offers plausible explanations and reasonable predictions for the problems yet unsolved by the classical theory such as the size effect of deformation and the stress singularity at the crack tip. The concept of averaged strain energy proves to be more suitable for describing the intricate mechanical behavior of materials. And high order partial differential equations can be effectively solved by the ALM by introducing supplementary variables to lower the highest order of the equations.",
       "pdf": "18_Chunyu_Homogenized_Energy_Theory.pdf",
-      "video": "Ic5bujKlHh4"
+      "video": "Ic5bujKlHh4",
+      "videoPage": "videos/#homogenized-energy-theory-for-solution-of-elasticity-problems-with-consideration-of-higher-order-microscopic-deformations"
     },
     {
       "date": "2023-10-26",
@@ -178,7 +207,11 @@
       "title": "Contact Constraint Enforcement Using the Tribol Interface Physics Library",
       "abstract": "In this talk, we will discuss recent additions to the Tribol interface physics library to simplify MPI parallel contact constraint enforcement in large deformation, implicit and explicit continuum solid mechanics simulations using MFEM. Tribol is an open-source software package available on GitHub (https://github.com/LLNL/Tribol) and includes tools for contact detection, state-of-the-art Lagrangian contact methods such as common plane and mortar, and various enforcement techniques such as penalty and Lagrange multiplier. Additionally, Tribol recently added a domain redecomposer for coalescing proximal contact pairs on a single rank. Tribol’s features are designed to interact seamlessly with MFEM, and other codes that use MFEM, with native support for MFEM data structures such as ParMesh, ParGridFunction, and HypreParMatrix. We highlight the simplicity of adding Tribol features to an MFEM-based code by looking at integration with Serac: an open-source implicit nonlinear thermal-structural simulation code (https://github.com/LLNL/serac).",
       "pdf": "19_Chin_Tribol.pdf",
-      "video": "OCurPCdTcno"
+      "video": "OCurPCdTcno",
+      "videoPage": "videos/#contact-constraint-enforcement-using-the-tribol-interface-physics-library",
+      "listing": {
+        "abstract": "Chin discussed recent additions to the Tribol interface physics library to simplify MPI parallel contact constraint enforcement in large deformation, implicit and explicit continuum solid mechanics simulations using MFEM. Tribol is an open-source software package available on GitHub and includes tools for contact detection, state-of-the-art Lagrangian contact methods such as common plane and mortar, and various enforcement techniques such as penalty and Lagrange multiplier. Additionally, Tribol recently added a domain redecomposer for coalescing proximal contact pairs on a single rank. Tribol’s features are designed to interact seamlessly with MFEM and other codes that use MFEM, with native support for MFEM data structures such as ParMesh, ParGridFunction, and HypreParMatrix. Chin highlighted the simplicity of adding Tribol features to an MFEM-based code by looking at integration with Serac, an open-source implicit nonlinear thermal-structural simulation code."
+      }
     },
     {
       "date": "2023-10-26",
@@ -187,7 +220,12 @@
       "title": "Deterministic Transport MFEM-Miniapp: Advancing Fidelity of Fusion Energy Simulations",
       "abstract": "We introduce a new multi-dimensional discretization in MFEM enabling efficient high-order phase-space simulations of various types of Boltzmann transport. In terms of a generalized form of the standard discrete ordinate SN method for the phase-space, we carefully design discrete analogs obeying important continuous properties such as conservation of energy, preservation of positivity, preservation of the diffusion limit of transport, preservation of symmetry leading to rays-effect mitigation, and other laws of physics. Finally, we show how to apply this new phase-space MFEM feature to increase the fidelity of modeling of fusion energy experiments.",
       "pdf": "20_Holec_Deterministic_Transport.pdf",
-      "video": "Ijqv0v3zSQU"
+      "video": "Ijqv0v3zSQU",
+      "videoPage": "videos/#deterministic-transport-mfem-miniapp",
+      "listing": {
+        "title": "Deterministic Transport MFEM-Miniapp",
+        "abstract": "Holec introduced a new multidimensional discretization in MFEM enabling efficient high-order phase-space simulations of various types of Boltzmann transport. In terms of a generalized form of the standard discrete ordinate SN method for the phase-space, his team carefully designs discrete analogs obeying important continuous properties such as conservation of energy, preservation of positivity, preservation of the diffusion limit of transport, preservation of symmetry leading to rays-effect mitigation, and other laws of physics. Finally, Holec showed how to apply this new phase-space MFEM feature to increase the fidelity of modeling of fusion energy experiments."
+      }
     },
     {
       "speaker": "Aaron Fisher (LLNL)",
@@ -196,7 +234,8 @@
       "url": "workshop23/#thursday-october-26",
       "abstract": "The workshop concluded with the announcement of winners of the simulation and visualization contest: (1) displacement distribution of a loaded excavator arm under static equilibrium, rendered by Mehran Ebrahimi from Autodesk Research; and (2) leapfrogging vortex rings based on an MFEM incompressible Schrödinger fluid solver, rendered by John Camier from LLNL. Contest winners are featured in the gallery.",
       "video": "DfqH7n1Sekg",
-      "pdf": "21_Fisher_Wrap_Up.pdf"
+      "pdf": "21_Fisher_Wrap_Up.pdf",
+      "videoPage": "videos/#wrap-up-and-visualization-contest-winners"
     }
   ],
   "slides": "e8aa08b31d366bec",

@@ -246,5 +246,17 @@ def catalog():
     linked = [t["video"] for talks in result.values() for t in talks if t.get("video")]
     if len(set(linked)) != len(linked):
         raise ValueError("A recording is assigned to more than one presentation")
-    result["other"] = [t for t in items if t.get("video") not in linked]
+    # Videos can have a different title or description. Keep only differences
+    # and the exact Videos anchor, so one recording still produces one result.
+    for group in result.values():
+        for talk in group:
+            listing = videos.get(talk.get("video"))
+            if not listing:
+                continue
+            talk["videoPage"] = listing["url"]
+            alternate = {field: listing[field] for field in ("speaker", "title", "abstract")
+                         if listing[field] and listing[field] != talk.get(field)}
+            if alternate:
+                talk["listing"] = alternate
+    result["other"] = [t for t in items if t["video"] not in linked]
     return result

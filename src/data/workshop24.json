@@ -8,7 +8,8 @@
       "url": "workshop24/#tuesday-october-22",
       "abstract": "Aaron Fisher of LLNL kicked off the event with an overview of the workshop agenda, participant demographics, and community resources.",
       "video": "NX_PNUCdf2w",
-      "pdf": "01_Fisher_Welcome.pdf"
+      "pdf": "01_Fisher_Welcome.pdf",
+      "videoPage": "videos/#welcome-and-overview_2"
     },
     {
       "speaker": "Tzanio Kolev (LLNL)",
@@ -17,7 +18,8 @@
       "url": "workshop24/#tuesday-october-22",
       "abstract": "MFEM project lead Tzanio Kolev described the project’s past, present, and future with an emphasis on its key capabilities, examples, and mini-apps. Kolev also highlighted the growth of the global community as well as features developed during 2024.",
       "video": "uqjR-yr3ggs",
-      "pdf": "02_Kolev_State_of_MFEM_2024.pdf"
+      "pdf": "02_Kolev_State_of_MFEM_2024.pdf",
+      "videoPage": "videos/#the-state-of-mfem_2"
     },
     {
       "speaker": "Veselin Dobrev (LLNL)",
@@ -25,7 +27,8 @@
       "date": "2024-10-22",
       "url": "workshop24/#tuesday-october-22",
       "abstract": "Veselin Dobrev of LLNL detailed the project’s recent developments including meshing and discretization improvements, GPU acceleration and partial/full assembly support, new examples and mini-apps, and more. He also highlighted functionality such as anisotropic refinement, conforming H1 spaces, square pyramid shaped elements, and hybridized discontinuous Galerkin solutions.",
-      "video": "9ee8e9KXDuU"
+      "video": "9ee8e9KXDuU",
+      "videoPage": "videos/#recent-developments_2"
     },
     {
       "date": "2024-10-22",
@@ -34,7 +37,8 @@
       "title": "Rust Wrapper for MFEM",
       "abstract": "Rust is quickly emerging as a modern alternative to C++ for systems and performance-critical programming. With a user-centered design, \"batteries included\" philosophy around tooling, and principled approach to correctness, Rust holds a lot of potential to make complex libraries easier to use. Building a Rust wrapper for MFEM would achieve most of the benefits of a rewrite at a fraction of the effort. By showcasing this prototype, I hope to convince you that creating and maintaining a Rust wrapper for MFEM is a worthy goal. I will further argue that the small modifications to the C++ API that may be necessary to reach optimal integration with Rust would also improve the usability for C++.",
       "pdf": "04_Kovács_Rust_Wrapper_for_MFEM.pdf",
-      "video": "4X8Q06kKcFA"
+      "video": "4X8Q06kKcFA",
+      "videoPage": "videos/#rust-wrapper-for-mfem"
     },
     {
       "date": "2024-10-22",
@@ -43,7 +47,8 @@
       "title": "Geometrically Constrained Level Set Topology Optimization Using a Novel Hilbert Space Extension Method",
       "abstract": "We propose an approach for level-set based topology optimization which pairs conventional free-form shape updates with highly constrained shape updates along a user-specified part of the shape boundary. It is intended for the optimal design of shapes where certain parts of the shape boundary are required to preserve their geometry, up to well-defined parametric variations such as translations, rotations, and scalings. For instance, our approach could be used to optimize a shape that must include a circular aperture of optimal radius to accommodate a pin joint to another shape. Our approach allows us to optimize both the free-form geometry of the shape, as well as the position, orientation, and scale of the circular aperture. To generate the shape updates we construct a velocity field over the entire design space and transport the level-set function defining the shape along the field at each iteration. We construct this velocity field using a novel constrained Hilbert space extension (C-HSE) method that expands upon existing Hilbert space extension methods by incorporating the affine motion constraints into the variational problem. As a result, the C-HSE method generates a velocity field for the entire design domain that constitutes a descent direction for a user-specified optimization objective function, while ensuring that all constraints are met. The C-HSE allows multiple distinct regions to have different constraints, with many possible constraint types such as translation, rotation and scaling (or all three simultaneously). We show results on a variety of geometrically constrained boundary conditions on some canonical problems.",
       "pdf": "05_Butscher_Level_Set_TO_Geometric_Constraints .pdf",
-      "video": "Xqt_pVMe05Y"
+      "video": "Xqt_pVMe05Y",
+      "videoPage": "videos/#geometrically-constrained-level-set-topology-optimization-using-a-novel-hilbert-space-extension-method"
     },
     {
       "date": "2024-10-22",
@@ -52,7 +57,8 @@
       "title": "Interpolation at Arbitrary Points in High-Order Meshes on GPUs",
       "abstract": "Robust and scalable arbitrary point interpolation is required in the finite element method and spectral element method for querying the partial differential equation solution at points of interest in the domain, comparison of solution between different meshes, and Lagrangian particle tracking. This is a challenging problem, particularly for high-order unstructured meshes partitioned in parallel with MPI, as it requires identifying the element that overlaps a given point and computing the reference space coordinates inside the element corresponding to the point. We present a robust and efficient way to address this problem for large-scale high-order meshes. First, a combination of globally partitioned and processor-local maps are used to determine a list of candidate MPI ranks and element pairs that could contain the point. Next, element-wise bounding boxes are used to further narrow down the list of candidate elements. Finally, Newton's method with trust region-based approach is used to invert the affine map for the candidate elements and determine the reference space coordinates corresponding to the point. Since GPU-based architectures have demonstrated to accelerate computational analyses using meshes with tensor-product elements, specialized kernel have been developed to effect the arbitrary point search and interpolation on GPUs. We demonstrate the effectiveness of this approach using various high-order meshes.",
       "pdf": "06_Mittal_FindPoints_GPUs.pdf",
-      "video": "jVQvPvgNr9I"
+      "video": "jVQvPvgNr9I",
+      "videoPage": "videos/#interpolation-at-arbitrary-points-in-high-order-meshes-on-gpus"
     },
     {
       "date": "2024-10-22",
@@ -91,7 +97,8 @@
       "date": "2024-10-22",
       "url": "workshop24/#tuesday-october-22",
       "abstract": "The following students presented lightning talks in this video. See the 2024 workshop page for abstracts. - Julian Lüken (University of Antwerp): “Simulating Atom Probe Tomography Using MFEM” - Aditya Parik (Utah State University): “Arbitrary Point Search and Interpolation on Surface Meshes” - Gabriel Pinochet-Soto (Portland State University): “Exploring Generalized Jacobi Preconditioners and Smoothers in MFEM”",
-      "video": "DXM9_HAk13Y"
+      "video": "DXM9_HAk13Y",
+      "videoPage": "videos/#part-1"
     },
     {
       "date": "2024-10-22",
@@ -131,7 +138,8 @@
       "date": "2024-10-22",
       "url": "workshop24/#tuesday-october-22",
       "abstract": "The following students presented lightning talks in this video. See the 2024 workshop page for abstracts. - Matthew Blomquist (University of California Merced): “Semi-Lagrangian Characteristic Reconstruction and Projection for Transport under Incompressible Velocity Fields” - Paul Moujaes (Technical University Dortmund): “Clip and Scale Limiting for Remapping H1 Velocity Fields in Lagrangian Hydrodynamics Simulations” - Arjun Vijaywargiya (University of Notre Dame): “High Order Computation of MFC Barycenters with MFEM” - Yi Zong (Tsinghua University): “FP16 Acceleration in Structured Multigrid Preconditioner for Real-World Problems”",
-      "video": "X0hZ2N01gbs"
+      "video": "X0hZ2N01gbs",
+      "videoPage": "videos/#part-2"
     },
     {
       "date": "2024-10-22",
@@ -140,7 +148,8 @@
       "title": "Arbitrary Order Virtual Element Methods for High-Order Phase-Field Modeling of Dynamic Fracture",
       "abstract": "Accurate modeling of fracture nucleation and propagation in brittle and ductile materials subjected to dynamic loading is important in predicting material damage and failure under extreme conditions. Phase-field fracture models have garnered a lot of attention in recent years due to their success in representing damage and fracture processes in a wide class of materials and under a variety of loading conditions. Second-order phase-field fracture models are by far the most popular among researchers (and increasingly, among practitioners), but fourth-order models have started to gain broader acceptance since their more recent introduction. The exact solution corresponding to these high-order phase-field fracture models has higher regularity. Thus, numerical solutions of the model equations can achieve improved accuracy and higher spatial convergence rates. In this work, we develop a virtual element framework for the high-order phase-field model of dynamic fracture. The virtual element method (VEM) can be regarded as a generalization of the classical finite element method. In addition to many other desirable characteristics, the VEM allows computing on polytopal meshes. Here, we use H1-conforming virtual elements and the generalized-α time integration method for the momentum balance equation, and adopt H2-conforming virtual elements for the high-order phase-field equation. We verify our virtual element framework using classical quasi-static benchmark problems and demonstrate its capabilities with the aid of numerical simulations of dynamic fracture in brittle materials.",
       "pdf": "14_Leng_HOPF-VEM.pdf",
-      "video": "R1WC2RO6B7Q"
+      "video": "R1WC2RO6B7Q",
+      "videoPage": "videos/#arbitrary-order-virtual-element-methods-for-high-order-phase-field-modeling-of-dynamic-fracture"
     },
     {
       "date": "2024-10-22",
@@ -149,7 +158,8 @@
       "title": "Automatic Parameter Sensitivities in Serac for Engineering Applications",
       "abstract": "We present a framework for automatically calculating sensitivities for both topology and shape design optimization workflows. Building on MFEM infrastructure, we provide abstractions for quickly specifying, solving, coupling, and differentiating new PDEs for engineering applications. Recent developments in Serac include: highly robust nonlinear solvers, integration of the Tribol library for contact enforcement, coupled thermal-mechanics, differentiable material model library, and checkpointing for transient adjoint calculations.",
       "pdf": "15_Tupek_Serac.pdf",
-      "video": "KSQg-QE4Mpw"
+      "video": "KSQg-QE4Mpw",
+      "videoPage": "videos/#automatic-parameter-sensitivities-in-serac-for-engineering-applications"
     },
     {
       "date": "2024-10-22",
@@ -158,7 +168,8 @@
       "title": "Hybridization of Convection-Diffusion Systems in MFEM",
       "abstract": "Convection-diffusion systems are likely the most common class of partial differential equations appearing in practically all different applications. However, their mixed formulation typically suffers from prohibitively high computational costs and difficult preconditioning, especially close to the steady state where the system becomes a saddle point problem. The hybridization technique offers an appealing answer to these issues. The new framework for mixed systems enables single-line hybridization, reducing the problem to face traces of the total flux only. Solution of such system is then inexpensive, and preconditioning becomes nearly trivial. Non-linear convection is also supported with the action-based regime of operation. Description of the mechanism as well as code examples to show ease of usage are presented.",
       "pdf": "16_Nikl_Hybridization_Convection-Diffusion_in_MFEM.pdf",
-      "video": "xLe-zF-W994"
+      "video": "xLe-zF-W994",
+      "videoPage": "videos/#hybridization-of-convection-diffusion-systems-in-mfem"
     },
     {
       "date": "2024-10-23",
@@ -182,7 +193,11 @@
       "title": "Recent Work in the MFEM Miniapps for Shock Hydro, Field Remap, and Mesh Optimization",
       "abstract": "This presentation discusses recent advancements, research, and exploratory work in the MFEM miniapps for shock hydrodynamics (Laghos), field remap (Remhos), and mesh optimization. For shock hydro, we present the implementation of slip wall boundary conditions for curved domains, along with research involving material interfaces using the shifted interface method or cut-element integration through Algoim and moments-based integration. In the field remap miniapp, we cover developments in stabilized remap for continuous fields, interface sharpening techniques, and matrix-free methods for GPU execution. Lastly, we explore recent progress in mesh optimization, including surface fitting and its GPU implementation, tangential relaxation, automatic differentiation (AD) for complex objective functionals, enhanced metric theory and quality metrics, and hpr-adaptivity for the mesh representation. While some of these advancements are public, general methods that can be applied across various practical miniapps, others are exploratory, demonstrating how the miniapps can serve as a starting point for research in specific areas.",
       "pdf": "19_Tomov_Miniapps_Update.pdf",
-      "video": "EGFBm7A5S6o"
+      "video": "EGFBm7A5S6o",
+      "videoPage": "videos/#miniapps-for-shock-hydro-field-remap-and-mesh-optimization",
+      "listing": {
+        "title": "Miniapps for Shock Hydro, Field Remap, and Mesh Optimization"
+      }
     },
     {
       "date": "2024-10-23",
@@ -191,7 +206,8 @@
       "title": "Battery Electrode Simulation Toolkit using MFEM (BESFEM)",
       "abstract": "Conventional sharp-interface simulations require mesh systems conformal to the domain of interest for solving governing equations. Our research team employs an alternative approach, the smoothed boundary method (SBM), that utilizes a continuous domain function to describe geometries and reformulate governing equations. This formulation enables solving governing equations on a regular Cartesian grid, eliminating the need for body-conforming meshes. We have been developing an Open-Source Battery Electrode Simulation Toolkit using MFEM (BESFEM). This toolkit integrates the SBM approach on the MFEM solver library (a product of the DOE's Exascale Computing Project). To enhance accuracy and computational efficiency, our team leverage MFEM's built-in adaptive mesh refinement (AMR) functionality, where elements near SBM diffuse interfaces are multilevel refined. BESFEM will be made fully available as a research and education tool for the battery science and materials science communities.",
       "pdf": "20_Yu_BESFEM_Battery_Electrochemical_Simulation.pdf",
-      "video": "JY3r6JESv6c"
+      "video": "JY3r6JESv6c",
+      "videoPage": "videos/#battery-electrode-simulation-toolkit-using-mfem-besfem"
     },
     {
       "date": "2024-10-23",
@@ -200,7 +216,11 @@
       "title": "Sparse, Approximate Quadrature for Acceleration of Isogeometric Analysis and Reduced Order Models",
       "abstract": "Numerical integration for assembly of FEM systems typically employs quadrature rules selected for the polynomial order of basis functions in each element. In some cases, a much sparser rule can maintain accuracy. We present an algebraic method for constructing sparse rules, by formulating a constraint system of states required to be integrated accurately. A nonnegative least squares solver finds a sparse, approximate solution to this constraint system, yielding a quadrature rule with fewer points. One application we demonstrate is isogeometric analysis, where a NURBS FEM space is defined on patches consisting of many elements. Setup times are greatly accelerated, by using patch-wise integration with sum factorization and reduced quadrature rules constructed on patches. Another area of application is reduced order models (ROM), where the FEM system is restricted to a reduced POD basis formed from training data. Instead of hyper-reduction methods such as DEIM, the empirical quadrature procedure (EQP) can be used to accelerate ROM simulations with a sparse quadrature rule in the reduced subspace. We demonstrate this on several benchmark problems in the Laghos miniapp and show that energy conservation is maintained.",
       "pdf": "21_Copeland_Reduced_Quadrature.pdf",
-      "video": "rhd665deQvQ"
+      "video": "rhd665deQvQ",
+      "videoPage": "videos/#sparse-approximate-quadrature-for-acceleration-of-isogeometric-analysis-roms",
+      "listing": {
+        "title": "Sparse, Approximate Quadrature for Acceleration of Isogeometric Analysis & ROMs"
+      }
     },
     {
       "date": "2024-10-23",
@@ -209,7 +229,8 @@
       "title": "Robust Containment Queries over Collections of Parametric Curves via Generalized Winding Numbers",
       "abstract": "The containment query is an important geometric primitive in many multiphysics applications. For example, when initializing multimaterial Arbitrary Lagrangian-Eulerian (ALE) simulations, we often need to determine whether arbitrary quadrature points from the background mesh are inside or outside the regions associated with each material. However, existing methods require expensive refinement to accurately capture curved regions. At the same time, many methods are wholly incompatible with user-defined geometries that contain geometric and numeric gaps and/or self-intersections. In this work, we develop a containment query for 2D regions defined by rational Bezier curves that operates directly on curved objects. Our method relies on the generalized winding number (GWN), a mathematical construction that can be evaluated for each curve independently, making the derived containment query robust to non-watertightness. We use an adaptive algorithm to compute the GWN field exactly, which permits fast evaluation for points considered \"distant\" to the curve while being numerically stable for points that are arbitrarily close. Overall, this classification scheme greatly expands the types of bounding geometry that can be used directly in shaping applications without the need for otherwise expensive repair techniques. If time permits, we will also discuss our extensions of this idea to 3D shapes defined by parametric surfaces.",
       "pdf": "22_Spainhour_Generalized_Winding_Numbers.pdf",
-      "video": "rk_NfKkbVe0"
+      "video": "rk_NfKkbVe0",
+      "videoPage": "videos/#robust-containment-queries-over-collections-of-parametric-curves-via-generalized-winding-numbers"
     },
     {
       "date": "2024-10-23",
@@ -218,7 +239,8 @@
       "title": "Platypus: An Open-Source Application for MFEM Problem Set-Up and Assembly in the MOOSE Framework",
       "abstract": "The large-scale open-source finite element simulation framework MOOSE has built an extensive user community around its capabilities in solving large-scale FE problems across a wide range of physics domains whilst maintaining a simple interface for users. However, it currently lacks support for problem set-up and solution on GPU architectures, due in part to its default finite element library backend libMesh, restricting the range of facilities that it may effectively leverage. Here we present Platypus, an open-source MOOSE application under development for the massively parallel multiphysics simulations of finite element problems using the MFEM finite element library, supporting problem assembly and solves on both CPU and GPU architectures. We shall show some initial results on simple thermal and electromagnetic test problems and outline our development plans for supporting upcoming experiments at UKAEA at the HIVE and CHIMERA facilities.",
       "pdf": "23_Blair_Platypus.pdf",
-      "video": "gTdB6eLRd8I"
+      "video": "gTdB6eLRd8I",
+      "videoPage": "videos/#platypus-an-open-source-application-for-mfem-problem-set-up-and-assembly-in-the-moose-framework"
     },
     {
       "date": "2024-10-23",
@@ -227,7 +249,8 @@
       "title": "An Adaptive Newton-Based Free-Boundary Grad-Shafranov Solver",
       "abstract": "Equilibriums in magnetic confinement devices result from force balancing between the Lorentz force and the plasma pressure gradient. In an axisymmetric configuration like a tokamak, such an equilibrium is described by an elliptic equation for the poloidal magnetic flux, commonly known as the Grad-Shafranov equation. It is challenging to develop a scalable and accurate free-boundary Grad-Shafranov solver, since it is a fully nonlinear optimization problem that simultaneously solves for the magnetic field coil current outside the plasma to control the plasma shape. In this work, we develop a Newton-based free-boundary Grad-Shafranov solver using adaptive finite elements and preconditioning strategies. The free-boundary interaction leads to the evaluation of a domain-dependent nonlinear form of which its contribution to the Jacobian matrix is achieved through shape calculus. The optimization problem aims to minimize the distance between the plasma boundary and specified control points while satisfying two non-trivial constraints, which correspond to the nonlinear finite element discretization of the Grad-Shafranov equation and a constraint on the total plasma current involving a nonlocal coupling term. The linear system is solved by a block factorization, and AMG is called for sub-block elliptic operators. The unique contributions of this work include the treatment of a global constraint, preconditioning strategies, nonlocal reformulation, and the implementation of adaptive finite elements. It is found that the resulting Newton solver is robust, successfully reducing the nonlinear residual to 1e-6 and lower in a small handful of iterations while addressing the challenging case to find a Taylor state equilibrium where conventional Picard-based solvers fail to converge.",
       "pdf": "24_Tang_Grad-Shafranov.pdf",
-      "video": "Lpm0qOdhVpI"
+      "video": "Lpm0qOdhVpI",
+      "videoPage": "videos/#an-adaptive-newton-based-free-boundary-grad-shafranov-solver"
     },
     {
       "date": "2024-10-23",
@@ -236,7 +259,8 @@
       "title": "SiMPL Method: A Fast and Simple Method for Density-Based Topology Optimization",
       "abstract": "This talk will present a new first-order method for density-based topology optimization called SiMPL: Sigmoidal Mirror descent with Projected Lagrangian. This method delivers point-wise bound preserving density fields at every iteration. The design updates are based only on the first-order derivative information of the objective function, significantly simplifying practical implementations. We accelerate this method with adaptive step size and back-tracking line search. We numerically verified the mesh-independent behavior of the SiMPL method and observed significantly faster convergence compared to other popular first-order optimization algorithms for topology optimization. To outline the general applicability of the technique, we also include examples with (self-load) compliance minimization and compliant mechanism problems.",
       "pdf": "25_Kim_SiMPL_Density_Based_TO.pdf",
-      "video": "4Tg4OyqBXlw"
+      "video": "4Tg4OyqBXlw",
+      "videoPage": "videos/#simpl-method-a-fast-and-simple-method-for-density-based-topology-optimization"
     },
     {
       "date": "2024-10-23",
@@ -245,7 +269,11 @@
       "title": "Level-Set Topology Optimization with PDE Generated Conformal Meshes",
       "abstract": "The promise of Topology Optimization (TO) is to provide engineers with a systematic computational tool to support the development of optimal designs. A shortcoming of classic density based multi-material TO designs is the nebulous interphase region between materials, which leads to inaccurate response predictions in these very regions. In contrast, designs based on boundary and interface regions, rather than interphase regions, yield accurate response predictions. Level-set based TO is an example of such; however, the analysis of the response often requires repeated mesh generation or non-standard finite element computations. We present a solely PDE-based, level-set topology optimization approach in which geometries are described through the iso-contour of one or multiple level-set fields which are discretized over a mesh. The nodal heights serve as the design parameters. The governing field equations are discretized by a conformal discretization over a separate “analysis” mesh. In the optimization, the “analysis” mesh is morphed such that its boundary and interfaces conform with the isocontours of the LS fields. The mesh morphing is performed using the Target-Matrix Optimization Paradigm (TMOP) approach. Our TMOP formulation is a PDE based mesh morphing operation which aims to improve the interface conformity while preserving mesh quality. Design sensitivities of the optimization cost and constraint functions with respect to all design level-set fields are computed through an adjoint approach which accounts for the mesh morphing process. The proposed analysis and optimization framework is based on MFEM, a free, lightweight, scalable C++ library for finite element methods which supports the optimization of large-scale problems. We investigate the robustness of the proposed optimization methodology by solving two- and three-dimensional multi-material optimization problems involving linear diffusion and elasticity. We discuss the advantages and challenges of our approach with regards to the mesh morphing process. LS regularization techniques are employed to produce a well-behaved mesh morphing problem throughout the optimization. Finally, select aspects and challenges of our approach with respect to parallel computing and processor decomposition are discussed.",
       "pdf": "26_Schmidt_LevelSet_Topology_Optimization.pdf",
-      "video": "q3qCPVLJXn0"
+      "video": "q3qCPVLJXn0",
+      "videoPage": "videos/#level-set-topology-optimization-with-pde-generated-conformal-meshes",
+      "listing": {
+        "abstract": "The promise of topology optimization (TO) is to provide engineers with a systematic computational tool to support the development of optimal designs. A shortcoming of classic density based multi-material TO designs is the nebulous interphase region between materials, which leads to inaccurate response predictions in these very regions. In contrast, designs based on boundary and interface regions, rather than interphase regions, yield accurate response predictions. Level-set based TO is an example of such; however, the analysis of the response often requires repeated mesh generation or non-standard finite element computations. We present a solely PDE-based, level-set topology optimization approach in which geometries are described through the iso-contour of one or multiple level-set fields which are discretized over a mesh. The nodal heights serve as the design parameters. The governing field equations are discretized by a conformal discretization over a separate “analysis” mesh. In the optimization, the “analysis” mesh is morphed such that its boundary and interfaces conform with the isocontours of the LS fields. The mesh morphing is performed using the Target-Matrix Optimization Paradigm (TMOP) approach. Our TMOP formulation is a PDE-based mesh morphing operation which aims to improve the interface conformity while preserving mesh quality. Design sensitivities of the optimization cost and constraint functions with respect to all design level-set fields are computed through an adjoint approach which accounts for the mesh morphing process. The proposed analysis and optimization framework is based on MFEM, a free, lightweight, scalable C++ library for finite element methods which supports the optimization of large-scale problems. We investigate the robustness of the proposed optimization methodology by solving two- and three-dimensional multi-material optimization problems involving linear diffusion and elasticity. We discuss the advantages and challenges of our approach with regards to the mesh morphing process. LS regularization techniques are employed to produce a well-behaved mesh morphing problem throughout the optimization. Finally, select aspects and challenges of our approach with respect to parallel computing and processor decomposition are discussed. ---"
+      }
     },
     {
       "date": "2024-10-23",
@@ -254,7 +282,12 @@
       "title": "Towards Predictive Modeling of the World's Most Powerful Fusion Laser at Xcimer",
       "abstract": "According to the techno-economic studies, the ultraviolet Xcimer lasers offer the most straightforward path to the commercial fusion given the lowest J/$ price and their capacity to withstand MJ laser pulses, a fluence when the traditional solid state lasers break. We present our vision on how to model the future laser system spanning the micro-scales at 248nm laser wavelength and macro-scales at tens of meters of the actual laser beamline, where MFEM allows us to design a computationally efficient and accurate discretization based on mathematical details which we will describe in the presentation.",
       "pdf": "27_Holec_Xcimer.pdf",
-      "video": "vzpHeLb1QVs"
+      "video": "vzpHeLb1QVs",
+      "videoPage": "videos/#predictive-modeling-of-the-worlds-most-powerful-fusion-laser-at-xcimer",
+      "listing": {
+        "speaker": "Milan Holec (Xcimer)",
+        "title": "Predictive Modeling of the World's Most Powerful Fusion Laser at Xcimer"
+      }
     },
     {
       "date": "2024-10-23",
@@ -263,7 +296,11 @@
       "title": "Mitigating Rays-Effect in Phase-Space Advection with Matrix-Free High-Dimensional DG Methods",
       "abstract": "The mitigation of the rays-effect in phase-space advection problems is a critical challenge in deterministic transport simulations, particularly when using traditional methods that struggle with numerical artifacts. In this work, we propose a novel high-dimensional matrix-free discontinuous Galerkin (DG) approach designed to address the rays-effect by fully discretizing phase space, including velocity components, up to six dimensions. This methodology avoids the excessive computational cost associated with Monte Carlo simulations while offering a deterministic alternative that preserves accuracy and scalability. A key component of our approach is the use of advanced coordinate transformations, which optimize the coordinate system to minimize the rays-effect by aligning the coordinate system with the net flux. Our matrix-free formulation minimizes memory usage and improves computational efficiency by avoiding the assembly of large sparse matrices, a critical factor when scaling to high-dimensional problems. Numerical experiments demonstrate the effectiveness of this approach in reducing rays-effect artifacts, providing a robust and scalable solution for high-dimensional transport problems.",
       "pdf": "28_Dudouit_High-Dimensional_DG.pdf",
-      "video": "mC3tIq56FXU"
+      "video": "mC3tIq56FXU",
+      "videoPage": "videos/#mitigating-rays-effect-in-phase-space-advection-with-matrix-free-hd-dg-methods",
+      "listing": {
+        "title": "Mitigating Rays-Effect in Phase-Space Advection with Matrix-Free HD DG Methods"
+      }
     }
   ],
   "slides": "4c60973b7fb02c36",

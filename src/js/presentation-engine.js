@@ -91,8 +91,19 @@ function metadata(talk, query, nameQuery) {
   return {priority, score: combined.score, related: combined.related, snippet: description?.snippet || ""};
 }
 
-function groupResults(talk, query, nameQuery) {
-  const info = metadata(talk, query, nameQuery);
+function groupResults(entry, query, nameQuery, videosOnly) {
+  const {videoPage, listing, ...talk} = entry;
+  if (videosOnly && videoPage) talk.url = videoPage;
+  let info = metadata(talk, query, nameQuery);
+  if (listing) {
+    // Prefer whichever description matches. For ties use the current page.
+    const alternate = metadata({...talk, ...listing}, query, nameQuery);
+    const rank = match => !match ? 0 : match.related ? 1 : 2;
+    if (rank(alternate) > rank(info) || (videosOnly && rank(alternate) === rank(info))) {
+      Object.assign(talk, listing);
+      info = alternate;
+    }
+  }
   const {abstract, ...display} = talk;
   return {talk: display, info, exact: info && !info.related, slides: [], video: [], scores: [], boost: metadataBoost(query, talk)};
 }
@@ -192,7 +203,7 @@ export function createSearch(send, requestFile = fetch) {
       if (videosOnly && !source.video) continue;
       const key = collection + "-" + index;
       const talk = {...source, key, collection, label: catalog.label};
-      const group = groupResults(talk, query, nameQuery);
+      const group = groupResults(talk, query, nameQuery, videosOnly);
       groups.push(group);
       search.groups.set(key, group);
       if (talk.pdf) byPdf.set(talk.pdf, group);

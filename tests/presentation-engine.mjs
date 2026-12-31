@@ -159,6 +159,22 @@ test("folding speaker names does not erase accents from a quoted title", async (
   }
 });
 
+test("different agenda and Videos descriptions stay searchable as a single recording", async () => {
+  const talks = [{title: "Guided tutorial", video: "one", url: "workshop/#day",
+                  videoPage: "videos/#tutorial", listing: {title: "LLNL HPC Software Tutorials"}}];
+  const {run} = setup(() => ({ok: true, json: () => ({talks})}));
+  assert.equal((await run("HPC")).results[0].talk.title, "LLNL HPC Software Tutorials");
+  const agenda = (await run("tutorial")).results;
+  assert.equal(agenda.length, 1);
+  assert.equal(agenda[0].talk.url, "workshop/#day");
+  assert.equal(agenda[0].talk.title, "Guided tutorial");
+  const videos = (await run("tutorial", "seminar", true)).results;
+  assert.equal(videos.length, 1);
+  assert.equal(videos[0].talk.title, "LLNL HPC Software Tutorials");
+  assert.equal(videos[0].talk.url, "videos/#tutorial");
+  assert.equal((await run("guided", "seminar", true)).results.length, 1);
+});
+
 test("a direct hit is the preview even with many related hits in the same talk", async () => {
   const files = fixture();
   files["seminar-slides.json"][0].pages = ["algebraic multigrid ".repeat(5), "AMG"];
