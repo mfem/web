@@ -115,11 +115,11 @@ export function resultCard(group, search, expand, previous) {
     const open = !used && (kind === "video" ? preferVideo : !preferVideo);
     body.append(used?.dataset.kind === kind ? used : sourceDetails(query, group, kind, open, expand));
   }
-  if (!slides && !video) {
-    // A title, speaker or abstract can match even when there is no indexed text.
-    if (talk.pdf && !videosOnly) body.append(mediaLink(talk.poster ? "Poster" : "Slides", pdfUrl(talk), talk.title), " ");
-    if (talk.video) body.append(mediaLink("Recording", videoUrl(talk), talk.title));
+  // Keep the other resource one click away, even if only the speaker or one source matched.
+  if (!slides && talk.pdf && !videosOnly) {
+    body.append(mediaLink(talk.poster ? "Poster" : "Slides", pdfUrl(talk), talk.title), " ");
   }
+  if (!video && talk.video) body.append(mediaLink("Recording", videoUrl(talk), talk.title));
   const article = element("article", body);
   article.className = "panel panel-default";
   return article;
