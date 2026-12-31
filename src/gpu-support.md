@@ -37,7 +37,7 @@ To get the pointer `T*` from a `Memory<T>` object, one has to use the `Read()`, 
 
 The method `void UseDevice(bool)` marks whether an object is intended for device computation; many vector operations use this flag to choose their execution location.
 For `Vector` and `Array<T>`, however, `Read()`, `Write()`, and `ReadWrite()` default to `on_dev = true`: they select the configured device memory class and also set the device-use flag, even if `UseDevice(true)` was not called before.
-To request host access explicitly, use `HostRead()`, `HostWrite()`, or `HostReadWrite()` (equivalently, pass `false` to these access methods).
+To request host access explicitly, pass `false` to these access methods, or equivalently, use `HostRead()`, `HostWrite()`, or `HostReadWrite()`.
 The lower-level `Memory<T>` methods take an explicit memory class and size.
 
 Sometimes, it is necessary to access the data specifically on the host. In this case the `HostRead()`, `HostWrite()`, and `HostReadWrite()` methods should be used.
