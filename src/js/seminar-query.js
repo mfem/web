@@ -25,7 +25,10 @@ export function prepareIndex(records) {
     for (const [position, raw] of pages ? pages.entries() : cueDeltas || cues) {
       at = cueDeltas ? at + position : position;
       section = changes.get(entries.length) || section;
-      entries.push({at, section, ...prepareText(raw)});
+      // The builder already normalized compact captions. Keep the original
+      // input path for PDF pages and older indexes with absolute timestamps.
+      const text = cueDeltas ? raw : normalize(raw);
+      entries.push({at, section, text, lower: text.toLowerCase()});
     }
     return pdf ? {pdf, entries, source} : {video, title, entries, source, transcript: transcript && prepareText(transcript)};
   });
@@ -149,6 +152,13 @@ export function presentationQuery(input) {
   return query;
 }
 
+export function presentationQueries(term) {
+  const query = presentationQuery(term);
+  const folded = foldName(term);
+  const nameQuery = folded && folded !== term ? presentationQuery(folded) : query;
+  return {query, nameQuery};
+}
+
 function occurrences(atom, text, lower) {
   const ranges = [];
   if (!lower.includes(atom.prefix)) return ranges;
@@ -175,8 +185,14 @@ function bestSnippet(text, ranges) {
       center = Math.floor((ranges[left][0] + ranges[right][0]) / 2);
     }
   }
-  const start = Math.max(0, center - 170);
-  const end = Math.min(text.length, center + 170);
+  // Extend a little to avoid cutting through words or C++ identifiers.
+  let start = Math.max(0, center - 170);
+  let end = Math.min(text.length, center + 170);
+  const spaceBefore = text.lastIndexOf(" ", start);
+  const spaceAfter = text.indexOf(" ", end);
+  if (start - spaceBefore < 40) start = spaceBefore + 1;
+  if (spaceAfter !== -1 && spaceAfter - end < 40) end = spaceAfter;
+  if (text.length - end < 40) end = text.length;
   return (start ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
 }
 

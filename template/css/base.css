@@ -389,3 +389,86 @@ img.floatright.small-thumbnail {
         margin: 1em auto;
     }
 }
+
+/* Shared by the search page and the smaller searches on presentation pages. */
+#seminar-search,
+#seminar-sort-controls:not([hidden]),
+.presentation-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5em;
+}
+#seminar-search label,
+#seminar-sort-controls label {
+    margin-bottom: 0;
+}
+#seminar-search input {
+    flex: 1 1 18em;
+    max-width: 32em;
+    min-width: 0;
+}
+#seminar-search select {
+    max-width: 100%;
+}
+.presentation-heading {
+    justify-content: space-between;
+}
+#seminar-sort-controls:not([hidden]) {
+    margin: .65em 0 .35em;
+}
+#search-documents,
+#seminar-search-widget {
+    overflow-wrap: anywhere;
+    scroll-margin-top: 75px;
+}
+#search-documents a,
+#seminar-results a {
+    color: #006c9c;
+}
+#search-documents mark,
+#seminar-results mark {
+    padding: 0;
+    background: #fff1ad;
+    color: inherit;
+}
+#mkdocs-search-results h3,
+#seminar-results h4 {
+    font-size: 20px;
+    line-height: 1.25;
+}
+#seminar-results h4 {
+    margin-top: 0;
+}
+#mkdocs-search-results .code-links a {
+    display: inline-block;
+    max-width: 100%;
+    margin-left: .4em;
+}
+#seminar-results summary {
+    cursor: pointer;
+    padding: .2em 0;
+}
+#seminar-results ul {
+    padding-left: 1.4em;
+}
+#seminar-results li + li {
+    margin-top: .55em;
+}
+#seminar-results details details {
+    margin-left: 1.4em;
+}
+#seminar-results summary:focus-visible {
+    outline: 2px solid #0076a8;
+    outline-offset: 2px;
+}
+@media (min-width: 992px) {
+    #search-jumps { display: none; }
+}
+@media (max-width: 767px) {
+    #seminar-search label:not(.sr-only) { flex-basis: 100%; }
+    #seminar-search input { max-width: none; }
+    #seminar-search select { flex: 1 1 11em; width: auto; min-width: 0; }
+    #seminar-sort-controls select { width: auto; }
+    #seminar-results .panel-body { padding: 12px; }
+}

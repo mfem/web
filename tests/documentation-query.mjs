@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import {test} from "node:test";
+import {findDocuments} from "../src/js/documentation-query.js";
+
+const documents = Object.fromEntries([
+  ["performance/", "Performance", "Performance and partial assembly on GPUs"],
+  ["howto/assembly_levels/", "Partial assembly", "Partial assembly with a->SetAssemblyLevel(level);"],
+  ["howto/assembly_levels/#opening", "Partial assembly", "First words of this how-to"],
+  ["examples/#ex3", "Example 3", "Maxwell in H(curl). Set PA with a flag."],
+  ["miniapps/#tesla", "Tesla", "Maxwell on a mesh"],
+  ["tutorial/fem/", "Fem", "Finite Element Basics and solvers"],
+  ["tutorial/fem/#first", "&nbsp; Finite Element Basics", "How to use MFEM"],
+  ["seminar/#sign-up", "Sign-Up", "Seminar registration"],
+  ["workshop/#venue", "Venue", "Workshop registration"],
+  ["seminar/#speaker", "Partial assembly", "Partial assembly in a seminar"],
+  ["videos/", "Videos", "Partial assembly in recordings"],
+  ["workshop25/", "Workshop", "Partial assembly in a workshop"],
+  ["publications/#2026", "2026", "Maxwell and GPU algorithms"]
+].map(([location, title, text]) => [location, {location, title, text}]));
+
+const search = (term, scope = "all", native = () => []) => findDocuments(term, scope, documents, native);
+
+test("shortcuts include related terms but keep direct matches first and display headings once", () => {
+  const results = search("partial assembly");
+  assert.deepEqual(results.map(r => r.location), ["howto/assembly_levels/", "performance/", "examples/#ex3"]);
+  assert.equal(results[0].summary, "with a->SetAssemblyLevel(level);");
+  assert.equal(results[2].related, true);
+  assert.equal(search('"partial assembly"').length, 2);
+  assert.equal(search("PA")[0].location, "examples/#ex3");
+  assert.equal(search("partial assembly", "docs").length, 6);
+  assert.equal(search("registration", "all").length, 2);
+});
+
+test("native order and field searches survive while punctuation can fall back to literal matching", () => {
+  const ordered = [documents["miniapps/#tesla"], documents["examples/#ex3"]];
+  const native = query => {
+    assert.equal(query, "title:Maxwell");
+    return ordered;
+  };
+  assert.deepEqual(search("title:Maxwell", "docs", native).map(r => r.location), ordered.map(r => r.location));
+  assert.equal(search("SetAssemblyLevel", "guides")[0].location, "howto/assembly_levels/");
+  assert.equal(search("Finite Element Basics", "guides")[0].title, "Finite Element Basics");
+});
+
+test("Boolean filters are applied to pages and sections within each requested scope", () => {
+  for (const scope of ["examples", "miniapps", "publications"]) {
+    const results = search("Maxwell OR GPU", scope);
+    assert.equal(results.length, 1);
+    assert.ok(results[0].location.startsWith(scope + "/"));
+  }
+  assert.equal(search('Maxwell AND (H(curl) OR mesh) -GPU').length, 2);
+  assert.throws(() => search("Maxwell OR"), /Expected/);
+  assert.deepEqual(search(""), []);
+});

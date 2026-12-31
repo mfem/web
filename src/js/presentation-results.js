@@ -63,7 +63,9 @@ function sourceDetails(query, group, kind, open, expand) {
   const note = kind === "video" ? talk.automatic && "automatic transcript" : talk.notes && "page notes";
   const details = element("details", element("summary", label + " (" + count + ")" + (note ? " · " + note : "")));
   details.name = talk.key;
+  details.dataset.kind = kind;
   details.open = open;
+  details.addEventListener("click", () => { details.dataset.used = "true"; }, {once: true});
   details.append(hitList(query, talk, kind, [first]));
   if (count > 1) {
     const more = element("details", element("summary", "More matches (" + (count - 1) + ")"));
@@ -73,7 +75,7 @@ function sourceDetails(query, group, kind, open, expand) {
   return details;
 }
 
-export function resultCard(group, search, expand) {
+export function resultCard(group, search, expand, previous) {
   const {query, nameQuery, videosOnly, collections} = search;
   const {talk, slides, video, abstract} = group;
   const heading = element("h4");
@@ -103,9 +105,16 @@ export function resultCard(group, search, expand) {
   if (byline.textContent) body.append(byline);
   if (abstract) body.append(element("p", highlight(query, abstract)));
 
-  const preferVideo = video && (!slides || video.score > slides.score);
-  if (slides) body.append(sourceDetails(query, group, "slides", !preferVideo, expand));
-  if (video) body.append(sourceDetails(query, group, "video", preferVideo, expand));
+  // A second source can arrive after the reader has opened the first one.
+  // Keep their selection, keyboard focus and any additional hits already loaded.
+  const used = previous?.querySelector("details[data-used], details:focus-within");
+  const preferVideo = video && (!slides ||
+    (slides.related !== video.related ? slides.related : video.score > slides.score));
+  for (const kind of ["slides", "video"]) {
+    if (!group[kind]) continue;
+    const open = !used && (kind === "video" ? preferVideo : !preferVideo);
+    body.append(used?.dataset.kind === kind ? used : sourceDetails(query, group, kind, open, expand));
+  }
   if (!slides && !video) {
     // A title, speaker or abstract can match even when there is no indexed text.
     if (talk.pdf && !videosOnly) body.append(mediaLink(talk.poster ? "Poster" : "Slides", pdfUrl(talk), talk.title), " ");
@@ -120,12 +129,14 @@ export function compareResults(mode) {
   return (a, b) => {
     if (mode === "relevance") {
       if (a.related !== b.related) return a.related ? 1 : -1;
+      if (a.priority !== b.priority) return b.priority - a.priority;
       if (a.score !== b.score) return b.score - a.score;
     } else {
       if (Boolean(a.talk.date) !== Boolean(b.talk.date)) return a.talk.date ? -1 : 1;
       const order = (a.talk.date || "").localeCompare(b.talk.date || "");
       if (order) return mode === "oldest" ? order : -order;
     }
-    return (a.talk.title || a.talk.speaker).localeCompare(b.talk.title || b.talk.speaker);
+    return (a.talk.title || a.talk.speaker).localeCompare(b.talk.title || b.talk.speaker) ||
+      (b.talk.date || "").localeCompare(a.talk.date || "") || a.talk.key.localeCompare(b.talk.key);
   };
 }

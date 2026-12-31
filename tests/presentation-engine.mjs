@@ -93,6 +93,10 @@ test("phrases handle overlaps and stay within a talk and nearby cues", async () 
   const {results} = await run('"partial assembly"');
   assert.equal(results.length, 1);
   assert.deepEqual(hits(results[0], "video").map(h => [h.at, h.count]), [[5, 2]]);
+  const short = (await run("partial")).results;
+  assert.equal(short[0].video.first.at, 5);
+  assert.equal(short[0].video.first.snippet, "partial assembly");
+  assert.equal(hits(short[0], "video").find(hit => hit.at === 50).snippet, "partial");
   const mixed = (await run('"mixed finite element solver"')).results;
   assert.equal(mixed[0].video.first.at, 100);
   assert.equal(mixed[0].video.first.snippet, "A mixed finite element solver");
@@ -136,6 +140,36 @@ test("direct matches precede related results even when an alternate term occurs 
   assert.deepEqual(results.sort(compareResults("relevance")).map(g => g.talk.title),
                    ["A method", "Algebraic multigrid"]);
   assert.equal((await run('"AMG"')).results.length, 1);
+});
+
+test("speaker, then title, then other mentions, regardless of repeated slide text", async () => {
+  const talks = [{title: "Other", pdf: "mentions.pdf"}, {title: "Talk by Smith"}, {title: "Research", speaker: "A. Smith"}];
+  const {run} = setup(url => ({ok: true, json: () => url.pathname.endsWith("seminar.json")
+    ? {talks, slides: "v1"} : [{pdf: "mentions.pdf", pages: ["Smith ".repeat(100)]}]}));
+  const {results} = await run("Smith");
+  assert.deepEqual(results.sort(compareResults("relevance")).map(g => g.talk.title),
+                   ["Research", "Talk by Smith", "Other"]);
+});
+
+test("folding speaker names does not erase accents from a quoted title", async () => {
+  const talks = [{speaker: "Åsa Hansen", title: "Schrödinger operators"}];
+  const {run} = setup(() => ({ok: true, json: () => ({talks})}));
+  for (const term of ['"Schrödinger operators"', "Asa Hansen", "Åsa Hansen"]) {
+    assert.equal((await run(term)).results.length, 1);
+  }
+});
+
+test("a direct hit is the preview even with many related hits in the same talk", async () => {
+  const files = fixture();
+  files["seminar-slides.json"][0].pages = ["algebraic multigrid ".repeat(5), "AMG"];
+  files["seminar-transcripts.json"][0].cues = [
+    [2, "algebraic multigrid"], [5, "AMG"], [21, "algebraic multigrid"], [23, "algebraic multigrid"]
+  ];
+  const {run} = setup(url => ({ok: true, json: () => files[url.pathname.split("/").pop()]}));
+  const {results} = await run("AMG");
+  assert.equal(results[0].slides.first.at, 1);
+  assert.equal(results[0].video.first.at, 5);
+  assert.equal(results[0].video.first.count, 2);
 });
 
 test("page notes make scanned talks searchable at the correct PDF page", async () => {

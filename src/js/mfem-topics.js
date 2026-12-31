@@ -32,6 +32,18 @@ const topics = [
   {names: ["AMR", "adaptive mesh refinement"], links: [
     ...example(6, "Adaptive refinement"), ["Nonconforming meshes", "howto/ncmesh/"]
   ]},
+  {names: ["TMOP", "mesh optimization", "target-matrix optimization paradigm"], links: [
+    ["Mesh optimizer miniapp", "miniapps/#mesh-optimizer"],
+    ["Remapping with GSLIB", "howto/findpts/"]
+  ]},
+  {names: ["SBM", "shifted boundary method"], links: [
+    ["Shifted diffusion", "miniapps/#shifted"], ["Distance functions", "miniapps/#distance"]
+  ]},
+  {names: ["FEEC", "finite element exterior calculus"], links: example(24, "Mixed finite element spaces")},
+  {names: ["LOR", "low-order refined"], links: [
+    ["Low-order refined transfer", "miniapps/#lor-transfer"],
+    ["Preconditioning", "performance/#preconditioning-with-partial-assembly"]
+  ]},
   {names: ["dfem", "∂FEM"], links: [
     ["∂FEM documentation", "dfem/"], ["Using ∂FEM", "howto/dfem/"]
   ]},

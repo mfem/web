@@ -46,6 +46,9 @@ test("dense snippets and ranking by frequency, phrase, proximity and talk metada
   const hit = matchText(q, text);
   assert.ok(hit.snippet.startsWith("…"));
   assert.match(hit.snippet, /refine this mesh/);
+  assert.match(hit.snippet, /^…filler /);
+  const context = "before ".repeat(60) + "GPU " + "after ".repeat(60);
+  assert.match(matchText(parseQuery("gpu"), context).snippet, /^…(before )+GPU( after)+…$/);
   assert.ok(hit.score > matchText(q, "refine mesh").score);
   assert.ok(matches('"refine mesh"', "refine mesh"));
   assert.ok(matchText(parseQuery('"refine mesh"'), "refine mesh").score > matchText(q, "refine mesh").score);
@@ -80,13 +83,18 @@ test("the same search finds Fischer's slide and Kronbichler's recording time", a
   const video = (await index("transcripts")).find(recording => recording.video === "46xUzWbU2GI");
   assert.ok(slides.entries.some(page => page.at === 60 - 1 && matchText(query, page)));
   assert.ok(video.entries.some(cue => cue.at === 2138 && matchText(query, cue)));
+  const math = (await index("slides")).find(deck => deck.pdf === "williams.pdf").entries[15];
+  assert.ok(matchText(parseQuery('"\\nabla \\times"'), math));
+  assert.doesNotMatch(math.text, /sha1_base64|<latexit/);
 });
 
 test("MFEM aliases broaden plain searches without changing quotes, exclusions or groups", () => {
   const pairs = [
     ["PA", "partial assembly"], ["AMG", "algebraic multigrid"],
     ["DG", "discontinuous Galerkin"], ["AMR", "adaptive mesh refinement"],
-    ["dfem", "∂FEM"], ["Hcurl", "Nédélec"], ["Hdiv", "Raviart-Thomas"]
+    ["dfem", "∂FEM"], ["Hcurl", "Nédélec"], ["Hdiv", "Raviart-Thomas"],
+    ["FEEC", "finite element exterior calculus"], ["TMOP", "mesh optimization"],
+    ["SBM", "shifted boundary method"], ["LOR", "low-order refined"]
   ];
   for (const [term, alternate] of pairs) {
     assert.ok(matchText(presentationQuery(term), alternate)?.related, term);

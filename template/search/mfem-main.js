@@ -12,6 +12,27 @@ const searchDocumentation = (() => {
   let ready = false;
   let worker;
   let matches = [];
+  let highlight;
+
+  // Load the small list of existing GitHub links only for visible code results.
+  let codeLinks;
+  async function appendSources(article, hit) {
+    if (!/^(examples|miniapps)\/#/.test(hit.location)) return;
+    codeLinks ||= fetch(new URL("../data/code-links.json", root))
+      .then(response => response.ok ? response.json() : {}).catch(() => ({}));
+    const files = (await codeLinks)[hit.title];
+    if (!Array.isArray(files)) return;
+    const sources = document.createElement("p");
+    sources.className = "code-links";
+    sources.append("Source ");
+    for (const path of files) {
+      const link = document.createElement("a");
+      link.href = "https://github.com/mfem/mfem/blob/master/" + path;
+      link.textContent = path.replace(/^(examples|miniapps)\//, "");
+      sources.append(link, " ");
+    }
+    article.append(sources);
+  }
 
   function appendPages() {
     const start = results.children.length;
@@ -20,11 +41,12 @@ const searchDocumentation = (() => {
       const heading = document.createElement("h3");
       const link = document.createElement("a");
       link.href = new URL("../" + hit.location, root);
-      link.textContent = hit.title.replace(/&nbsp;/g, "\u00a0").replace(/&amp;/g, "&");
+      link.append(highlight(hit.title));
       const text = document.createElement("p");
-      text.textContent = hit.summary;
+      text.append(highlight(hit.summary));
       heading.append(link);
       article.append(heading, text);
+      appendSources(article, hit);
       results.append(article);
     }
     more.hidden = results.children.length >= matches.length;
@@ -57,7 +79,10 @@ const searchDocumentation = (() => {
   }
 
   function unavailable() {
+    worker?.terminate();
+    worker = null;
     started = ready = false;
+    if (!latest) return;
     results.setAttribute("aria-busy", "false");
     status.textContent = "Documentation search unavailable. Search again to retry.";
   }
@@ -86,7 +111,9 @@ const searchDocumentation = (() => {
   }
 
   document.addEventListener("mfem-document-results", event => receive(event.detail));
-  return (term, scope) => {
+  return (term, scope, format) => {
+    highlight = format;
+    matches = [];
     results.replaceChildren();
     more.hidden = true;
     status.textContent = "";

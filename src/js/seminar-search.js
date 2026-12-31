@@ -1,10 +1,11 @@
 import {topicFor} from "./mfem-topics.js";
-import {foldName, presentationQuery} from "./seminar-query.js";
+import {highlight, presentationQueries} from "./seminar-query.js";
 import {compareResults, hitList, resultCard} from "./presentation-results.js";
 
 const widget = document.getElementById("seminar-search-widget");
 const selector = document.getElementById("search-source");
 const documents = document.getElementById("search-documents");
+const jumps = document.getElementById("search-jumps");
 const localForm = `
 <form id="seminar-search" class="form-inline" role="search" aria-label="Search presentations">
   <label for="seminar-query">Search talks, slides and recordings</label>
@@ -16,7 +17,9 @@ const localForm = `
   Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.
 </p>
 <div id="search-resources"></div>`;
-widget.innerHTML = (selector ? "<h2>Presentations</h2>" : localForm) + `
+widget.innerHTML = (selector ? "" : localForm) + `
+<div class="presentation-heading">
+  ${selector ? "<h2>Presentations</h2>" : ""}
   <div class="form-inline" id="seminar-sort-controls" hidden>
     <label for="seminar-sort">Sort by</label>
     <select id="seminar-sort" class="form-control">
@@ -25,6 +28,7 @@ widget.innerHTML = (selector ? "<h2>Presentations</h2>" : localForm) + `
       <option value="oldest">Oldest</option>
     </select>
   </div>
+</div>
 <p id="seminar-status" role="status"></p>
 <div id="seminar-results"></div>
 <button id="seminar-more" type="button" class="btn btn-default" hidden>Show more talks</button>`;
@@ -35,6 +39,7 @@ const resources = document.getElementById("search-resources");
 const sort = document.getElementById("seminar-sort");
 const sortControls = document.getElementById("seminar-sort-controls");
 const status = document.getElementById("seminar-status");
+const syntaxError = document.getElementById("search-error") || status;
 const results = document.getElementById("seminar-results");
 const more = document.getElementById("seminar-more");
 const pageSize = 12;
@@ -90,17 +95,22 @@ let revision = 0;
 let timer;
 let dispatch;
 
-// Start the worker on the first valid query. Some browsers and content policies
-// disable module workers. Use exactly the same engine in the page in that case.
+// Some browsers and content policies disable module workers. Use exactly the
+// same engine in the page in that case, including when startup fails asynchronously.
 function startEngine() {
   function fallback() {
-    const engine = import("./presentation-engine.js").then(module => module.createSearch(receive));
-    dispatch = message => engine.then(search => search(message)).catch(() => {
-      if (current?.id !== message.id) return;
-      dispatch = null;
-      results.setAttribute("aria-busy", "false");
-      status.textContent = "Search unavailable. Search again to retry.";
-    });
+    let engine;
+    dispatch = async message => {
+      try {
+        engine ||= import("./presentation-engine.js").then(module => module.createSearch(receive));
+        (await engine)(message);
+      } catch {
+        if (current?.id !== message.id) return;
+        dispatch = null;
+        results.setAttribute("aria-busy", "false");
+        status.textContent = "Search unavailable. Search again to retry.";
+      }
+    };
   }
   try {
     const worker = new Worker(new URL("./presentation-worker.js", import.meta.url), {type: "module"});
@@ -109,7 +119,7 @@ function startEngine() {
       event.preventDefault();
       worker.terminate();
       fallback();
-      if (current) dispatch(current.request);
+      if (current) search(false, true);
     };
     dispatch = message => worker.postMessage(message);
   } catch {
@@ -127,8 +137,10 @@ function receive(message) {
   if (message.id !== current?.id) return;
   if (message.key) {
     const {key, kind, hits} = message;
-    const {talk, target} = current.expansions.get(key + kind);
-    target.append(hitList(current.query, talk, kind, hits));
+    const expansion = current.expansions.get(key + kind);
+    if (!expansion) return;
+    current.expansions.delete(key + kind);
+    expansion.target.append(hitList(current.query, expansion.talk, kind, hits));
     return;
   }
   current.reports.set(message.collection, message);
@@ -167,24 +179,25 @@ function render() {
   status.textContent = messages.join(" ") || "No matches.";
   sortControls.hidden = !count;
   more.hidden = count <= current.limit;
+  const focus = document.activeElement;
   const cards = [];
   for (const group of matches.slice(0, current.limit)) {
     const {key} = group.talk;
     // Keep existing disclosures and lazily loaded hits as other collections arrive.
     const previous = current.cards.get(key);
     if (!previous || previous.slides !== !!group.slides || previous.video !== !!group.video) {
-      const card = resultCard(group, current, expand);
+      const card = resultCard(group, current, expand, previous?.card);
       current.cards.set(key, {card, slides: !!group.slides, video: !!group.video});
     }
     cards.push(current.cards.get(key).card);
   }
-  const focus = document.activeElement;
   results.replaceChildren(...cards);
   if (results.contains(focus)) focus.focus({preventScroll: true});
   results.setAttribute("aria-busy", String(pending));
 }
 
 let editing = false;
+let lastSearch;
 function updateUrl(live) {
   const url = new URL(location.href);
   const term = input.value.trim();
@@ -200,6 +213,7 @@ function updateUrl(live) {
     if (live && editing) history.replaceState(null, "", url);
     else history.pushState(null, "", url);
   }
+  lastSearch = location.search;
   editing = Boolean(live && term);
 }
 
@@ -210,30 +224,38 @@ async function search(live = false, fromHistory = false) {
   sortControls.hidden = more.hidden = true;
   results.replaceChildren();
   results.setAttribute("aria-busy", "false");
-  status.textContent = "";
+  syntaxError.textContent = status.textContent = "";
+  input.removeAttribute("aria-invalid");
+  input.removeAttribute("aria-errormessage");
   const term = input.value.trim();
   if (fromHistory) editing = false;
   else updateUrl(live);
   const scope = selector?.value || source;
-  const showTalks = ["all", "talks", "seminar", "workshops", "videos"].includes(scope) ||
-    scope.startsWith("workshop");
+  const showTalks = includesTalks(scope);
+  let queries;
+  try {
+    if (term) queries = presentationQueries(term);
+  } catch (error) {
+    if (selector) {
+      widget.hidden = documents.hidden = jumps.hidden = true;
+      searchDocumentation("");
+    }
+    resources.replaceChildren();
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-errormessage", syntaxError.id);
+    syntaxError.textContent = error.message;
+    return;
+  }
   if (selector) {
     const showDocs = scope === "all" || !showTalks;
     widget.hidden = !term || !showTalks;
     documents.hidden = !term || !showDocs;
     widget.className = documents.className = scope === "all" ? "col-md-6" : "col-md-12";
-    searchDocumentation(showDocs ? term : "", scope);
+    jumps.hidden = !term || scope !== "all";
+    searchDocumentation(showDocs ? term : "", scope, text => highlight(queries.query, text));
   }
   showResources(term);
   if (!term || !showTalks) return;
-  let query, nameQuery;
-  try {
-    query = presentationQuery(term);
-    nameQuery = presentationQuery(foldName(term)) || query;
-  } catch (error) {
-    status.textContent = error.message;
-    return;
-  }
 
   const videosOnly = scope === "videos";
   results.setAttribute("aria-busy", "true");
@@ -242,10 +264,9 @@ async function search(live = false, fromHistory = false) {
   try {
     const collections = await collectionsFor(scope);
     if (id !== revision) return;
-    const request = {id, term, collections, videosOnly};
-    current = {id, request, scope, collections, videosOnly, query, nameQuery, limit: pageSize,
+    current = {id, scope, collections, videosOnly, ...queries, limit: pageSize,
                reports: new Map(), cards: new Map(), expansions: new Map()};
-    dispatch(request);
+    dispatch({id, term, collections, videosOnly});
   } catch (error) {
     if (id !== revision) return;
     status.textContent = error.message;
@@ -253,7 +274,14 @@ async function search(live = false, fromHistory = false) {
   }
 }
 
+function includesTalks(scope) {
+  return ["all", "talks", "seminar", "videos"].includes(scope) || scope.startsWith("workshop");
+}
+
 function restore() {
+  // Following a same-page anchor must not reset expanded matches.
+  if (lastSearch === location.search) return;
+  lastSearch = location.search;
   const params = new URLSearchParams(location.search);
   input.value = params.get("q") || "";
   if (selector) {
@@ -267,11 +295,14 @@ function restore() {
 
 // Fetch the small worker modules as the user starts typing, before the debounce.
 // Only a valid query can start an index request.
-input.addEventListener("focus", () => { if (!dispatch) startEngine(); }, {once: true});
+input.addEventListener("focus", () => {
+  if (!dispatch && includesTalks(selector?.value || source)) startEngine();
+});
 input.addEventListener("input", () => {
   clearTimeout(timer);
   current = null;
-  if (dispatch) dispatch({id: ++revision, term: ""});
+  const id = ++revision;
+  if (dispatch) dispatch({id, term: ""});
   if (input.value.trim()) timer = setTimeout(() => search(true), 250);
   else search();
 });

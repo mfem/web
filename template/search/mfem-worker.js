@@ -42,40 +42,22 @@ function documentationUnavailable() {
   deliver({unavailable: true});
 }
 
-function inScope(location, scope) {
-  const page = location.split("/")[0];
-  if (scope === "docs") return true;
-  if (scope === "all") return !/^(seminar|workshop\d*|videos)$/.test(page);
-  if (scope === "guides") return page === "howto" || page === "tutorial";
-  return page === scope;
-}
+// XMLHttpRequest also fires load for error pages. Don't leave the UI waiting
+// if a deploy or a temporary failure produces invalid search data.
+var loadJSON = onJSONLoaded;
+onJSONLoaded = function () {
+  try {
+    if (this.status !== 200) return documentationUnavailable();
+    loadJSON.call(this);
+  } catch {
+    documentationUnavailable();
+  }
+};
 
 async function queryDocuments({id, term, scope}) {
   try {
-    const {presentationQuery, matchText} = await import("../js/seminar-query.js");
-    const expression = /["|&]|(?:^|\s)(?:and\b|or\b|not\b|-\w|\()/i.test(term);
-    const query = presentationQuery(term);
-    const results = [];
-    const native = expression || query.related || term.length < 3 ? [] :
-      search(term).filter(doc => inScope(doc.location, scope));
-    if (!native.length) {
-      // Lunr can miss a C++ identifier next to punctuation, e.g. a->SetAssemblyLevel(...).
-      for (const doc of Object.values(documents)) {
-        if (!inScope(doc.location, scope)) continue;
-        const match = matchText(query, doc.title + " " + doc.text);
-        if (!match) continue;
-        const title = matchText(query, doc.title);
-        results.push({title: doc.title, location: doc.location, summary: match.snippet,
-                      score: match.score + (title ? 100 : 0), related: !!match.related});
-      }
-      results.sort((a, b) => a.related - b.related || b.score - a.score);
-    } else {
-      for (const doc of native) {
-        const summary = matchText(query, doc.text)?.snippet || doc.summary;
-        results.push({title: doc.title, location: doc.location, summary});
-      }
-    }
-    deliver({id, results});
+    const {findDocuments} = await import("../js/documentation-query.js");
+    deliver({id, results: findDocuments(term, scope, documents, search)});
   } catch (error) {
     deliver({id, results: [], error: error.message});
   }

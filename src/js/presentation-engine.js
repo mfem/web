@@ -1,10 +1,8 @@
 // The search runs in a worker or, when workers are unavailable, directly in the page.
-import {foldName, matchText, metadataBoost, presentationQuery, prepareIndex} from "./seminar-query.js";
+import {foldName, matchText, metadataBoost, presentationQueries, prepareIndex} from "./seminar-query.js";
 
 const nearbySeconds = 10;
 const topHits = 3;
-const titleBonus = 100;
-const speakerBonus = 150;
 
 // Auto-captions often repeat the end of the preceding caption.
 function joinCaptions(left, right) {
@@ -37,21 +35,28 @@ function continuePhrase(entries, index, phrases) {
   return first;
 }
 
+function rankHits(a, b) {
+  if (a.match.related !== b.match.related) return a.match.related ? 1 : -1;
+  return (b.count || 1) - (a.count || 1) || b.score - a.score || a.at - b.at;
+}
+
 function clusterCues(hits) {
   // Link to the first mention in each run, ranked by count, relevance, then time.
   const clusters = [];
   let lastTime = -Infinity;
   for (const hit of hits) {
     if (hit.at - lastTime > nearbySeconds) {
-      clusters.push({...hit, count: 1, bestScore: hit.score});
+      clusters.push({...hit, count: 1});
     } else {
       const cluster = clusters[clusters.length - 1];
+      // Link to the first direct mention if the run begins with an alias.
+      if (cluster.match.related && !hit.match.related) Object.assign(cluster, hit);
       cluster.count++;
-      cluster.bestScore = Math.max(cluster.bestScore, hit.score);
+      if (!hit.match.related || cluster.match.related) cluster.score = Math.max(cluster.score, hit.score);
     }
     lastTime = hit.at;
   }
-  return clusters.sort((a, b) => b.count - a.count || b.bestScore - a.bestScore || a.at - b.at);
+  return clusters.sort(rankHits);
 }
 
 function findHits(query, entries, video) {
@@ -61,7 +66,12 @@ function findHits(query, entries, video) {
     if (query.prefixes.length === 1 && !entry.lower.includes(query.prefixes[0])) continue;
     const candidate = video && query.phrases.length ? continuePhrase(entries, index, query.phrases) : entry;
     const match = matchText(query, candidate);
-    if (match) hits.push({match, score: match.score, at: entry.at, section: entry.section});
+    if (!match) continue;
+    // A very short caption often cuts a sentence in two. Add the following
+    // line for context without changing which words match or when to start.
+    const next = video && candidate === entry && entry.text.length < 40 && entries[index + 1];
+    const context = next && next.at - entry.at <= nearbySeconds ? next.text : "";
+    hits.push({match, score: match.score, at: entry.at, section: entry.section, context});
   }
   return hits;
 }
@@ -70,13 +80,15 @@ function metadata(talk, query, nameQuery) {
   const speaker = foldName(talk.speaker || "");
   const title = talk.title || "";
   const abstract = talk.abstract || "";
-  const combined = matchText(nameQuery, [speaker, title, talk.date, abstract].join(" "));
+  const fields = [speaker, title, talk.date, abstract].join(" ");
+  const combined = matchText(query, fields) || (query !== nameQuery && matchText(nameQuery, fields));
   if (!combined) return null;
   const name = matchText(nameQuery, speaker);
   const subject = matchText(query, title);
   const description = matchText(query, abstract);
-  const score = (name ? speakerBonus : 0) + (subject ? titleBonus : 0) + combined.score;
-  return {score, related: combined.related, snippet: description?.snippet || ""};
+  // A talk by the person being searched for comes before passing mentions.
+  const priority = name && !name.related ? 2 : subject && !subject.related ? 1 : 0;
+  return {priority, score: combined.score, related: combined.related, snippet: description?.snippet || ""};
 }
 
 function groupResults(talk, query, nameQuery) {
@@ -86,19 +98,22 @@ function groupResults(talk, query, nameQuery) {
 }
 
 // Only the first hit is sent initially. The rest are requested on expansion.
-function displayHit({match, at, section, count}) {
-  return {at, section, count, snippet: match.snippet};
+function displayHit({match, at, section, count, context}) {
+  const snippet = context ? joinCaptions(match.snippet, context) : match.snippet;
+  return {at, section, count, snippet};
 }
 
 function preview(hits) {
   if (!hits.length) return null;
-  return {count: hits.length, first: displayHit(hits[0]), score: hits[0].score};
+  const first = hits[0];
+  return {count: hits.length, first: displayHit(first), score: first.score, related: !!first.match.related};
 }
 
 function summary(group) {
   const {talk, info, slides, video, boost, scores} = group;
   const score = scores.reduce((sum, value) => sum + value, boost + (info?.score || 0));
-  return {talk, score, related: !group.exact, abstract: info?.snippet, slides: preview(slides), video: preview(video)};
+  return {talk, score, priority: info?.priority || 0, related: !group.exact,
+          abstract: info?.snippet, slides: preview(slides), video: preview(video)};
 }
 
 function addHits(group, query, record) {
@@ -125,7 +140,7 @@ function addHits(group, query, record) {
     group.video = clusterCues(hits);
   } else {
     group.talk.notes = record.source === "page notes";
-    group.slides = hits.sort((a, b) => b.score - a.score || a.at - b.at);
+    group.slides = hits.sort(rankHits);
   }
 }
 
@@ -228,10 +243,7 @@ export function createSearch(send, requestFile = fetch) {
     }
     active = null;
     if (!term) return;
-    const query = presentationQuery(term);
-    const folded = foldName(term);
-    const nameQuery = folded && folded !== term ? presentationQuery(folded) : query;
-    active = {id, query, nameQuery, videosOnly, groups: new Map()};
+    active = {id, ...presentationQueries(term), videosOnly, groups: new Map()};
     for (const collection of collections) searchCollection(active, collection);
   };
 }

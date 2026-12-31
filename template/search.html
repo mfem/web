@@ -3,7 +3,7 @@
 <form id="seminar-search" class="form-inline" role="search" aria-label="Search MFEM">
   <label for="mkdocs-search-query" class="sr-only">Search MFEM</label>
   <input name="q" id="mkdocs-search-query" class="form-control" type="search" size="36"
-         placeholder="Topic, speaker or class name" autocomplete="off" autofocus>
+         placeholder="Topic, speaker or class name" aria-describedby="search-help" autocomplete="off" autofocus>
   <label for="search-source">Search in</label>
   <select id="search-source" name="source" class="form-control">
     <option value="all">All MFEM</option>
@@ -23,19 +23,25 @@
   </select>
   <button type="submit" class="btn btn-default">Search</button>
 </form>
-<p class="help-block">
+<p id="search-help" class="help-block">
   Try <a href="?q=partial+assembly">partial assembly</a>,
   <a href="?q=H%28curl%29">H(curl)</a> or
   <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.
+  Use quotes for a phrase, or combine terms with AND, OR and NOT.
 </p>
+<p id="search-error" role="status"></p>
 <div id="search-resources"></div>
+<nav id="search-jumps" aria-label="Search result groups" hidden>
+  Jump to <a href="#search-documents">Documentation</a> or
+  <a href="#seminar-search-widget">Presentations</a>
+</nav>
 <div class="row">
-  <section id="search-documents" class="col-md-6" hidden>
+  <section id="search-documents" class="col-md-6" tabindex="-1" hidden>
     <h2>Documentation</h2>
     <p id="documentation-status" role="status"></p>
     <div id="mkdocs-search-results"></div>
     <button type="button" class="btn btn-default" id="documentation-more" hidden>Show more pages</button>
   </section>
-  <section id="seminar-search-widget" data-source="all" class="col-md-6" hidden></section>
+  <section id="seminar-search-widget" data-source="all" class="col-md-6" tabindex="-1" hidden></section>
 </div>
 <script type="module" src="{{ 'js/seminar-search.js' | url }}"></script>
