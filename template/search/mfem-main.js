@@ -50,14 +50,13 @@ const searchWebsite = (() => {
 
   // Load the small list of existing GitHub links only for visible code results.
   let codeLinks;
-  async function appendSources(article, hit) {
+  async function appendSources(sources, hit) {
     if (!/^(examples|miniapps)\/#/.test(hit.location)) return;
     codeLinks ||= fetch(new URL("../data/code-links.json", root))
       .then(response => response.ok ? response.json() : {}).catch(() => ({}));
     const files = (await codeLinks)[hit.title];
     if (!Array.isArray(files)) return;
-    const sources = document.createElement("p");
-    sources.className = "code-links";
+    sources.classList.add("code-links");
     sources.append("Source ");
     for (const path of files) {
       const link = document.createElement("a");
@@ -65,20 +64,17 @@ const searchWebsite = (() => {
       link.textContent = path.replace(/^(examples|miniapps)\//, "");
       sources.append(link, " ");
     }
-    article.append(sources);
   }
 
   function pageResult(hit) {
-    const article = document.createElement("article");
-    const heading = document.createElement("h3");
+    const article = document.getElementById("search-result-card").content.firstElementChild.cloneNode(true);
     const link = document.createElement("a");
     link.href = new URL("../" + hit.location, root);
     link.append(highlight(hit.title));
-    const text = document.createElement("p");
-    text.append(highlight(hit.summary));
-    heading.append(link);
-    article.append(heading, text);
-    appendSources(article, hit);
+    article.querySelector("h3").append(link);
+    appendSources(article.querySelector(".result-badges"), hit);
+    if (hit.summary) article.querySelector("p").append(highlight(hit.summary));
+    else article.querySelector(".result-body").remove();
     return article;
   }
 

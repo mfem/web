@@ -97,7 +97,8 @@ again if the PDF changes.
 | Change how queries match words and phrases | [seminar-query.js](../src/js/seminar-query.js) |
 | Change ranking, caption grouping or data loading | [presentation-engine.js](../src/js/presentation-engine.js) |
 | Change presentation controls or result cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
-| Style the controls, tabs and result cards | [base.css](../template/css/base.css) |
+| Change the shared Website and Publications card | [search.html](../template/search.html) |
+| Style the controls, tabs and all three groups of cards | [base.css](../template/css/base.css) |
 | Change how citations are read, matched or displayed | [publications.js](../src/js/publications.js) |
 | Change website scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
 
@@ -125,8 +126,10 @@ node --test tests/*.mjs
 The check covers page links, thumbnails, PDF checksums, cue order and generated
 files. Use the [local preview](../README.md) for the following checks.
 
-- Open `search/?q=multigrid` and expand a slide match. Toggle **Highlight matches**
-  off and on. All three columns should update without collapsing the expanded result.
+- Open `search/?q=multigrid`. Check that the counts and first cards line up
+  across all three columns on desktop and the groups stack on a phone.
+  Expand a slide match and toggle **Highlight matches** off and on. All three
+  groups should update without collapsing the expanded result.
 - Try `search/?q=multigri&partial=1`, toggle **Partial match** and use Back.
   Matches for `multigrid` should return with the checkbox selected.
 - Select **Publications** and try `Kolev AND multigrid`. Each result should show

@@ -62,13 +62,13 @@ export function publicationResult(paper, query) {
     anchor.append(highlight(query, title, true));
     return anchor;
   }
-  const article = document.createElement("article");
-  const heading = document.createElement("h3");
-  heading.append(link(paper));
-  const citation = document.createElement("p");
-  citation.append(highlight(query, paper.authors, true), document.createElement("br"),
-                  highlight(query, paper.details, true));
-  if (paper.preprint) citation.append(" ", link(paper.preprint));
-  article.append(heading, citation);
+  const article = document.getElementById("search-result-card").content.firstElementChild.cloneNode(true);
+  article.querySelector("h3").append(link(paper));
+  const authors = document.createElement("strong");
+  authors.append(highlight(query, paper.authors, true));
+  const badges = article.querySelector(".result-badges");
+  badges.before(authors);
+  if (paper.preprint) badges.append(link(paper.preprint));
+  article.querySelector("p").append(highlight(query, paper.details, true));
   return article;
 }

@@ -25,9 +25,9 @@ const localIntro = `
   </div>`;
 widget.innerHTML = `
 ${selector ? "<h2>Presentations</h2>" : localIntro}
-<div class="presentation-search">
+<div class="search-panel">
   ${selector ? "" : localForm}
-  <div class="presentation-status">
+  <div class="search-status">
     <div id="seminar-sort-controls" role="radiogroup" aria-labelledby="sort-label" hidden>
       <span id="sort-label">Sort by</span>
       <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>

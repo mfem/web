@@ -59,18 +59,36 @@
   <a href="#search-publications">Publications</a> or
   <a href="#seminar-search-widget">Presentations</a>
 </nav>
+{# Website pages and publications share a card. Presentations also have tabs. #}
+<template id="search-result-card">
+  <article>
+    <header>
+      <h3></h3>
+      <div class="result-badges"></div>
+    </header>
+    <div class="result-body"><p></p></div>
+  </article>
+</template>
 <div class="row" id="search-results">
   <section id="search-documents" class="col-md-4" tabindex="-1" hidden>
     <h2>Website</h2>
-    <p id="documentation-status" role="status"></p>
-    <div id="mkdocs-search-results"></div>
-    <button type="button" class="btn btn-default" id="documentation-more" hidden>Show more pages</button>
+    <div class="search-panel">
+      <div class="search-status">
+        <span id="documentation-status" role="status"></span>
+      </div>
+      <div id="mkdocs-search-results"></div>
+      <button type="button" class="btn btn-default" id="documentation-more" hidden>Show more pages</button>
+    </div>
   </section>
   <section id="search-publications" class="col-md-4" tabindex="-1" hidden>
     <h2>Publications</h2>
-    <p id="publication-status" role="status"></p>
-    <div id="publication-results"></div>
-    <button type="button" class="btn btn-default" id="publication-more" hidden>Show more publications</button>
+    <div class="search-panel">
+      <div class="search-status">
+        <span id="publication-status" role="status"></span>
+      </div>
+      <div id="publication-results"></div>
+      <button type="button" class="btn btn-default" id="publication-more" hidden>Show more publications</button>
+    </div>
   </section>
   <section id="seminar-search-widget" data-source="all" class="col-md-4" tabindex="-1" hidden></section>
 </div>

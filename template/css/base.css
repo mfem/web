@@ -431,11 +431,11 @@ img.floatright.small-thumbnail {
     background: transparent;
 }
 
-/* Shared presentation results and local search controls. */
+/* Shared result panels on Search and the local presentation pages. */
 .presentation-intro,
-.presentation-status,
+.search-status,
 #seminar-sort-controls:not([hidden]),
-.presentation-badges {
+.result-badges {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -454,21 +454,10 @@ img.floatright.small-thumbnail {
 #seminar-search-widget summary {
     color: #006c9c;
 }
-#search-results mark,
-#seminar-results mark {
+.search-panel mark {
     padding: 0;
-    background: #fff1ad;
+    background: #ffeb3b;
     color: inherit;
-}
-#seminar-results mark { background: #ffeb3b; }
-#search-results h3 {
-    font-size: 20px;
-    line-height: 1.25;
-}
-#mkdocs-search-results .code-links a {
-    display: inline-block;
-    max-width: 100%;
-    margin-left: .4em;
 }
 .presentation-intro {
     justify-content: space-between;
@@ -480,14 +469,14 @@ img.floatright.small-thumbnail {
 .presentation-intro p {
     margin: 4px 0 0;
 }
-.presentation-search {
+.search-panel {
     container-type: inline-size;
     padding: 2px 12px;
     border: 1px solid #e5e5e5;
     border-radius: 12px;
     background: #fafafa;
 }
-.presentation-search form {
+.search-panel form {
     position: relative;
 }
 #seminar-query {
@@ -495,7 +484,7 @@ img.floatright.small-thumbnail {
     padding-right: 44px;
     border-radius: 10px;
 }
-.presentation-search form button {
+.search-panel form button {
     position: absolute;
     top: 0;
     right: 0;
@@ -506,16 +495,16 @@ img.floatright.small-thumbnail {
     background: transparent;
     color: #555;
 }
-.presentation-status,
-.presentation-search #search-resources {
+.search-status,
+.search-panel #search-resources {
     color: #606060;
     font-size: 13px;
     margin: 6px 3px;
 }
-.presentation-search #search-resources p {
+.search-panel #search-resources p {
     margin: 4px 0;
 }
-.presentation-search #search-resources a {
+.search-panel #search-resources a {
     display: inline-block;
     max-width: 100%;
 }
@@ -530,46 +519,52 @@ img.floatright.small-thumbnail {
     width: auto;
     margin: 0;
 }
-#seminar-status {
+.search-status [role=status] {
     margin-left: auto;
     text-align: right;
 }
-#seminar-more {
+.search-panel > .btn {
     margin-bottom: 10px;
     max-width: 100%;
 }
+#search-results :focus-visible,
 #seminar-search-widget :focus-visible {
     outline: 2px solid #0076a8;
     outline-offset: 2px;
 }
 
-/* Keep the title, speaker, source counts and date together above the matches. */
-#seminar-results article {
+/* Result cards share a header, optional badges and an excerpt. */
+.search-panel article {
     margin: 10px 0 12px;
     border: 1px solid #eee;
     border-radius: 12px;
     background: white;
     box-shadow: 0 1px 6px rgba(0, 0, 0, .05);
 }
-#seminar-results header,
-.presentation-matches {
+.search-panel header,
+.result-body {
     padding: 10px 12px;
 }
-#seminar-results h4 {
+.search-panel h3,
+.search-panel h4 {
     margin: 0;
     font-size: 16px;
     line-height: 1.25;
     font-weight: normal;
 }
-#seminar-results strong {
+.search-panel strong {
     color: #555;
     font-weight: 600;
 }
-.presentation-badges:not(:empty) {
+.result-badges.code-links {
+    font-size: 12px;
+    color: #555;
+}
+.result-badges:not(:empty) {
     gap: 6px 8px;
     margin-top: 6px;
 }
-.presentation-badges > *,
+.result-badges > *,
 .presentation-matches li > span,
 .presentation-matches li > a {
     font-size: 12px;
@@ -579,7 +574,7 @@ img.floatright.small-thumbnail {
     border-radius: 999px;
     padding: 2px 8px;
 }
-.presentation-matches {
+.result-body {
     border-top: 1px solid #f0f0f0;
 }
 .presentation-matches [role=tablist] {
@@ -626,7 +621,7 @@ img.floatright.small-thumbnail {
     margin-top: 2px;
     white-space: nowrap;
 }
-.presentation-matches p {
+.result-body p {
     margin: 0;
     padding-left: 10px;
     border-left: 2px solid #eee;
@@ -645,23 +640,29 @@ img.floatright.small-thumbnail {
 }
 .presentation-matches summary::-webkit-details-marker { display: none; }
 
-/* Search results can also be in a narrow column next to documentation. */
+/* The presentation card can also be in a narrow column. */
 @container (max-width: 470px) {
     .presentation-matches li { flex-wrap: wrap; }
     .presentation-matches p { flex-basis: 100%; }
     .presentation-matches [role=tab] { font-size: 14px; padding: 6px; }
 }
 @container (max-width: 320px) {
-    .presentation-status { margin-inline: 0; }
+    .search-status { margin-inline: 0; --sort-height: 24px; }
     #seminar-sort-controls:not([hidden]) { gap: 5px; font-size: 12px; }
-    #seminar-sort-controls label { gap: 2px; min-height: 24px; }
+    #seminar-sort-controls label { gap: 2px; min-height: var(--sort-height); }
     #sort-label { display: none; }
     .presentation-matches [role=tab] { padding: 6px 4px; margin-right: 0; }
 }
 @media (min-width: 992px) {
     #search-jumps { display: none; }
+
+    /* Align the counts and first cards when the sort controls take a line. */
+    #search-results:has(#seminar-sort-controls:not([hidden])) .col-md-4 .search-status {
+        min-height: calc(var(--sort-height, 1lh) + 6px + 1lh);
+        align-content: flex-end;
+    }
 }
 @media (max-width: 540px) {
-    .presentation-search { padding: 4px; }
-    #seminar-results header, .presentation-matches { padding: 8px; }
+    .search-panel { padding: 4px; }
+    .search-panel header, .result-body { padding: 8px; }
 }

@@ -81,7 +81,7 @@ function cardHeader(talk, {query, nameQuery}) {
   const header = element("header", heading);
   if (talk.title && talk.speaker) header.append(element("strong", highlight(nameQuery, talk.speaker, true)));
   const badges = element("div");
-  badges.className = "presentation-badges";
+  badges.className = "result-badges";
   header.append(badges);
   return header;
 }
@@ -186,7 +186,7 @@ function sourceTabs(card, talk, panels, preferred) {
 export function resultCard(group, search, expand, previous) {
   const {talk, slides, video} = group;
   const card = previous || element("article", cardHeader(talk, search));
-  card.querySelector(".presentation-badges").replaceChildren(...badgesFor(group, search));
+  card.querySelector(".result-badges").replaceChildren(...badgesFor(group, search));
 
   // A later download can add a source. Keep the open list, loaded hits and keyboard focus.
   const kinds = ["slides", "video", "abstract"].filter(kind => group[kind]);
@@ -202,7 +202,7 @@ export function resultCard(group, search, expand, previous) {
     return panel;
   });
   const body = card.querySelector(".presentation-matches") || element("div");
-  body.className = "presentation-matches";
+  body.className = "result-body presentation-matches";
   if (kinds.length > 1) {
     const preferVideo = video && (!slides ||
       (slides.related !== video.related ? slides.related : video.score > slides.score));
