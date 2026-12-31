@@ -87,6 +87,7 @@ plugins:
         - download.md
         - features.md
         - index.md
+        - publications.md  # Search each citation separately, not entire years.
         - search.md
         - tperformance.md
 

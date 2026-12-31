@@ -5,6 +5,7 @@ import {compareResults, hitList, resultCard} from "./presentation-results.js";
 const widget = document.getElementById("seminar-search-widget");
 const selector = document.getElementById("search-source");
 const documents = document.getElementById("search-documents");
+const publications = document.getElementById("search-publications");
 const jumps = document.getElementById("search-jumps");
 const localForm = `
   <form id="seminar-search" role="search" aria-label="Search presentations">
@@ -40,6 +41,7 @@ ${selector ? "<h2>Presentations</h2>" : localIntro}
 
 const form = document.getElementById("seminar-search");
 const input = document.getElementById(selector ? "mkdocs-search-query" : "seminar-query");
+const defaultPlaceholder = input.placeholder;
 const resources = document.getElementById("search-resources");
 const sort = form.elements.namedItem("sort");
 const sortControls = document.getElementById("seminar-sort-controls");
@@ -222,6 +224,20 @@ function updateUrl(live) {
   editing = Boolean(live && term);
 }
 
+// A scoped search uses the full row. All MFEM shows the three groups together.
+function searchSite(term, scope, queries) {
+  const all = scope === "all";
+  const selected = includesTalks(scope) ? widget : scope === "publications" ? publications : documents;
+  for (const section of [documents, publications, widget]) {
+    section.hidden = !term || (!all && section !== selected);
+    section.className = all ? "col-md-4" : "col-md-12";
+  }
+  jumps.hidden = !term || !all;
+  input.placeholder = scope === "publications" ? "Title, author, journal or year" : defaultPlaceholder;
+  searchWebsite(documents.hidden ? "" : term, scope, text => highlight(queries.query, text));
+  searchPublications(publications.hidden ? null : queries.nameQuery);
+}
+
 async function search(live = false, fromHistory = false) {
   clearTimeout(timer);
   const id = ++revision;
@@ -236,31 +252,20 @@ async function search(live = false, fromHistory = false) {
   if (fromHistory) editing = false;
   else updateUrl(live);
   const scope = selector?.value || source;
-  const showTalks = includesTalks(scope);
   let queries;
   try {
     if (term) queries = presentationQueries(term);
   } catch (error) {
-    if (selector) {
-      widget.hidden = documents.hidden = jumps.hidden = true;
-      searchDocumentation("");
-    }
+    if (selector) searchSite("", scope);
     resources.replaceChildren();
     input.setAttribute("aria-invalid", "true");
     input.setAttribute("aria-errormessage", syntaxError.id);
     syntaxError.textContent = error.message;
     return;
   }
-  if (selector) {
-    const showDocs = scope === "all" || !showTalks;
-    widget.hidden = !term || !showTalks;
-    documents.hidden = !term || !showDocs;
-    widget.className = documents.className = scope === "all" ? "col-md-6" : "col-md-12";
-    jumps.hidden = !term || scope !== "all";
-    searchDocumentation(showDocs ? term : "", scope, text => highlight(queries.query, text));
-  }
+  if (selector) searchSite(term, scope, queries);
   showResources(term);
-  if (!term || !showTalks) return;
+  if (!term || !includesTalks(scope)) return;
 
   const videosOnly = scope === "videos";
   results.setAttribute("aria-busy", "true");

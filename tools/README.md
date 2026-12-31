@@ -4,6 +4,21 @@ For a new talk, follow the [update checklist](../README.md#updating-seminar-sear
 All commands here run from the repository root. Only the generated JSON goes in
 [the site data directory](../src/data/). The website needs no search server.
 
+## Search categories
+
+**All MFEM** searches the three groups below. The existing `source=docs`,
+`source=publications` and `source=talks` links select just one group.
+
+- **Website** uses the MkDocs index for pages and sections, including examples,
+  miniapps, tutorials, news and event information.
+- **Publications** reads the rendered [Selected Publications](../src/publications.md)
+  list once per visit. Keep one numbered item per paper under a year heading.
+  Put the authors first, link the title, then give the venue, year and optional
+  arXiv link. A search matches terms within one citation. Linked PDFs are not
+  downloaded. Editing the Markdown is enough to update this category.
+- **Presentations** searches talk descriptions, slides and recording transcripts.
+  The commands below maintain these and the example and miniapp source links.
+
 ## Update one part of the index
 
 Use `python3 tools/build-search.py` with the options below.
@@ -78,7 +93,8 @@ again if the PDF changes.
 | Change ranking, caption grouping or data loading | [presentation-engine.js](../src/js/presentation-engine.js) |
 | Change presentation controls or result cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
 | Style the controls, tabs and result cards | [base.css](../template/css/base.css) |
-| Change documentation scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
+| Change how citations are read, matched or displayed | [publications.js](../src/js/publications.js) |
+| Change website scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
 
 The small `presentations.json` directory lists collections. Each catalog gives
 the versions of its slide and transcript files. PDF pages stay in physical
@@ -89,8 +105,8 @@ Section markers store the entry index where a heading changes.
 
 The browser reports results as each file arrives. A worker keeps the controls
 responsive. The same engine runs on the page when workers are unavailable.
-Workshop pages load only that year. The Videos page skips slides. Documentation-only
-queries skip all presentation downloads. The example and miniapp source links
+Workshop pages load only that year. The Videos page skips slides. Website and
+publication searches skip all presentation downloads. The example and miniapp source links
 come from the existing Markdown and load only for relevant results.
 
 ## Test a change
@@ -105,7 +121,9 @@ The check covers page links, thumbnails, PDF checksums, cue order and generated
 files. Use the [local preview](../README.md) for the following checks.
 
 - Open `search/?q=multigrid` and expand a slide match. Toggle **Highlight matches**
-  off and on. Both columns should update without collapsing the expanded result.
+  off and on. All three columns should update without collapsing the expanded result.
+- Select **Publications** and try `Kolev AND multigrid`. Each result should show
+  both terms in the same citation. Follow a paper title and an arXiv link.
 - Search the seminars for `multigrid`. In the Kronbichler result, switch between
   Slides, Video and Abstract with the arrow keys. Expand **Show more** under
   Video, switch to Slides and back, and check that the timestamps stay expanded.
@@ -119,7 +137,7 @@ files. Use the [local preview](../README.md) for the following checks.
 - Search for `llvm` and sort by date. Talks without recordings should sort by
   seminar date too. Copy the URL to check the query and sort order.
 - Try `search/?q=multigrid&source=workshops` and `search/?q=AMG&source=examples`.
-  Documentation uses Lunr for ordinary queries and the shared parser for
+  Website search uses Lunr for ordinary queries and the shared parser for
   phrases and Boolean expressions. Only a whole unquoted topic expands to
   related terms. Direct matches rank first. Quoting a word searches for that
   spelling, e.g. `"PA"` matches `AssemblyLevel::PA` but skips `parallel`.

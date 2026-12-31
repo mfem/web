@@ -7,15 +7,15 @@
       <div class="search-scope">
         <select id="search-source" name="source" class="form-control">
           <option value="all">All MFEM</option>
-          <optgroup label="Documentation">
-            <option value="docs">All documentation</option>
+          <option value="docs">Website</option>
+          <option value="publications">Publications</option>
+          <option value="talks">Presentations</option>
+          <optgroup label="Website sections">
             <option value="examples">Examples</option>
             <option value="miniapps">Miniapps</option>
             <option value="guides">Tutorials and how-to articles</option>
-            <option value="publications">Publications</option>
           </optgroup>
-          <optgroup label="Presentations">
-            <option value="talks">All presentations</option>
+          <optgroup label="Presentation types">
             <option value="seminar">FEM@LLNL seminars</option>
             <option value="workshops">Workshops</option>
             <option value="videos">Recordings</option>
@@ -50,16 +50,23 @@
 <p id="search-error" role="status"></p>
 <div id="search-resources"></div>
 <nav id="search-jumps" aria-label="Search result groups" hidden>
-  Jump to <a href="#search-documents">Documentation</a> or
+  Jump to <a href="#search-documents">Website</a>,
+  <a href="#search-publications">Publications</a> or
   <a href="#seminar-search-widget">Presentations</a>
 </nav>
 <div class="row" id="search-results">
-  <section id="search-documents" class="col-md-6" tabindex="-1" hidden>
-    <h2>Documentation</h2>
+  <section id="search-documents" class="col-md-4" tabindex="-1" hidden>
+    <h2>Website</h2>
     <p id="documentation-status" role="status"></p>
     <div id="mkdocs-search-results"></div>
     <button type="button" class="btn btn-default" id="documentation-more" hidden>Show more pages</button>
   </section>
-  <section id="seminar-search-widget" data-source="all" class="col-md-6" tabindex="-1" hidden></section>
+  <section id="search-publications" class="col-md-4" tabindex="-1" hidden>
+    <h2>Publications</h2>
+    <p id="publication-status" role="status"></p>
+    <div id="publication-results"></div>
+    <button type="button" class="btn btn-default" id="publication-more" hidden>Show more publications</button>
+  </section>
+  <section id="seminar-search-widget" data-source="all" class="col-md-4" tabindex="-1" hidden></section>
 </div>
 <script type="module" src="{{ 'js/seminar-search.js' | url }}"></script>

@@ -42,8 +42,16 @@ test("native order and field searches survive while punctuation can fall back to
   assert.equal(search("Finite Element Basics", "guides")[0].title, "Finite Element Basics");
 });
 
+test("website results exclude yearly citation lists, even from a cached MkDocs index", () => {
+  const years = Object.values(documents).filter(doc => doc.location.startsWith("publications/"));
+  for (const scope of ["all", "docs"]) {
+    assert.deepEqual(search("Maxwell AND GPU", scope), []);
+    assert.deepEqual(search("Maxwell", scope, () => years).map(r => r.title), ["Example 3", "Tesla"]);
+  }
+});
+
 test("Boolean filters are applied to pages and sections within each requested scope", () => {
-  for (const scope of ["examples", "miniapps", "publications"]) {
+  for (const scope of ["examples", "miniapps"]) {
     const results = search("Maxwell OR GPU", scope);
     assert.equal(results.length, 1);
     assert.ok(results[0].location.startsWith(scope + "/"));

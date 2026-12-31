@@ -440,24 +440,24 @@ img.floatright.small-thumbnail {
 #seminar-search-widget label {
     margin: 0;
 }
-#search-documents,
+#search-results > section,
 #seminar-search-widget {
     overflow-wrap: anywhere;
     scroll-margin-top: 75px;
 }
-#search-documents a,
+#search-results a,
 #seminar-search-widget a,
 #seminar-search-widget summary {
     color: #006c9c;
 }
-#search-documents mark,
+#search-results mark,
 #seminar-results mark {
     padding: 0;
     background: #fff1ad;
     color: inherit;
 }
 #seminar-results mark { background: #ffeb3b; }
-#mkdocs-search-results h3 {
+#search-results h3 {
     font-size: 20px;
     line-height: 1.25;
 }

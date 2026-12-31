@@ -1,17 +1,51 @@
-// The same input drives the native MkDocs index and the presentation search.
-// Leave the documentation worker idle until a query includes documentation.
-const searchDocumentation = (() => {
+// Website pages and individual citations share pagination and keyboard navigation.
+function resultList(id) {
+  const results = document.getElementById(id);
+  const status = results.parentElement.querySelector('[role="status"]');
+  const more = results.parentElement.querySelector("button");
+  let matches = [];
+  let render;
+
+  function appendBatch() {
+    const start = results.children.length;
+    for (const hit of matches.slice(start, start + 10)) results.append(render(hit));
+    more.hidden = results.children.length >= matches.length;
+  }
+
+  more.addEventListener("click", () => {
+    const next = results.children.length;
+    appendBatch();
+    results.children[next]?.querySelector("a")?.focus();
+  });
+
+  return {
+    reset(active) {
+      matches = [];
+      results.replaceChildren();
+      more.hidden = true;
+      status.textContent = active ? "Searching…" : "";
+      results.setAttribute("aria-busy", String(active));
+    },
+    show(hits, renderHit, error) {
+      matches = hits;
+      render = renderHit;
+      const count = hits.length;
+      status.textContent = error || (count ? count + (count === 1 ? " result." : " results.") : "No matches.");
+      appendBatch();
+      results.setAttribute("aria-busy", "false");
+    }
+  };
+}
+
+// Leave the MkDocs worker idle until a query includes website pages.
+const searchWebsite = (() => {
   const root = new URL(".", document.currentScript.src);
-  const status = document.getElementById("documentation-status");
-  const results = document.getElementById("mkdocs-search-results");
-  const more = document.getElementById("documentation-more");
-  const batch = 10;
+  const pages = resultList("mkdocs-search-results");
   let sequence = 0;
   let latest;
   let started = false;
   let ready = false;
   let worker;
-  let matches = [];
   let highlight;
 
   // Load the small list of existing GitHub links only for visible code results.
@@ -34,29 +68,19 @@ const searchDocumentation = (() => {
     article.append(sources);
   }
 
-  function appendPages() {
-    const start = results.children.length;
-    for (const hit of matches.slice(start, start + batch)) {
-      const article = document.createElement("article");
-      const heading = document.createElement("h3");
-      const link = document.createElement("a");
-      link.href = new URL("../" + hit.location, root);
-      link.append(highlight(hit.title));
-      const text = document.createElement("p");
-      text.append(highlight(hit.summary));
-      heading.append(link);
-      article.append(heading, text);
-      appendSources(article, hit);
-      results.append(article);
-    }
-    more.hidden = results.children.length >= matches.length;
+  function pageResult(hit) {
+    const article = document.createElement("article");
+    const heading = document.createElement("h3");
+    const link = document.createElement("a");
+    link.href = new URL("../" + hit.location, root);
+    link.append(highlight(hit.title));
+    const text = document.createElement("p");
+    text.append(highlight(hit.summary));
+    heading.append(link);
+    article.append(heading, text);
+    appendSources(article, hit);
+    return article;
   }
-
-  more.addEventListener("click", () => {
-    const next = results.children.length;
-    appendPages();
-    results.children[next]?.querySelector("a")?.focus();
-  });
 
   function run() {
     if (!latest || !ready) return;
@@ -70,11 +94,7 @@ const searchDocumentation = (() => {
       ready = true;
       run();
     } else if (latest && message.id === latest.id) {
-      matches = message.results;
-      const count = matches.length;
-      status.textContent = message.error || (count ? count + (count === 1 ? " result." : " results.") : "No matches.");
-      appendPages();
-      results.setAttribute("aria-busy", "false");
+      pages.show(message.results, pageResult, message.error);
     }
   }
 
@@ -83,8 +103,7 @@ const searchDocumentation = (() => {
     worker = null;
     started = ready = false;
     if (!latest) return;
-    results.setAttribute("aria-busy", "false");
-    status.textContent = "Documentation search unavailable. Search again to retry.";
+    pages.show([], null, "Website search unavailable. Search again to retry.");
   }
 
   function fallback() {
@@ -113,15 +132,29 @@ const searchDocumentation = (() => {
   document.addEventListener("mfem-document-results", event => receive(event.detail));
   return (term, scope, format) => {
     highlight = format;
-    matches = [];
-    results.replaceChildren();
-    more.hidden = true;
-    status.textContent = "";
     latest = term ? {id: ++sequence, term, scope} : null;
-    results.setAttribute("aria-busy", String(!!term));
+    pages.reset(!!term);
     if (!term) return;
-    status.textContent = "Searching…";
     if (!started) start();
     run();
+  };
+})();
+
+// A publications-only search needs neither the MkDocs index nor the talk data.
+const searchPublications = (() => {
+  const papers = resultList("publication-results");
+  let latest;
+  return async query => {
+    latest = query;
+    papers.reset(!!query);
+    if (!query) return;
+    try {
+      const {loadPublications, findPublications, publicationResult} = await import("../js/publications.js");
+      const entries = await loadPublications();
+      if (latest !== query) return;
+      papers.show(findPublications(entries, query), paper => publicationResult(paper, query));
+    } catch {
+      if (latest === query) papers.show([], null, "Publication search unavailable. Search again to retry.");
+    }
   };
 })();

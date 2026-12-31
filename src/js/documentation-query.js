@@ -4,6 +4,8 @@ import {matchText, presentationQuery} from "./seminar-query.js";
 function inScope(location, scope) {
   const [path, section] = location.split("#");
   const page = path.split("/")[0];
+  // Older cached site indexes can still contain year-long citation lists.
+  if (page === "publications") return false;
   if (scope === "docs") return true;
   if (scope === "all") {
     // Talks have their own results. Keep workshop logistics and seminar sign-up
