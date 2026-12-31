@@ -390,20 +390,22 @@ img.floatright.small-thumbnail {
     }
 }
 
-/* Shared by the search page and the smaller searches on presentation pages. */
-#seminar-search,
+/* Site search and the presentation search on seminar, workshop and video pages. */
+#seminar-search.form-inline,
+.presentation-intro,
+.presentation-status,
 #seminar-sort-controls:not([hidden]),
-.presentation-heading {
+.presentation-badges {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: .5em;
+    flex-wrap: wrap;
+    gap: 6px 10px;
 }
 #seminar-search label,
-#seminar-sort-controls label {
-    margin-bottom: 0;
+#seminar-search-widget label {
+    margin: 0;
 }
-#seminar-search input {
+#seminar-search.form-inline input {
     flex: 1 1 18em;
     max-width: 32em;
     min-width: 0;
@@ -411,19 +413,14 @@ img.floatright.small-thumbnail {
 #seminar-search select {
     max-width: 100%;
 }
-.presentation-heading {
-    justify-content: space-between;
-}
-#seminar-sort-controls:not([hidden]) {
-    margin: .65em 0 .35em;
-}
 #search-documents,
 #seminar-search-widget {
     overflow-wrap: anywhere;
     scroll-margin-top: 75px;
 }
 #search-documents a,
-#seminar-results a {
+#seminar-search-widget a,
+#seminar-search-widget summary {
     color: #006c9c;
 }
 #search-documents mark,
@@ -432,43 +429,213 @@ img.floatright.small-thumbnail {
     background: #fff1ad;
     color: inherit;
 }
-#mkdocs-search-results h3,
-#seminar-results h4 {
+#seminar-results mark { background: #ffeb3b; }
+#mkdocs-search-results h3 {
     font-size: 20px;
     line-height: 1.25;
-}
-#seminar-results h4 {
-    margin-top: 0;
 }
 #mkdocs-search-results .code-links a {
     display: inline-block;
     max-width: 100%;
     margin-left: .4em;
 }
-#seminar-results summary {
+.presentation-intro {
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.presentation-intro details {
+    font-size: 14px;
+}
+.presentation-intro p {
+    margin: 4px 0 0;
+}
+.presentation-search {
+    container-type: inline-size;
+    padding: 2px 12px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    background: #fafafa;
+}
+.presentation-search form {
+    position: relative;
+}
+#seminar-query {
+    width: 100%;
+    padding-right: 44px;
+    border-radius: 10px;
+}
+.presentation-search form button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 42px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #555;
+}
+.presentation-status,
+.presentation-search #search-resources {
+    color: #606060;
+    font-size: 13px;
+    margin: 6px 3px;
+}
+.presentation-search #search-resources p {
+    margin: 4px 0;
+}
+.presentation-search #search-resources a {
+    display: inline-block;
+    max-width: 100%;
+}
+#seminar-sort-controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
     cursor: pointer;
-    padding: .2em 0;
 }
-#seminar-results ul {
-    padding-left: 1.4em;
+#seminar-sort-controls input {
+    width: auto;
+    margin: 0;
 }
-#seminar-results li + li {
-    margin-top: .55em;
+#seminar-status {
+    margin-left: auto;
+    text-align: right;
 }
-#seminar-results details details {
-    margin-left: 1.4em;
+#seminar-more {
+    margin-bottom: 10px;
+    max-width: 100%;
 }
-#seminar-results summary:focus-visible {
+#seminar-search-widget :focus-visible {
     outline: 2px solid #0076a8;
     outline-offset: 2px;
+}
+
+/* Keep the title, speaker, source counts and date together above the matches. */
+#seminar-results article {
+    margin: 10px 0 12px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .05);
+}
+#seminar-results header,
+.presentation-matches {
+    padding: 10px 12px;
+}
+#seminar-results h4 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: normal;
+}
+#seminar-results strong {
+    color: #555;
+    font-weight: 600;
+}
+.presentation-badges:not(:empty) {
+    gap: 6px 8px;
+    margin-top: 6px;
+}
+.presentation-badges > *,
+.presentation-matches li > span,
+.presentation-matches li > a {
+    font-size: 12px;
+    color: #555;
+    background: #f3f4f6;
+    border: 1px solid #eee;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+.presentation-matches {
+    border-top: 1px solid #f0f0f0;
+}
+.presentation-matches [role=tablist] {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 6px 0 10px;
+    border-bottom: 1px solid #ddd;
+}
+.presentation-matches [role=tab] {
+    padding: 6px 10px;
+    margin: 0 2px -1px 0;
+    background: transparent;
+    color: #006c9c;
+    border: 1px solid transparent;
+    border-radius: 5px 5px 0 0;
+}
+.presentation-matches [role=tab]:hover {
+    background: #f3f4f6;
+}
+.presentation-matches [aria-selected=true] {
+    color: #555;
+    border-color: #ddd #ddd white;
+    background: white;
+}
+.presentation-matches ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.presentation-matches li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+}
+#seminar-results li > a {
+    min-width: 74px;
+    color: #333;
+    text-align: center;
+    white-space: nowrap;
+    font-size: inherit;
+}
+.presentation-matches li > span {
+    margin-top: 2px;
+    white-space: nowrap;
+}
+.presentation-matches p {
+    margin: 0;
+    padding-left: 10px;
+    border-left: 2px solid #eee;
+    color: #666;
+}
+#seminar-search-widget summary {
+    cursor: pointer;
+}
+#seminar-search-widget summary:hover {
+    text-decoration: underline;
+}
+.presentation-matches summary {
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 13px;
+}
+.presentation-matches summary::-webkit-details-marker { display: none; }
+
+/* Search results can also be in a narrow column next to documentation. */
+@container (max-width: 470px) {
+    .presentation-matches li { flex-wrap: wrap; }
+    .presentation-matches p { flex-basis: 100%; }
+    .presentation-matches [role=tab] { font-size: 14px; padding: 6px; }
+}
+@container (max-width: 320px) {
+    .presentation-status { margin-inline: 0; }
+    #seminar-sort-controls:not([hidden]) { gap: 5px; font-size: 12px; }
+    #seminar-sort-controls label { gap: 2px; min-height: 24px; }
+    #sort-label { display: none; }
+    .presentation-matches [role=tab] { padding: 6px 4px; margin-right: 0; }
 }
 @media (min-width: 992px) {
     #search-jumps { display: none; }
 }
 @media (max-width: 767px) {
     #seminar-search label:not(.sr-only) { flex-basis: 100%; }
-    #seminar-search input { max-width: none; }
+    #seminar-search.form-inline input { max-width: none; }
     #seminar-search select { flex: 1 1 11em; width: auto; min-width: 0; }
-    #seminar-sort-controls select { width: auto; }
-    #seminar-results .panel-body { padding: 12px; }
+}
+@media (max-width: 540px) {
+    .presentation-search { padding: 4px; }
+    #seminar-results header, .presentation-matches { padding: 8px; }
 }

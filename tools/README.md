@@ -77,6 +77,7 @@ again if the PDF changes.
 | Change how queries match words and phrases | [seminar-query.js](../src/js/seminar-query.js) |
 | Change ranking, caption grouping or data loading | [presentation-engine.js](../src/js/presentation-engine.js) |
 | Change presentation controls or result cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
+| Style the controls, tabs and result cards | [base.css](../template/css/base.css) |
 | Change documentation scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
 
 The small `presentations.json` directory lists collections. Each catalog gives
@@ -103,6 +104,9 @@ node --test tests/*.mjs
 The check covers page links, thumbnails, PDF checksums, cue order and generated
 files. Use the [local preview](../README.md) for the following checks.
 
+- Search the seminars for `multigrid`. In the Kronbichler result, switch between
+  Slides, Video and Abstract with the arrow keys. Expand **Show more** under
+  Video, switch to Slides and back, and check that the timestamps stay expanded.
 - Search the seminars for `"Chebyshev smoother"`. Open Fischer’s slide 60 and
   Kronbichler’s recording at 35:38. Phrases can span adjacent captions.
 - In Workshop 2021, search for `HypreParMatrixFromBlocks`. The result links

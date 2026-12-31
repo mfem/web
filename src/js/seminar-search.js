@@ -7,36 +7,41 @@ const selector = document.getElementById("search-source");
 const documents = document.getElementById("search-documents");
 const jumps = document.getElementById("search-jumps");
 const localForm = `
-<form id="seminar-search" class="form-inline" role="search" aria-label="Search presentations">
-  <label for="seminar-query">Search talks, slides and recordings</label>
-  <input id="seminar-query" class="form-control" type="search" name="q"
-         placeholder="Speaker, topic or phrase" aria-describedby="seminar-search-help">
-  <button class="btn btn-default" type="submit">Search</button>
-</form>
-<p id="seminar-search-help" class="help-block">
-  Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.
-</p>
-<div id="search-resources"></div>`;
-widget.innerHTML = (selector ? "" : localForm) + `
-<div class="presentation-heading">
-  ${selector ? "<h2>Presentations</h2>" : ""}
-  <div class="form-inline" id="seminar-sort-controls" hidden>
-    <label for="seminar-sort">Sort by</label>
-    <select id="seminar-sort" class="form-control">
-      <option value="relevance">Relevance</option>
-      <option value="recent">Most recent</option>
-      <option value="oldest">Oldest</option>
-    </select>
+  <form id="seminar-search" role="search" aria-label="Search presentations">
+    <input id="seminar-query" class="form-control" type="search" name="q"
+           placeholder="Speaker, topic or phrase" aria-describedby="seminar-search-help">
+    <button type="submit" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
+  </form>
+  <div id="search-resources"></div>`;
+const localIntro = `
+  <div class="presentation-intro">
+    <label for="seminar-query">Search FEM@LLNL talks, slides and recordings as you type.</label>
+    <details>
+      <summary>Search tips</summary>
+      <p id="seminar-search-help">Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.</p>
+    </details>
+  </div>`;
+widget.innerHTML = `
+${selector ? "<h2>Presentations</h2>" : localIntro}
+<div class="presentation-search">
+  ${selector ? "" : localForm}
+  <div class="presentation-status">
+    <div id="seminar-sort-controls" role="radiogroup" aria-labelledby="sort-label" hidden>
+      <span id="sort-label">Sort by</span>
+      <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>
+      <label><input type="radio" name="sort" form="seminar-search" value="recent"> Most Recent</label>
+      <label><input type="radio" name="sort" form="seminar-search" value="oldest"> Oldest</label>
+    </div>
+    <span id="seminar-status" role="status"></span>
   </div>
-</div>
-<p id="seminar-status" role="status"></p>
-<div id="seminar-results"></div>
-<button id="seminar-more" type="button" class="btn btn-default" hidden>Show more talks</button>`;
+  <div id="seminar-results"></div>
+  <button id="seminar-more" type="button" class="btn btn-default" hidden>Show more talks</button>
+</div>`;
 
 const form = document.getElementById("seminar-search");
 const input = document.getElementById(selector ? "mkdocs-search-query" : "seminar-query");
 const resources = document.getElementById("search-resources");
-const sort = document.getElementById("seminar-sort");
+const sort = form.elements.namedItem("sort");
 const sortControls = document.getElementById("seminar-sort-controls");
 const status = document.getElementById("seminar-status");
 const syntaxError = document.getElementById("search-error") || status;
@@ -45,10 +50,10 @@ const more = document.getElementById("seminar-more");
 const pageSize = 12;
 const source = widget.dataset.source;
 if (source === "videos") {
-  input.labels[0].textContent = "Search recordings";
+  input.labels[0].textContent = "Search recordings by speaker, topic or phrase.";
   more.textContent = "Show more recordings";
 } else if (source.startsWith("workshop")) {
-  input.labels[0].textContent = "Search this workshop";
+  input.labels[0].textContent = "Search this workshop’s talks, slides and recordings.";
 }
 
 function showResources(term) {
@@ -183,7 +188,7 @@ function render() {
   const cards = [];
   for (const group of matches.slice(0, current.limit)) {
     const {key} = group.talk;
-    // Keep existing disclosures and lazily loaded hits as other collections arrive.
+    // Keep the selected tabs and expanded hits as other collections arrive.
     const previous = current.cards.get(key);
     if (!previous || previous.slides !== !!group.slides || previous.video !== !!group.video) {
       const card = resultCard(group, current, expand, previous?.card);
@@ -308,7 +313,7 @@ input.addEventListener("input", () => {
 });
 selector?.addEventListener("change", () => search());
 form.addEventListener("submit", event => { event.preventDefault(); search(); });
-sort.addEventListener("change", () => {
+sortControls.addEventListener("change", () => {
   updateUrl(false);
   if (current) render();
 });
@@ -317,7 +322,7 @@ more.addEventListener("click", () => {
   const next = current.limit;
   current.limit += pageSize;
   render();
-  results.children[next]?.querySelector("a, summary")?.focus();
+  results.children[next]?.querySelector("a, button[aria-selected=true], summary")?.focus();
 });
 window.addEventListener("popstate", restore);
 widget.hidden = false;
