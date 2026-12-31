@@ -35,6 +35,7 @@ We recommend that new users start with these articles:
 
 - [Electromagnetics Miniapps](electromagnetics.md)
 - [Fluid Dynamics Miniapp](fluids.md)
+- [Plasma Physics Miniapps](plasma.md)
 - [Meshing Miniapps](meshing-miniapps.md)
 - [AD Miniapps](autodiff.md)
 - [(All Miniapps)](miniapps.md)
