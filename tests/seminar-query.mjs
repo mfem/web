@@ -19,6 +19,10 @@ test("literal phrases, word endings and scientific notation", () => {
   assert.ok(!matches('"partial assembly"', "Assembly is partial"));
   assert.ok(matches('"partial assembly"', "An example of PARTIAL   assembly"));
   assert.ok(matches("study elements", "Studies of an element"));
+  assert.ok(matches("GPU AND CPU", "CPUs and GPUs"));
+  assert.ok(matches("GPUs", "GPU acceleration"));
+  assert.ok(!matches('"GPU"', "GPUs"));
+  assert.ok(!matches("GPU", "GPUsim"));
   assert.ok(!matches("net", "internet"));
   assert.ok(matches('"PA"', "AssemblyLevel::PA, GPU"));
   assert.ok(!matches('"PA"', "parallel and partial assembly"));
