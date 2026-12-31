@@ -130,9 +130,9 @@ const searchWebsite = (() => {
   }
 
   document.addEventListener("mfem-document-results", event => receive(event.detail));
-  return (term, scope, format) => {
+  return (term, scope, partial, format) => {
     highlight = format;
-    latest = term ? {id: ++sequence, term, scope} : null;
+    latest = term ? {id: ++sequence, term, scope, partial} : null;
     pages.reset(!!term);
     if (!term) return;
     if (!started) start();

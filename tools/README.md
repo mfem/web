@@ -19,6 +19,11 @@ All commands here run from the repository root. Only the generated JSON goes in
 - **Presentations** searches talk descriptions, slides and recording transcripts.
   The commands below maintain these and the example and miniapp source links.
 
+**Partial match** finds unquoted text inside words and class names. For example,
+`linear` matches `BilinearForm`. A shared link keeps this option as `partial=1`.
+Quoted words, phrases and automatically added synonyms keep their usual matching
+rules. **Highlight matches** changes the display without repeating a search.
+
 ## Update one part of the index
 
 Use `python3 tools/build-search.py` with the options below.
@@ -106,8 +111,8 @@ Section markers store the entry index where a heading changes.
 The browser reports results as each file arrives. A worker keeps the controls
 responsive. The same engine runs on the page when workers are unavailable.
 Workshop pages load only that year. The Videos page skips slides. Website and
-publication searches skip all presentation downloads. The example and miniapp source links
-come from the existing Markdown and load only for relevant results.
+publication searches skip all presentation downloads. The example and miniapp
+source links come from the existing Markdown and load only for relevant results.
 
 ## Test a change
 
@@ -122,6 +127,8 @@ files. Use the [local preview](../README.md) for the following checks.
 
 - Open `search/?q=multigrid` and expand a slide match. Toggle **Highlight matches**
   off and on. All three columns should update without collapsing the expanded result.
+- Try `search/?q=multigri&partial=1`, toggle **Partial match** and use Back.
+  Matches for `multigrid` should return with the checkbox selected.
 - Select **Publications** and try `Kolev AND multigrid`. Each result should show
   both terms in the same citation. Follow a paper title and an arXiv link.
 - Search the seminars for `multigrid`. In the Kronbichler result, switch between
@@ -138,6 +145,7 @@ files. Use the [local preview](../README.md) for the following checks.
   seminar date too. Copy the URL to check the query and sort order.
 - Try `search/?q=multigrid&source=workshops` and `search/?q=AMG&source=examples`.
   Website search uses Lunr for ordinary queries and the shared parser for
-  phrases and Boolean expressions. Only a whole unquoted topic expands to
-  related terms. Direct matches rank first. Quoting a word searches for that
-  spelling, e.g. `"PA"` matches `AssemblyLevel::PA` but skips `parallel`.
+  partial matches, phrases and Boolean expressions. Only a whole unquoted
+  topic expands to related terms. Direct matches rank first. Quoting a word
+  searches for that spelling, e.g. `"PA"` matches `AssemblyLevel::PA` but skips
+  `parallel`.

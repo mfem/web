@@ -41,14 +41,14 @@ function excerpt(text, title, match, heading) {
   return snippet.slice(0, end > 240 ? end : 320) + "…";
 }
 
-export function findDocuments(term, scope, documents, search) {
-  const query = presentationQuery(term);
+export function findDocuments(term, scope, documents, search, partial = false) {
+  const query = presentationQuery(term, partial);
   if (!query) return [];
   const expression = /["|&]|(?:^|\s)(?:and\b|or\b|not\b|-\w|\()/i.test(term);
   const include = doc => inScope(doc.location, scope);
   // Keep Lunr's ranking and field syntax for ordinary queries. It can miss
   // short acronyms and identifiers next to punctuation such as a->SetAssemblyLevel().
-  const native = expression || query.related || term.length < 3 ? [] : search(term).filter(include);
+  const native = partial || expression || query.related || term.length < 3 ? [] : search(term).filter(include);
   const candidates = native.length ? native : Object.values(documents).filter(include);
   const sections = firstSections(documents);
   const results = [];

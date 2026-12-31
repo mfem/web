@@ -55,9 +55,9 @@ function stem(word) {
   return word;
 }
 
-function makeAtom(value, phrase) {
+function makeAtom(value, phrase, partial) {
   const singleWord = /^[\p{L}\p{N}]+$/u.test(value);
-  const stemmed = singleWord && !phrase;
+  const stemmed = singleWord && !phrase && !partial;
   const root = stemmed ? stem(value) : value;
   // 'study' and 'studies' share a stem. Skip whole captions without its prefix.
   const prefix = stemmed && root.length > 2 ? root.replace(/y$/, "") : root;
@@ -67,14 +67,14 @@ function makeAtom(value, phrase) {
   const spelling = stemmed ? literal + "[" + letters + "]*" : literal;
   // A technical term ending in punctuation also matches a version, e.g. C++14.
   const boundary = /[\p{L}\p{N}]$/u.test(value) ? "(?![" + letters + "])" : "";
-  // A quoted word keeps its boundaries so "PA" skips "parallel".
-  // A longer quoted phrase is a literal text span.
-  const pattern = phrase && !singleWord ? "(" + literal + ")"
+  // Partial matching only affects unquoted terms. "PA" still skips "parallel".
+  const substring = phrase ? !singleWord : partial;
+  const pattern = substring ? "(" + literal + ")"
     : "(?:^|[^" + letters + "])(" + spelling + ")" + boundary;
   return {value, phrase, root, stemmed, prefix, pattern: new RegExp(pattern, "giu")};
 }
 
-export function parseQuery(input) {
+export function parseQuery(input, partial = false) {
   // Recognize H(curl) before interpreting parentheses as Boolean grouping.
   const tokens = normalize(input).toLowerCase().match(/"[^"]*(?:"|$)|[a-z]\([a-z]+\)|[-()&|]|[^\s()&|"]+/gu) || [];
   if (!tokens.length) return null;
@@ -109,7 +109,7 @@ export function parseQuery(input) {
     const words = /[\p{L}\p{N}\p{S}]+(?:-[\p{L}\p{N}\p{S}]+)*/gu;
     const terms = phrase ? [value] : (value.match(words) || [value]);
     const indices = terms.map(term => {
-      const index = atoms.push(makeAtom(term, phrase)) - 1;
+      const index = atoms.push(makeAtom(term, phrase, partial)) - 1;
       if (!negated) positive.push(index);
       return index;
     });
@@ -140,11 +140,12 @@ export function parseQuery(input) {
           phrases: phrases.map(phrase => ({phrase, prefix: phrase.split(" ", 1)[0]}))};
 }
 
-export function presentationQuery(input) {
-  const query = parseQuery(input);
+export function presentationQuery(input, partial) {
+  const query = parseQuery(input, partial);
   const alternatives = topicFor(input)?.aliases;
   if (query && alternatives?.length) {
     const terms = alternatives.map(term => term.includes(" ") ? '"' + term + '"' : term);
+    // Keep generated aliases whole so "partial assembly" never expands to every "pa".
     query.related = parseQuery(terms.join(" OR "));
     query.phrases.push(...query.related.phrases);
   }
@@ -157,10 +158,10 @@ export function presentationQuery(input) {
   return query;
 }
 
-export function presentationQueries(term) {
-  const query = presentationQuery(term);
+export function presentationQueries(term, partial) {
+  const query = presentationQuery(term, partial);
   const folded = foldName(term);
-  const nameQuery = folded && folded !== term ? presentationQuery(folded) : query;
+  const nameQuery = folded && folded !== term ? presentationQuery(folded, partial) : query;
   return {query, nameQuery};
 }
 

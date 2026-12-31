@@ -42,6 +42,13 @@ test("native order and field searches survive while punctuation can fall back to
   assert.equal(search("Finite Element Basics", "guides")[0].title, "Finite Element Basics");
 });
 
+test("partial website searches include matches outside the native word index", () => {
+  const native = () => [documents["examples/#ex3"]];
+  const results = findDocuments("well", "docs", documents, native, true);
+  assert.deepEqual(results.map(r => r.location), ["examples/#ex3", "miniapps/#tesla"]);
+  assert.deepEqual(findDocuments('"well"', "docs", documents, native, true), []);
+});
+
 test("website results exclude yearly citation lists, even from a cached MkDocs index", () => {
   const years = Object.values(documents).filter(doc => doc.location.startsWith("publications/"));
   for (const scope of ["all", "docs"]) {

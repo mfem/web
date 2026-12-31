@@ -22,6 +22,12 @@ test("all terms must apply to the same citation, even within a single year", () 
   assert.deepEqual(search("Kuchařík AND GPU"), [older]);
 });
 
+test("partial names and title fragments match the same paper", () => {
+  const query = presentationQueries("chař AND ltigr", true).nameQuery;
+  assert.deepEqual(findPublications([paper, other, older], query), [older]);
+  assert.deepEqual(search("chař AND ltigr"), []);
+});
+
 test("preserve the title, authors, venue, preprint and individual year", () => {
   assert.equal(paper.authors, "S. Petrides, Tz. Kolev");
   assert.equal(paper.details, "SIAM Journal, 2026.");

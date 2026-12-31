@@ -21,10 +21,10 @@ function setup(request = readLocal) {
     calls.push({url, options});
     return request(url, options);
   });
-  function run(term, collection = "seminar", videosOnly = false) {
+  function run(term, collection = "seminar", videosOnly = false, partial = false) {
     return new Promise(done => {
       resolve = done;
-      search({id: ++id, term, collections: [collection], videosOnly});
+      search({id: ++id, term, collections: [collection], videosOnly, partial});
     });
   }
   function hits(group, kind) {
@@ -87,6 +87,18 @@ function fixture() {
 function mock(url) {
   return {ok: true, json: () => fixture()[url.pathname.split("/").pop()]};
 }
+
+test("partial matching reaches titles, slides and timed captions without reloading them", async () => {
+  const {run, calls} = setup(mock);
+  assert.equal((await run("xamp OR solv OR ssem")).results.length, 0);
+  const {results} = await run("xamp OR solv OR ssem", "seminar", false, true);
+  const hit = results.find(group => group.talk.title === "An example");
+  assert.equal(hit.priority, 1);
+  assert.equal(hit.slides.first.at, 1);
+  assert.equal(hit.video.first.at, 7);
+  assert.equal((await run('"ssem"', "seminar", false, true)).results.length, 0);
+  assert.equal(calls.length, 3);
+});
 
 test("phrases handle overlaps and stay within a talk and nearby cues", async () => {
   const {run, hits} = setup(mock);

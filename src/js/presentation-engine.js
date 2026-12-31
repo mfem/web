@@ -254,7 +254,7 @@ export function createSearch(send, requestFile = fetch) {
     }
     active = null;
     if (!term) return;
-    active = {id, ...presentationQueries(term), videosOnly, groups: new Map()};
+    active = {id, ...presentationQueries(term, message.partial), videosOnly, groups: new Map()};
     for (const collection of collections) searchCollection(active, collection);
   };
 }

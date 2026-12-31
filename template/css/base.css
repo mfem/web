@@ -415,12 +415,16 @@ img.floatright.small-thumbnail {
     }
 }
 
-.search-options {
+.search-options,
+.search-checkboxes {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 1em;
+    gap: 4px 10px;
 }
-#highlight-matches {
+.search-checkboxes .checkbox-inline {
+    margin-left: 0;
+}
+.search-checkboxes input {
     width: auto;
 }
 .search-options:has(#highlight-matches:not(:checked)) ~ #search-results mark {

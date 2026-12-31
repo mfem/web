@@ -42,6 +42,20 @@ test("literal phrases, word endings and scientific notation", () => {
   assert.ok(matches("∂FEM", "∂FEM documentation"));
 });
 
+test("partial matching finds substrings while quotes and aliases keep their boundaries", () => {
+  const partial = (term, text) => Boolean(matchText(presentationQuery(term, true), text));
+  assert.ok(!matches("linear", "BilinearForm"));
+  assert.ok(partial("linear", "BilinearForm"));
+  assert.ok(partial("GRID", "Multigrid"));
+  assert.ok(partial("C++", "libc++"));
+  assert.ok(!partial('"linear"', "BilinearForm"));
+  assert.ok(!partial('"PA"', "parallel assembly"));
+  assert.ok(partial('linear AND (Grid OR "PA")', "BilinearForm GridFunction"));
+  assert.ok(!partial('linear NOT grid', "BilinearForm GridFunction"));
+  assert.ok(partial("partial assembly", "use PA here"));
+  assert.ok(!partial("partial assembly", "parallel"));
+});
+
 test("empty input, incomplete expressions and negative-only queries", () => {
   assert.equal(parseQuery("   "), null);
   for (const input of ['"missing', '"', '""', "gpu &", "(cpu OR gpu", "cpu)", "cpu OR ()", "NOT gpu", "-cuda"]) {

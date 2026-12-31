@@ -43,9 +43,14 @@
     <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.
     Use quotes for a phrase, or combine terms with AND, OR and NOT.
   </span>
-  <label class="checkbox-inline">
-    <input type="checkbox" id="highlight-matches" checked> Highlight matches
-  </label>
+  <span class="search-checkboxes">
+    <label class="checkbox-inline">
+      <input type="checkbox" id="highlight-matches" checked> Highlight matches
+    </label>
+    <label class="checkbox-inline" title="Match text inside words and names. Use quotes for exact words.">
+      <input type="checkbox" id="partial-match"> Partial match
+    </label>
+  </span>
 </p>
 <p id="search-error" role="status"></p>
 <div id="search-resources"></div>

@@ -4,6 +4,7 @@ import {compareResults, hitList, resultCard} from "./presentation-results.js";
 
 const widget = document.getElementById("seminar-search-widget");
 const selector = document.getElementById("search-source");
+const partialMatch = document.getElementById("partial-match");
 const documents = document.getElementById("search-documents");
 const publications = document.getElementById("search-publications");
 const jumps = document.getElementById("search-jumps");
@@ -215,6 +216,8 @@ function updateUrl(live) {
   if (selector) {
     if (selector.value === "all") url.searchParams.delete("source");
     else url.searchParams.set("source", selector.value);
+    if (partialMatch.checked) url.searchParams.set("partial", "1");
+    else url.searchParams.delete("partial");
   }
   if (url.href !== location.href) {
     if (live && editing) history.replaceState(null, "", url);
@@ -234,7 +237,7 @@ function searchSite(term, scope, queries) {
   }
   jumps.hidden = !term || !all;
   input.placeholder = scope === "publications" ? "Title, author, journal or year" : defaultPlaceholder;
-  searchWebsite(documents.hidden ? "" : term, scope, text => highlight(queries.query, text));
+  searchWebsite(documents.hidden ? "" : term, scope, partialMatch.checked, text => highlight(queries.query, text));
   searchPublications(publications.hidden ? null : queries.nameQuery);
 }
 
@@ -252,9 +255,10 @@ async function search(live = false, fromHistory = false) {
   if (fromHistory) editing = false;
   else updateUrl(live);
   const scope = selector?.value || source;
+  const partial = partialMatch?.checked;
   let queries;
   try {
-    if (term) queries = presentationQueries(term);
+    if (term) queries = presentationQueries(term, partial);
   } catch (error) {
     if (selector) searchSite("", scope);
     resources.replaceChildren();
@@ -276,7 +280,7 @@ async function search(live = false, fromHistory = false) {
     if (id !== revision) return;
     current = {id, scope, collections, videosOnly, ...queries, limit: pageSize,
                reports: new Map(), cards: new Map(), expansions: new Map()};
-    dispatch({id, term, collections, videosOnly});
+    dispatch({id, term, partial, collections, videosOnly});
   } catch (error) {
     if (id !== revision) return;
     status.textContent = error.message;
@@ -295,6 +299,7 @@ function restore() {
   const params = new URLSearchParams(location.search);
   input.value = params.get("q") || "";
   if (selector) {
+    partialMatch.checked = params.get("partial") === "1";
     selector.value = params.get("source") || "all";
     if (!selector.value) selector.value = "all";
   }
@@ -317,6 +322,16 @@ input.addEventListener("input", () => {
   else search();
 });
 selector?.addEventListener("change", () => search());
+partialMatch?.addEventListener("change", () => search());
+// Try an example without resetting the current category or either checkbox.
+document.getElementById("search-help")?.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  input.value = new URL(link.href).searchParams.get("q");
+  input.focus();
+  search();
+});
 form.addEventListener("submit", event => { event.preventDefault(); search(); });
 sortControls.addEventListener("change", () => {
   updateUrl(false);

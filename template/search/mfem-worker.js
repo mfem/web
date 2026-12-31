@@ -54,10 +54,10 @@ onJSONLoaded = function () {
   }
 };
 
-async function queryDocuments({id, term, scope}) {
+async function queryDocuments({id, term, scope, partial}) {
   try {
     const {findDocuments} = await import("../js/documentation-query.js");
-    deliver({id, results: findDocuments(term, scope, documents, search)});
+    deliver({id, results: findDocuments(term, scope, documents, search, partial)});
   } catch (error) {
     deliver({id, results: [], error: error.message});
   }
