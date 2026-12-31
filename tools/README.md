@@ -104,6 +104,8 @@ node --test tests/*.mjs
 The check covers page links, thumbnails, PDF checksums, cue order and generated
 files. Use the [local preview](../README.md) for the following checks.
 
+- Open `search/?q=multigrid` and expand a slide match. Toggle **Highlight matches**
+  off and on. Both columns should update without collapsing the expanded result.
 - Search the seminars for `multigrid`. In the Kronbichler result, switch between
   Slides, Video and Abstract with the arrow keys. Expand **Show more** under
   Video, switch to Slides and back, and check that the timestamps stay expanded.

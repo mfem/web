@@ -36,11 +36,16 @@
     </div>
   </div>
 </form>
-<p id="search-help" class="help-block">
-  Try <a href="?q=partial+assembly">partial assembly</a>,
-  <a href="?q=H%28curl%29">H(curl)</a> or
-  <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.
-  Use quotes for a phrase, or combine terms with AND, OR and NOT.
+<p class="help-block search-options">
+  <span id="search-help">
+    Try <a href="?q=partial+assembly">partial assembly</a>,
+    <a href="?q=H%28curl%29">H(curl)</a> or
+    <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.
+    Use quotes for a phrase, or combine terms with AND, OR and NOT.
+  </span>
+  <label class="checkbox-inline">
+    <input type="checkbox" id="highlight-matches" checked> Highlight matches
+  </label>
 </p>
 <p id="search-error" role="status"></p>
 <div id="search-resources"></div>
@@ -48,7 +53,7 @@
   Jump to <a href="#search-documents">Documentation</a> or
   <a href="#seminar-search-widget">Presentations</a>
 </nav>
-<div class="row">
+<div class="row" id="search-results">
   <section id="search-documents" class="col-md-6" tabindex="-1" hidden>
     <h2>Documentation</h2>
     <p id="documentation-status" role="status"></p>

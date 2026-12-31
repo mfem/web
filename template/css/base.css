@@ -415,6 +415,18 @@ img.floatright.small-thumbnail {
     }
 }
 
+.search-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 1em;
+}
+#highlight-matches {
+    width: auto;
+}
+.search-options:has(#highlight-matches:not(:checked)) ~ #search-results mark {
+    background: transparent;
+}
+
 /* Shared presentation results and local search controls. */
 .presentation-intro,
 .presentation-status,
