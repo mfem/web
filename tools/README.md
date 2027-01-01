@@ -130,8 +130,8 @@ libraries and committed data.
 
 ```sh
 python3 tools/build_search.py --check
-python3 -m unittest discover -s tests
-node --test tests/*.mjs
+python3 tools/test_search.py
+node --test tools/test_search.mjs
 ```
 
 In a [local preview](../README.md), check these paths on desktop and mobile.

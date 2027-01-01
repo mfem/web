@@ -8,16 +8,14 @@ import io
 import json
 import plistlib
 import subprocess
-import sys
 import tempfile
 import unittest
 import zlib
 from pathlib import Path
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-import search_catalog as catalog
 import build_search as index
+import search_catalog as catalog
 import search_media as media
 import search_publications as publications
 
