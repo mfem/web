@@ -38,6 +38,8 @@ export function prepareIndex(records) {
 // and p-refinement are literals; their individual words are searchable too.
 function stem(word) {
   if (word.length <= 3 || /[^a-z0-9]/.test(word)) return word;
+  // Kokkos is a software library. Kokko is a surname in the slide citations.
+  if (word === "kokkos") return word;
   // Short hardware acronyms take a plural s, unlike most four-letter words.
   if (word === "gpus" || word === "cpus") return word.slice(0, -1);
   if (word.endsWith("sses")) word = word.slice(0, -2);

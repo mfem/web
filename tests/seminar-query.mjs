@@ -42,6 +42,14 @@ test("literal phrases, word endings and scientific notation", () => {
   assert.ok(matches("∂FEM", "∂FEM documentation"));
 });
 
+test("Kokkos and the surname Kokko are distinct in whole-word searches", () => {
+  assert.ok(matches("kokkos", "Kokkos::View"));
+  assert.ok(matches("Kokko", "E. Kokko, R. Settgast"));
+  assert.ok(!matches("Kokkos", "E. Kokko, R. Settgast"));
+  assert.ok(!matches("Kokko", "Kokkos::View"));
+  assert.ok(matchText(presentationQuery("Kokko", true), "Kokkos::View"));
+});
+
 test("partial matching finds substrings while quotes and aliases keep their boundaries", () => {
   const partial = (term, text) => Boolean(matchText(presentationQuery(term, true), text));
   assert.ok(!matches("linear", "BilinearForm"));
