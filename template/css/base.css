@@ -94,7 +94,7 @@ img.teamphoto {
 
 .youtube {
     transition: all 300ms ease;
-    float: left;
+    display: flow-root;
     margin-top: -20px;
     margin-bottom: -10px;
     width: 95%;
