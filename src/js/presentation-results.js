@@ -67,7 +67,9 @@ export function hitList(query, talk, kind, hits) {
   return list;
 }
 
-function cardHeader(talk, {query, nameQuery}) {
+function cardHeader(group, search) {
+  const {talk} = group;
+  const {query, nameQuery} = search;
   const heading = element("h4");
   const title = talk.title ? highlight(query, talk.title) : highlight(nameQuery, talk.speaker, true);
   if (talk.url) {
@@ -79,7 +81,7 @@ function cardHeader(talk, {query, nameQuery}) {
   }
   const header = element("header", heading);
   if (talk.title && talk.speaker) header.append(element("strong", highlight(nameQuery, talk.speaker, true)));
-  const badges = element("div");
+  const badges = element("div", ...badgesFor(group, search));
   badges.className = "result-badges";
   header.append(badges);
   return header;
@@ -130,85 +132,50 @@ function sourcePanel(kind, group, query, expand) {
   return panel;
 }
 
-function sourceTabs(card, talk, panels, preferred) {
+function sourceButtons(talk, panels, preferred) {
   const names = {slides: talk.poster ? "Poster" : "Slides", video: "Video", abstract: "Abstract"};
-  const tabs = element("div");
-  tabs.setAttribute("role", "tablist");
-  tabs.setAttribute("aria-label", "Matches in " + (talk.title || talk.speaker));
-  const buttons = panels.map(panel => {
-    const kind = panel.dataset.kind;
-    const tab = card.querySelector("#tab-" + panel.id) || element("button", names[kind]);
-    if (!tab.id) {
-      if (kind !== "abstract") tab.prepend(icon(kind));
-      tab.addEventListener("focus", () => { card.dataset.selected = kind; });
-    }
-    tab.type = "button";
-    tab.id = "tab-" + panel.id;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panel.id);
-    panel.setAttribute("role", "tabpanel");
-    panel.setAttribute("aria-labelledby", tab.id);
-    if (kind === "abstract") panel.tabIndex = 0;
-    tabs.append(tab);
-    return tab;
-  });
+  const buttons = element("div");
+  buttons.setAttribute("role", "group");
+  buttons.setAttribute("aria-label", "Matches in " + (talk.title || talk.speaker));
 
-  function select(index, focus) {
-    buttons.forEach((tab, i) => {
-      tab.setAttribute("aria-selected", String(i === index));
-      tab.tabIndex = i === index ? 0 : -1;
-      panels[i].hidden = i !== index;
+  function select(kind) {
+    panels.forEach((panel, i) => {
+      panel.hidden = panel.dataset.kind !== kind;
+      buttons.children[i].setAttribute("aria-pressed", String(!panel.hidden));
     });
-    if (focus) buttons[index].focus();
   }
-  tabs.addEventListener("click", event => {
-    const button = event.target.closest("button");
-    if (button) select(buttons.indexOf(button), true);
-  });
-  tabs.addEventListener("keydown", event => {
-    const index = buttons.indexOf(event.target);
-    const last = buttons.length - 1;
-    const keys = {
-      Home: 0, End: last,
-      ArrowLeft: index ? index - 1 : last,
-      ArrowRight: index === last ? 0 : index + 1
-    };
-    if (!Object.hasOwn(keys, event.key)) return;
-    event.preventDefault();
-    select(keys[event.key], true);
-  });
-  const selected = card.dataset.selected || preferred;
-  select(panels.findIndex(panel => panel.dataset.kind === selected), false);
-  return tabs;
+
+  for (const panel of panels) {
+    const kind = panel.dataset.kind;
+    const button = element("button", names[kind]);
+    if (kind !== "abstract") button.prepend(icon(kind));
+    button.type = "button";
+    button.setAttribute("aria-controls", panel.id);
+    button.addEventListener("click", () => select(kind));
+    buttons.append(button);
+  }
+  select(preferred);
+  return buttons;
 }
 
-export function resultCard(group, search, expand, previous) {
+export function resultCard(group, search, expand) {
   const {talk, slides, video} = group;
-  const card = previous || element("article", cardHeader(talk, search));
-  card.querySelector(".result-badges").replaceChildren(...badgesFor(group, search));
-
-  // A later download can add a source. Keep the open list, loaded hits and keyboard focus.
+  const card = element("article", cardHeader(group, search));
   const kinds = ["slides", "video", "abstract"].filter(kind => group[kind]);
   if (!kinds.length) return card;
+
   const panels = kinds.map(kind => {
-    const id = "hits-" + talk.key + "-" + kind;
-    const existing = card.querySelector("#" + id);
-    if (existing) return existing;
     const panel = sourcePanel(kind, group, search.query, expand);
-    panel.id = id;
+    panel.id = "hits-" + talk.key + "-" + kind;
     panel.dataset.kind = kind;
-    panel.addEventListener("focusin", () => { card.dataset.selected = kind; });
     return panel;
   });
-  const body = card.querySelector(".presentation-matches") || element("div");
+  const body = element("div", ...panels);
   body.className = "result-body presentation-matches";
-  if (kinds.length > 1) {
+  if (panels.length > 1) {
     const preferVideo = video && (!slides ||
       (slides.related !== video.related ? slides.related : video.score > slides.score));
-    const tabs = sourceTabs(card, talk, panels, preferVideo ? "video" : "slides");
-    body.replaceChildren(tabs, ...panels);
-  } else {
-    body.append(...panels);
+    body.prepend(sourceButtons(talk, panels, preferVideo ? "video" : "slides"));
   }
   card.append(body);
   return card;

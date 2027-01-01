@@ -108,7 +108,7 @@ again if the PDF changes.
 | Change ranking, caption grouping or data loading | [presentation-engine.js](../src/js/presentation-engine.js) |
 | Handle search queries or render presentation cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
 | Change search controls or the shared Website and Publications card | [search.html](../template/search.html) |
-| Style the controls, tabs and all three groups of cards | [base.css](../template/css/base.css) |
+| Style the controls and all three groups of cards | [base.css](../template/css/base.css) |
 | Change how citations are read, matched or displayed | [publications.js](../src/js/publications.js) |
 | Change website scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
 
@@ -150,9 +150,9 @@ files. Use the [local preview](../README.md) for the following checks.
   Matches for `multigrid` should return with the checkbox selected.
 - Select **Publications** and try `Kolev AND multigrid`. Each result should show
   both terms in the same citation. Follow a paper title and an arXiv link.
-- Search the seminars for `multigrid`. In the Kronbichler result, switch between
-  Slides, Video and Abstract with the arrow keys. Expand **Show more** under
-  Video, switch to Slides and back, and check that the timestamps stay expanded.
+- Search the seminars for `multigrid`. In the Kronbichler result, click **Video**
+  and expand **Show more**. Check that all six timestamps appear. Click **Slides**
+  to see the slide matches and **Abstract** to see the matching passage.
 - Search the seminars for `"Chebyshev smoother"`. Open Fischer’s slide 60 and
   Kronbichler’s recording at 35:38. Phrases can span adjacent captions.
 - On Workshop 2021, click **Search this workshop** and search for

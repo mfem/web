@@ -146,20 +146,12 @@ function render() {
   status.textContent = messages.join(" ") || "No matches.";
   sortControls.hidden = !count;
   more.hidden = count <= current.limit;
-  const focus = document.activeElement;
-  const cards = [];
-  for (const group of matches.slice(0, current.limit)) {
-    const {key} = group.talk;
-    // Keep the selected tabs and expanded hits as other collections arrive.
-    const previous = current.cards.get(key);
-    if (!previous || previous.slides !== !!group.slides || previous.video !== !!group.video) {
-      const card = resultCard(group, current, expand, previous?.card);
-      current.cards.set(key, {card, slides: !!group.slides, video: !!group.video});
-    }
-    cards.push(current.cards.get(key).card);
-  }
+  // Sorting and pagination can reuse cards until their collection gets new results.
+  const cards = matches.slice(0, current.limit).map(group => {
+    group.card ??= resultCard(group, current, expand);
+    return group.card;
+  });
   results.replaceChildren(...cards);
-  if (results.contains(focus)) focus.focus({preventScroll: true});
   results.setAttribute("aria-busy", String(pending));
 }
 
@@ -248,7 +240,7 @@ async function search(live = false, fromHistory = false) {
     const collections = await collectionsFor(scope);
     if (id !== revision) return;
     current = {id, scope, collections, videosOnly, ...queries, limit: pageSize,
-               reports: new Map(), cards: new Map(), expansions: new Map()};
+               reports: new Map(), expansions: new Map()};
     dispatch({id, term, partial, collections, videosOnly});
   } catch (error) {
     if (id !== revision) return;
@@ -326,7 +318,7 @@ more.addEventListener("click", () => {
   const next = current.limit;
   current.limit += pageSize;
   render();
-  results.children[next]?.querySelector("a, button[aria-selected=true], summary")?.focus();
+  results.children[next]?.querySelector("a, button, summary")?.focus();
 });
 window.addEventListener("popstate", restore);
 restore();
