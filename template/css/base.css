@@ -94,7 +94,7 @@ img.teamphoto {
 
 .youtube {
     transition: all 300ms ease;
-    float: left;
+    display: flow-root;
     margin-top: -20px;
     margin-bottom: -10px;
     width: 95%;
@@ -388,4 +388,262 @@ img.floatright.small-thumbnail {
         float: none;
         margin: 1em auto;
     }
+}
+
+/* Inset the Bootstrap caret to match the text padding. Leave the native
+   arrow in place for forced colors and browsers without appearance. */
+.search-scope {
+    position: relative;
+}
+.search-scope .caret {
+    display: none;
+}
+@supports (appearance: none) {
+    @media (forced-colors: none) {
+        #search-source {
+            appearance: none;
+            padding-right: 31px;
+        }
+        .search-scope .caret {
+            display: block;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    }
+}
+
+.search-options,
+.search-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+}
+.search-checkboxes .checkbox-inline {
+    margin-left: 0;
+}
+.search-checkboxes [hidden] {
+    display: none;
+}
+.search-checkboxes input {
+    width: auto;
+}
+.search-options:has(#highlight-matches:not(:checked)) ~ #search-results mark {
+    background: transparent;
+}
+
+/* Search results */
+.search-status,
+.search-sort:not([hidden]),
+.result-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+}
+#search-results > section {
+    overflow-wrap: anywhere;
+    scroll-margin-top: 75px;
+}
+#search-results a,
+#search-results summary {
+    color: #006c9c;
+}
+.search-panel mark {
+    padding: 0;
+    background: #ffeb3b;
+    color: inherit;
+}
+.search-panel {
+    container-type: inline-size;
+}
+#search-results h2 {
+    margin: 14px 0 4px;
+}
+.search-status {
+    color: #606060;
+    font-size: 13px;
+    margin: 0;
+    gap: 4px 6px;
+}
+.search-sort label {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.search-sort input {
+    width: auto;
+    margin: 0;
+}
+.search-status [role=status] {
+    margin-left: auto;
+    text-align: right;
+}
+.search-panel > .btn {
+    margin-bottom: 10px;
+    max-width: 100%;
+}
+/* Bootstrap's .btn display rule overrides the hidden attribute. */
+.search-panel > .btn[hidden] {
+    display: none;
+}
+#search-results :focus-visible {
+    outline: 2px solid #0076a8;
+    outline-offset: 2px;
+}
+
+/* Result cards share a header, optional badges and an excerpt. */
+.search-panel article {
+    margin: 10px 0 12px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, .05);
+}
+.search-panel header,
+.result-body {
+    padding: 10px 12px;
+}
+.search-panel h3,
+.search-panel h4 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: normal;
+}
+.search-panel strong {
+    color: #555;
+    font-weight: 600;
+}
+.result-badges.code-links {
+    font-size: 12px;
+    color: #555;
+}
+.result-badges:not(:empty) {
+    gap: 6px 8px;
+    margin-top: 6px;
+}
+.result-badges > *,
+.presentation-matches li > span,
+.presentation-matches li > a {
+    font-size: 12px;
+    color: #555;
+    background: #f3f4f6;
+    border: 1px solid #eee;
+    border-radius: 999px;
+    padding: 2px 8px;
+}
+.result-body {
+    border-top: 1px solid #f0f0f0;
+}
+.presentation-matches [role=group] {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 6px 0 10px;
+    border-bottom: 1px solid #ddd;
+}
+.presentation-matches button {
+    padding: 6px 10px;
+    margin: 0 2px -1px 0;
+    background: transparent;
+    color: #006c9c;
+    border: 1px solid transparent;
+    border-radius: 5px 5px 0 0;
+}
+.presentation-matches button:hover {
+    background: #f3f4f6;
+}
+.presentation-matches [aria-pressed=true] {
+    color: #555;
+    border-color: #ddd #ddd white;
+    background: white;
+}
+.presentation-matches ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+.presentation-matches li {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+}
+#seminar-results li > a {
+    color: #333;
+}
+#seminar-results li > a,
+#publication-results li > a {
+    min-width: 74px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: inherit;
+}
+#publication-results .presentation-matches li:last-child {
+    margin-bottom: 0;
+}
+#publication-results .presentation-matches details[open] ul {
+    margin-top: 6px;
+}
+#publication-results .presentation-matches p {
+    align-self: center;
+}
+#publication-results .presentation-matches code {
+    background: none;
+    color: #444;
+    padding: 0;
+    white-space: normal;
+}
+.presentation-matches li > span {
+    margin-top: 2px;
+    white-space: nowrap;
+}
+.result-body p {
+    margin: 0;
+    padding-left: 10px;
+    border-left: 2px solid #eee;
+    color: #666;
+}
+.presentation-matches summary:hover {
+    text-decoration: underline;
+}
+.presentation-matches summary {
+    cursor: pointer;
+    display: inline-block;
+    padding: 4px 0;
+    font-size: 13px;
+}
+.presentation-matches summary::-webkit-details-marker { display: none; }
+
+/* The presentation card can also be in a narrow column. */
+@container (max-width: 470px) {
+    .presentation-matches li { flex-wrap: wrap; }
+    .presentation-matches p { flex-basis: 100%; }
+    .presentation-matches button { font-size: 14px; padding: 6px; }
+}
+@container (max-width: 380px) {
+    #search-results .search-sort { gap: 5px; }
+    #search-results .search-sort label { gap: 2px; }
+}
+@container (max-width: 320px) {
+    .search-status { min-height: 24px; }
+    .search-sort:not([hidden]) { font-size: 12px; }
+    .search-sort label { min-height: 24px; }
+    .search-sort > span { display: none; }
+    .presentation-matches button { padding: 6px 4px; margin-right: 0; }
+}
+@media (min-width: 992px) {
+    #search-jumps { display: none; }
+
+    /* Use narrower Bootstrap gutters between the three result groups. */
+    #search-results { margin-inline: -9px; }
+    #search-results > section { padding-inline: 9px; }
+}
+@media (max-width: 540px) {
+    .search-panel header, .result-body { padding: 8px; }
 }

@@ -760,6 +760,18 @@ This talk will present our recent advances towards the development of computatio
 
 ---
 
+#### Som Dutta (Utah State University)
+#### *Quantifying the Potential of Covid-19 Transmission Across Scales: Using SEM based Navier-Stokes solver and the CEAT*
+##### **February 7, 2023** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
+
+<a class="youtube" href="https://www.youtube.com/watch?v=qBTe46xu42Q"><img src="https://img.youtube.com/vi/qBTe46xu42Q/maxresdefault.jpg"></img></a>
+
+The ongoing Covid-19 pandemic has redefined our understanding of respiratory infectious disease transmission. The primary modes of transmission of the SARS-CoV-2 virus has been identified to be airborne, with human generated respiratory aerosols being the main carrier of the virus. Understanding the dispersion of these aerosols/droplets generated during speaking and coughing, has helped quantify potential for transmission and design effective mitigation strategies.
+Through my talk I will present how models at two ends of the spatio-temporal resolution spectrum helped quantify the physics and aid NASA Ames administrators design mitigation strategies. For the higher spatio-temporal resolution I will illustrate how the high-order SEM based Navier-Stokes solver Nek5000/NekRS was utilized to develop the models, including algorithms developed through CEED. I will present the two main modes of respiratory aerosol/droplet dispersal indoors, first at a shorter time-scale through expiratory events like coughing, and second at a longer time-scale through the room ventilation system induced flow and turbulence. At the other end of the spatio-temporal resolution, I will talk briefly about Covid-19 Exposure Assessment Tool (CEAT), a novel tool developed to account for multiple factors that affect transmission. I will end my talk by briefly discussing how we can bridge the scales and heterogeneities in the problem with the aid of cutting edge computing and data-driven methods, so that we are fully prepared for the next pandemic.
+The work presented here has been facilitated by funding through DOE's National Virtual Biotechnology Laboratory (NVBL).
+
+---
+
 #### Stefan Henneking (University of Texas at Austin)
 #### *Bayesian Inversion of an Acoustic-Gravity Model for Predictive Tsunami Simulation*
 ##### **January 10, 2023** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
@@ -774,7 +786,7 @@ To improve tsunami preparedness, early-alert systems and real-time monitoring ar
 #### *An Efficient and Effective FEM Solver for Diffusion Equation with Strong Anisotropy*
 ##### **December 13, 2022** | [FEM@LLNL Seminar Series](https://mfem.org/seminar)
 
-<a class="youtube" href="https://www.youtube.com/watch?v=wMZqz3AoL3E"><img src="https://img.youtube.com/vi/2b9XKH4lcHE/maxresdefault.jpg"></img></a>
+<a class="youtube" href="https://www.youtube.com/watch?v=2b9XKH4lcHE"><img src="https://img.youtube.com/vi/2b9XKH4lcHE/maxresdefault.jpg"></img></a>
 
 The Diffusion equation with strong anisotropy has broad applications. In this project, we discuss numerical solution of diffusion equations with strong anisotropy on meshes not aligned with the anisotropic vector field, focusing on application to magnetic confinement fusion. In order to resolve the numerical pollution for simulations on a non-anisotropy-aligned mesh and reduce the associated high computational cost, we developed a high-order discontinuous Galerkin scheme with an efficient preconditioner. The auxiliary space preconditioning framework is designed by employing a continuous finite element space as the auxiliary space for the discontinuous finite element space. An effective line smoother that can mitigate the high-frequency error perpendicular to the magnetic field has been designed by a graph-based approach to pick the line smoother that is approximately perpendicular to the vector fields when the mesh does not align with anisotropy. Numerical experiments for several benchmark problems are presented to validate the effectiveness and robustness.
 

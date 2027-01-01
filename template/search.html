@@ -1,17 +1,126 @@
-{% if page.meta.source %}
-<div class="source-links">
-{% for filename in page.meta.source %}
-    <span class="label label-primary">{{ filename }}</span>
-{% endfor %}
-</div>
-{% endif %}
+{% include "content.html" %}
 
-{{ page.content }}
+<noscript><p>Enable JavaScript to search MFEM.</p></noscript>
 
-<div align="center">
-    <label class="sr-only" for="mkdocs-search-query">Search MFEM documentation</label>
-    <input name="q" id="mkdocs-search-query" type="text" autofocus>
-</div>
-
-<div id="mkdocs-search-results">
+<form id="seminar-search" role="search" aria-label="Search">
+  <div class="row">
+    <div class="form-group col-sm-5 col-md-4 col-lg-3">
+      <label for="search-source" class="sr-only">Search in</label>
+      <div class="search-scope">
+        <select id="search-source" name="source" class="form-control">
+          <option value="all">All MFEM</option>
+          <option value="docs">Website</option>
+          <option value="publications">Publications</option>
+          <option value="talks">Presentations</option>
+          <optgroup label="Website sections">
+            <option value="examples">Examples</option>
+            <option value="miniapps">Miniapps</option>
+            <option value="guides">Tutorials and how-to articles</option>
+          </optgroup>
+          <optgroup label="Presentation types">
+            <option value="seminar">FEM@LLNL seminars</option>
+            <option value="workshops">Workshops</option>
+            <option value="videos">Recordings</option>
+          </optgroup>
+          <optgroup label="Individual workshops">
+            <option value="workshop26">MFEM Workshop 2026</option>
+            <option value="workshop25">MFEM Workshop 2025</option>
+            <option value="workshop24">MFEM Workshop 2024</option>
+            <option value="workshop23">MFEM Workshop 2023</option>
+            <option value="workshop22">MFEM Workshop 2022</option>
+            <option value="workshop21">MFEM Workshop 2021</option>
+          </optgroup>
+        </select>
+        <span class="caret" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="form-group col-sm-7 col-md-8 col-lg-9">
+      <label for="mkdocs-search-query" class="sr-only">Search</label>
+      <div class="input-group">
+        <input name="q" id="mkdocs-search-query" class="form-control" type="search"
+               placeholder="Topic, speaker or class name" aria-describedby="search-help" autocomplete="off" autofocus>
+        <span class="input-group-btn">
+          <button type="submit" class="btn btn-primary">Search</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</form>
+<p class="help-block search-options">
+  <span id="search-help">
+    <span id="general-examples">Try <a href="?q=partial+assembly">partial assembly</a>,
+      <a href="?q=H%28curl%29">H(curl)</a> or
+      <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.</span>
+    <span id="paper-examples" hidden>Try <a href="?q=HypreBoomerAMG&amp;source=publications&amp;pdfs=1">HypreBoomerAMG</a>,
+      <a href="?q=ElementRestriction&amp;source=publications&amp;pdfs=1">ElementRestriction</a> or
+      <a href="?q=%22sum+factorization%22&amp;source=publications&amp;pdfs=1">&quot;sum factorization&quot;</a>.</span>
+    Use quotes for a phrase, or combine terms with AND, OR and NOT.
+  </span>
+  <span class="search-checkboxes">
+    <label class="checkbox-inline">
+      <input type="checkbox" id="highlight-matches" checked> Highlight matches
+    </label>
+    <label class="checkbox-inline" title="Match text inside words and names. Use quotes for exact words.">
+      <input type="checkbox" id="partial-match" checked> Partial match
+    </label>
+    <label class="checkbox-inline" id="include-paper-label" title="Search available PDF pages in addition to all citations.">
+      <input type="checkbox" id="include-papers"> Search inside publications
+    </label>
+  </span>
+</p>
+<p id="search-error" role="status"></p>
+<div id="search-resources"></div>
+<nav id="search-jumps" aria-label="Search result groups" hidden>
+  Jump to <a href="#search-documents">Website</a>,
+  <a href="#search-publications">Publications</a> or
+  <a href="#seminar-search-widget">Presentations</a>
+</nav>
+<div class="row" id="search-results">
+  <section id="search-documents" class="col-md-4" tabindex="-1" hidden>
+    <h2>Website</h2>
+    <div class="search-panel">
+      <div class="search-status">
+        <div class="search-sort" role="radiogroup" aria-label="Sort website results" hidden>
+          <span>Sort by</span>
+          <label><input type="radio" name="website-sort" form="seminar-search" value="relevance" checked> Relevance</label>
+          <label><input type="radio" name="website-sort" form="seminar-search" value="az"> A–Z</label>
+        </div>
+        <span id="documentation-status" role="status"></span>
+      </div>
+      <div id="mkdocs-search-results"></div>
+      <button type="button" class="btn btn-default" id="documentation-more" hidden>Show more pages</button>
+    </div>
+  </section>
+  <section id="search-publications" class="col-md-4" tabindex="-1" hidden>
+    <h2>Publications</h2>
+    <div class="search-panel">
+      <div class="search-status">
+        <div class="search-sort" role="radiogroup" aria-label="Sort publications" hidden>
+          <span>Sort by</span>
+          <label><input type="radio" name="publication-sort" form="seminar-search" value="relevance" checked> Relevance</label>
+          <label><input type="radio" name="publication-sort" form="seminar-search" value="recent"> Newest</label>
+          <label><input type="radio" name="publication-sort" form="seminar-search" value="oldest"> Oldest</label>
+        </div>
+        <span id="publication-status" role="status"></span>
+      </div>
+      <div id="publication-results"></div>
+      <button type="button" class="btn btn-default" id="publication-more" hidden>Show more publications</button>
+    </div>
+  </section>
+  <section id="seminar-search-widget" class="col-md-4" tabindex="-1" hidden>
+    <h2>Presentations</h2>
+    <div class="search-panel">
+      <div class="search-status">
+        <div id="seminar-sort-controls" class="search-sort" role="radiogroup" aria-label="Sort presentations" hidden>
+          <span>Sort by</span>
+          <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>
+          <label><input type="radio" name="sort" form="seminar-search" value="recent"> Newest</label>
+          <label><input type="radio" name="sort" form="seminar-search" value="oldest"> Oldest</label>
+        </div>
+        <span id="seminar-status" role="status"></span>
+      </div>
+      <div id="seminar-results"></div>
+      <button type="button" class="btn btn-default" id="seminar-more" hidden>Show more talks</button>
+    </div>
+  </section>
 </div>
