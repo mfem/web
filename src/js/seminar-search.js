@@ -34,6 +34,7 @@ function showResources(term) {
       link.textContent = name;
       paragraph.append(link);
     }
+    paragraph.prepend("Suggested links: ");
     resources.append(paragraph);
   }
   if (topic.aliases.length) {
