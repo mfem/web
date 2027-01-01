@@ -501,7 +501,9 @@ export function createIndexReader(request = fetch) {
   let directory;
 
   async function loadDirectory(length = 4096) {
-    const response = await request(url, {headers: {Range: "bytes=-" + length}, cache: "no-cache"});
+    // A browser can serve a range from a cached ZIP even when the server
+    // ignores ranges. Ask the server directly so we reuse a full reply once.
+    const response = await request(url, {headers: {Range: "bytes=-" + length}, cache: "no-store"});
     if (!response.ok) throw new Error("Search archive unavailable");
     const tail = await response.blob();
 
@@ -552,6 +554,15 @@ export function createIndexReader(request = fetch) {
       const source = url + "?v=" + size + "-" + crc + "&file=" + name;
       const range = start + "-" + (end - 1);
       const response = await request(source, {headers: {Range: "bytes=" + range}, cache});
+      // A proxy may honor the directory range but return the whole ZIP here.
+      // Keep just one copy if several entries were requested in parallel.
+      if (response.status === 200) {
+        if (index.download) await response.body?.cancel();
+        const full = await (index.download ||= response.blob());
+        if (full.size !== size) throw new Error("Incomplete search archive");
+        index.tail = full;
+        return full.slice(start, end);
+      }
       if (response.status !== 206 || response.headers.get("Content-Range") !== "bytes " + range + "/" + size) {
         throw new Error("Missing search data: " + name);
       }

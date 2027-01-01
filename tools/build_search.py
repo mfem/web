@@ -1899,9 +1899,11 @@ describe("Search archive", () => {
     assert.ok(requests.at(-1).endsWith("workshop23.json"));
   });
 
-  test("servers without byte ranges download one copy for simultaneous requests", async () => {
+  test("a server that ignores ranges sends one copy even with a cached ZIP", async () => {
     let downloads = 0;
-    const read = createIndexReader(async () => {
+    const read = createIndexReader(async (url, options) => {
+      // Chrome can synthesize a 206 from a previously cached full response.
+      if (url === "../data/search.zip" && options.cache !== "no-store") return serve(url, options);
       downloads++;
       return new Response(archive);
     });
@@ -1911,6 +1913,25 @@ describe("Search archive", () => {
     for (const [i, part] of parts.entries()) {
       assert.deepEqual(await inflate(part), await readLocal(files[i]));
     }
+  });
+
+  test("parallel range requests can share a full ZIP response", async () => {
+    let requests = 0;
+    let copies = 0;
+    const read = createIndexReader((url, options) => {
+      requests++;
+      if (!url.includes("?")) return serve(url, options);
+      return {status: 200, blob() { copies++; return new Blob([archive]); }};
+    });
+    const names = ["seminar.json", "workshop23.json"];
+    const parts = await Promise.all(names.map(name => read(name)));
+    assert.equal(copies, 1);
+    for (const [i, part] of parts.entries()) {
+      assert.deepEqual(await inflate(part), await readLocal(names[i]));
+    }
+    const before = requests;
+    assert.deepEqual(await inflate(await read("workshop24.json")), await readLocal("workshop24.json"));
+    assert.equal(requests, before);
   });
 
   test("a missing directory, truncated archive or wrong byte range can be retried", async () => {
