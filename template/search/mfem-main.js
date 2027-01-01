@@ -83,8 +83,9 @@ function startSearch() {
       set(name, term && value !== "relevance" && value);
     }
     set("source", selector.value !== "all" && selector.value);
-    set("partial", partialMatch.checked && "1");
-    set("citations", !includePapers.checked && "1");
+    set("partial", !partialMatch.checked && "0");
+    set("pdfs", includePapers.checked && "1");
+    url.searchParams.delete("citations");
     if (url.href !== location.href) {
       if (live && editing) history.replaceState(null, "", url);
       else history.pushState(null, "", url);
@@ -148,8 +149,8 @@ function startSearch() {
     const params = new URLSearchParams(location.search);
     const term = params.get("q") || "";
     const scope = params.get("source") || "all";
-    const partial = params.get("partial") === "1";
-    const fullText = params.get("citations") !== "1";
+    const partial = params.get("partial") !== "0";
+    const fullText = params.get("pdfs") === "1";
     const papersChanged = includePapers.checked !== fullText;
     const newQuery = lastSearch === undefined || term.trim() !== input.value.trim() ||
       selector.value !== scope || partialMatch.checked !== partial;
@@ -844,7 +845,6 @@ function createPublicationSearch(papers) {
           papers.show(citations, render, "PDF search unavailable. Showing citation matches only.");
           return;
         }
-        document.getElementById("paper-count").textContent = index.size + " ";
       }
       papers.show(findPublications(entries, queries, includePapers ? index : null), render);
     } catch {

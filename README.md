@@ -245,9 +245,9 @@ Check these searches on desktop and mobile in a local preview.
 - Search for `multigrid`. Expand a presentation, toggle **Highlight matches**,
   sort another column, then go Back. The presentation should stay open.
   Check that each **Show more** button disappears after its last batch.
-- In Publications, `HypreBoomerAMG` should link to page 20 in the GPU preconditioning
-  paper. Try `"sum factorization"` for multiple pages. Turn off **Search inside PDFs**
-  and try `Kolev AND multigrid` for citation matches alone.
+- In Publications, try `Kolev AND multigrid` for citation matches. Enable
+  **Search inside publications** and search for `HypreBoomerAMG`. It should link
+  to page 20 in the GPU preconditioning paper. Try `"sum factorization"` for multiple pages.
 - In seminars, `"Chebyshev smoother"` should find Fischer’s slide 60 and
   Kronbichler’s recording at 35:38. With Workshop 2021 selected, `HypreParMatrixFromBlocks`
   should find slide 13 and 12:20 in the phase change talk.
