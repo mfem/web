@@ -78,8 +78,14 @@ function makeAtom(value, phrase, partial) {
 
 export function parseQuery(input, partial = false) {
   // Recognize H(curl) before interpreting parentheses as Boolean grouping.
-  const tokens = normalize(input).toLowerCase().match(/"[^"]*(?:"|$)|[a-z]\([a-z]+\)|[-()&|]|[^\s()&|"]+/gu) || [];
+  let term = normalize(input);
+  const tokens = term.toLowerCase().match(/"[^"]*(?:"|$)|[a-z]\([a-z]+\)|[-()&|]|[^\s()&|"]+/gu) || [];
   if (!tokens.length) return null;
+  // While the next term is being typed, "GPU AND" should search exactly like "GPU".
+  if (tokens.length > 1 && tokens.at(-1) === "and") {
+    tokens.pop();
+    term = term.slice(0, -3).trimEnd();
+  }
   let cursor = 0;
   const atoms = [];
   const positive = [];
@@ -135,28 +141,27 @@ export function parseQuery(input, partial = false) {
   if (!positive.length) throw new Error("Include a positive term when using NOT.");
   // Only test adjacent captions for actual phrases or an implicit multiword query.
   const phrases = atoms.filter(a => a.phrase && a.value.includes(" ")).map(a => a.value);
-  const plain = normalize(input).toLowerCase();
+  const plain = term.toLowerCase();
   const adjacent = atoms.length > 1 && atoms.map(a => a.value).join(" ") === plain ? plain : "";
   if (adjacent) phrases.push(adjacent);
-  return {atoms, positive, test, adjacent,
+  return {term, atoms, positive, test, adjacent,
           phrases: phrases.map(phrase => ({phrase, prefix: phrase.split(" ", 1)[0]}))};
 }
 
 export function presentationQuery(input, partial) {
   const query = parseQuery(input, partial);
-  const alternatives = topicFor(input)?.aliases;
-  if (query && alternatives?.length) {
+  if (!query) return null;
+  const alternatives = topicFor(query.term)?.aliases;
+  if (alternatives?.length) {
     const terms = alternatives.map(term => term.includes(" ") ? '"' + term + '"' : term);
     // Keep generated aliases whole so "partial assembly" never expands to every "pa".
     query.related = parseQuery(terms.join(" OR "));
     query.phrases.push(...query.related.phrases);
   }
-  if (query) {
-    // A match needs at least one positive term, possibly just the beginning
-    // of a phrase when it spans two consecutive captions.
-    const parts = query.related ? [query, query.related] : [query];
-    query.prefixes = parts.flatMap(q => q.positive.map(i => q.atoms[i].prefix.split(" ", 1)[0]));
-  }
+  // A match needs at least one positive term, possibly just the beginning
+  // of a phrase when it spans two consecutive captions.
+  const parts = query.related ? [query, query.related] : [query];
+  query.prefixes = parts.flatMap(q => q.positive.map(i => q.atoms[i].prefix.split(" ", 1)[0]));
   return query;
 }
 

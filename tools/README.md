@@ -148,6 +148,8 @@ files. Use the [local preview](../README.md) for the following checks.
   matches should have no **Show more** buttons.
 - Try `search/?q=multigri&partial=1`, toggle **Partial match** and use Back.
   Matches for `multigrid` should return with the checkbox selected.
+- Under **All MFEM**, type `GPU AND`. The results and suggested links should
+  match `GPU` until you add a second term, such as `assembly`.
 - Select **Publications** and try `Kolev AND multigrid`. Each result should show
   both terms in the same citation. Follow a paper title and an arXiv link.
 - Search the seminars for `multigrid`. In the Kronbichler result, click **Video**

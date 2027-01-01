@@ -41,9 +41,10 @@ function excerpt(text, title, match, heading) {
   return snippet.slice(0, end > 240 ? end : 320) + "…";
 }
 
-export function findDocuments(term, scope, documents, search, partial = false) {
-  const query = presentationQuery(term, partial);
+export function findDocuments(input, scope, documents, search, partial = false) {
+  const query = presentationQuery(input, partial);
   if (!query) return [];
+  const {term} = query;
   const expression = /["|&]|(?:^|\s)(?:and\b|or\b|not\b|-\w|\()/i.test(term);
   const include = doc => inScope(doc.location, scope);
   // Keep Lunr's ranking and field syntax for ordinary queries. It can miss

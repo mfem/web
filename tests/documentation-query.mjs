@@ -27,6 +27,7 @@ test("shortcuts include related terms but keep direct matches first and display 
   assert.equal(results[2].related, true);
   assert.equal(search('"partial assembly"').length, 2);
   assert.equal(search("PA")[0].location, "examples/#ex3");
+  assert.deepEqual(search("partial assembly AND"), search("partial assembly"));
   assert.equal(search("partial assembly", "docs").length, 6);
   assert.equal(search("registration", "all").length, 2);
 });
@@ -37,7 +38,9 @@ test("native order and field searches survive while punctuation can fall back to
     assert.equal(query, "title:Maxwell");
     return ordered;
   };
-  assert.deepEqual(search("title:Maxwell", "docs", native).map(r => r.location), ordered.map(r => r.location));
+  for (const term of ["title:Maxwell", "title:Maxwell AND"]) {
+    assert.deepEqual(search(term, "docs", native).map(r => r.location), ordered.map(r => r.location));
+  }
   assert.equal(search("SetAssemblyLevel", "guides")[0].location, "howto/assembly_levels/");
   assert.equal(search("Finite Element Basics", "guides")[0].title, "Finite Element Basics");
 });

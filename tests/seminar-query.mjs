@@ -64,6 +64,18 @@ test("partial matching finds substrings while quotes and aliases keep their boun
   assert.ok(!partial("partial assembly", "parallel"));
 });
 
+test("a trailing AND keeps the completed query while the next term is being typed", () => {
+  assert.ok(matches("GPU AND", "GPU support"));
+  assert.ok(matches("(GPU OR CPU) and  ", "CPU support"));
+  assert.ok(!matches("GPU AND assembly", "GPU support"));
+  assert.ok(matches("GPU AND assembly", "GPU assembly"));
+  assert.ok(matchText(presentationQuery("AMG AND"), "algebraic multigrid").related);
+  assert.equal(parseQuery("mesh refinement AnD").adjacent, "mesh refinement");
+  assert.ok(!matches('"GPU AND"', "GPU support"));
+  assert.ok(matches("command", "command"));
+  assert.throws(() => parseQuery("GPU AND AND"), /Expected/);
+});
+
 test("empty input, incomplete expressions and negative-only queries", () => {
   assert.equal(parseQuery("   "), null);
   for (const input of ['"missing', '"', '""', "gpu &", "(cpu OR gpu", "cpu)", "cpu OR ()", "NOT gpu", "-cuda"]) {

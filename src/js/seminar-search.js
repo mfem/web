@@ -211,14 +211,13 @@ async function search(live = false, fromHistory = false) {
   syntaxError.textContent = status.textContent = "";
   input.removeAttribute("aria-invalid");
   input.removeAttribute("aria-errormessage");
-  const term = input.value.trim();
   if (fromHistory) editing = false;
   else updateUrl(live);
   const scope = selector.value;
   const partial = partialMatch.checked;
   let queries;
   try {
-    if (term) queries = presentationQueries(term, partial);
+    queries = presentationQueries(input.value, partial);
   } catch (error) {
     searchSite("", scope);
     resources.replaceChildren();
@@ -227,6 +226,7 @@ async function search(live = false, fromHistory = false) {
     syntaxError.textContent = error.message;
     return;
   }
+  const term = queries.query?.term || "";
   searchSite(term, scope, queries);
   showResources(term);
   if (!term || !includesTalks(scope)) return;
