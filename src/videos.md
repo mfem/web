@@ -4,11 +4,8 @@
 
 A collection of MFEM-related videos, including recorded talks from the MFEM workshops, conferences, and other presentations.
 
-<p id="search">
-  <a class="btn btn-default btn-sm" href="../search/?source=videos">
-    <i class="fa fa-search" aria-hidden="true"></i> Search recordings
-  </a>
-</p>
+[<i class="fa fa-search" aria-hidden="true"></i> Search recordings](search.md?source=videos){.btn .btn-default .btn-sm}
+{: #search}
 
 ## MFEM Workshop 2026
 

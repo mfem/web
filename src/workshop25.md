@@ -7,11 +7,8 @@
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2025)),
 and view **contest submissions** in the [gallery](gallery.md#2025-visualization-contest).
 
-<p id="search">
-  <a class="btn btn-default btn-sm" href="../search/?source=workshop25">
-    <i class="fa fa-search" aria-hidden="true"></i> Search this workshop
-  </a>
-</p>
+[<i class="fa fa-search" aria-hidden="true"></i> Search this workshop](search.md?source=workshop25){.btn .btn-default .btn-sm}
+{: #search}
 
 ![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 

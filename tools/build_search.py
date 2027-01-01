@@ -1,4 +1,4 @@
-"""Refresh or check the static search files for MFEM presentations."""
+"""Refresh or check the static MFEM search files."""
 
 import argparse
 import hashlib
@@ -10,35 +10,43 @@ import sys
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+import search_publications
 from search_catalog import SRC, catalog, code_links, collection_label, video_links
-from search_media import (deduplicate, fetch_captions, local_captions, read_playlist,
-                          recording_id, reviewed_pages, slide_pages)
+from search_media import (clip_info, deduplicate, fetch_captions, local_captions,
+                          pdf_pages, read_playlist, reviewed_pages, slide_notes)
 
 DATA = SRC / "data"
 REPORT = SRC.parent / ".cache" / "seminar" / "youtube-index.report.json"
 
-# Store changes of section only. Positions here are indices in pages or cues.
-HEADINGS = {
-    "Abstract": r"abstract",
-    "Introduction": r"introduction",
-    "Methods": r"methods?|methodology|approach",
-    "Results": r"results?",
-    "Conclusion": r"conclusions?",
-    "References": r"references?",
-}
-PATTERNS = {name: re.compile(r"\b(?:" + words + r")\b", re.I) for name, words in HEADINGS.items()}
+# A stray "reference element" or an outline mentioning conclusions should
+# never label the rest of a presentation. Look for headings or transitions.
+HEADING = re.compile(r"^(?:(?:\d+[.)]?|//)\s+)?(?:abstract|introduction|"
+                     r"methods|methodology|approach|(?:numerical |experimental |preliminary )?"
+                     r"results|conclusions?|references)\b", re.I)
+TRANSITION = re.compile(r"\b(?:in conclusion|(?:here are|look at|show you|move on to) "
+                        r"(?:some |our |the )?(?:numerical |experimental |preliminary )?results)\b", re.I)
+TOPIC = re.compile(r"\b(?:methods?|(?:numerical|experimental|preliminary) results)\b", re.I)
 
 
-def sections(texts, limit):
+def sections(texts, pattern):
+    """Store just the entry number of each change of section."""
     result = []
-    current = None
+    section = previous = "General"
     for i, text in enumerate(texts):
-        for name, pattern in PATTERNS.items():
-            if pattern.search(text[:limit]):
-                if name != current:
-                    result.append([i, name])
-                    current = name
-                break
+        match = pattern.search(text)
+        if match:
+            section = match[0].split()[-1].capitalize()
+            if section in ("Approach", "Methodology"):
+                section = "Methods"
+            elif section == "Conclusions":
+                section = "Conclusion"
+        # A topic mentioned without a heading labels only that page or cue.
+        name = section
+        if section == "General" and (topic := TOPIC.search(text)):
+            name = "Results" if topic[0].lower().endswith("results") else "Methods"
+        if name != previous:
+            result.append([i, name])
+            previous = name
     return result
 
 
@@ -54,10 +62,15 @@ def write(path, data):
 
 
 def store(path, data, check, errors):
-    if not check:
+    if check:
+        current = path.read_bytes() if path.is_file() else None
+        if current != data:
+            errors.append(f"Missing or stale {path.name}")
+    elif data is None:
+        # The last slide or recording left this collection.
+        path.unlink(missing_ok=True)
+    else:
         write(path, data)
-    elif not path.is_file() or path.read_bytes() != data:
-        errors.append(f"Missing or stale {path.name}")
 
 
 def records(path, key):
@@ -98,34 +111,76 @@ def encode(items):
     return ("[\n" + ",\n".join(rows) + "\n]\n").encode()
 
 
-def current_slide_text(pdf, checksum, deck):
+def current_slide_text(deck, checksum, notes):
     if not deck or deck.get("sha256") != checksum:
         return False
-    notes = reviewed_pages(pdf, checksum)
     if notes is None:
         return "source" not in deck
     return deck.get("source") == "page notes" and deck["pages"] == notes
 
 
-def update_slides(directory, slides, force):
-    files = {pdf.name: pdf for pdf in directory.glob("*.pdf")}
-    for obsolete in slides.keys() - files.keys():
-        print(f"  Removed PDF from index: {obsolete}")
-        del slides[obsolete]
-    for pdf in sorted(files.values()):
-        checksum = hashlib.sha256(pdf.read_bytes()).hexdigest()
-        if not force and current_slide_text(pdf, checksum, slides.get(pdf.name)):
+def sync_slides(collection, talks, slides, update=False, force=False):
+    """Check each PDF once, optionally refreshing missing or changed pages."""
+    directory = SRC / "pdf" / collection
+    names = [talk["pdf"] for talk in talks if talk.get("pdf")]
+    linked = set(names)
+    if len(linked) != len(names):
+        raise ValueError(f"A PDF is assigned to more than one talk in {collection}")
+    files = {pdf.name for pdf in directory.glob("*.pdf")}
+    errors = []
+    for name in sorted(linked | slides.keys() | files):
+        pdf = directory / name
+        if not pdf.is_file():
+            if update and name not in linked and name in slides:
+                print(f"  Removed PDF from index: {name}")
+                del slides[name]
+            else:
+                errors.append(f"Missing PDF {pdf}")
             continue
-        if not shutil.which("pdftotext") or not shutil.which("pdfinfo"):
-            raise ValueError("Install Poppler (brew install poppler or apt install poppler-utils).")
+        checksum = hashlib.sha256(pdf.read_bytes()).hexdigest()
         notes = reviewed_pages(pdf, checksum)
-        deck = dict(pdf=pdf.name, sha256=checksum, pages=slide_pages(pdf, notes))
-        if notes is not None:
-            deck["source"] = "page notes"
-        slides[pdf.name] = deck
+        if (update and force) or not current_slide_text(slides.get(name), checksum, notes):
+            if not update:
+                errors.append(f"Slide index is missing or stale for {name}")
+                continue
+            slides[name] = dict(pdf=name, sha256=checksum, pages=pdf_pages(pdf, notes))
+            if notes is not None:
+                slides[name]["source"] = "page notes"
+        if not any(slides[name]["pages"]):
+            print(f"  No searchable text in {name}")
+        if name not in linked:
+            print(f"  Unlinked PDF: {name}")
+    return errors
 
 
-def update_captions(collection, talks, transcripts, force):
+def saved_captions(collections, selected, retire=()):
+    """Keep existing timings when a Videos entry joins an agenda or seminar."""
+    owners = {t["video"]: name for name, talks in collections.items() for t in talks if t.get("video")}
+    saved = {name: {} for name in selected}
+    remaining = set(retire)
+    for old in collections:
+        for video, row in records(DATA / f"{old}-transcripts.json", "video").items():
+            name = owners.get(video, old)
+            if old not in saved and name not in saved:
+                continue
+            if old not in saved or name not in saved:
+                raise ValueError(f"{video} moved from {old} to {name}. Run --metadata-only without --collection.")
+            if video in remaining:
+                if video in owners:
+                    raise ValueError(f"Cannot retire {video} while it is still listed.")
+                remaining.remove(video)
+                continue
+            if video in saved[name]:
+                raise ValueError(f"Duplicate transcript for {video}")
+            if video in owners:
+                row.pop("playlist", None)
+            saved[name][video] = row
+    if remaining:
+        raise ValueError("No saved transcript for " + ", ".join(sorted(remaining)))
+    return saved
+
+
+def update_captions(collection, talks, transcripts, force, links):
     downloader = shutil.which("yt-dlp") or shutil.which("youtube-dl")
     if not downloader:
         raise ValueError("Install yt-dlp to update recording captions.")
@@ -141,7 +196,8 @@ def update_captions(collection, talks, transcripts, force):
         if not listed:
             print("Could not read the seminar playlist. Using the links in seminar.md.", file=sys.stderr)
             failed = True
-        videos.update(listed)
+        # Other collections can already own a video in the seminar playlist.
+        videos.update((key, title) for key, title in listed.items() if key not in links)
 
     skipped = []
     for video, title in videos.items():
@@ -153,6 +209,8 @@ def update_captions(collection, talks, transcripts, force):
                 row = transcripts.setdefault(video, dict(video=video, title=title, cues=[]))
                 if "cues" in download:
                     row.pop("source", None)
+                if collection == "seminar" and video not in links:
+                    row["playlist"] = True
                 row.update(download)
                 continue
             reason = "no English captions"
@@ -179,7 +237,7 @@ def recording_files(directory, talks):
     for path in sorted(directory.iterdir()):
         if not path.is_file() or path.suffix.lower() not in formats:
             continue
-        video, _ = recording_id(path)
+        video, _ = clip_info(path)
         if video not in videos:
             print(f"  No matching recording for {path.name}", file=sys.stderr)
             continue
@@ -206,26 +264,8 @@ def import_recordings(talks, captions, files, args):
         row.update(download)
 
 
-def verify(collection, talks, slides, transcripts, links):
-    directory = SRC / "pdf" / collection
+def verify_captions(collection, talks, transcripts, links):
     errors = []
-    for key in ("pdf", "video"):
-        names = [talk[key] for talk in talks if talk.get(key)]
-        if len(names) != len(set(names)):
-            errors.append(f"A {key} is assigned to more than one talk")
-    linked = {t["pdf"] for t in talks if t.get("pdf")}
-    files = {pdf.name for pdf in directory.glob("*.pdf")}
-    for name in sorted(linked | slides.keys() | files):
-        path = directory / name
-        if not path.is_file():
-            errors.append(f"Missing PDF {path}")
-        elif not current_slide_text(path, hashlib.sha256(path.read_bytes()).hexdigest(), slides.get(name)):
-            errors.append(f"Slide index is missing or stale for {name}")
-        elif not any(slides[name]["pages"]):
-            print(f"  No searchable text in {name}")
-        if name not in linked:
-            print(f"  Unlinked PDF: {name}")
-
     videos = {t["video"] for t in talks if t.get("video")}
     for video in sorted(videos - links.keys()):
         errors.append(f"Missing from videos.md: {video}")
@@ -239,39 +279,41 @@ def verify(collection, talks, slides, transcripts, links):
             errors.append(f"Out-of-order captions for {video}")
         elif not cues:
             print(f"  Untimed transcript: {video}")
-        if video not in videos:
-            print(f"  Recording without a talk entry: {video}")
+        if video not in videos and not (collection == "seminar" and row.get("playlist") and video not in links):
+            errors.append(f"Recording {video} is missing in {collection}. Restore the link or run --retire={video}.")
     return errors
 
 
-def build(collection, talks, links, args, files=None):
+def build(collection, talks, captions, links, args, files):
     slide_path = DATA / f"{collection}-slides.json"
     caption_path = DATA / f"{collection}-transcripts.json"
     slides = records(slide_path, "pdf")
-    captions = records(caption_path, "video")
     before = {name: row.copy() for name, row in {**slides, **captions}.items()}
     errors = []
+    update = not (args.check or args.metadata_only or args.youtube_only or args.recordings)
+    issues = sync_slides(collection, talks, slides, update, args.force)
+    if issues:
+        raise ValueError("\n".join(issues))
     if args.recordings:
         import_recordings(talks, captions, files, args)
-    elif not (args.check or args.metadata_only or args.youtube_only):
-        update_slides(SRC / "pdf" / collection, slides, args.force)
-    if not (args.check or args.metadata_only or args.pdf_only or args.recordings):
-        if update_captions(collection, talks, captions, args.force):
+    elif not (args.check or args.metadata_only or args.pdf_only):
+        if update_captions(collection, talks, captions, args.force, links):
             errors.append("Incomplete transcript update. See the report in .cache/seminar/")
 
     for deck in slides.values():
-        deck["sections"] = sections(deck["pages"], 300)
+        deck["sections"] = sections(deck["pages"], HEADING)
     for recording in captions.values():
         recording["cues"] = deduplicate(recording["cues"])
-        recording["sections"] = sections((text for _, text in recording["cues"]), 200)
+        recording["sections"] = sections((text for _, text in recording["cues"]), TRANSITION)
+
+    issues = verify_captions(collection, talks, captions, links)
+    if issues:
+        raise ValueError("\n".join(issues))
 
     # A playlist may precede the web page. Keep such material accessible by title.
-    issues = verify(collection, talks, slides, captions, links)
-    errors.extend(issues)
     linked = {t.get("video") for t in talks}
-    for key, item in captions.items():
-        if key not in linked:
-            talks.append(dict(title=item["title"], video=key))
+    for key in sorted(captions.keys() - linked):
+        talks.append(dict(title=captions[key]["title"], video=key))
     linked = {t.get("pdf") for t in talks}
     for name in sorted(slides.keys() - linked):
         talks.append(dict(title=name, pdf=name))
@@ -283,10 +325,9 @@ def build(collection, talks, links, args, files=None):
             data = encode(source[name] for name in sorted(source))
             manifest[kind] = hashlib.sha256(data).hexdigest()[:16]
             updates[path] = data
+        else:
+            updates[path] = None
     updates[DATA / f"{collection}.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
-    if not issues:
-        for path, data in updates.items():
-            store(path, data, args.check, errors)
     summary = f"{collection}: {len(talks)} entries, {len(slides)} PDFs, {len(captions)} transcripts"
     if not args.check:
         after = {**slides, **captions}
@@ -295,7 +336,7 @@ def build(collection, talks, links, args, files=None):
         unchanged = len(after) - added - updated
         summary += f" ({added} new, {updated} updated, {unchanged} unchanged)"
     print(summary)
-    return errors
+    return updates, errors
 
 
 def main(argv=None):
@@ -303,9 +344,12 @@ def main(argv=None):
     parser.add_argument("--collection", help="Limit the update to one collection, e.g. seminar or workshop26.")
     parser.add_argument("--force", action="store_true", help="Refresh previously indexed material too.")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--publications", action="store_true", help="Index new linked publication PDFs.")
     mode.add_argument("--pdf-only", action="store_true", help="Rebuild PDFs without network access.")
     mode.add_argument("--youtube-only", action="store_true", help="Update recordings only.")
     mode.add_argument("--metadata-only", action="store_true", help="Use the committed pages and captions.")
+    mode.add_argument("--retire", metavar="VIDEO_ID", action="append", default=[],
+                      help="Remove a saved transcript after removing its recording from the website.")
     mode.add_argument("--check", action="store_true", help="Validate everything offline without writing files.")
     mode.add_argument("--recordings", type=Path, metavar="DIR",
                       help="Import local audio, video or WebVTT files named by recording ID, offline.")
@@ -313,31 +357,53 @@ def main(argv=None):
     parser.add_argument("--no-gpu", action="store_true", help="Run Whisper on the CPU.")
     parser.add_argument("--vocabulary", default="", help="Technical names and terms to supply throughout transcription.")
     args = parser.parse_args(argv)
+    if args.publications and args.collection:
+        parser.error("--publications cannot be limited to a presentation collection")
     if args.recordings and not args.recordings.is_dir():
         parser.error("--recordings must name a directory")
     if not args.recordings and (args.model or args.no_gpu or args.vocabulary):
         parser.error("--model, --no-gpu and --vocabulary require --recordings")
     errors = []
     try:
+        if args.publications or (args.check and not args.collection):
+            path = DATA / "publication-pages.json"
+            papers, errors = search_publications.update(records(path, "source"), args.check, args.force)
+            if args.publications and errors:
+                sys.exit("\n".join(errors))
+            store(path, encode(papers), args.check, errors)
+            if args.publications:
+                return
         links = video_links((SRC / "videos.md").read_text(encoding="utf-8"))
         collections = catalog()
-        labels = {name: collection_label(name) for name in collections}
         if args.collection and args.collection not in collections:
             parser.error("Choose a collection from " + ", ".join(collections))
         selected = [args.collection] if args.collection else collections
+        captions = saved_captions(collections, selected, args.retire)
+        if args.retire:
+            args.pdf_only = True  # Allow a replacement deck in the same offline update.
         files = None
         if args.recordings:
             talks = (talk for name in selected for talk in collections[name])
             files = recording_files(args.recordings, talks)
-        directory = (json.dumps(labels, ensure_ascii=False, indent=2) + "\n").encode()
-        store(DATA / "presentations.json", directory, args.check, errors)
+        # Validate all collections before writing either side of a move.
+        updates = {}
         if not args.collection:
-            links_data = (json.dumps(code_links(), ensure_ascii=False, indent=2) + "\n").encode()
-            store(DATA / "code-links.json", links_data, args.check, errors)
+            for name in slide_notes():
+                if not (SRC / "pdf" / name).is_file():
+                    raise ValueError(f"Missing PDF for slide-notes.txt entry {name}")
+            updates[DATA / "code-links.json"] = (json.dumps(code_links(), ensure_ascii=False, indent=2) + "\n").encode()
         for name in selected:
-            print(labels[name])
-            errors.extend(build(name, collections[name], links, args, files))
+            print(collection_label(name))
+            changed, failures = build(name, collections[name], captions[name], links, args, files)
+            updates.update(changed)
+            errors.extend(failures)
+        for path, data in updates.items():
+            store(path, data, args.check, errors)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
-        sys.exit(f"Cannot update presentation search: {exc}")
+        sys.exit(f"Cannot update search: {exc}")
     if errors:
         sys.exit("\n".join(errors))
+
+
+if __name__ == "__main__":
+    main()

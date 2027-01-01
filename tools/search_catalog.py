@@ -19,7 +19,7 @@ def workshop_pages():
     for path in SRC.glob("workshop*.md"):
         if not re.fullmatch(r"workshop(?:[0-9]{2})?", path.stem):
             continue
-        source = re.search(r'href="\.\./search/\?source=(workshop[0-9]{2})"', path.read_text(encoding="utf-8"))
+        source = re.search(r"\(search\.md\?source=(workshop[0-9]{2})\)", path.read_text(encoding="utf-8"))
         if not source or (path.stem != "workshop" and path.stem != source[1]):
             raise ValueError(f"Expected a workshop year in the search link in {path.name}")
         if source[1] in pages:
@@ -122,10 +122,9 @@ def video_links(page):
     seen = {}
     for number, line in enumerate(page.splitlines(), 1):
         link = re.search(r'<a class="youtube" href="([^"]+)"', line)
-        video = YOUTUBE.search(line)
-        if not link and not video:
+        if not link:
             continue
-        key = recording_id(link[1]) if link else video[1]
+        key = recording_id(link[1])
         thumb = re.search(r"(?:img\.youtube\.com|i\d*\.ytimg\.com)/vi/([^/]+)/", line)
         if thumb and thumb[1] != key:
             raise ValueError(f"videos.md:{number} links to {key} but shows {thumb[1]}")
@@ -234,7 +233,12 @@ def catalog():
         raise ValueError("No speaker headings in seminar.md")
     items = list(recordings(read("videos")))
     videos = {t["video"]: t for t in items if t.get("video")}
-    for name, page in workshop_pages().items():
+    workshops = workshop_pages()
+    menu = (SRC.parent / "template/search.html").read_text(encoding="utf-8")
+    options = re.findall(r'<option value="(workshop\d\d)">([^<]+)</option>', menu)
+    if options != [(name, collection_label(name)) for name in workshops]:
+        raise ValueError("Update the individual workshop options in template/search.html to match the agendas.")
+    for name, page in workshops.items():
         agenda = read(page)
         talks = list(workshop_talks(name, page, agenda, videos))
         linked_pdfs = {(folder, pdf) for folder, pdf in PDF.findall(agenda)}

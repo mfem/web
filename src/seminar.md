@@ -4,11 +4,8 @@
 
 The FEM@LLNL seminar series is focused on finite element research and applications talks of interest to the MFEM community. Videos will be added to a [YouTube playlist](https://www.youtube.com/playlist?list=PLy9rIbGDXrG1Lfy3Um-KEPqFae7Ipghqj) as well as this site's [videos page](videos.md).
 
-<p id="search">
-  <a class="btn btn-default btn-sm" href="../search/?source=seminar">
-    <i class="fa fa-search" aria-hidden="true"></i> Search seminars
-  </a>
-</p>
+[<i class="fa fa-search" aria-hidden="true"></i> Search seminars](search.md?source=seminar){.btn .btn-default .btn-sm}
+{: #search}
 
 ### <i class="fa fa-envelope-o" aria-hidden="true"></i> Sign-Up
 

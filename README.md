@@ -47,13 +47,19 @@ Search reads the talk descriptions from Markdown. Add new recordings to [Videos]
 From the repository root, run
 
 ```sh
-python3 tools/build-search.py
-python3 tools/build-search.py --check
+python3 tools/build_search.py
+python3 tools/build_search.py --check
 ```
 
 Commit the updated files in `src/data/` with the pages. The builder reuses unchanged slides and saved transcripts. For a text-only change, run the first command with `--metadata-only` to work offline. New PDFs need Poppler. Downloading YouTube captions needs `yt-dlp`.
 
 The [search maintenance guide](tools/README.md) covers missing captions, local recording transcription, scanned slides, topic links and tests.
+
+#### Updating publication search
+
+Add a citation to [Selected Publications](src/publications.md). Search reads the list directly.
+To include a linked PDF, run `python3 tools/build_search.py --publications` and commit the updated
+`src/data/publication-pages.json`. See [indexing papers](tools/README.md#indexing-papers) for alternate sources and checks.
 
 #### Breadcrumbs:
 
@@ -72,7 +78,7 @@ The [search maintenance guide](tools/README.md) covers missing captions, local r
 - Add an image under `src/img/examples/`, e.g. `src/img/examples/ex1.png`.
 - Add a brief description in `src/examples.md` based on the top of the C++ file. Follow the surrounding entries for the image and source links, and give the entry a unique ID, e.g. `<div id="ex1" markdown="1">`.
 - Add a `showExample(...)` call with the same ID and the appropriate categories to `evaluate()` in `src/js/example-filters.js`.
-- When editing C++ source links or section titles in Examples or Miniapps, run `python3 tools/build-search.py --metadata-only` and commit `src/data/code-links.json` with the page.
+- When editing C++ source links or section titles in Examples or Miniapps, run `python3 tools/build_search.py --metadata-only` and commit `src/data/code-links.json` with the page.
 
 The Examples page (`src/examples.md`) and the Miniapps page (`src/miniapps.md`) share the filters and filter expressions in `src/js/example-filters.js`. When a filter is selected, each page links to the matching entries on the other page and shows their count.
 

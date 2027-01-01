@@ -1,4 +1,4 @@
-"""Offline tests for the presentation data builders, using only the standard library."""
+"""Offline tests for the search data builders, using only the standard library."""
 
 import base64
 import contextlib
@@ -7,7 +7,6 @@ import hashlib
 import io
 import json
 import plistlib
-import re
 import subprocess
 import sys
 import tempfile
@@ -18,8 +17,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import search_catalog as catalog
-import search_index as index
+import build_search as index
 import search_media as media
+import search_publications as publications
 
 
 class CatalogTests(unittest.TestCase):
@@ -81,11 +81,10 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "file.cpp links to"):
                 catalog.code_links()
 
-    def test_workshop_search_options_match_page_links(self):
-        template = catalog.SRC.parent / "template/search.html"
-        options = re.findall(r'<option value="(workshop[0-9]{2})">([^<]+)</option>',
-                             template.read_text(encoding="utf-8"))
-        self.assertEqual(options, [(name, catalog.collection_label(name)) for name in catalog.workshop_pages()])
+    def test_missing_workshop_in_the_search_menu_is_reported(self):
+        with patch.object(catalog, "workshop_pages", return_value={"workshop99": "workshop"}):
+            with self.assertRaisesRegex(ValueError, "template/search.html"):
+                catalog.catalog()
 
     def test_workshop_archive_follows_the_year_in_the_page(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(catalog, "SRC", Path(directory)):
@@ -93,20 +92,21 @@ class CatalogTests(unittest.TestCase):
             current.write_text('<a href="../search/">Search</a>')
             with self.assertRaisesRegex(ValueError, "workshop.md"):
                 catalog.workshop_pages()
-            current.write_text('<a href="../search/?source=workshop27">Search</a>')
+            current.write_text('[Search](search.md?source=workshop27)')
             self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop"})
             archive = current.with_name("workshop27.md")
             archive.write_text(current.read_text())
             with self.assertRaisesRegex(ValueError, "Two workshop pages"):
                 catalog.workshop_pages()
-            current.write_text('<a href="../search/?source=workshop28">Search</a>')
+            current.write_text('[Search](search.md?source=workshop28)')
             self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop27", "workshop28": "workshop"})
-            archive.write_text('<a href="../search/?source=workshop28">Search</a>')
+            archive.write_text('[Search](search.md?source=workshop28)')
             with self.assertRaisesRegex(ValueError, "workshop27.md"):
                 catalog.workshop_pages()
 
     def test_thumbnail_and_link_must_agree(self):
-        youtube = '<a href="https://www.youtube.com/watch?v=abcdefghijk">'
+        youtube = '<a class="youtube" href="https://www.youtube.com/watch?v=abcdefghijk">'
+        self.assertEqual(catalog.video_links(youtube + "\n[Related](https://youtu.be/abcdefghijk)"), {"abcdefghijk": 1})
         thumbnail = '<img src="https://img.youtube.com/vi/12345678901/preview.jpg">'
         with self.assertRaisesRegex(ValueError, "videos.md:1"):
             catalog.video_links(youtube + thumbnail)
@@ -136,9 +136,30 @@ cue-4
         self.assertEqual(media.parse_vtt(captions), [[2, "First line Second & third"], [3723, "Last"]])
         self.assertEqual(media.parse_vtt("WEBVTT\n"), [])
 
+    def test_malformed_cues_cannot_silently_replace_a_complete_transcript(self):
+        start = "WEBVTT\r\n\r\nNOTE comment\r\n\r\n00:01.000 --> 00:03.000\r\nOne\r\n\r\n"
+        self.assertEqual(media.parse_vtt(start), [[1, "One"]])
+        for timing in ["00:04.000 -> 00:07.000", "00:04.000 --> 00:03.000", "00:04.000 --> 00:77.000"]:
+            with self.assertRaisesRegex(ValueError, "WebVTT"):
+                media.parse_vtt(start + timing + "\nTwo")
+        with self.assertRaisesRegex(ValueError, "WebVTT"):
+            media.parse_vtt(start.rstrip() + "\n00:04.000 --> 00:07.000\nTwo")
+
     def test_normalize_caption_text_before_storing_it(self):
         self.assertEqual(media.deduplicate([[8, "ＧＰＵ   mesh"], [8, "GPU mesh refinement…"]]),
                          [[8, "GPU mesh refinement..."]])
+
+    def test_failed_download_does_not_publish_a_partial_track(self):
+        def download(command, **options):
+            if "stdout" in options:
+                options["stdout"].write(b'{"subtitles":{"en":[{"ext":"vtt"}]}}')
+                return subprocess.CompletedProcess(command, 0)
+            track = Path(command[-1].replace("%(ext)s", "en.vtt"))
+            track.write_text("00:00.000 --> 00:01.000\nFirst\n\n00:01.000 --> 00:02.000\nSecond")
+            return subprocess.CompletedProcess(command, 1)
+
+        with patch.object(subprocess, "run", download), self.assertRaises(subprocess.CalledProcessError):
+            media.fetch_captions("yt-dlp", "video")
 
     def test_recording_clips_keep_the_youtube_time_and_need_no_download(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -184,7 +205,7 @@ cue-4
     def test_form_feeds_inside_a_page_keep_slide_numbering(self):
         with patch.object(media, "run_pdf_tool", side_effect=[
                 "Pages: 2\n", "First\fpage\fSecond\f", "First\fpage\f", "Second\f"]):
-            self.assertEqual(media.slide_pages("talk.pdf"), ["First page", "Second"])
+            self.assertEqual(media.pdf_pages("talk.pdf"), ["First page", "Second"])
 
     def test_latexit_preserves_visible_words_and_restores_only_the_equation(self):
         source = "\\newcommand{\\foo}{macro}\n\\nabla u % author notes\n= f"
@@ -204,14 +225,166 @@ cue-4
             media.reviewed_pages(pdf, "different version")
         with patch.object(media, "run_pdf_tool", return_value="Pages: 11"):
             with self.assertRaisesRegex(ValueError, "11 lines"):
-                media.slide_pages(pdf, notes[:-1])
+                media.pdf_pages(pdf, notes[:-1])
 
-    def test_only_store_section_changes(self):
-        self.assertEqual(index.sections(["intro", "Methods", "Approach", "results"], 300),
-                         [[1, "Methods"], [3, "Results"]])
+    def test_only_headings_and_spoken_transitions_change_the_section(self):
+        slides = ["Outline 1. Problem 2. Conclusion", "Methods", "Approach", "An abstract representation",
+                  "04. Numerical results", "References"]
+        self.assertEqual(index.sections(slides, index.HEADING),
+                         [[1, "Methods"], [4, "Results"], [5, "References"]])
+        speech = ["thanks for the introduction", "a reference element", "let's look at some results",
+                  "how this method works", "so in conclusion, ..."]
+        self.assertEqual(index.sections(speech, index.TRANSITION), [[2, "Results"], [4, "Conclusion"]])
+        speech = ["work on multigrid methods", "the next topic", "preliminary results", "thanks"]
+        self.assertEqual(index.sections(speech, index.TRANSITION),
+                         [[0, "Methods"], [1, "General"], [2, "Results"], [3, "General"]])
+
+
+class PublicationTests(unittest.TestCase):
+    arxiv = "https://arxiv.org/abs/2210.12253"
+    pdf = "https://arxiv.org/pdf/2210.12253"
+
+    def test_citation_links_select_one_source_and_keep_the_title_url(self):
+        page = f"""
+- [Unrelated](https://example.org/news.pdf)
+1. [First]({self.arxiv}). Also available [here]({self.arxiv}).
+  1. [Second](https://doi.org/10.123/abc).
+  1. [Third](https://www.osti.gov/biblio/1458627).
+  1. [Fourth](https://example.org/paper.pdf#page=3).
+  1. [Other](https://example.org/abstract).
+"""
+        extra = "# Supplemental PDFs\nhttps://doi.org/10.123/abc  https://example.org/second.pdf\n"
+        self.assertEqual(publications.sources(page, extra), {
+            self.arxiv: self.pdf,
+            "https://doi.org/10.123/abc": "https://example.org/second.pdf",
+            "https://www.osti.gov/biblio/1458627": "https://www.osti.gov/servlets/purl/1458627",
+            "https://example.org/paper.pdf#page=3": "https://example.org/paper.pdf",
+        })
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            publications.sources(page, extra * 2)
+        with self.assertRaisesRegex(ValueError, "Unused"):
+            publications.sources("", extra)
+
+    def test_pin_arxiv_version_and_reject_a_different_article(self):
+        with patch.object(publications, "pdf_pages", return_value=["arXiv:2210.12253v3", "", "AMG"]):
+            record = publications.index_pdf(self.pdf, None)
+            self.assertEqual(record["pdf"], self.pdf + "v3")
+            self.assertEqual(record["pages"][1:], ["", "AMG"])
+            for target in [self.pdf + "v1", "https://arxiv.org/pdf/2402.15940"]:
+                with self.assertRaisesRegex(ValueError, "version"):
+                    publications.index_pdf(target, None)
+
+    def test_only_the_article_is_indexed_in_a_magazine(self):
+        with patch.object(publications, "pdf_pages", return_value=[f"Page {i}" for i in range(1, 29)]):
+            pages = publications.index_pdf(publications.ISSUE, None)["pages"]
+            self.assertEqual(pages, [""] * 6 + [f"Page {i}" for i in range(7, 14)])
+
+    def test_page_terms_keep_technical_phrases_and_code(self):
+        text = ("We use H(curl) and sum factorization with two degrees of freedom. "
+                "LORSolver < HypreBoomerAMG > solver (a , ess_dofs ) ;")
+        terms = publications.page_terms(text).splitlines()
+        self.assertEqual(terms, sorted(set(terms)))
+        for term in ["H(curl)", "sum factorization", "degrees of freedom", "LORSolver<HypreBoomerAMG> solver(a, ess_dofs);"]:
+            self.assertTrue(any(term in t for t in terms), term)
+        self.assertNotIn(text, terms)
+
+    def test_check_and_refresh_are_offline_until_new_papers_are_requested(self):
+        source = self.arxiv
+        item = dict(source=source, pdf=self.pdf + "v1", pages=["AMG"])
+        with patch.object(publications, "sources", return_value={source: self.pdf}), \
+                patch.object(publications, "fetch", side_effect=ValueError("not a PDF")) as fetch, \
+                contextlib.redirect_stdout(io.StringIO()):
+            for check in [False, True]:
+                self.assertEqual(publications.update({source: item}, check), ([item], []))
+            self.assertIn("Missing PDF", publications.update({}, check=True)[1][0])
+            fetch.assert_not_called()
+            records, errors = publications.update({source: item}, force=True)
+            self.assertEqual(records, [item])
+            self.assertIn("not a PDF", errors[0])
+            fetch.assert_called_once_with(self.pdf)
+            fetch.side_effect = None
+            fetch.return_value = dict(pdf=item["pdf"], pages=item["pages"])
+            stale = dict(item, pdf="https://example.com/previous.pdf")
+            self.assertEqual(publications.update({source: stale}), ([item], []))
+
+    def test_failed_source_change_preserves_the_complete_publication_index(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(index, "DATA", Path(folder)), \
+                patch.object(publications, "update", return_value=([], ["download failed"])):
+            path = index.DATA / "publication-pages.json"
+            saved = index.encode([dict(source=self.arxiv, pdf=self.pdf + "v1", pages=["AMG"])])
+            index.write(path, saved)
+            with self.assertRaisesRegex(SystemExit, "download failed"):
+                index.main(["--publications"])
+            self.assertEqual(path.read_bytes(), saved)
 
 
 class IndexTests(unittest.TestCase):
+    def test_new_playlist_entries_survive_an_immediate_offline_check(self):
+        playlist = {"zzzzzzzzzzz": "Z", "aaaaaaaaaaa": "A"}
+        with tempfile.TemporaryDirectory() as folder, patch.object(index, "SRC", Path(folder)), \
+                patch.object(index, "DATA", Path(folder)), patch.object(index, "REPORT", Path(folder) / "report.json"), \
+                patch.object(index, "catalog", side_effect=lambda: {"seminar": []}), \
+                patch.object(index.shutil, "which", return_value="yt-dlp"), \
+                patch.object(index, "read_playlist", return_value=playlist), \
+                patch.object(index, "fetch_captions", return_value=dict(cues=[[3, "Start"]])), \
+                contextlib.redirect_stdout(io.StringIO()):
+            (index.SRC / "seminar.md").write_text("https://www.youtube.com/playlist?list=PL123")
+            (index.SRC / "videos.md").write_text("")
+            index.main(["--collection", "seminar", "--youtube-only"])
+            index.main(["--collection", "seminar", "--check"])
+
+    def test_recording_moves_with_its_transcript_and_retires_unused_indexes(self):
+        talk = dict(title="Talk", video="abcdefghijk")
+        row = dict(talk, cues=[[12, "A talk"], [51, "Second cue"]], source="Whisper")
+        with tempfile.TemporaryDirectory() as folder, patch.object(index, "DATA", Path(folder)), \
+                patch.object(index, "catalog", return_value={"workshop_fixture": [talk], "other": []}), \
+                patch.object(index, "video_links", return_value={talk["video"]: 1}), \
+                contextlib.redirect_stdout(io.StringIO()):
+            old = index.DATA / "other-transcripts.json"
+            new = index.DATA / "workshop_fixture-transcripts.json"
+            index.write(old, index.encode([row]))
+            slides = index.DATA / "workshop_fixture-slides.json"
+            index.write(slides, index.encode([dict(pdf="removed.pdf", pages=["Text"])]))
+            with self.assertRaisesRegex(SystemExit, "without --collection"):
+                index.main(["--collection", "other", "--metadata-only"])
+            self.assertTrue(old.exists())
+            index.main(["--pdf-only"])
+            self.assertFalse(old.exists())
+            self.assertFalse(slides.exists())
+            self.assertEqual(index.records(new, "video")[talk["video"]]["cues"], row["cues"])
+            with patch.object(publications, "update", return_value=([], [])):
+                index.write(index.DATA / "publication-pages.json", index.encode([]))
+                index.main(["--check"])
+
+    def test_only_seminar_playlist_entries_can_precede_their_listing(self):
+        row = dict(video="recording", cues=[[12, "A talk"]])
+        with tempfile.TemporaryDirectory() as directory, patch.object(index, "SRC", Path(directory)):
+            def check(collection):
+                return index.verify_captions(collection, [], {row["video"]: row}, {})
+            self.assertTrue(check("seminar"))
+            row["playlist"] = True
+            self.assertEqual(check("seminar"), [])
+            self.assertTrue(check("other"))
+
+    def test_retiring_an_unlisted_recording_is_explicit_and_offline(self):
+        talk = dict(title="Talk", video="-bcdefghijk")
+        groups = {"other": [talk]}
+        with tempfile.TemporaryDirectory() as folder, patch.object(index, "DATA", Path(folder)), \
+                patch.object(index, "catalog", return_value=groups), contextlib.redirect_stdout(io.StringIO()):
+            path = index.DATA / "other-transcripts.json"
+            index.write(path, index.encode([dict(talk, cues=[[12, "Edited caption"]])]))
+            option = "--retire=" + talk["video"]
+            with self.assertRaisesRegex(SystemExit, "still listed"):
+                index.main([option])
+            groups["other"].clear()
+            with self.assertRaisesRegex(SystemExit, option):
+                index.main(["--metadata-only"])
+            self.assertTrue(path.exists())
+            index.main([option])
+            self.assertFalse(path.exists())
+            with self.assertRaisesRegex(SystemExit, "No saved transcript"):
+                index.main([option])
+
     def test_local_recording_files_and_invalid_offsets(self):
         talk = dict(video="abcdefghijk", title="Example")
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stderr(io.StringIO()):
@@ -260,18 +433,18 @@ class IndexTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch.object(index, "REPORT", Path(folder) / "report.json"), \
                 patch.object(index.shutil, "which", return_value="yt-dlp"), \
                 patch.object(index, "fetch_captions") as download, contextlib.redirect_stderr(io.StringIO()):
-            index.update_captions("other", talks, saved, False)
+            index.update_captions("other", talks, saved, False, {video})
             download.assert_not_called()
             download.side_effect = subprocess.CalledProcessError(1, ["yt-dlp"])
-            self.assertTrue(index.update_captions("other", talks, saved, True))
+            self.assertTrue(index.update_captions("other", talks, saved, True, {video}))
             self.assertEqual(saved, original)
             download.side_effect = None
             download.return_value = dict(transcript="Revised text")
-            self.assertFalse(index.update_captions("other", talks, saved, True))
+            self.assertFalse(index.update_captions("other", talks, saved, True, {video}))
             self.assertEqual(saved[video]["source"], "Whisper")
             self.assertEqual(saved[video]["cues"], original[video]["cues"])
             download.return_value = dict(cues=[[16, "Revised speech"], [22, "Second cue"]])
-            self.assertFalse(index.update_captions("other", talks, saved, True))
+            self.assertFalse(index.update_captions("other", talks, saved, True, {video}))
             self.assertNotIn("source", saved[video])
             self.assertEqual(saved[video]["transcript"], "Revised text")
             self.assertEqual(saved[video]["cues"], download.return_value["cues"])
@@ -306,7 +479,8 @@ class IndexTests(unittest.TestCase):
             captions = {"v": dict(cues=[[4, "b"], [2, "a"]])}
 
             def errors():
-                return " ".join(index.verify("seminar", talks, decks, captions, {"v": 1}))
+                return " ".join(index.sync_slides("seminar", talks, decks) +
+                                index.verify_captions("seminar", talks, captions, {"v": 1}))
 
             self.assertIn("Missing PDF", errors())
             path.write_bytes(b"second")

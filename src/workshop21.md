@@ -9,11 +9,8 @@ about the workshop on LLNL's Computing website. Watch the
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2021)),
 and view **contest submissions** in the [gallery](gallery.md#2021-visualization-contest).
 
-<p id="search">
-  <a class="btn btn-default btn-sm" href="../search/?source=workshop21">
-    <i class="fa fa-search" aria-hidden="true"></i> Search this workshop
-  </a>
-</p>
+[<i class="fa fa-search" aria-hidden="true"></i> Search this workshop](search.md?source=workshop21){.btn .btn-default .btn-sm}
+{: #search}
 
 ![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 

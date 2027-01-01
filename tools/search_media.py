@@ -10,25 +10,41 @@ import shutil
 import subprocess
 import unicodedata
 import zlib
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 
 def run_pdf_tool(command):
-    result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
+    try:
+        result = subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
+    except FileNotFoundError as exc:
+        raise ValueError("Install Poppler (brew install poppler or apt install poppler-utils).") from exc
     if result.returncode:
         raise ValueError(f"{command[0]} failed: {result.stderr.strip()}")
     return result.stdout
 
 
+@cache
+def slide_notes():
+    """Read each scanned PDF's path, checksum and one line per physical page."""
+    text = Path(__file__).with_name("slide-notes.txt").read_text(encoding="utf-8")
+    notes = {}
+    for block in re.split(r"^---\n", text, flags=re.M):
+        name, digest, *pages = block.splitlines()
+        if name in notes:
+            raise ValueError(f"Duplicate page notes for {name}")
+        notes[name] = digest, pages
+    return notes
+
+
 def reviewed_pages(pdf, checksum):
-    """An optional text file with a PDF checksum followed by one line per page."""
-    path = Path(__file__).parent / "slide-text" / pdf.parent.name / (pdf.stem + ".txt")
-    if not path.is_file():
+    entry = slide_notes().get(f"{pdf.parent.name}/{pdf.name}")
+    if not entry:
         return None
-    digest, *pages = path.read_text(encoding="utf-8").splitlines()
+    digest, pages = entry
     if digest != checksum:
-        raise ValueError(f"Review {path} for the new version of {pdf.name}")
+        raise ValueError(f"Review slide-notes.txt for the new version of {pdf.name}")
     return pages
 
 
@@ -64,7 +80,7 @@ def page_text(raw):
     return " ".join(combined.split())
 
 
-def slide_pages(pdf, notes=None):
+def pdf_pages(pdf, notes=None):
     info = run_pdf_tool(["pdfinfo", str(pdf)])
     count = re.search(r"^Pages:\s+(\d+)$", info, re.MULTILINE)
     if not count:
@@ -79,8 +95,8 @@ def slide_pages(pdf, notes=None):
         return run_pdf_tool(["pdftotext", "-enc", "UTF-8", *options, str(pdf), "-"])
 
     pages = extract().removesuffix("\f").split("\f")
-    # Some PDFs also contain literal form feeds. Use physical page numbers
-    # for these decks so links to all following slides stay accurate.
+    # Some PDFs also contain literal form feeds. Keep physical page numbers
+    # so links to the following pages stay accurate.
     if len(pages) != page_count:
         pages = [extract("-f", str(i), "-l", str(i)) for i in range(1, page_count + 1)]
     return [page_text(page) for page in pages]
@@ -100,20 +116,33 @@ def deduplicate(cues):
     return result
 
 
+def vtt_millis(stamp):
+    match = re.fullmatch(r"(?:(\d+):)?([0-5]\d):([0-5]\d)\.(\d{3})", stamp)
+    if not match:
+        raise ValueError(f"Invalid WebVTT timestamp: {stamp}")
+    hours, minutes, seconds, ms = (int(part or 0) for part in match.groups())
+    return ((hours * 60 + minutes) * 60 + seconds) * 1000 + ms
+
+
 def parse_vtt(source):
     """Return [start in whole seconds, caption text] for each WebVTT cue."""
     cues = []
-    for block in re.split(r"\n\s*\n", source.strip()):
+    for block in re.split(r"\n\s*\n", source.replace("\r\n", "\n").strip()):
         lines = block.splitlines()
-        for i, line in enumerate(lines):
-            timestamp = re.match(r"^(?:(\d+):)?(\d{2}):(\d{2})\.\d{3}\s+-->", line)
-            if timestamp:
-                hours, minutes, seconds = (int(n or 0) for n in timestamp.groups())
-                caption = re.sub(r"<[^>]+>", "", " ".join(lines[i + 1:]))
-                caption = " ".join(html.unescape(caption).split())
-                if caption:
-                    cues.append([hours * 3600 + minutes * 60 + seconds, caption])
-                break
+        if not lines or ("-->" not in block and re.match(r"^(?:WEBVTT|NOTE|STYLE|REGION)(?:\s|$)", lines[0])):
+            continue
+        if len(lines) > 1 and "-->" in lines[1]:
+            lines.pop(0)  # Optional cue identifier.
+        timing = lines[0].split()
+        if len(timing) < 3 or timing[1] != "-->" or block.count("-->") != 1:
+            raise ValueError(f"Invalid WebVTT cue: {lines[0]}")
+        start = vtt_millis(timing[0])
+        if start > vtt_millis(timing[2]):
+            raise ValueError(f"WebVTT cue ends before it starts: {lines[0]}")
+        caption = re.sub(r"<[^>]+>", "", " ".join(lines[1:]))
+        caption = " ".join(html.unescape(caption).split())
+        if caption:
+            cues.append([start // 1000, caption])
     return deduplicate(cues)
 
 
@@ -140,6 +169,10 @@ def fetch_captions(downloader, video):
             result = subprocess.run([downloader, "--ignore-config", "--load-info-json", str(info),
                                      "--skip-download", mode, "--sub-lang", lang, "--sub-format", "vtt",
                                      "-o", output])
+            if result.returncode:
+                # A failed download can still leave a partial WebVTT file.
+                last_error = result
+                continue
             track = Path(directory) / f"{kind}.{lang}.vtt"
             if track.exists():
                 cues = parse_vtt(track.read_text(encoding="utf-8-sig"))
@@ -150,8 +183,6 @@ def fetch_captions(downloader, video):
                 # searchable, then try automatic captions for actual timestamps.
                 if cues:
                     captions.setdefault("transcript", cues[0][1])
-            if result.returncode:
-                last_error = result
         if last_error and not captions:
             last_error.check_returncode()
         return captions
@@ -202,7 +233,7 @@ def transcribe(path, model, prompt, cpu_only=False, vocabulary=""):
         return parse_vtt(text)
 
 
-def recording_id(path):
+def clip_info(path):
     """A clip named VIDEO+30.m4a begins 30 seconds into the linked recording."""
     video, separator, offset = path.stem.partition("+")
     if not video or (separator and not offset.isdecimal()):
@@ -211,7 +242,7 @@ def recording_id(path):
 
 
 def local_captions(path, talk, model, cpu_only, vocabulary=""):
-    video, offset = recording_id(path)
+    video, offset = clip_info(path)
     if video != talk["video"]:
         raise ValueError(f"{path.name} does not match {talk['video']}")
     if path.suffix.lower() == ".vtt":
