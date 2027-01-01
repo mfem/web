@@ -143,6 +143,9 @@ files. Use the [local preview](../README.md) for the following checks.
 - On the same page, sort Website by **A–Z** and Publications by **Oldest**.
   The presentation should stay expanded. Use Back to undo just the last sort,
   then choose **Relevance** to recover the original website order.
+- Click **Show more** in each column until the number of cards matches the
+  count. Each button should disappear after its last batch. A search with no
+  matches should have no **Show more** buttons.
 - Try `search/?q=multigri&partial=1`, toggle **Partial match** and use Back.
   Matches for `multigrid` should return with the checkbox selected.
 - Select **Publications** and try `Kolev AND multigrid`. Each result should show
