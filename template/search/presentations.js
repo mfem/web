@@ -1,5 +1,6 @@
-// The search runs in a worker or, when workers are unavailable, directly in the page.
-import {foldName, matchText, metadataBoost, presentationQueries, prepareIndex} from "./seminar-query.js";
+// Match talk descriptions first, then add slide and video hits as each file arrives.
+import {abstractSnippet, foldName, matchText, metadataBoost, searchQueries, prepareIndex} from "./query.js";
+import {hitList, presentationCard} from "./results.js";
 
 const nearbySeconds = 10;
 const topHits = 3;
@@ -76,28 +77,27 @@ function findHits(query, entries, video) {
   return hits;
 }
 
-function metadata(talk, query, nameQuery) {
+function metadata(talk, nameQuery) {
   const speaker = foldName(talk.speaker || "");
-  const title = talk.title || "";
+  const title = foldName(talk.title || "");
   const abstract = talk.abstract || "";
-  const fields = [speaker, title, talk.date, abstract].join(" ");
-  const combined = matchText(query, fields) || (query !== nameQuery && matchText(nameQuery, fields));
+  // Fold names consistently across all fields, including negated terms.
+  const combined = matchText(nameQuery, [speaker, title, talk.date, foldName(abstract)].join(" "));
   if (!combined) return null;
   const name = matchText(nameQuery, speaker);
-  const subject = matchText(query, title);
-  const description = matchText(query, abstract);
+  const subject = matchText(nameQuery, title);
   // A talk by the person being searched for comes before passing mentions.
   const priority = name && !name.related ? 2 : subject && !subject.related ? 1 : 0;
-  return {priority, score: combined.score, related: combined.related, snippet: description?.snippet || ""};
+  return {priority, score: combined.score, related: combined.related, snippet: abstractSnippet(nameQuery, abstract)};
 }
 
-function groupResults(entry, query, nameQuery, videosOnly) {
+function groupResults(entry, nameQuery, videosOnly) {
   const {videoPage, listing, ...talk} = entry;
   if (videosOnly && videoPage) talk.url = videoPage;
-  let info = metadata(talk, query, nameQuery);
+  let info = metadata(talk, nameQuery);
   if (listing) {
     // Prefer whichever description matches. For ties use the current page.
-    const alternate = metadata({...talk, ...listing}, query, nameQuery);
+    const alternate = metadata({...talk, ...listing}, nameQuery);
     const rank = match => !match ? 0 : match.related ? 1 : 2;
     if (rank(alternate) > rank(info) || (videosOnly && rank(alternate) === rank(info))) {
       Object.assign(talk, listing);
@@ -105,7 +105,7 @@ function groupResults(entry, query, nameQuery, videosOnly) {
     }
   }
   const {abstract, ...display} = talk;
-  return {talk: display, info, exact: info && !info.related, slides: [], video: [], scores: [], boost: metadataBoost(query, talk)};
+  return {talk: display, info, exact: info && !info.related, slides: [], video: [], scores: [], boost: metadataBoost(nameQuery, talk)};
 }
 
 // Only the first hit is sent initially. The rest are requested on expansion.
@@ -155,7 +155,7 @@ function addHits(group, query, record) {
   }
 }
 
-export function createSearch(send, requestFile = fetch) {
+export function createEngine(send, requestFile = fetch) {
   const cache = new Map();
   let active;
 
@@ -203,7 +203,7 @@ export function createSearch(send, requestFile = fetch) {
       if (videosOnly && !source.video) continue;
       const key = collection + "-" + index;
       const talk = {...source, key, collection, label: catalog.label};
-      const group = groupResults(talk, query, nameQuery, videosOnly);
+      const group = groupResults(talk, nameQuery, videosOnly);
       groups.push(group);
       search.groups.set(key, group);
       if (talk.pdf) byPdf.set(talk.pdf, group);
@@ -254,7 +254,110 @@ export function createSearch(send, requestFile = fetch) {
     }
     active = null;
     if (!term) return;
-    active = {id, ...presentationQueries(term, message.partial), videosOnly, groups: new Map()};
+    active = {id, ...searchQueries(term, message.partial), videosOnly, groups: new Map()};
     for (const collection of collections) searchCollection(active, collection);
   };
+}
+
+// The same entry point serves the module worker and the in-page fallback.
+if (typeof WorkerGlobalScope !== "undefined") {
+  const search = createEngine(result => self.postMessage(result));
+  self.onmessage = event => search(event.data);
+}
+
+// Run the same search on the page when module workers are unavailable.
+export function createPresentationSearch(talks) {
+  let current;
+  let dispatch;
+  let sequence = 0;
+
+  function start() {
+    if (dispatch) return;
+    try {
+      const worker = new Worker(new URL("./presentations.js", import.meta.url), {type: "module"});
+      worker.onmessage = event => receive(event.data);
+      worker.onerror = event => {
+        event.preventDefault();
+        worker.terminate();
+        dispatch = createEngine(receive);
+        if (current) dispatch(current);
+      };
+      dispatch = message => worker.postMessage(message);
+    } catch {
+      dispatch = createEngine(receive);
+    }
+  }
+
+  function cancel() {
+    if (!current) return;
+    current = null;
+    // A pending catalog should not start media downloads after a scope change.
+    dispatch({term: ""});
+  }
+
+  function search(queries, scope, collections, partial) {
+    talks.reset(!!queries);
+    if (!queries) return cancel();
+    start();
+    const videosOnly = scope === "videos";
+    document.getElementById("seminar-more").textContent = videosOnly ? "Show more recordings" : "Show more talks";
+    const request = {id: ++sequence, term: queries.query.term, partial, collections, videosOnly};
+    current = {...request, ...queries, scope, reports: new Map(), expansions: new Map()};
+    dispatch(request);
+  }
+
+  function expand(talk, kind, target) {
+    if (!current) return;
+    current.expansions.set(talk.key + kind, {talk, target});
+    dispatch({id: current.id, key: talk.key, kind});
+  }
+
+  function receive(message) {
+    if (message.id !== current?.id) return;
+    if (message.key) {
+      const {key, kind, hits} = message;
+      const expansion = current.expansions.get(key + kind);
+      if (!expansion) return;
+      current.expansions.delete(key + kind);
+      expansion.target.append(hitList(current.query, expansion.talk, kind, hits));
+      return;
+    }
+    current.reports.set(message.collection, message);
+    // Coalesce intermediate reports, but don't add a frame of latency to a
+    // complete result when all the data is already cached.
+    if (!message.pending && !isPending()) {
+      cancelAnimationFrame(current.frame);
+      render(current);
+    } else if (!current.frame) {
+      current.frame = requestAnimationFrame(() => {
+        if (message.id === current?.id) render(current);
+      });
+    }
+  }
+
+  function isPending() {
+    return current.reports.size < current.collections.length ||
+      Array.from(current.reports.values()).some(report => report.pending);
+  }
+
+  function render(search) {
+    search.frame = null;
+    const reports = Array.from(search.reports.values());
+    const pending = isPending();
+    const matches = reports.flatMap(r => r.results);
+    const count = matches.length;
+    const messages = [];
+    const noun = search.videosOnly ? "recording" : search.scope === "seminar" ? "talk" : "presentation";
+    const label = search.scope === "all" ? "result" : "matching " + noun;
+    if (count) messages.push(count + " " + label + (count === 1 ? "." : "s."));
+    if (pending) messages.push("Searching…");
+    const errors = new Set(reports.flatMap(r => r.errors));
+    if (errors.has("catalog")) messages.push("Talk catalog unavailable.");
+    if (errors.has("slides")) messages.push("Slide index unavailable.");
+    if (errors.has("transcripts")) messages.push("Transcript index unavailable.");
+    if (errors.size) messages.push("Search again to retry.");
+    talks.show(matches, group => presentationCard(group, search, expand), messages.join(" "), pending);
+  }
+
+  return {start, search, cancel};
 }

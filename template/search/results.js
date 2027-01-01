@@ -1,5 +1,72 @@
 // Build result cards with DOM nodes. All query, title and caption text stays plain text.
-import {highlight} from "./seminar-query.js";
+import {highlight} from "./query.js";
+
+// The original array is in relevance order. Sort a copy so ties keep that order.
+const titleOrder = new Intl.Collator("en", {numeric: true, sensitivity: "base"});
+export function orderResults(ranked, mode) {
+  if (mode === "az") return ranked.slice().sort((a, b) => titleOrder.compare(a.title, b.title));
+  if (mode !== "oldest" && mode !== "recent") return ranked;
+  return ranked.slice().sort((a, b) => {
+    if (!a.year || !b.year) return Boolean(b.year) - Boolean(a.year);
+    return mode === "oldest" ? a.year - b.year : b.year - a.year;
+  });
+}
+
+// Each column keeps its own order, expanded cards and keyboard navigation.
+export function resultList(results, pageSize = 10, order = orderResults) {
+  const status = results.parentElement.querySelector('[role="status"]');
+  const more = results.parentElement.querySelector("button");
+  const controls = results.parentElement.querySelector(".search-sort");
+  let cards = new WeakMap();
+  let limit = pageSize;
+  let ranked = [];
+  let matches = [];
+  let render;
+
+  function appendBatch() {
+    for (const hit of matches.slice(results.children.length, limit)) {
+      if (!cards.has(hit)) cards.set(hit, render(hit));
+      results.append(cards.get(hit));
+    }
+    more.hidden = results.children.length >= matches.length;
+  }
+
+  function reorder() {
+    matches = order(ranked, controls.querySelector(":checked").value);
+    results.replaceChildren();
+    appendBatch();
+  }
+
+  more.addEventListener("click", () => {
+    const next = results.children.length;
+    limit += pageSize;
+    appendBatch();
+    results.children[next]?.querySelector("a, button, summary")?.focus();
+  });
+
+  return {
+    reorder,
+    reset(active) {
+      cards = new WeakMap();
+      render = null;
+      limit = pageSize;
+      ranked = matches = [];
+      results.replaceChildren();
+      controls.hidden = more.hidden = true;
+      status.textContent = active ? "Searching…" : "";
+      results.setAttribute("aria-busy", String(active));
+    },
+    show(hits, renderHit, message, pending = false) {
+      ranked = hits;
+      render = renderHit;
+      const count = hits.length;
+      controls.hidden = !count;
+      status.textContent = message || (count ? count + (count === 1 ? " result." : " results.") : "No matches.");
+      reorder();
+      results.setAttribute("aria-busy", String(pending));
+    }
+  };
+}
 
 const root = new URL("../", import.meta.url);
 const dateFormat = new Intl.DateTimeFormat(undefined, {timeZone: "UTC"});
@@ -10,9 +77,29 @@ function element(tag, ...children) {
   return node;
 }
 
+export function linkTo(href, title) {
+  const link = element("a", title);
+  link.href = new URL(href, root).href;
+  return link;
+}
+
+export function resultCard({title, byline, summary, heading = "h3"}) {
+  const header = element("header", element(heading, title));
+  if (byline) header.append(element("strong", byline));
+  const badges = element("div");
+  badges.className = "result-badges";
+  header.append(badges);
+  const article = element("article", header);
+  if (summary) {
+    const body = element("div", element("p", summary));
+    body.className = "result-body";
+    article.append(body);
+  }
+  return {article, badges};
+}
+
 function mediaLink(text, href, title, label = text) {
-  const link = element("a", text);
-  link.href = href;
+  const link = linkTo(href, text);
   link.setAttribute("aria-label", label + " of " + title);
   link.target = "_blank";
   link.rel = "noopener";
@@ -35,7 +122,7 @@ function timestamp(seconds) {
 }
 
 function icon(kind) {
-  const symbol = element("span", kind === "slides" ? "📄 " : "📺 ");
+  const symbol = element("span", kind === "video" ? "📺 " : "📄 ");
   symbol.setAttribute("aria-hidden", "true");
   return symbol;
 }
@@ -44,7 +131,10 @@ export function hitList(query, talk, kind, hits) {
   const list = element("ul");
   for (const hit of hits) {
     let link;
-    if (kind === "slides") {
+    if (kind === "paper") {
+      const page = hit.at + 1;
+      link = mediaLink("p." + page, talk.pdf + "#page=" + page, talk.title, "PDF page " + page);
+    } else if (kind === "slides") {
       const page = hit.at + 1;
       link = mediaLink(talk.poster ? "Poster" : "p." + page, pdfUrl(talk) + "#page=" + page,
                        talk.title, talk.poster ? "Poster" : "Slide " + page);
@@ -61,30 +151,12 @@ export function hitList(query, talk, kind, hits) {
     }
     if (hit.count > 1) item.append(element("span", "+" + (hit.count - 1)));
     if (hit.section) item.append(element("span", hit.section));
-    item.append(element("p", highlight(query, hit.snippet)));
+    const snippet = hit.snippet;
+    const marked = highlight(query, snippet);
+    item.append(element("p", kind === "paper" && snippet.endsWith(");") ? element("code", marked) : marked));
     list.append(item);
   }
   return list;
-}
-
-function cardHeader(group, search) {
-  const {talk} = group;
-  const {query, nameQuery} = search;
-  const heading = element("h4");
-  const title = talk.title ? highlight(query, talk.title) : highlight(nameQuery, talk.speaker, true);
-  if (talk.url) {
-    const link = element("a", title);
-    link.href = new URL(talk.url, root).href;
-    heading.append(link);
-  } else {
-    heading.append(title);
-  }
-  const header = element("header", heading);
-  if (talk.title && talk.speaker) header.append(element("strong", highlight(nameQuery, talk.speaker, true)));
-  const badges = element("div", ...badgesFor(group, search));
-  badges.className = "result-badges";
-  header.append(badges);
-  return header;
 }
 
 function countBadge(kind, count, label) {
@@ -114,19 +186,17 @@ function badgesFor({talk, slides, video, related}, {videosOnly, collections}) {
   return badges;
 }
 
-function sourcePanel(kind, group, query, expand) {
-  if (kind === "abstract") return element("div", element("p", highlight(query, group.abstract)));
-  const {talk} = group;
-  const {count, first} = group[kind];
-  const panel = element("div", hitList(query, talk, kind, [first]));
+export function matchesPanel(query, source, kind, {count, first}, expand) {
+  const panel = element("div", hitList(query, source, kind, [first]));
   if (count > 1) {
-    const label = "Show more (" + (count - 1) + ")";
+    const label = kind === "paper" ? "Show " + (count - 1) + " more matching " + (count === 2 ? "page" : "pages")
+                                   : "Show more (" + (count - 1) + ")";
     const summary = element("summary", label);
     const more = element("details", summary);
     more.addEventListener("toggle", () => {
       summary.textContent = more.open ? "Show less" : label;
     });
-    more.addEventListener("toggle", () => expand(talk, kind, more), {once: true});
+    more.addEventListener("toggle", () => expand(source, kind, more), {once: true});
     panel.append(more);
   }
   return panel;
@@ -158,14 +228,22 @@ function sourceButtons(talk, panels, preferred) {
   return buttons;
 }
 
-export function resultCard(group, search, expand) {
+export function presentationCard(group, search, expand) {
   const {talk, slides, video} = group;
-  const card = element("article", cardHeader(group, search));
+  const mark = text => highlight(search.nameQuery, text, true);
+  const title = mark(talk.title || talk.speaker);
+  const {article, badges} = resultCard({
+    heading: "h4",
+    title: talk.url ? linkTo(talk.url, title) : title,
+    byline: talk.title && talk.speaker && mark(talk.speaker)
+  });
+  badges.append(...badgesFor(group, search));
   const kinds = ["slides", "video", "abstract"].filter(kind => group[kind]);
-  if (!kinds.length) return card;
+  if (!kinds.length) return article;
 
   const panels = kinds.map(kind => {
-    const panel = sourcePanel(kind, group, search.query, expand);
+    const panel = kind === "abstract" ? element("div", element("p", mark(group.abstract)))
+                                     : matchesPanel(search.query, talk, kind, group[kind], expand);
     panel.id = "hits-" + talk.key + "-" + kind;
     panel.dataset.kind = kind;
     return panel;
@@ -177,8 +255,8 @@ export function resultCard(group, search, expand) {
       (slides.related !== video.related ? slides.related : video.score > slides.score));
     body.prepend(sourceButtons(talk, panels, preferVideo ? "video" : "slides"));
   }
-  card.append(body);
-  return card;
+  article.append(body);
+  return article;
 }
 
 export function compareResults(mode) {

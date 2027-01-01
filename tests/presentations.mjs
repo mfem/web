@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {test} from "node:test";
-import {createSearch} from "../src/js/presentation-engine.js";
-import {compareResults} from "../src/js/presentation-results.js";
+import {createEngine} from "../template/search/presentations.js";
+import {compareResults} from "../template/search/results.js";
 
 async function readLocal(url) {
-  return {ok: true, json: async () => JSON.parse(await readFile(url, "utf8"))};
+  const path = new URL("../src/data/" + url.pathname.split("/").pop(), import.meta.url);
+  return {ok: true, json: async () => JSON.parse(await readFile(path, "utf8"))};
 }
 
 // Use the worker's public message protocol, including progressive and lazy results.
@@ -14,7 +15,7 @@ function setup(request = readLocal) {
   const messages = [];
   let resolve;
   let id = 0;
-  const search = createSearch(message => {
+  const search = createEngine(message => {
     messages.push(message);
     if (message.id === id && message.pending === 0) resolve(message);
   }, async (url, options) => {
@@ -180,11 +181,16 @@ test("speaker, then title, then other mentions, regardless of repeated slide tex
 });
 
 test("folding speaker names does not erase accents from a quoted title", async () => {
-  const talks = [{speaker: "Åsa Hansen", title: "Schrödinger operators"}];
+  const talks = [{speaker: "Åsa Hansen", title: "Schrödinger operators", date: "2025-01-01",
+                  abstract: "Efficient GPU support"}];
   const {run} = setup(() => ({ok: true, json: () => ({talks})}));
-  for (const term of ['"Schrödinger operators"', "Asa Hansen", "Åsa Hansen"]) {
+  for (const term of ['"Schrödinger operators"', "Asa Hansen", "Åsa Hansen", "Åsa AND Schrödinger"]) {
     assert.equal((await run(term)).results.length, 1);
   }
+  for (const term of ["operators NOT Åsa", "operators NOT Asa", "Åsa NOT Schrödinger"]) {
+    assert.deepEqual((await run(term)).results, [], term);
+  }
+  assert.match((await run("GPU AND 2025")).results[0].abstract, /GPU/);
 });
 
 test("different agenda and Videos descriptions stay searchable as a single recording", async () => {

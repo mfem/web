@@ -80,7 +80,7 @@
         {%- if path != ('search/main.js' | url) %}
         <script src="{{ path }}"></script>
         {%- elif page.file.src_path == 'search.md' %}
-        <script src="{{ 'search/mfem-main.js' | url }}"></script>
+        <script type="module" src="{{ 'search/mfem-main.js' | url }}"></script>
         {%- endif %}
         {%- endfor %}
     </body>

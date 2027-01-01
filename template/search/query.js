@@ -70,16 +70,25 @@ function makeAtom(value, phrase, partial) {
   // A technical term ending in punctuation also matches a version, e.g. C++14.
   const boundary = /[\p{L}\p{N}]$/u.test(value) ? "(?![" + letters + "])" : "";
   // Partial matching only affects unquoted terms. "PA" still skips "parallel".
-  const substring = phrase ? !singleWord : partial;
+  const qualified = /^\w+(?:::\w+)+$/.test(value);
+  const substring = phrase ? !singleWord && !qualified : partial;
   const pattern = substring ? "(" + literal + ")"
     : "(?:^|[^" + letters + "])(" + spelling + ")" + boundary;
   return {value, phrase, root, stemmed, prefix, pattern: new RegExp(pattern, "giu")};
 }
 
+// Recognize mathematical notation and C++ calls before Boolean grouping.
+const tokensPattern = new RegExp([
+  /"[^"]*(?:"|$)/,                        // A quoted phrase, possibly unfinished
+  /[a-z]\([a-z]+\)(?:-\w+)*/,             // H(curl), H(div)-conforming
+  /(?!(?:and|or|not)\()\w[\w:.>-]*\(\)/,  // GetNE(), mesh->GetNE(), form.Assemble()
+  /[-()&|]/,                              // Operators, including leading minus
+  /[^\s()&|"]+/                           // A word or a hyphenated term
+].map(pattern => pattern.source).join("|"), "gu");
+
 export function parseQuery(input, partial = false) {
-  // Recognize H(curl) before interpreting parentheses as Boolean grouping.
   let term = normalize(input);
-  const tokens = term.toLowerCase().match(/"[^"]*(?:"|$)|[a-z]\([a-z]+\)|[-()&|]|[^\s()&|"]+/gu) || [];
+  const tokens = term.toLowerCase().match(tokensPattern) || [];
   if (!tokens.length) return null;
   // While the next term is being typed, "GPU AND" should search exactly like "GPU".
   if (tokens.length > 1 && tokens.at(-1) === "and") {
@@ -114,8 +123,8 @@ export function parseQuery(input, partial = false) {
     if (!value) throw new Error("Empty quoted phrase.");
     // Punctuation can separate words in an unquoted atom, e.g. solver/grid.
     // Extracted H(curl) is often split into 'H' and 'curl'; quotes request exact spelling.
-    const words = /[\p{L}\p{N}\p{S}]+(?:-[\p{L}\p{N}\p{S}]+)*/gu;
-    const terms = phrase ? [value] : (value.match(words) || [value]);
+    const words = /[\p{L}\p{N}\p{S}_]+(?:(?:-|::)[\p{L}\p{N}\p{S}_]+)*/gu;
+    const terms = phrase || value.endsWith("()") ? [value] : (value.match(words) || [value]);
     const indices = terms.map(term => {
       const index = atoms.push(makeAtom(term, phrase, partial)) - 1;
       if (!negated) positive.push(index);
@@ -144,16 +153,17 @@ export function parseQuery(input, partial = false) {
   const plain = term.toLowerCase();
   const adjacent = atoms.length > 1 && atoms.map(a => a.value).join(" ") === plain ? plain : "";
   if (adjacent) phrases.push(adjacent);
-  return {term, atoms, positive, test, adjacent,
+  const expression = tokens.some(token => token.startsWith('"') || ["(", "and", "or", "not", "-", "&", "|"].includes(token));
+  return {term, atoms, positive, test, adjacent, expression,
           phrases: phrases.map(phrase => ({phrase, prefix: phrase.split(" ", 1)[0]}))};
 }
 
-export function presentationQuery(input, partial) {
+export function searchQuery(input, partial) {
   const query = parseQuery(input, partial);
   if (!query) return null;
   const alternatives = topicFor(query.term)?.aliases;
   if (alternatives?.length) {
-    const terms = alternatives.map(term => term.includes(" ") ? '"' + term + '"' : term);
+    const terms = alternatives.map(term => term.includes(" ") || /^[A-Z]+$/.test(term) ? '"' + term + '"' : term);
     // Keep generated aliases whole so "partial assembly" never expands to every "pa".
     query.related = parseQuery(terms.join(" OR "));
     query.phrases.push(...query.related.phrases);
@@ -165,10 +175,10 @@ export function presentationQuery(input, partial) {
   return query;
 }
 
-export function presentationQueries(term, partial) {
-  const query = presentationQuery(term, partial);
+export function searchQueries(term, partial) {
+  const query = searchQuery(term, partial);
   const folded = foldName(term);
-  const nameQuery = folded && folded !== term ? presentationQuery(folded, partial) : query;
+  const nameQuery = folded && folded !== term ? searchQuery(folded, partial) : query;
   return {query, nameQuery};
 }
 
@@ -209,10 +219,10 @@ function bestSnippet(text, ranges) {
   return (start ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
 }
 
-export function matchText(query, entry) {
-  const match = matchLiteral(query, entry);
+export function matchText(query, entry, excerpt = bestSnippet) {
+  const match = matchLiteral(query, entry, excerpt);
   if (match || !query.related) return match;
-  const related = matchLiteral(query.related, entry);
+  const related = matchLiteral(query.related, entry, excerpt);
   if (related) {
     related.related = true;
     related.score *= 0.5;
@@ -220,16 +230,19 @@ export function matchText(query, entry) {
   return related;
 }
 
-function matchLiteral(query, entry) {
+function matchLiteral(query, entry, excerpt) {
   const {text, lower} = typeof entry === "string" ? prepareText(entry) : entry;
   if (query.atoms.length === 1) {
     const atom = query.atoms[0];
     const ranges = occurrences(atom, text, lower);
     if (!ranges.length) return null;
     const score = ranges.length * (atom.phrase ? 70 : 10) + 6;
-    return {score, get snippet() { return bestSnippet(text, ranges); }};
+    return {score, get snippet() { return excerpt(text, ranges, query); }};
   }
-  if (!query.positive.some(i => lower.includes(query.atoms[i].prefix))) return null;
+  // Ordinary terms must all occur. In particular, skip pages without "curl"
+  // before looking for standalone H's in a search for H(curl).
+  const possible = i => lower.includes(query.atoms[i].prefix);
+  if (query.expression ? !query.positive.some(possible) : !query.positive.every(possible)) return null;
   const hits = query.atoms.map(atom => occurrences(atom, text, lower));
   const ranges = query.positive.flatMap(i => hits[i]).sort((a, b) => a[0] - b[0]);
   // Even a disjunction such as 'gpu OR NOT cuda' requires a positive match.
@@ -240,26 +253,36 @@ function matchLiteral(query, entry) {
   // The result list initially needs just the best snippet from each source.
   const contiguous = query.adjacent && lower.includes(query.adjacent) ? 60 : 0;
   const score = ranges.length * 10 + phraseHits * 60 + proximity + contiguous;
-  return {score, get snippet() { return bestSnippet(text, ranges); }};
+  return {score, get snippet() { return excerpt(text, ranges, query); }};
 }
 
 export function metadataBoost(query, talk) {
   const fields = [[talk.title, 50], [talk.speaker, 35], [talk.date, 25]];
   let score = 0;
   for (const [field, weight] of fields) {
-    const lower = String(field || "").toLowerCase();
-    for (const i of query.positive) if (lower.includes(query.atoms[i].value)) score += weight;
+    const text = foldName(field || "");
+    const lower = text.toLowerCase();
+    for (const i of query.positive) if (occurrences(query.atoms[i], text, lower).length) score += weight;
   }
   return score;
 }
 
+function positiveRanges(query, text) {
+  const lower = text.toLowerCase();
+  const terms = query.related ? [query, query.related] : [query];
+  const ranges = terms.flatMap(q => q.positive.flatMap(i => occurrences(q.atoms[i], text, lower)));
+  return ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+}
+
+// A date or speaker can supply the other terms of a matching expression.
+export function abstractSnippet(query, text) {
+  const ranges = positiveRanges(query, foldName(text));
+  return ranges.length ? bestSnippet(text, ranges) : "";
+}
+
 export function highlight(query, snippet, names = false) {
   const fragment = document.createDocumentFragment();
-  const searchText = names ? foldName(snippet) : snippet;
-  const lower = searchText.toLowerCase();
-  const terms = query.related ? [query, query.related] : [query];
-  const ranges = terms.flatMap(q => q.positive.flatMap(i => occurrences(q.atoms[i], searchText, lower)));
-  ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  const ranges = positiveRanges(query, names ? foldName(snippet) : snippet);
   let offset = 0;
   for (const [start, end] of ranges) {
     if (end <= offset) continue;

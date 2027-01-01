@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFile} from "node:fs/promises";
-import {matchText, metadataBoost, parseQuery, presentationQuery, prepareIndex} from "../src/js/seminar-query.js";
+import {matchText, metadataBoost, parseQuery, searchQuery, prepareIndex} from "../template/search/query.js";
 
 const matches = (query, text) => Boolean(matchText(parseQuery(query), text));
 
@@ -31,10 +31,21 @@ test("literal phrases, word endings and scientific notation", () => {
   assert.ok(matches('"Chebyshev smoother"', "Chebyshev smoothers"));
   assert.ok(matches("H(curl) & C++", "C++ solvers for H(curl)"));
   assert.ok(matches("H(curl)", "H (curl)"));
+  assert.ok(matches("H(curl)-conforming", "H(curl)-conforming discretization"));
+  assert.ok(matches("H(div)-conforming", "H(div)-conforming finite elements"));
+  assert.ok(!matches("H(div)-conforming", "H(div)"));
+  assert.ok(matches("H(div) -conforming", "H(div)"));
   assert.ok(matches("H(curl)", "Ωh and curl F"));
   assert.ok(!matches('"H(curl)"', "H (curl)"));
   assert.ok(!matches("H(curl)", "H1 and curl"));
   assert.ok(matches("C++", "C++14 / Python bindings"));
+  assert.ok(matches("mfem::Mesh", "mfem::Mesh mesh(file);"));
+  assert.ok(!matches("mfem::Mesh", "MFEM supports mesh refinement."));
+  assert.ok(!matches('"AssemblyLevel::PA"', "AssemblyLevel::PARTIAL"));
+  assert.ok(matches("GetNE() AND Assemble()", "mesh->GetNE(); form.Assemble();"));
+  assert.ok(matches("mesh->GetNE() AND form.Assemble()", "mesh->GetNE(); form.Assemble();"));
+  assert.ok(!matches("GetNE()", "mesh.GetNElements()"));
+  assert.throws(() => parseQuery("mesh NOT()"));
   assert.ok(matches("refinement", "p-refinement"));
   assert.ok(matches("p-refinement", "p-refinement"));
   assert.ok(!matches("p-refinement", "refinement"));
@@ -47,11 +58,11 @@ test("Kokkos and the surname Kokko are distinct in whole-word searches", () => {
   assert.ok(matches("Kokko", "E. Kokko, R. Settgast"));
   assert.ok(!matches("Kokkos", "E. Kokko, R. Settgast"));
   assert.ok(!matches("Kokko", "Kokkos::View"));
-  assert.ok(matchText(presentationQuery("Kokko", true), "Kokkos::View"));
+  assert.ok(matchText(searchQuery("Kokko", true), "Kokkos::View"));
 });
 
 test("partial matching finds substrings while quotes and aliases keep their boundaries", () => {
-  const partial = (term, text) => Boolean(matchText(presentationQuery(term, true), text));
+  const partial = (term, text) => Boolean(matchText(searchQuery(term, true), text));
   assert.ok(!matches("linear", "BilinearForm"));
   assert.ok(partial("linear", "BilinearForm"));
   assert.ok(partial("GRID", "Multigrid"));
@@ -69,7 +80,7 @@ test("a trailing AND keeps the completed query while the next term is being type
   assert.ok(matches("(GPU OR CPU) and  ", "CPU support"));
   assert.ok(!matches("GPU AND assembly", "GPU support"));
   assert.ok(matches("GPU AND assembly", "GPU assembly"));
-  assert.ok(matchText(presentationQuery("AMG AND"), "algebraic multigrid").related);
+  assert.ok(matchText(searchQuery("AMG AND"), "algebraic multigrid").related);
   assert.equal(parseQuery("mesh refinement AnD").adjacent, "mesh refinement");
   assert.ok(!matches('"GPU AND"', "GPU support"));
   assert.ok(matches("command", "command"));
@@ -98,6 +109,9 @@ test("dense snippets and ranking by frequency, phrase, proximity and talk metada
   assert.ok(matchText(q, "mesh refine").score > matchText(q, "mesh " + "slow ".repeat(40) + "refine").score);
   assert.ok(metadataBoost(q, {title: "Mesh refinement", speaker: "Smith"}) > metadataBoost(q, {title: "Elements"}));
   assert.ok(metadataBoost(parseQuery("2024"), {date: "March 12, 2024"}) > 0);
+  const accidental = {speaker: "Pazner", title: "Parallel sparse systems"};
+  assert.equal(metadataBoost(parseQuery("PA"), accidental), 0);
+  assert.ok(metadataBoost(parseQuery("PA", true), accidental) > 0);
 });
 
 test("prepared entries preserve positions and carry sections only within a talk", () => {
@@ -132,6 +146,7 @@ test("the same search finds Fischer's slide and Kronbichler's recording time", a
 });
 
 test("MFEM aliases broaden plain searches without changing quotes, exclusions or groups", () => {
+  assert.ok(!matchText(searchQuery("low-order refined"), "Loring"));
   const pairs = [
     ["PA", "partial assembly"], ["AMG", "algebraic multigrid"],
     ["DG", "discontinuous Galerkin"], ["AMR", "adaptive mesh refinement"],
@@ -140,11 +155,11 @@ test("MFEM aliases broaden plain searches without changing quotes, exclusions or
     ["SBM", "shifted boundary method"], ["LOR", "low-order refined"]
   ];
   for (const [term, alternate] of pairs) {
-    assert.ok(matchText(presentationQuery(term), alternate)?.related, term);
-    assert.ok(matchText(presentationQuery(alternate), term)?.related, alternate);
-    assert.ok(!matchText(presentationQuery(term), term).related);
-    assert.ok(!presentationQuery('"' + term + '"').related);
-    assert.ok(!presentationQuery(term + " -mesh").related);
-    assert.ok(!presentationQuery("(" + term + " OR grid)").related);
+    assert.ok(matchText(searchQuery(term), alternate)?.related, term);
+    assert.ok(matchText(searchQuery(alternate), term)?.related, alternate);
+    assert.ok(!matchText(searchQuery(term), term).related);
+    assert.ok(!searchQuery('"' + term + '"').related);
+    assert.ok(!searchQuery(term + " -mesh").related);
+    assert.ok(!searchQuery("(" + term + " OR grid)").related);
   }
 });

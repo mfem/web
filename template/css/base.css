@@ -425,6 +425,9 @@ img.floatright.small-thumbnail {
 .search-checkboxes .checkbox-inline {
     margin-left: 0;
 }
+.search-checkboxes [hidden] {
+    display: none;
+}
 .search-checkboxes input {
     width: auto;
 }
@@ -573,11 +576,29 @@ img.floatright.small-thumbnail {
     margin-bottom: 10px;
 }
 #seminar-results li > a {
-    min-width: 74px;
     color: #333;
+}
+#seminar-results li > a,
+#publication-results li > a {
+    min-width: 74px;
     text-align: center;
     white-space: nowrap;
     font-size: inherit;
+}
+#publication-results .presentation-matches li:last-child {
+    margin-bottom: 0;
+}
+#publication-results .presentation-matches details[open] ul {
+    margin-top: 6px;
+}
+#publication-results .presentation-matches p {
+    align-self: center;
+}
+#publication-results .presentation-matches code {
+    background: none;
+    color: #444;
+    padding: 0;
+    white-space: normal;
 }
 .presentation-matches li > span {
     margin-top: 2px;

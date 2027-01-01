@@ -48,9 +48,12 @@
 </form>
 <p class="help-block search-options">
   <span id="search-help">
-    Try <a href="?q=partial+assembly">partial assembly</a>,
-    <a href="?q=H%28curl%29">H(curl)</a> or
-    <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.
+    <span id="general-examples">Try <a href="?q=partial+assembly">partial assembly</a>,
+      <a href="?q=H%28curl%29">H(curl)</a> or
+      <a href="?q=%22Chebyshev+smoother%22">&quot;Chebyshev smoother&quot;</a>.</span>
+    <span id="paper-examples" hidden>Try <a href="?q=HypreBoomerAMG&amp;source=publications">HypreBoomerAMG</a>,
+      <a href="?q=ElementRestriction&amp;source=publications">ElementRestriction</a> or
+      <a href="?q=%22sum+factorization%22&amp;source=publications">&quot;sum factorization&quot;</a>.</span>
     Use quotes for a phrase, or combine terms with AND, OR and NOT.
   </span>
   <span class="search-checkboxes">
@@ -59,6 +62,9 @@
     </label>
     <label class="checkbox-inline" title="Match text inside words and names. Use quotes for exact words.">
       <input type="checkbox" id="partial-match"> Partial match
+    </label>
+    <label class="checkbox-inline" id="include-paper-label" title="Search available PDF pages in addition to all citations.">
+      <input type="checkbox" id="include-papers" checked> Search inside <span id="paper-count"></span>PDFs
     </label>
   </span>
 </p>
@@ -69,16 +75,6 @@
   <a href="#search-publications">Publications</a> or
   <a href="#seminar-search-widget">Presentations</a>
 </nav>
-{# Website pages and publications share a card. Presentations also have tabs. #}
-<template id="search-result-card">
-  <article>
-    <header>
-      <h3></h3>
-      <div class="result-badges"></div>
-    </header>
-    <div class="result-body"><p></p></div>
-  </article>
-</template>
 <div class="row" id="search-results">
   <section id="search-documents" class="col-md-4" tabindex="-1" hidden>
     <h2>Website</h2>
@@ -128,4 +124,3 @@
     </div>
   </section>
 </div>
-<script type="module" src="{{ 'js/seminar-search.js' | url }}"></script>
