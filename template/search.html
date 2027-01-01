@@ -1,5 +1,7 @@
 {% include "content.html" %}
 
+<noscript><p>Enable JavaScript to search MFEM.</p></noscript>
+
 <form id="seminar-search" role="search" aria-label="Search">
   <div class="row">
     <div class="form-group col-sm-5 col-md-4 col-lg-3">
@@ -19,6 +21,14 @@
             <option value="seminar">FEM@LLNL seminars</option>
             <option value="workshops">Workshops</option>
             <option value="videos">Recordings</option>
+          </optgroup>
+          <optgroup label="Individual workshops">
+            <option value="workshop26">MFEM Workshop 2026</option>
+            <option value="workshop25">MFEM Workshop 2025</option>
+            <option value="workshop24">MFEM Workshop 2024</option>
+            <option value="workshop23">MFEM Workshop 2023</option>
+            <option value="workshop22">MFEM Workshop 2022</option>
+            <option value="workshop21">MFEM Workshop 2021</option>
           </optgroup>
         </select>
         <span class="caret" aria-hidden="true"></span>
@@ -101,6 +111,21 @@
       <button type="button" class="btn btn-default" id="publication-more" hidden>Show more publications</button>
     </div>
   </section>
-  <section id="seminar-search-widget" data-source="all" class="col-md-4" tabindex="-1" hidden></section>
+  <section id="seminar-search-widget" class="col-md-4" tabindex="-1" hidden>
+    <h2>Presentations</h2>
+    <div class="search-panel">
+      <div class="search-status">
+        <div id="seminar-sort-controls" class="search-sort" role="radiogroup" aria-label="Sort presentations" hidden>
+          <span>Sort by</span>
+          <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>
+          <label><input type="radio" name="sort" form="seminar-search" value="recent"> Newest</label>
+          <label><input type="radio" name="sort" form="seminar-search" value="oldest"> Oldest</label>
+        </div>
+        <span id="seminar-status" role="status"></span>
+      </div>
+      <div id="seminar-results"></div>
+      <button type="button" class="btn btn-default" id="seminar-more" hidden>Show more talks</button>
+    </div>
+  </section>
 </div>
 <script type="module" src="{{ 'js/seminar-search.js' | url }}"></script>

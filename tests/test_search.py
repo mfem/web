@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import plistlib
+import re
 import subprocess
 import sys
 import tempfile
@@ -80,18 +81,27 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "file.cpp links to"):
                 catalog.code_links()
 
+    def test_workshop_search_options_match_page_links(self):
+        template = catalog.SRC.parent / "template/search.html"
+        options = re.findall(r'<option value="(workshop[0-9]{2})">([^<]+)</option>',
+                             template.read_text(encoding="utf-8"))
+        self.assertEqual(options, [(name, catalog.collection_label(name)) for name in catalog.workshop_pages()])
+
     def test_workshop_archive_follows_the_year_in_the_page(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(catalog, "SRC", Path(directory)):
             current = catalog.SRC / "workshop.md"
-            current.write_text('<div data-source="workshop27"></div>')
+            current.write_text('<a href="../search/">Search</a>')
+            with self.assertRaisesRegex(ValueError, "workshop.md"):
+                catalog.workshop_pages()
+            current.write_text('<a href="../search/?source=workshop27">Search</a>')
             self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop"})
             archive = current.with_name("workshop27.md")
             archive.write_text(current.read_text())
             with self.assertRaisesRegex(ValueError, "Two workshop pages"):
                 catalog.workshop_pages()
-            current.write_text('<div data-source="workshop28"></div>')
+            current.write_text('<a href="../search/?source=workshop28">Search</a>')
             self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop27", "workshop28": "workshop"})
-            archive.write_text('<div data-source="workshop28"></div>')
+            archive.write_text('<a href="../search/?source=workshop28">Search</a>')
             with self.assertRaisesRegex(ValueError, "workshop27.md"):
                 catalog.workshop_pages()
 

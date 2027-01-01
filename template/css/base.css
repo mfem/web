@@ -372,8 +372,9 @@ input {
     text-wrap: balance;
 }
 
-/* Leave room for the fixed navbar when linking to an example or miniapp. */
-.col-md-12[role="main"] :target {
+/* Leave room for the fixed navbar above examples, miniapps and search buttons. */
+.col-md-12[role="main"] :target,
+p#search {
     scroll-margin-top: 75px;
 }
 
@@ -431,8 +432,7 @@ img.floatright.small-thumbnail {
     background: transparent;
 }
 
-/* Shared result panels on Search and the local presentation pages. */
-.presentation-intro,
+/* Search results */
 .search-status,
 .search-sort:not([hidden]),
 .result-badges {
@@ -441,18 +441,12 @@ img.floatright.small-thumbnail {
     flex-wrap: wrap;
     gap: 6px 10px;
 }
-.presentation-intro label,
-.search-sort label {
-    margin: 0;
-}
-#search-results > section,
-#seminar-search-widget {
+#search-results > section {
     overflow-wrap: anywhere;
     scroll-margin-top: 75px;
 }
 #search-results a,
-#seminar-search-widget a,
-#seminar-search-widget summary {
+#search-results summary {
     color: #006c9c;
 }
 .search-panel mark {
@@ -460,66 +454,20 @@ img.floatright.small-thumbnail {
     background: #ffeb3b;
     color: inherit;
 }
-.presentation-intro {
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-.presentation-intro details {
-    font-size: 14px;
-}
-.presentation-intro p {
-    margin: 4px 0 0;
-}
 .search-panel {
     container-type: inline-size;
-}
-/* Only the local search forms need an outer frame. */
-.presentation-intro + .search-panel {
-    padding: 2px 12px;
-    border: 1px solid #e5e5e5;
-    border-radius: 12px;
-    background: #fafafa;
-}
-.search-panel form {
-    position: relative;
-}
-#seminar-query {
-    width: 100%;
-    padding-right: 44px;
-    border-radius: 10px;
-}
-.search-panel form button {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 42px;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: #555;
-}
-.search-status,
-.search-panel #search-resources {
-    color: #606060;
-    font-size: 13px;
-    margin: 6px 3px;
 }
 #search-results h2 {
     margin: 14px 0 4px;
 }
-#search-results .search-status {
+.search-status {
+    color: #606060;
+    font-size: 13px;
     margin: 0;
     gap: 4px 6px;
 }
-.search-panel #search-resources p {
-    margin: 4px 0;
-}
-.search-panel #search-resources a {
-    display: inline-block;
-    max-width: 100%;
-}
 .search-sort label {
+    margin: 0;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -538,8 +486,7 @@ img.floatright.small-thumbnail {
     margin-bottom: 10px;
     max-width: 100%;
 }
-#search-results :focus-visible,
-#seminar-search-widget :focus-visible {
+#search-results :focus-visible {
     outline: 2px solid #0076a8;
     outline-offset: 2px;
 }
@@ -638,13 +585,11 @@ img.floatright.small-thumbnail {
     border-left: 2px solid #eee;
     color: #666;
 }
-#seminar-search-widget summary {
-    cursor: pointer;
-}
-#seminar-search-widget summary:hover {
+.presentation-matches summary:hover {
     text-decoration: underline;
 }
 .presentation-matches summary {
+    cursor: pointer;
     display: inline-block;
     padding: 4px 0;
     font-size: 13px;
@@ -662,10 +607,9 @@ img.floatright.small-thumbnail {
     #search-results .search-sort label { gap: 2px; }
 }
 @container (max-width: 320px) {
-    .search-status { margin-inline: 0; }
-    #search-results .search-status { min-height: 24px; }
-    .search-sort:not([hidden]) { gap: 5px; font-size: 12px; }
-    .search-sort label { gap: 2px; min-height: 24px; }
+    .search-status { min-height: 24px; }
+    .search-sort:not([hidden]) { font-size: 12px; }
+    .search-sort label { min-height: 24px; }
     .search-sort > span { display: none; }
     .presentation-matches [role=tab] { padding: 6px 4px; margin-right: 0; }
 }
@@ -677,6 +621,5 @@ img.floatright.small-thumbnail {
     #search-results > section { padding-inline: 9px; }
 }
 @media (max-width: 540px) {
-    .presentation-intro + .search-panel { padding: 4px; }
     .search-panel header, .result-body { padding: 8px; }
 }

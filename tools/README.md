@@ -19,6 +19,10 @@ All commands here run from the repository root. Only the generated JSON goes in
 - **Presentations** searches talk descriptions, slides and recording transcripts.
   The commands below maintain these and the example and miniapp source links.
 
+The buttons on Seminar, Videos and each workshop page open Search with the
+corresponding filter selected. Choose **All MFEM** to broaden the same query.
+Old links such as `seminar/?q=multigrid&sort=oldest` still work.
+
 Each group starts in **Relevance** order. **A–Z** sorts website titles
 numerically within a series, so Example 2 comes before Example 10. **Newest**
 and **Oldest** use the publication year or presentation date. Papers from the
@@ -102,8 +106,8 @@ again if the PDF changes.
 | Add an MFEM acronym or a direct link to a tutorial or example | [mfem-topics.js](../src/js/mfem-topics.js) |
 | Change how queries match words and phrases | [seminar-query.js](../src/js/seminar-query.js) |
 | Change ranking, caption grouping or data loading | [presentation-engine.js](../src/js/presentation-engine.js) |
-| Change presentation controls or result cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
-| Change the shared Website and Publications card | [search.html](../template/search.html) |
+| Handle search queries or render presentation cards | [seminar-search.js](../src/js/seminar-search.js) and [presentation-results.js](../src/js/presentation-results.js) |
+| Change search controls or the shared Website and Publications card | [search.html](../template/search.html) |
 | Style the controls, tabs and all three groups of cards | [base.css](../template/css/base.css) |
 | Change how citations are read, matched or displayed | [publications.js](../src/js/publications.js) |
 | Change website scopes or matching | [documentation-query.js](../src/js/documentation-query.js) and the [MkDocs adapters](../template/search/) |
@@ -117,9 +121,9 @@ Section markers store the entry index where a heading changes.
 
 The browser reports results as each file arrives. A worker keeps the controls
 responsive. The same engine runs on the page when workers are unavailable.
-Workshop pages load only that year. The Videos page skips slides. Website and
-publication searches skip all presentation downloads. The example and miniapp
-source links come from the existing Markdown and load only for relevant results.
+Choosing a single workshop loads only that year. **Recordings** skips slides.
+Website and publication searches skip all presentation downloads. Example and
+miniapp source links come from the Markdown and load only for relevant results.
 
 ## Test a change
 
@@ -148,8 +152,11 @@ files. Use the [local preview](../README.md) for the following checks.
   Video, switch to Slides and back, and check that the timestamps stay expanded.
 - Search the seminars for `"Chebyshev smoother"`. Open Fischer’s slide 60 and
   Kronbichler’s recording at 35:38. Phrases can span adjacent captions.
-- In Workshop 2021, search for `HypreParMatrixFromBlocks`. The result links
-  to slide 13 and the 12:20 mark in the phase change talk.
+- On Workshop 2021, click **Search this workshop** and search for
+  `HypreParMatrixFromBlocks`. The result links to slide 13 and the 12:20 mark
+  in the phase change talk.
+- Open `seminar/?q=multigrid&sort=oldest#search`. Search should show seminars
+  with the oldest match first. Check that Back skips the redirect.
 - Try `"\nabla \times"` for a TeX formula and `"partial assembly" (gpu OR cuda) -mesh`
   for a Boolean expression. Adjacent terms mean AND in presentation searches.
   You can also use `&`, `|` and `NOT`.

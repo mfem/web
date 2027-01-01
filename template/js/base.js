@@ -1,3 +1,17 @@
+// Forward saved presentation searches to Search. If the link points to a talk,
+// keep the visitor there and put the saved query on the search button.
+if (location.search) {
+    const link = document.querySelector('p#search > a');
+    const params = new URLSearchParams(location.search);
+    if (link && params.get("q")) {
+        const search = new URL(link.href);
+        for (const name of ["q", "sort", "partial"]) {
+            if (params.has(name)) search.searchParams.set(name, params.get(name));
+        }
+        link.href = search.href;
+        if (!location.hash || location.hash === "#search") location.replace(search.href);
+    }
+}
 
 /* Highlight */
 $( document ).ready(function() {

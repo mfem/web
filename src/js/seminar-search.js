@@ -2,75 +2,32 @@ import {topicFor} from "./mfem-topics.js";
 import {highlight, presentationQueries} from "./seminar-query.js";
 import {compareResults, hitList, resultCard} from "./presentation-results.js";
 
-const widget = document.getElementById("seminar-search-widget");
+const presentations = document.getElementById("seminar-search-widget");
 const selector = document.getElementById("search-source");
 const partialMatch = document.getElementById("partial-match");
 const documents = document.getElementById("search-documents");
 const publications = document.getElementById("search-publications");
 const jumps = document.getElementById("search-jumps");
-const localForm = `
-  <form id="seminar-search" role="search" aria-label="Search presentations">
-    <input id="seminar-query" class="form-control" type="search" name="q"
-           placeholder="Speaker, topic or phrase" aria-describedby="seminar-search-help">
-    <button type="submit" aria-label="Search"><i class="fa fa-search" aria-hidden="true"></i></button>
-  </form>
-  <div id="search-resources"></div>`;
-const localIntro = `
-  <div class="presentation-intro">
-    <label for="seminar-query">Search FEM@LLNL talks, slides and recordings as you type.</label>
-    <details>
-      <summary>Search tips</summary>
-      <p id="seminar-search-help">Use quotes for an exact phrase, or combine terms with AND, OR, NOT and parentheses.</p>
-    </details>
-  </div>`;
-widget.innerHTML = `
-${selector ? "<h2>Presentations</h2>" : localIntro}
-<div class="search-panel">
-  ${selector ? "" : localForm}
-  <div class="search-status">
-    <div id="seminar-sort-controls" class="search-sort" role="radiogroup" aria-label="Sort presentations" hidden>
-      <span>Sort by</span>
-      <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>
-      <label><input type="radio" name="sort" form="seminar-search" value="recent"> ${selector ? "Newest" : "Most Recent"}</label>
-      <label><input type="radio" name="sort" form="seminar-search" value="oldest"> Oldest</label>
-    </div>
-    <span id="seminar-status" role="status"></span>
-  </div>
-  <div id="seminar-results"></div>
-  <button id="seminar-more" type="button" class="btn btn-default" hidden>Show more talks</button>
-</div>`;
-
 const form = document.getElementById("seminar-search");
-const input = document.getElementById(selector ? "mkdocs-search-query" : "seminar-query");
+const input = document.getElementById("mkdocs-search-query");
 const defaultPlaceholder = input.placeholder;
 const resources = document.getElementById("search-resources");
 const sort = form.elements.namedItem("sort");
 const sortControls = document.getElementById("seminar-sort-controls");
 const status = document.getElementById("seminar-status");
-const syntaxError = document.getElementById("search-error") || status;
+const syntaxError = document.getElementById("search-error");
 const results = document.getElementById("seminar-results");
 const more = document.getElementById("seminar-more");
 const pageSize = 12;
-const source = widget.dataset.source;
-if (source === "videos") {
-  input.labels[0].textContent = "Search recordings by speaker, topic or phrase.";
-  more.textContent = "Show more recordings";
-} else if (source.startsWith("workshop")) {
-  input.labels[0].textContent = "Search this workshop’s talks, slides and recordings.";
-}
 
 function showResources(term) {
   resources.replaceChildren();
   if (!term) return;
   const topic = topicFor(term);
-  const links = topic ? [...topic.links] : [];
-  if (!selector) {
-    const params = new URLSearchParams({q: term});
-    links.push(["Search all MFEM", "search/?" + params]);
-  }
-  if (links.length) {
+  if (!topic) return;
+  if (topic.links.length) {
     const paragraph = document.createElement("p");
-    for (const [name, path] of links) {
+    for (const [name, path] of topic.links) {
       if (paragraph.childNodes.length) paragraph.append(" · ");
       const link = document.createElement("a");
       link.href = new URL(path, new URL("../", import.meta.url));
@@ -79,7 +36,7 @@ function showResources(term) {
     }
     resources.append(paragraph);
   }
-  if (topic?.aliases.length) {
+  if (topic.aliases.length) {
     const help = document.createElement("p");
     help.className = "help-block";
     help.textContent = "Also searching for " + topic.aliases.join(", ") + ". Use quotes for exact spelling.";
@@ -207,11 +164,11 @@ function render() {
 
 // Keep the existing "sort" links for presentations. Only the active column
 // needs to redraw when its order changes.
-const sortActions = {sort: () => { if (current) render(); }};
-if (selector) {
-  sortActions["website-sort"] = websiteSearch.reorder;
-  sortActions["publication-sort"] = publicationSearch.reorder;
-}
+const sortActions = {
+  "website-sort": websiteSearch.reorder,
+  "publication-sort": publicationSearch.reorder,
+  sort: () => { if (current) render(); }
+};
 
 let editing = false;
 let lastSearch;
@@ -225,12 +182,10 @@ function updateUrl(live) {
     if (term && value !== "relevance") url.searchParams.set(name, value);
     else url.searchParams.delete(name);
   }
-  if (selector) {
-    if (selector.value === "all") url.searchParams.delete("source");
-    else url.searchParams.set("source", selector.value);
-    if (partialMatch.checked) url.searchParams.set("partial", "1");
-    else url.searchParams.delete("partial");
-  }
+  if (selector.value === "all") url.searchParams.delete("source");
+  else url.searchParams.set("source", selector.value);
+  if (partialMatch.checked) url.searchParams.set("partial", "1");
+  else url.searchParams.delete("partial");
   if (url.href !== location.href) {
     if (live && editing) history.replaceState(null, "", url);
     else history.pushState(null, "", url);
@@ -242,8 +197,8 @@ function updateUrl(live) {
 // A scoped search uses the full row. All MFEM shows the three groups together.
 function searchSite(term, scope, queries) {
   const all = scope === "all";
-  const selected = includesTalks(scope) ? widget : scope === "publications" ? publications : documents;
-  for (const section of [documents, publications, widget]) {
+  const selected = includesTalks(scope) ? presentations : scope === "publications" ? publications : documents;
+  for (const section of [documents, publications, presentations]) {
     section.hidden = !term || (!all && section !== selected);
     section.className = all ? "col-md-4" : "col-md-12";
   }
@@ -266,24 +221,25 @@ async function search(live = false, fromHistory = false) {
   const term = input.value.trim();
   if (fromHistory) editing = false;
   else updateUrl(live);
-  const scope = selector?.value || source;
-  const partial = partialMatch?.checked;
+  const scope = selector.value;
+  const partial = partialMatch.checked;
   let queries;
   try {
     if (term) queries = presentationQueries(term, partial);
   } catch (error) {
-    if (selector) searchSite("", scope);
+    searchSite("", scope);
     resources.replaceChildren();
     input.setAttribute("aria-invalid", "true");
     input.setAttribute("aria-errormessage", syntaxError.id);
     syntaxError.textContent = error.message;
     return;
   }
-  if (selector) searchSite(term, scope, queries);
+  searchSite(term, scope, queries);
   showResources(term);
   if (!term || !includesTalks(scope)) return;
 
   const videosOnly = scope === "videos";
+  more.textContent = videosOnly ? "Show more recordings" : "Show more talks";
   results.setAttribute("aria-busy", "true");
   status.textContent = "Searching…";
   if (!dispatch) startEngine();
@@ -312,15 +268,13 @@ function restore() {
   const scope = params.get("source") || "all";
   const partial = params.get("partial") === "1";
   const newQuery = lastSearch === undefined || term.trim() !== input.value.trim() ||
-    (selector && (selector.value !== scope || partialMatch.checked !== partial));
+    selector.value !== scope || partialMatch.checked !== partial;
   lastSearch = location.search;
   editing = false;
   input.value = term;
-  if (selector) {
-    partialMatch.checked = partial;
-    selector.value = scope;
-    if (!selector.value) selector.value = "all";
-  }
+  partialMatch.checked = partial;
+  selector.value = scope;
+  if (!selector.value) selector.value = "all";
   for (const [name, reorder] of Object.entries(sortActions)) {
     const radios = form.elements.namedItem(name);
     const mode = params.get(name);
@@ -336,7 +290,7 @@ function restore() {
 // Fetch the small worker modules as the user starts typing, before the debounce.
 // Only a valid query can start an index request.
 input.addEventListener("focus", () => {
-  if (!dispatch && includesTalks(selector?.value || source)) startEngine();
+  if (!dispatch && includesTalks(selector.value)) startEngine();
 });
 input.addEventListener("input", () => {
   clearTimeout(timer);
@@ -346,10 +300,10 @@ input.addEventListener("input", () => {
   if (input.value.trim()) timer = setTimeout(() => search(true), 250);
   else search();
 });
-selector?.addEventListener("change", () => search());
-partialMatch?.addEventListener("change", () => search());
+selector.addEventListener("change", () => search());
+partialMatch.addEventListener("change", () => search());
 // Try an example without resetting the current category or either checkbox.
-document.getElementById("search-help")?.addEventListener("click", event => {
+document.getElementById("search-help").addEventListener("click", event => {
   const link = event.target.closest("a");
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -374,5 +328,4 @@ more.addEventListener("click", () => {
   results.children[next]?.querySelector("a, button[aria-selected=true], summary")?.focus();
 });
 window.addEventListener("popstate", restore);
-widget.hidden = false;
 restore();

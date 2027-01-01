@@ -10,8 +10,11 @@
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2026)),
 and view **contest submissions** in the [gallery](gallery.md#2026-visualization-contest).
 
-<div id="seminar-search-widget" data-source="workshop26" hidden></div>
-<script type="module" src="../js/seminar-search.js"></script>
+<p id="search">
+  <a class="btn btn-default btn-sm" href="../search/?source=workshop26">
+    <i class="fa fa-search" aria-hidden="true"></i> Search this workshop
+  </a>
+</p>
 
 ## Overview
 

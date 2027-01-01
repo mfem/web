@@ -9,8 +9,11 @@ about the workshop on LLNL's Computing website. Watch the
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2022)),
 and view **contest submissions** in the [gallery](gallery.md#2022-visualization-contest).
 
-<div id="seminar-search-widget" data-source="workshop22" hidden></div>
-<script type="module" src="../js/seminar-search.js"></script>
+<p id="search">
+  <a class="btn btn-default btn-sm" href="../search/?source=workshop22">
+    <i class="fa fa-search" aria-hidden="true"></i> Search this workshop
+  </a>
+</p>
 
 ![MFEM Logo](img/logo-300.png){srcset="../img/logo-300@2x.png 2x"}
 

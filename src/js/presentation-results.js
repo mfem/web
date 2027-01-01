@@ -72,8 +72,7 @@ function cardHeader(talk, {query, nameQuery}) {
   const title = talk.title ? highlight(query, talk.title) : highlight(nameQuery, talk.speaker, true);
   if (talk.url) {
     const link = element("a", title);
-    const url = new URL(talk.url, root);
-    link.href = url.hash && url.pathname === location.pathname ? url.hash : url.href;
+    link.href = new URL(talk.url, root).href;
     heading.append(link);
   } else {
     heading.append(title);

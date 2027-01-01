@@ -14,14 +14,14 @@ DATE = re.compile(r"\b[A-Za-z]+ \d{1,2}, \d{4}\b")
 
 
 def workshop_pages():
-    """The widget's data-source stays the same when workshop.md is archived."""
+    """The search link keeps its year when workshop.md is archived."""
     pages = {}
     for path in SRC.glob("workshop*.md"):
         if not re.fullmatch(r"workshop(?:[0-9]{2})?", path.stem):
             continue
-        source = re.search(r'data-source="(workshop[0-9]{2})"', path.read_text(encoding="utf-8"))
+        source = re.search(r'href="\.\./search/\?source=(workshop[0-9]{2})"', path.read_text(encoding="utf-8"))
         if not source or (path.stem != "workshop" and path.stem != source[1]):
-            raise ValueError(f"Expected a workshop year in the search widget in {path.name}")
+            raise ValueError(f"Expected a workshop year in the search link in {path.name}")
         if source[1] in pages:
             raise ValueError(f"Two workshop pages use {source[1]}")
         pages[source[1]] = path.stem
