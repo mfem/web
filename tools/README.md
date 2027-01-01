@@ -19,6 +19,12 @@ All commands here run from the repository root. Only the generated JSON goes in
 - **Presentations** searches talk descriptions, slides and recording transcripts.
   The commands below maintain these and the example and miniapp source links.
 
+Each group starts in **Relevance** order. **A–Z** sorts website titles
+numerically within a series, so Example 2 comes before Example 10. **Newest**
+and **Oldest** use the publication year or presentation date. Papers from the
+same year stay in relevance order. Shared links keep each choice independently
+with `website-sort=az`, `publication-sort=recent|oldest` and `sort=recent|oldest`.
+
 **Partial match** finds unquoted text inside words and class names. For example,
 `linear` matches `BilinearForm`. A shared link keeps this option as `partial=1`.
 Quoted words, phrases and automatically added synonyms keep their usual matching
@@ -130,6 +136,9 @@ files. Use the [local preview](../README.md) for the following checks.
   across all three columns on desktop and the groups stack on a phone.
   Expand a slide match and toggle **Highlight matches** off and on. All three
   groups should update without collapsing the expanded result.
+- On the same page, sort Website by **A–Z** and Publications by **Oldest**.
+  The presentation should stay expanded. Use Back to undo just the last sort,
+  then choose **Relevance** to recover the original website order.
 - Try `search/?q=multigri&partial=1`, toggle **Partial match** and use Back.
   Matches for `multigrid` should return with the checkbox selected.
 - Select **Publications** and try `Kolev AND multigrid`. Each result should show

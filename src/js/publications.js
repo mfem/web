@@ -5,7 +5,7 @@ import {foldName, highlight, matchText} from "./seminar-query.js";
 const page = new URL("../publications/", import.meta.url);
 let catalog;
 
-export function citation(text, year, [paper, preprint]) {
+export function citation(text, heading, [paper, preprint]) {
   // Each entry starts with the authors, then the linked title and venue.
   const start = text.indexOf(paper.title);
   const authors = text.slice(0, start).trim().replace(/[,.]$/, "");
@@ -13,10 +13,11 @@ export function citation(text, year, [paper, preprint]) {
   if (preprint) {
     details = details.replace(preprint.title, "").replace(/\s+(?:Also available as\s*)?\./, "").trim();
   }
-  // Some preprints only have a year in the list heading.
-  if (/^\d{4}$/.test(year) && !details.includes(year)) details += " " + year + ".";
+  // Preprints can rely on the heading. Under “2015 and earlier” use the citation itself.
+  const year = /^\d{4}$/.test(heading) ? heading : details.match(/\b(?:19|20)\d{2}\b/g)?.at(-1);
+  if (year && !details.includes(year)) details += " " + year + ".";
   const content = [authors, paper.title, details, preprint?.title].join(" ");
-  return {...paper, authors, details, preprint, text: foldName(content)};
+  return {...paper, authors, details, year: year ? Number(year) : null, preprint, text: foldName(content)};
 }
 
 async function readPage() {

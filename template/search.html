@@ -74,6 +74,11 @@
     <h2>Website</h2>
     <div class="search-panel">
       <div class="search-status">
+        <div class="search-sort" role="radiogroup" aria-label="Sort website results" hidden>
+          <span>Sort by</span>
+          <label><input type="radio" name="website-sort" form="seminar-search" value="relevance" checked> Relevance</label>
+          <label><input type="radio" name="website-sort" form="seminar-search" value="az"> A–Z</label>
+        </div>
         <span id="documentation-status" role="status"></span>
       </div>
       <div id="mkdocs-search-results"></div>
@@ -84,6 +89,12 @@
     <h2>Publications</h2>
     <div class="search-panel">
       <div class="search-status">
+        <div class="search-sort" role="radiogroup" aria-label="Sort publications" hidden>
+          <span>Sort by</span>
+          <label><input type="radio" name="publication-sort" form="seminar-search" value="relevance" checked> Relevance</label>
+          <label><input type="radio" name="publication-sort" form="seminar-search" value="recent"> Newest</label>
+          <label><input type="radio" name="publication-sort" form="seminar-search" value="oldest"> Oldest</label>
+        </div>
         <span id="publication-status" role="status"></span>
       </div>
       <div id="publication-results"></div>

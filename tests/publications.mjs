@@ -38,6 +38,16 @@ test("preserve the title, authors, venue, preprint and individual year", () => {
   assert.deepEqual(search("2015"), []);
 });
 
+test("publication years come from the year heading or the individual older citation", () => {
+  assert.equal(paper.year, 2026);
+  assert.equal(other.year, 2026); // No year in the preprint text.
+  assert.equal(older.year, 2013);
+  const proceedings = citation("A. Author, Methods, Proceedings of Example 2012, pp. 2005-2010, May 2014.",
+                               "2015 and earlier", [{title: "Methods"}]);
+  assert.equal(proceedings.year, 2014);
+  assert.equal(citation("A. Author, Methods, in review.", "Other", [{title: "Methods"}]).year, null);
+});
+
 test("preserve awards following a preprint link and prefer direct acronym matches", () => {
   const direct = citation("A. Author, AMG methods, Computing, 2026. arXiv:2505.18576. Best Paper Award.",
                           "2026", [{title: "AMG methods"}, preprint]);

@@ -28,8 +28,8 @@ ${selector ? "<h2>Presentations</h2>" : localIntro}
 <div class="search-panel">
   ${selector ? "" : localForm}
   <div class="search-status">
-    <div id="seminar-sort-controls" role="radiogroup" aria-labelledby="sort-label" hidden>
-      <span id="sort-label">Sort by</span>
+    <div id="seminar-sort-controls" class="search-sort" role="radiogroup" aria-label="Sort presentations" hidden>
+      <span>Sort by</span>
       <label><input type="radio" name="sort" form="seminar-search" value="relevance" checked> Relevance</label>
       <label><input type="radio" name="sort" form="seminar-search" value="recent"> ${selector ? "Newest" : "Most Recent"}</label>
       <label><input type="radio" name="sort" form="seminar-search" value="oldest"> Oldest</label>
@@ -205,6 +205,14 @@ function render() {
   results.setAttribute("aria-busy", String(pending));
 }
 
+// Keep the existing "sort" links for presentations. Only the active column
+// needs to redraw when its order changes.
+const sortActions = {sort: () => { if (current) render(); }};
+if (selector) {
+  sortActions["website-sort"] = websiteSearch.reorder;
+  sortActions["publication-sort"] = publicationSearch.reorder;
+}
+
 let editing = false;
 let lastSearch;
 function updateUrl(live) {
@@ -212,8 +220,11 @@ function updateUrl(live) {
   const term = input.value.trim();
   if (term) url.searchParams.set("q", term);
   else url.searchParams.delete("q");
-  if (term && sort.value !== "relevance") url.searchParams.set("sort", sort.value);
-  else url.searchParams.delete("sort");
+  for (const name of Object.keys(sortActions)) {
+    const {value} = form.elements.namedItem(name);
+    if (term && value !== "relevance") url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+  }
   if (selector) {
     if (selector.value === "all") url.searchParams.delete("source");
     else url.searchParams.set("source", selector.value);
@@ -238,8 +249,8 @@ function searchSite(term, scope, queries) {
   }
   jumps.hidden = !term || !all;
   input.placeholder = scope === "publications" ? "Title, author, journal or year" : defaultPlaceholder;
-  searchWebsite(documents.hidden ? "" : term, scope, partialMatch.checked, text => highlight(queries.query, text));
-  searchPublications(publications.hidden ? null : queries.nameQuery);
+  websiteSearch.search(documents.hidden ? "" : term, scope, partialMatch.checked, text => highlight(queries.query, text));
+  publicationSearch.search(publications.hidden ? null : queries.nameQuery);
 }
 
 async function search(live = false, fromHistory = false) {
@@ -296,17 +307,30 @@ function includesTalks(scope) {
 function restore() {
   // Following a same-page anchor must not reset expanded matches.
   if (lastSearch === location.search) return;
-  lastSearch = location.search;
   const params = new URLSearchParams(location.search);
-  input.value = params.get("q") || "";
+  const term = params.get("q") || "";
+  const scope = params.get("source") || "all";
+  const partial = params.get("partial") === "1";
+  const newQuery = lastSearch === undefined || term.trim() !== input.value.trim() ||
+    (selector && (selector.value !== scope || partialMatch.checked !== partial));
+  lastSearch = location.search;
+  editing = false;
+  input.value = term;
   if (selector) {
-    partialMatch.checked = params.get("partial") === "1";
-    selector.value = params.get("source") || "all";
+    partialMatch.checked = partial;
+    selector.value = scope;
     if (!selector.value) selector.value = "all";
   }
-  const mode = params.get("sort");
-  sort.value = ["recent", "oldest"].includes(mode) ? mode : "relevance";
-  search(false, true);
+  for (const [name, reorder] of Object.entries(sortActions)) {
+    const radios = form.elements.namedItem(name);
+    const mode = params.get(name);
+    const selected = Array.from(radios).find(radio => radio.value === mode) || radios[0];
+    if (!selected.checked) {
+      selected.checked = true;
+      if (!newQuery) reorder();
+    }
+  }
+  if (newQuery) search(false, true);
 }
 
 // Fetch the small worker modules as the user starts typing, before the debounce.
@@ -334,10 +358,14 @@ document.getElementById("search-help")?.addEventListener("click", event => {
   search();
 });
 form.addEventListener("submit", event => { event.preventDefault(); search(); });
-sortControls.addEventListener("change", () => {
-  updateUrl(false);
-  if (current) render();
-});
+for (const [name, reorder] of Object.entries(sortActions)) {
+  for (const radio of form.elements.namedItem(name)) {
+    radio.addEventListener("change", () => {
+      updateUrl(false);
+      reorder();
+    });
+  }
+}
 more.addEventListener("click", () => {
   if (!current) return;
   const next = current.limit;

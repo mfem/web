@@ -1,15 +1,36 @@
-// Website pages and individual citations share pagination and keyboard navigation.
+// The original array is in relevance order. Sort a copy so ties keep that order.
+const titleOrder = new Intl.Collator("en", {numeric: true, sensitivity: "base"});
+function orderResults(ranked, mode) {
+  if (mode === "az") return ranked.slice().sort((a, b) => titleOrder.compare(a.title, b.title));
+  if (mode !== "oldest" && mode !== "recent") return ranked;
+  return ranked.slice().sort((a, b) => {
+    if (!a.year || !b.year) return Boolean(b.year) - Boolean(a.year);
+    return mode === "oldest" ? a.year - b.year : b.year - a.year;
+  });
+}
+
+// Website pages and individual citations share sorting, pagination and keyboard navigation.
 function resultList(id) {
   const results = document.getElementById(id);
   const status = results.parentElement.querySelector('[role="status"]');
   const more = results.parentElement.querySelector("button");
+  const controls = results.parentElement.querySelector(".search-sort");
+  const pageSize = 10;
+  let ranked = [];
   let matches = [];
   let render;
 
-  function appendBatch() {
+  function appendBatch(size = pageSize) {
     const start = results.children.length;
-    for (const hit of matches.slice(start, start + 10)) results.append(render(hit));
+    for (const hit of matches.slice(start, start + size)) results.append(render(hit));
     more.hidden = results.children.length >= matches.length;
+  }
+
+  function reorder() {
+    const visible = results.children.length;
+    matches = orderResults(ranked, controls.querySelector(":checked").value);
+    results.replaceChildren();
+    appendBatch(visible || pageSize);
   }
 
   more.addEventListener("click", () => {
@@ -19,26 +40,28 @@ function resultList(id) {
   });
 
   return {
+    reorder,
     reset(active) {
-      matches = [];
+      ranked = matches = [];
       results.replaceChildren();
-      more.hidden = true;
+      controls.hidden = more.hidden = true;
       status.textContent = active ? "Searching…" : "";
       results.setAttribute("aria-busy", String(active));
     },
     show(hits, renderHit, error) {
-      matches = hits;
+      ranked = hits;
       render = renderHit;
       const count = hits.length;
+      controls.hidden = !count;
       status.textContent = error || (count ? count + (count === 1 ? " result." : " results.") : "No matches.");
-      appendBatch();
+      reorder();
       results.setAttribute("aria-busy", "false");
     }
   };
 }
 
 // Leave the MkDocs worker idle until a query includes website pages.
-const searchWebsite = (() => {
+const websiteSearch = (() => {
   const root = new URL(".", document.currentScript.src);
   const pages = resultList("mkdocs-search-results");
   let sequence = 0;
@@ -126,21 +149,22 @@ const searchWebsite = (() => {
   }
 
   document.addEventListener("mfem-document-results", event => receive(event.detail));
-  return (term, scope, partial, format) => {
+  function search(term, scope, partial, format) {
     highlight = format;
     latest = term ? {id: ++sequence, term, scope, partial} : null;
     pages.reset(!!term);
     if (!term) return;
     if (!started) start();
     run();
-  };
+  }
+  return {search, reorder: pages.reorder};
 })();
 
 // A publications-only search needs neither the MkDocs index nor the talk data.
-const searchPublications = (() => {
+const publicationSearch = (() => {
   const papers = resultList("publication-results");
   let latest;
-  return async query => {
+  async function search(query) {
     latest = query;
     papers.reset(!!query);
     if (!query) return;
@@ -152,5 +176,6 @@ const searchPublications = (() => {
     } catch {
       if (latest === query) papers.show([], null, "Publication search unavailable. Search again to retry.");
     }
-  };
+  }
+  return {search, reorder: papers.reorder};
 })();
