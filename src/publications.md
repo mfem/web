@@ -144,7 +144,7 @@
 ---
 
 #### 2018
-  1. H. Auten, [Ambassadors of Code](https://str.llnl.gov/sites/str/files/2024-04/01.18.pdf#page=7), *Science & Technology Review*, January/February 2018, 5-11, **2018**.
+  1. H. Auten, [Ambassadors of Code](https://str.llnl.gov/sites/str/files/2024-04/01.18.pdf#page=6), *Science & Technology Review*, January/February 2018, 5-11, **2018**.
   1. R. W. Anderson, V. A. Dobrev, Tz. V. Kolev, R. N. Rieben, and V. Z. Tomov, [High-Order Multi-Material ALE Hydrodynamics](https://doi.org/10.1137/17M1116453), *SIAM Journal on Scientific Computing*, 40(1), B32-B58, **2018**.
   1. A. T. Barker, V. Dobrev, J. Gopalakrishnan, and Tz. Kolev, [A scalable preconditioner for a primal discontinuous Petrov-Galerkin method](https://doi.org/10.1137/16M1104780), *SIAM Journal on Scientific Computing*, 40(2), A1187-A1203, **2018**.
   1. V. Dobrev, Tz. Kolev, D. Kuzmin, R. Rieben, and V. Tomov, [Sequential limiting in continuous and discontinuous Galerkin methods for the Euler equations](https://doi.org/10.1016/j.jcp.2017.12.012), *Journal of Computational Physics*, 356, 372-390, **2018**.
