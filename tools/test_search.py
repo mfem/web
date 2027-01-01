@@ -87,18 +87,18 @@ class CatalogTests(unittest.TestCase):
     def test_workshop_archive_follows_the_year_in_the_page(self):
         with tempfile.TemporaryDirectory() as directory, patch.object(catalog, "SRC", Path(directory)):
             current = catalog.SRC / "workshop.md"
-            current.write_text('<a href="../search/">Search</a>')
+            current.write_text("# MFEM Community Workshop\nSee the 2026 agenda.")
             with self.assertRaisesRegex(ValueError, "workshop.md"):
                 catalog.workshop_pages()
-            current.write_text('[Search](search.md?source=workshop27)')
+            current.write_text("#### October 20, 2027\n#### Virtual Meeting")
             self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop"})
             archive = current.with_name("workshop27.md")
             archive.write_text(current.read_text())
             with self.assertRaisesRegex(ValueError, "Two workshop pages"):
                 catalog.workshop_pages()
-            current.write_text('[Search](search.md?source=workshop28)')
+            current.write_text("<h4>September 22–25, 2028</h4>\n<h4>Virtual</h4>")
             self.assertEqual(catalog.workshop_pages(), {"workshop27": "workshop27", "workshop28": "workshop"})
-            archive.write_text('[Search](search.md?source=workshop28)')
+            archive.write_text(current.read_text())
             with self.assertRaisesRegex(ValueError, "workshop27.md"):
                 catalog.workshop_pages()
 

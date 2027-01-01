@@ -14,17 +14,21 @@ DATE = re.compile(r"\b[A-Za-z]+ \d{1,2}, \d{4}\b")
 
 
 def workshop_pages():
-    """The search link keeps its year when workshop.md is archived."""
+    """Use the date heading on both the current and archived workshop pages."""
     pages = {}
     for path in SRC.glob("workshop*.md"):
         if not re.fullmatch(r"workshop(?:[0-9]{2})?", path.stem):
             continue
-        source = re.search(r"\(search\.md\?source=(workshop[0-9]{2})\)", path.read_text(encoding="utf-8"))
-        if not source or (path.stem != "workshop" and path.stem != source[1]):
-            raise ValueError(f"Expected a workshop year in the search link in {path.name}")
-        if source[1] in pages:
-            raise ValueError(f"Two workshop pages use {source[1]}")
-        pages[source[1]] = path.stem
+        page = path.read_text(encoding="utf-8")
+        date = re.search(r"^(?:#### |<h4>)[^\n<]*,\s*20(\d\d)\b", page, re.M)
+        if not date:
+            raise ValueError(f"Expected a date heading in {path.name}")
+        name = "workshop" + date[1]
+        if path.stem not in ("workshop", name):
+            raise ValueError(f"The year in {path.name} does not match its date heading")
+        if name in pages:
+            raise ValueError(f"Two workshop pages use {name}")
+        pages[name] = path.stem
     return dict(sorted(pages.items(), reverse=True))
 
 

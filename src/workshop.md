@@ -10,9 +10,6 @@
 workshop presentations (linked individually below and available on the [videos page](videos.md#mfem-workshop-2026)),
 and view **contest submissions** in the [gallery](gallery.md#2026-visualization-contest).
 
-[<i class="fa fa-search" aria-hidden="true"></i> Search this workshop](search.md?source=workshop26){.btn .btn-default .btn-sm}
-{: #search}
-
 ## Overview
 
 The MFEM team, together with Georgia Tech's School of Computational Science and Engineering and the Open Source Program Office, invite you to the 2026 MFEM Community Workshop, which will take place on September 22-25, 2026, in a hybrid format: in-person at [Georgia Tech](#venue) + virtually on Zoom. The goal of the workshop is to foster collaboration among all MFEM users and developers, share the latest MFEM features with the broader community, deepen application engagements, and solicit feedback to guide future development directions for the project.

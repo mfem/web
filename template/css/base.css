@@ -372,9 +372,8 @@ input {
     text-wrap: balance;
 }
 
-/* Leave room for the fixed navbar above examples, miniapps and search buttons. */
-.col-md-12[role="main"] :target,
-p#search {
+/* Leave room for the fixed navbar when linking to an example or miniapp. */
+.col-md-12[role="main"] :target {
     scroll-margin-top: 75px;
 }
 

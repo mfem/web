@@ -42,7 +42,7 @@ If your existing Python 3.9 environment has Jinja2 3.1.x, use `python3.9 old-mkd
 Search reads the talk descriptions from Markdown. Add new recordings to [Videos](src/videos.md) as well as the agenda or seminar page.
 
 - For a [seminar](src/seminar.md), add the speaker, title, date, abstract and links. A future talk can start with just a speaker and date. Put slides in `src/pdf/seminar/`.
-- For a [workshop](src/workshop.md), link slides and recordings in the agenda. Link a shared recording once for the session. Use the PDF folder name in the search button’s link, e.g. `?source=workshop26`. When archiving a workshop, keep its link, update the year on `workshop.md` and add the new option to [Search](template/search.html).
+- For a [workshop](src/workshop.md), link slides and recordings in the agenda. Link a shared recording once for the session. The date heading determines the PDF folder, e.g. `src/pdf/workshop26/` for 2026. When archiving a workshop, keep the year in its filename and add the new year to [Search](template/search.html).
 
 From the repository root, run
 

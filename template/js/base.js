@@ -1,15 +1,20 @@
-// Forward saved presentation searches to Search. If the link points to a talk,
-// keep the visitor there and put the saved query on the search button.
-if (location.search) {
-    const link = document.querySelector('p#search > a');
+// Forward old presentation searches, leaving links to individual talks alone.
+if (location.search || location.hash === "#search") {
+    const page = location.pathname.match(/\/(seminar|videos|workshop(?:\d\d)?)\/(?:index\.html)?$/);
     const params = new URLSearchParams(location.search);
-    if (link && params.get("q")) {
-        const search = new URL(link.href);
+    if (page && (location.hash === "#search" || (!location.hash && params.get("q")))) {
+        const search = new URL("../search/", location.href);
+        let source = page[1];
+        if (source === "workshop") {
+            const date = document.querySelector('[role="main"] h4');
+            const year = date && date.textContent.match(/\b20(\d\d)\b/);
+            source = year ? "workshop" + year[1] : "workshops";
+        }
+        search.searchParams.set("source", source);
         for (const name of ["q", "sort", "partial"]) {
             if (params.has(name)) search.searchParams.set(name, params.get(name));
         }
-        link.href = search.href;
-        if (!location.hash || location.hash === "#search") location.replace(search.href);
+        location.replace(search.href);
     }
 }
 
