@@ -430,8 +430,10 @@ The <code>Memory&lt;T&gt;</code> objects handle host and device pointers, memory
 <li><code>ReadWrite()</code> returns <code>T*</code> pointer, and should be used when read and write access to the pointer are required.</li>
 </ul>
 <p><code>Read()</code>, <code>Write()</code>, and <code>ReadWrite()</code> automatically handle data movement between the host and device. They can optimize data transfer, since e.g. data that is declared as <code>Write()</code> on the host/device need not be updated from the device/host.</p>
-<p>The method <code>void UseDevice(bool)</code> specifies if a <code>Memory&lt;T&gt;</code> object is intended for computation on host or on device.
-The <code>Read()</code>,<code>Write()</code>, and <code>ReadWrite()</code> methods will return device pointer if using the device has been set to <code>true</code> with <code>UseDevice</code>, by default it is <code>false</code> and will return a host pointer.</p>
+<p>The method <code>void UseDevice(bool)</code> marks whether an object is intended for device computation; many vector operations use this flag to choose their execution location.
+For <code>Vector</code> and <code>Array&lt;T&gt;</code>, however, <code>Read()</code>, <code>Write()</code>, and <code>ReadWrite()</code> default to <code>on_dev = true</code>: they select the configured device memory class and also set the device-use flag, even if <code>UseDevice(true)</code> was not called before.
+To request host access explicitly, pass <code>false</code> to these access methods, or equivalently, use <code>HostRead()</code>, <code>HostWrite()</code>, or <code>HostReadWrite()</code>.
+The lower-level <code>Memory&lt;T&gt;</code> methods take an explicit memory class and size.</p>
 <p>Sometimes, it is necessary to access the data specifically on the host. In this case the <code>HostRead()</code>, <code>HostWrite()</code>, and <code>HostReadWrite()</code> methods should be used.</p>
 <p>In practice, developers rarely have to manipulate <code>Memory&lt;T&gt;</code> objects, instead objects data can be stored using <code>Vector</code> and <code>Array&lt;T&gt;</code>.
 <code>Vector</code> and <code>Array&lt;T&gt;</code> data pointers can be accessed with the same methods as <code>Memory&lt;T&gt;</code>.</p>
@@ -593,7 +595,10 @@ The code will break as soon as it reaches this point and then you can backtrace 
 In order to make sure that the host data is synchronized one should use <code>HostRead()</code>,
 similarly to ensure synchronized data on the device one should use <code>Read()</code>.</p>
 <h3 id="do-not-use-getdata">Do not use GetData</h3>
-<p>Do not use <code>GetData()</code> to access a pointer for device work since this will always return the host pointer without synchronizing the data with the device.</p>
+<p><code>GetData()</code> returns a host pointer without synchronizing data or updating its validity flags.
+This also matters for host work: after device operations, use <code>HostRead()</code> before reading, <code>HostReadWrite()</code> before modifying existing values, or <code>HostWrite()</code> when overwriting every entry.
+Prefer the pointer returned by the appropriate access method. Direct entry access (<code>v(i)</code>, <code>v[i]</code>) and STL iterators have the same host synchronization requirement.
+Use <code>Read()</code>, <code>ReadWrite()</code>, or <code>Write()</code> for device work, according to the intended access.</p>
 <h3 id="tracking-data-movements-and-allocations">Tracking data movements and allocations</h3>
 <p>Compiling MFEM with <code>MFEM_TRACK_CUDA_MEM</code> or <code>MFEM_TRACK_HIP_MEM</code> can help by printing when data is transferred, allocated, etc.
 Large amount of data movement between host and device should be avoided at all costs.
